@@ -49,9 +49,10 @@ test('phone/postcode/visitor 404 and hidden error templates are not error pages'
 
 test('review source URLs are included only through explicitly approved provenance fields', () => {
   const { sources } = collectSources({ links: {} }, { records: [{ uni: '테스트대학', researchReview: { sourceUrl: source.url, privateInput: 'https://ignore.example.edu/' },
-    universityPlan: { url: 'https://admissions.example.edu/plan' }, official: { sourceRefresh: { url: 'https://admissions.example.edu/revised' },
+    universityPlan: { url: 'https://admissions.example.edu/plan' }, official: { landingUrl: 'https://admissions.example.edu/landing', sourceRefresh: { url: 'https://admissions.example.edu/revised' },
       amendmentReview: { noticeUrl: 'https://admissions.example.edu/notice' }, unknownField: { url: 'https://ignore.example.edu/also' } } }] }, { sources: {} });
-  assert.equal(sources.length, 4);
+  assert.equal(sources.length, 5);
+  assert.ok(sources.some(x => x.url === 'https://admissions.example.edu/landing'));
   assert.equal(sources.some(x => x.url.includes('ignore.example')), false);
 });
 

@@ -41,7 +41,7 @@ export function collectSources(office, nationwide, contracts) {
     add(row.plan2028?.url, 'office-plan2028', key);
   }
   for (const url of nationwide.meta?.officialSources || []) add(url, 'nationwide-official', 'meta');
-  const fields = ['url', 'noticeUrl', 'sourceNotice', 'quotaSource', 'campusSource', 'assessmentSource', 'majorIdentitySource'];
+  const fields = ['url', 'landingUrl', 'noticeUrl', 'sourceNotice', 'quotaSource', 'campusSource', 'assessmentSource', 'majorIdentitySource'];
   for (const row of nationwide.records || []) {
     // University/field identifies a public source; do not copy records or student input.
     for (const field of fields) add(row.official?.[field], 'nationwide-official', `${row.uni}:${field}`);

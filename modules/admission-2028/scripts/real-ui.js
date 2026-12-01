@@ -97,6 +97,7 @@ function researchState(d){
 function researchStateMatch(d,p){const selected=p.researchState||'all';return selected==='all'||(selected==='unconfirmed'?!d.official:researchState(d)===selected)}
 function programQueryMatches(d,query){
  const values=[d.uni,d.major,d.track,d.campus];
+ if(['한국외국어대학교','한국외국어대','한국외대'].includes(d.uni))values.push('한국외국어대학교','한국외대');
  if(typeof window!=='undefined'&&window.AdmissionsUI)return window.AdmissionsUI.matchesQuery(values,query);
  const text=values.join(' ').normalize('NFKC').toLocaleLowerCase();
  return String(query||'').normalize('NFKC').toLocaleLowerCase().trim().split(/[\s,，]+/).filter(Boolean).every(term=>text.includes(term));
@@ -144,7 +145,7 @@ let resultSort={key:null,direction:1};
 const resultColumns=[['uni','대학'],['major','학과'],['campus','캠퍼스'],['track','전형'],['cut2026','2026 70% 컷'],['recruitment2027','2027 모집'],['ratio2027','2027 경쟁률'],['recruitment2028','2028 모집계획']];
 function currentSource2026(d){return d.cutoffCurrent?.status==='matched'&&d.cutoffCurrent.year===2026?d.cutoffCurrent:null}
 function pointSource2026(d){const s=currentSource2026(d);return s&&(s.perfectScore>0||(!Number.isFinite(s.grade50)&&!Number.isFinite(s.grade70)&&[s.point50,s.point70].some(Number.isFinite)))?s:null}
-function pointDisplay2026(d){const s=pointSource2026(d);return s?'환산 70% '+(s.point70??'미공개')+'점 / 만점 '+(s.perfectScore??'미공개'):'-'}
+function pointDisplay2026(d){const s=pointSource2026(d);return s?'환산 70% '+(s.point70==null?'미공개':s.point70+'점')+' / 만점 '+(s.perfectScore??'미공개'):'-'}
 function rawCut2026(d){const s=currentSource2026(d);if(s)return s.grade70>=1&&s.grade70<=9?s.grade70:null;return Number.isFinite(d.baseline2026?.cut70)?d.baseline2026.cut70:d.year===2026&&d.metric==='등급'&&Number.isFinite(d.cut70)?d.cut70:null}
 // Rules describe the 2026 result basis, never the current 2028 selection method.
 // Preserve collected values; these exceptions must not enter the common grade range.
@@ -252,7 +253,7 @@ function resetCandidateSelection(newCounsel){if(newCounsel)pickedCandidates.clea
 let currentProfile=null,currentCandidateIds=new Set();
 const minimumStateLabels={all:'전체',none:'최저 없음',pass:'입력 기준 충족',fail:'입력 기준 미충족',pending:'판정 보류'};
 function officialSourceUrl(d){
- try{const url=new URL(d.official?.url);return ['https:','http:'].includes(url.protocol)?url.href:null}catch{return null}
+ try{const url=new URL(d.official?.landingUrl||d.official?.url);return ['https:','http:'].includes(url.protocol)?url.href:null}catch{return null}
 }
 function toggleCandidate(id){
  if(pickedCandidates.has(id))pickedCandidates.delete(id);

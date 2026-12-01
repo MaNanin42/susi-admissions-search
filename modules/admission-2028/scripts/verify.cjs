@@ -39,6 +39,28 @@ test('search matches multiple keywords across university major track and campus'
  assert.equal(context.programQueryMatches(row,''),true);
 });
 
+test('HUFS aliases preserve campus keywords and do not match another foreign studies university', () => {
+ const source=realUi.slice(realUi.indexOf('function programQueryMatches'),realUi.indexOf('function candidates'));
+ for(const shared of [false,true]){
+  const context=shared?{window:{}}:{};vm.createContext(context);
+  if(shared)vm.runInContext(fs.readFileSync(path.join(root,'../../src/shared-ui.js'),'utf8'),context);
+  vm.runInContext(source,context);
+  for(const uni of ['한국외국어대학교','한국외국어대','한국외대']){
+   const row={uni,major:'영어학과',track:'학생부교과',campus:'서울'};
+   for(const query of ['한국외대','한국외국어대','한국외국어대학교','한국외대 서울 영어'])assert.equal(context.programQueryMatches(row,query),true);
+   assert.equal(context.programQueryMatches(row,'한국외대 글로벌'),false);
+  }
+  assert.equal(context.programQueryMatches({uni:'부산외국어대학교',major:'영어학과'},'한국외대'),false);
+ }
+});
+
+test('unpublished converted cut has no numeric unit while zero and published scores keep it', () => {
+ const context={};vm.createContext(context);vm.runInContext(realUi,context);
+ for(const [point70,expected] of [[null,'미공개'],[undefined,'미공개'],[0,'0점'],[475.5,'475.5점']]){
+  assert.equal(context.pointDisplay2026({cutoffCurrent:{status:'matched',year:2026,perfectScore:500,point70}}),'환산 70% '+expected+' / 만점 500');
+ }
+});
+
 test('current 2028 denominator and research boundary', () => {
   const active = data.records.filter(record => !record.legacyDisposition2028);
   const verified = active.filter(record => record.official);
@@ -259,6 +281,8 @@ test('source URLs reject executable schemes and preserve official metadata cover
  assert.equal(c.officialSourceUrl({official:{url:'data:text/html,test'}}),null);
  assert.equal(c.officialSourceUrl({}),null);
  assert.equal(c.officialSourceUrl({official:{url:'https://example.org/plan.pdf'}}),'https://example.org/plan.pdf');
+ assert.equal(c.officialSourceUrl({official:{landingUrl:'https://example.org/notice',url:'https://example.org/plan.pdf'}}),'https://example.org/notice');
+ assert.equal(c.officialSourceUrl({official:{landingUrl:'javascript:alert(1)',url:'https://example.org/plan.pdf'}}),null);
  assert.ok(data.records.filter(r=>!r.legacyDisposition2028&&r.official).every(r=>c.officialSourceUrl(r)&&r.official.pages&&r.official.reviewed));
 });
 
