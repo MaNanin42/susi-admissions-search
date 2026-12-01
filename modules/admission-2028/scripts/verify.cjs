@@ -128,8 +128,10 @@ test('maintained UI sources are embedded in the built module', () => {
 });
 
 test('module keeps student input in page memory only', () => {
-  assert.ok(html.includes("connect-src 'none'"));
-  assert.ok(!/localStorage|sessionStorage|indexedDB|sendBeacon|fetch\(|XMLHttpRequest|WebSocket/.test(html));
+  assert.ok(html.includes("connect-src 'self'"));
+  assert.ok(!/localStorage|sessionStorage|indexedDB|sendBeacon|XMLHttpRequest|WebSocket/.test(html));
+  assert.ok(html.includes("fetch(url, {method: 'GET', credentials: 'omit', signal: controller.signal})"));
+  assert.ok(/url:'explorer-data\.json\?v=[a-f0-9]{16}'/.test(html));
 });
 
 test('candidate logic excludes archived records and supports research mode', () => {

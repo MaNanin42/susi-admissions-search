@@ -27,7 +27,7 @@ check(html.includes('id="workspace-search"') && html.includes('id="workspace-adm
 check(html.includes('function switchWorkspace(workspace)'), 'top workspace switching logic missing');
 check(html.includes('data-src="modules/admission-2028/index.html"'), '2028 module relative path missing');
 check(
-  html.includes('data-version="12.0.0-searchfix-20261021"')
+  html.includes('data-version="12.0.0-data-split-20261201"')
     && html.includes("if (!frame.getAttribute('src'))")
     && html.includes('frame.setAttribute(\'src\', `${frame.dataset.src}?v=${version}`)'),
   '2028 module versioned lazy-load state preservation missing',
@@ -66,8 +66,9 @@ check(Math.abs(admission2028Data.meta.current2028Percent - 100 * admission2028Ve
 check(!/[A-Z]:\\/i.test(admission2028DataText), '2028 data contains an absolute Windows path');
 check(admission2028Html.includes('추가조사 필요') && admission2028Html.includes('과거 입결 참고'), '2028 research labels missing');
 check(admission2028Html.includes('id="verifiedOnly" type="checkbox" checked'), '2028 verified-only default missing');
-check(admission2028Html.includes("connect-src 'none'"), '2028 no-network CSP missing');
-check(!/localStorage|sessionStorage|indexedDB|sendBeacon|fetch\(|XMLHttpRequest|WebSocket/.test(admission2028Html), '2028 persistent storage or network API returned');
+check(admission2028Html.includes("connect-src 'self'"), '2028 static data same-site CSP missing');
+check(!/localStorage|sessionStorage|indexedDB|sendBeacon|XMLHttpRequest|WebSocket/.test(admission2028Html), '2028 persistent storage or outbound data API returned');
+check(admission2028Html.includes("fetch(url, {method: 'GET', credentials: 'omit', signal: controller.signal})"), '2028 loader must only read public static data without credentials');
 
 const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(match => match[1]);
 check(scripts.length > 0, 'inline script missing');
@@ -251,7 +252,8 @@ for (const [key, link] of Object.entries(admissionsOfficeLinks.links)) {
   }
 }
 const limitedOfficeLinks = Object.entries(admissionsOfficeLinks.links).filter(([, link]) => link.linkCheck.status === 'partial').map(([key]) => key).sort();
-check(JSON.stringify(limitedOfficeLinks) === JSON.stringify(['서울|건국대', '서울|성공회대', '경인권|칼빈대'].sort()), 'attachment access limits must remain explicit');
+check(limitedOfficeLinks.length === 0, 'December browser and portal follow-up resolves the three limited targets');
+check(admissionsOfficeLinks.links['경인권|칼빈대'].linkLabel === '대입정보포털 원문 ↗', 'Calvin fallback source must be labeled');
 check(admissionsOfficeLinks.links['경상권|영남신학대'].linkLabel === '대입정보포털 원문 ↗', 'Youngnam theological fallback source must be labeled');
 check(admissionsOfficeLinks.links['서울|고려대']?.url === 'https://oku.korea.ac.kr/oku/cms/FR_CON/index.do?MENU_ID=680', 'Korea University Seoul guideline URL');
 check(admissionsOfficeLinks.links['서울|건국대']?.url === 'https://admission.konkuk.ac.kr/admission/37859/subview.do', 'Konkuk University Seoul guideline URL');
@@ -336,7 +338,7 @@ for (const entry of fs.readdirSync(root)) {
   check(allowedRoot.has(entry), `unexpected public path: ${entry}`);
 }
 for (const file of fs.readdirSync(path.join(root, 'scripts'))) {
-  check(['audit-source.py', 'build.mjs', 'extract-baseline.mjs', 'generate-program-tags.py', 'validate-public.mjs', 'link-application-2027.cjs', 'audit-cutoff-workbook.py', 'audit-cutoffs.cjs', 'import-cutoff-current.cjs', 'refresh-cutoff-current.cjs', 'verify-cutoff-metrics.cjs', 'check-all.mjs', 'verify-workspace.cjs'].includes(file), `unexpected script: ${file}`);
+  check(['audit-source.py', 'build.mjs', 'extract-baseline.mjs', 'generate-program-tags.py', 'validate-public.mjs', 'link-application-2027.cjs', 'audit-cutoff-workbook.py', 'audit-cutoffs.cjs', 'import-cutoff-current.cjs', 'refresh-cutoff-current.cjs', 'verify-cutoff-metrics.cjs', 'check-all.mjs', 'verify-workspace.cjs', 'check-source-updates.mjs', 'check-source-updates.test.mjs'].includes(file), `unexpected script: ${file}`);
 }
 
 const admission2028Allowed = new Set([
@@ -354,6 +356,11 @@ const admission2028Allowed = new Set([
   'scripts/grade-ui.js',
   'scripts/real-ui.js',
   'scripts/verify.cjs',
+  'explorer-data.json',
+  'scripts/data-codec.cjs',
+  'scripts/data-loader.js',
+  'scripts/verify-loader.cjs',
+  'scripts/verify-research.cjs',
   'src/index.template.html'
 ]);
 for (const file of listFiles(admission2028Root)) {

@@ -88,13 +88,20 @@ function dataModeMatch(d,p){
  return cutRangeMatch(d,p);
 }
 function minimumFilterMatch(d,p){return !p.minimumState||p.minimumState==='all'||evaluateMinimum(d,p).state===p.minimumState}
+const researchStateLabels={all:'전체 자료',unconfirmed:'미확정 전체','no-recruitment':'미모집','track-mismatch':'전형명 불일치','quota-unpublished':'인원 미공개','identity-unresolved':'명칭·범위 미확정','matching-unresolved':'연결 미확정',unreviewed:'미조사'};
+function researchState(d){
+ if(d.official)return 'verified';
+ const states={'no-recruitment':'no-recruitment','historical-track-no-recruitment':'track-mismatch','current-track-not-listed':'track-mismatch','pooled-quota-unresolved':'quota-unpublished','quota-unpublished':'quota-unpublished','unit-scope-unresolved':'identity-unresolved','major-identity-unresolved':'identity-unresolved','matching-unresolved':'matching-unresolved'};
+ return states[d.researchReview?.status]||((d.researchReview||d.universityPlan)?'matching-unresolved':'unreviewed');
+}
+function researchStateMatch(d,p){const selected=p.researchState||'all';return selected==='all'||(selected==='unconfirmed'?!d.official:researchState(d)===selected)}
 function programQueryMatches(d,query){
  const values=[d.uni,d.major,d.track,d.campus];
  if(typeof window!=='undefined'&&window.AdmissionsUI)return window.AdmissionsUI.matchesQuery(values,query);
  const text=values.join(' ').normalize('NFKC').toLocaleLowerCase();
  return String(query||'').normalize('NFKC').toLocaleLowerCase().trim().split(/[\s,，]+/).filter(Boolean).every(term=>text.includes(term));
 }
-function candidates(p){return DATA.filter(d=>!d.legacyDisposition2028&&!/정시/.test(d.official?.admissionsSeason||'')&&!isSeparateContract(d)&&programQueryMatches(d,p.programQuery)&&(!$('verifiedOnly').checked||!!d.official)&&interestMatch(d,p)&&qualify(d,p)&&dataModeMatch(d,p)&&minimumFilterMatch(d,p)&&(!p.excludeWomen||!isWomensUniversity(d))&&(!p.only||!p.regions.length||locationMatches(p.regions,d))&&(p.interview!=='no'||d.interview===false)).map(d=>({...d,preferred:p.regions.length>0&&locationMatches(p.regions,d),score:(d.official?20:0)+(d.type!=='general'?3:0)+(locationMatches(p.regions,d)?100:0)})).sort((a,b)=>b.score-a.score||historicalYear(b)-historicalYear(a)||a.uni.localeCompare(b.uni,'ko')||a.major.localeCompare(b.major,'ko')||a.track.localeCompare(b.track,'ko'))}
+function candidates(p){return DATA.filter(d=>!d.legacyDisposition2028&&!/정시/.test(d.official?.admissionsSeason||'')&&!isSeparateContract(d)&&programQueryMatches(d,p.programQuery)&&(!$('verifiedOnly').checked||!!d.official)&&interestMatch(d,p)&&qualify(d,p)&&dataModeMatch(d,p)&&minimumFilterMatch(d,p)&&researchStateMatch(d,p)&&(!p.excludeWomen||!isWomensUniversity(d))&&(!p.only||!p.regions.length||locationMatches(p.regions,d))&&(p.interview!=='no'||d.interview===false)).map(d=>({...d,preferred:p.regions.length>0&&locationMatches(p.regions,d),score:(d.official?20:0)+(d.type!=='general'?3:0)+(locationMatches(p.regions,d)?100:0)})).sort((a,b)=>b.score-a.score||historicalYear(b)-historicalYear(a)||a.uni.localeCompare(b.uni,'ko')||a.major.localeCompare(b.major,'ko')||a.track.localeCompare(b.track,'ko'))}
 const MAX_CANDIDATES=10;
 function rank(p,all=candidates(p)){
  const seen=new Set(),picked=[];
@@ -174,9 +181,9 @@ function createResultRow(d){
  [d.uni,d.major,campusLabel(d),d.category+' · '+d.track].forEach((text,i)=>{const cell=node('td',text,i<2?'result-name':'');cell.id='result-'+key+'-'+resultColumns[i][0];cell.dataset.component='result-'+resultColumns[i][0];cell.setAttribute('headers','result-column-'+resultColumns[i][0]);if(i===0){const schoolButton=highschoolButton(d);if(schoolButton)cell.append(schoolButton)}row.append(cell)});
  const cut=rawCut2026(d),basis=cutBasis2026(d),cutCell=node('td',cut===null?'-':cut.toFixed(2),'history-cell');cutCell.setAttribute('headers','result-column-cut2026');cutCell.title=basis?basis.note:cut===null?(d.year===2025?'2025 입결만 연결되어 있습니다. 2026 동일 전형 입결은 미연결입니다.':'2026 동일 캠퍼스·학과·전형 입결 미연결'):(d.baseline2026?'2026 입결 현황 자료 연결 · ':'')+'2026학년도 입결 · 대학별 반영교과 차이 있음 · 2028 합격 예측값 아님';if(basis){cutCell.classList.add('separate-cut');cutCell.append(node('small',basis.label,'cut-basis'))}if(pointSource2026(d)){cutCell.textContent=pointDisplay2026(d);cutCell.append(node('small','원문 등급컷 '+(cut??'-')+' · 참고','cut-basis'));cutCell.title='환산점수 자료 · 공통 내신 범위·숫자 정렬 제외'}if(d.cutoffCurrent&&!currentSource2026(d)&&cut!==null)cutCell.append(node('small','기준 미확인','cut-basis'));row.append(cutCell);
  const detailRow=node('tr','','detail-row');detailRow.hidden=true;detailRow.id='detail-'+key;detailRow.dataset.component='admission-result-detail';
- for(const [column,value] of [['recruitment2027',countText(recruitment2027(d))],['ratio2027',showRatio(d)],['recruitment2028',countText(recruitment2028(d))]]){const cell=node('td',value,'history-cell');cell.setAttribute('headers','result-column-'+column);cell.title=column==='recruitment2028'?'2028학년도 시행계획 · 최종 모집요강에서 변경 가능':d.application2027?'2027학년도 수시 최종 마감 · '+d.application2027.track:'2027 동일 모집단위·전형 최종 자료 미연결';if(column==='ratio2027'&&d.application2027?.linkCategoryChanged)cell.append(node('small','전형 유형 변경','footnote'));row.append(cell)}
+ for(const [column,value] of [['recruitment2027',countText(recruitment2027(d))],['ratio2027',showRatio(d)],['recruitment2028',countText(recruitment2028(d))]]){const cell=node('td',value,'history-cell');cell.setAttribute('headers','result-column-'+column);cell.title=column==='recruitment2028'?'2028학년도 시행계획 · 최종 모집요강에서 변경 가능':d.application2027?'2027학년도 수시 최종 마감 · '+d.application2027.track:'2027 동일 모집단위·전형 최종 자료 미연결';if(column==='recruitment2028'&&!d.official){const badge=node('small',researchStateLabels[researchState(d)],'tag warn');badge.title=d.researchReview?.reason||d.universityPlan?.note||'모집단위·전형별 2028 원문 대조 전';cell.append(badge)}if(column==='ratio2027'&&d.application2027?.linkCategoryChanged)cell.append(node('small','전형 유형 변경','footnote'));row.append(cell)}
  const detailCell=node('td','');detailCell.colSpan=10;const disclosure=node('div','','candidate-disclosure');detailCell.append(disclosure);detailRow.append(detailCell);
- disclosure.append(node('span',d.official?'2028 시행계획 대조':'추가조사 필요',d.official?'tag':'tag warn'));
+ disclosure.append(node('span',d.official?'2028 시행계획 대조':researchStateLabels[researchState(d)],d.official?'tag':'tag warn'));
  const actions=node('td','','detail-cell'),detailButton=node('button','상세','detail-toggle');actions.setAttribute('headers','result-column-detail');detailButton.id='detail-toggle-'+key;detailButton.dataset.component='detail-button';detailButton.type='button';detailButton.setAttribute('aria-label',d.uni+' '+d.major+' '+d.track+' 상세');detailButton.setAttribute('aria-expanded','false');detailButton.setAttribute('aria-controls',detailRow.id);detailButton.addEventListener('click',()=>{detailRow.hidden=!detailRow.hidden;detailButton.setAttribute('aria-expanded',String(!detailRow.hidden));detailButton.textContent=detailRow.hidden?'상세':'닫기'});actions.append(detailButton);row.append(actions);
  const candidateCell=node('td','','candidate-cell');candidateCell.setAttribute('headers','result-column-candidate');row.append(candidateCell);
  return{row,detailRow,disclosure,candidateCell,key};
@@ -211,7 +218,7 @@ function render(page=0){
   const {row:a,detailRow:detailRowElement,disclosure,candidateCell,key}=createResultRow(d);
   const table=node('section','','candidate-facts-section');table.setAttribute('aria-label',d.uni+' '+d.major+' 전형 상세');const body=node('dl','','candidate-facts');
   function detailRow(entries){let item;entries.forEach(([label,value])=>{item=node('div','',entries.length===1?'fact fact-wide':'fact');item.append(node('dt',label),node('dd',value));body.insertBefore(item,entries.length>1?body.querySelector('.fact-wide'):null)});return item}
-  detailRow([['입결 학년도',historicalYear(d)==null?'자료 없음':historicalYear(d)+'학년도'],['2028 확인',d.official?'시행계획 대조 완료':'추가조사 필요']]);
+  detailRow([['입결 학년도',historicalYear(d)==null?'자료 없음':historicalYear(d)+'학년도'],['2028 확인',d.official?'시행계획 대조 완료':researchStateLabels[researchState(d)]]]);
   if(!d.official&&d.researchReview?.reason){const reviewed=detailRow([['현재 확인',d.researchReview.reason]]);try{const source=new URL(d.researchReview.sourceUrl);if(['https:','http:'].includes(source.protocol))reviewed.querySelector('dd').append(document.createTextNode(' '),link('2028 원문',source.href))}catch{}}
   detailRow([['2026 70% 컷',cutDisplay2026(d)],['2027 최종 경쟁률',showRatio(d)]]);
   const cs=currentSource2026(d);if(cs){const cr=detailRow([['2026 입결 지표','등급컷 50% '+(cs.grade50??'-')+' / 70% '+(cs.grade70??'-')+' · 환산컷 50% '+(cs.point50??'-')+' / 70% '+(cs.point70??'-')+' · 만점 '+(cs.perfectScore??'미공개')+' · '+(pointSource2026(d)?'점수자료: 공통 내신 범위·숫자 정렬 제외':'등급자료')]]);}
@@ -235,7 +242,7 @@ function render(page=0){
   resultBody.append(a,detailRowElement);
  });
  });
- $('appliedFilters').textContent='입결 자료: '+({all:'전체', 'with-cut':'입결 있음','no-cut':'입결 없는 공식 후보'}[p.dataMode]||'전체')+' · 수능최저: '+minimumStateLabels[p.minimumState||'all'];
+ $('appliedFilters').textContent='입결 자료: '+({all:'전체', 'with-cut':'입결 있음','no-cut':'입결 없는 공식 후보'}[p.dataMode]||'전체')+' · 수능최저: '+minimumStateLabels[p.minimumState||'all']+(p.researchState&&p.researchState!=='all'?' · '+researchStateLabels[p.researchState]:'');
  currentProfile=p;currentCandidateIds=new Set(all.map(d=>d.id));renderPicked();show(2)
 }
 

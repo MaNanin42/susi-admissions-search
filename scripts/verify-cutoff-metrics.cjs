@@ -1,7 +1,9 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const db=JSON.parse(read('data/cutoff-current.json')),raw=JSON.parse(read('modules/admission-2028/data/nationwide.json')).records;
-const html=read('modules/admission-2028/index.html'),built=JSON.parse(html.match(/const DATA=(.*);\r?\n/)[1]);
+const {unpack}=require('../modules/admission-2028/scripts/data-codec.cjs');
+const html=read('modules/admission-2028/index.html');
+const built=unpack(JSON.parse(read('modules/admission-2028/explorer-data.json')));
 const c={};vm.createContext(c);vm.runInContext(read('modules/admission-2028/scripts/real-ui.js'),c);
 const points=s=>s?.status==='matched'&&(s.perfectScore>0||(!Number.isFinite(s.grade50)&&!Number.isFinite(s.grade70)&&[s.point50,s.point70].some(Number.isFinite)));
 assert.equal(built.length,raw.length);

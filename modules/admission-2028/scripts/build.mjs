@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+import codec from './data-codec.cjs';
 import baselineLinker from './link-baseline.cjs';
 import applicationLinker from '../../../scripts/link-application-2027.cjs';
 
@@ -40,27 +42,35 @@ const sharedStyles=fs.readFileSync(path.join(sharedRoot,'shared-ui.css'),'utf8')
 const sharedUi=fs.readFileSync(path.join(sharedRoot,'shared-ui.js'),'utf8');
 const withShared=content=>content.replace('__SHARED_STYLES__',()=>sharedStyles).replace('__SHARED_UI__',()=>sharedUi);
 const courseUi=fs.readFileSync(path.join(root,'scripts','course-ui.js'),'utf8').replace(/\r\n/g,'\n');
+// Round-trip through JSON first: preserve the old inline JSON's treatment of
+// undefined properties, nulls and numeric values before transport encoding.
+const dataText=JSON.stringify(codec.pack(JSON.parse(JSON.stringify(dataset.records))));
+const dataVersion=createHash('sha256').update(dataText).digest('hex').slice(0,16);
+const dataLoader=fs.readFileSync(path.join(root,'scripts','data-loader.js'),'utf8').replace(/\r\n/g,'\n');
 const payload = [
   `const HIGHSCHOOL_CONTEXT=${JSON.stringify(highschoolContext).replace(/</g,'\\u003c')};`,
   `const CONTRACT_IDENTITIES=${JSON.stringify(identities)};`,
   '/* REAL_DATA_START */',
-  `const DATA=${JSON.stringify(dataset.records)};`,
   `const DATA_META=${JSON.stringify(dataset.meta)};`,
   '/* REAL_DATA_END */'
 ].join('\n');
 
 const generated = withShared(template)
   .replace('__REAL_DATA__', payload)
+  .replace('__DATA_CODEC__', ()=>codec.unpack.toString())
+  .replace('__DATA_LOADER__', ()=>dataLoader)
+  .replace('__DATA_URL__', 'explorer-data.json?v='+dataVersion)
+  .replace('__DATA_COUNT__', String(dataset.records.length))
   .replace('__GRADE_UI__', gradeUi)
   .replace('__REAL_UI__', realUi);
 
-for (const placeholder of ['__REAL_DATA__', '__GRADE_UI__', '__REAL_UI__']) {
+for (const placeholder of ['__REAL_DATA__', '__GRADE_UI__', '__REAL_UI__', '__DATA_CODEC__', '__DATA_LOADER__', '__DATA_URL__', '__DATA_COUNT__']) {
   if (generated.includes(placeholder)) throw new Error(`build placeholder remains: ${placeholder}`);
 }
 
 const courseTemplate=fs.readFileSync(path.join(root,'src','courses.template.html'),'utf8').replace(/\r\n/g,'\n');
 const courseGenerated=withShared(courseTemplate).replace('__COURSE_DATA__',JSON.stringify(courses).replace(/</g,'\\u003c')).replace('__COURSE_UI__',courseUi);
-for(const [destination,content] of [[outputPath,generated],[path.join(root,'courses.html'),courseGenerated]]){
+for(const [destination,content] of [[outputPath,generated],[path.join(root,'courses.html'),courseGenerated],[path.join(root,'explorer-data.json'),dataText]]){
  if(process.argv.includes('--check')){
   if(fs.readFileSync(destination,'utf8').replace(/\r\n/g,'\n')!==content)throw new Error('Generated HTML differs: '+destination);
   console.log('[PASS] build reproduces '+path.relative(root,destination));

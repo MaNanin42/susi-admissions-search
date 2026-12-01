@@ -1,6 +1,33 @@
+## 2026-12-01 전체 업데이트
+
+- 전체 서비스: https://mananin42.github.io/susi-admissions-search/ . 아래 날짜별 기록은 당시 상태이며 현재 앱의 버전 표기는 V12.0.0으로 유지한다.
+- 입학처 223항목 모두 2027 모집요강 대상 또는 검증한 대체 원문을 연결했다. 건국대·성공회대는 실제 브라우저 원문 열람, 칼빈대는 대입정보포털 PDF로 남은 확인 제한을 해소했다. 대학 이후 수정 공지의 전수 대조나 모든 첨부 전체 내용 검수는 아니다.
+- 2028 탐색은 초기 HTML 약 168KB와 별도 `modules/admission-2028/explorer-data.json`을 함께 배포한다. 반복 데이터의 무손실 축약으로 데이터 본문 약 57.75MB를 17.04MB로 줄였으며 gzip 기준 약 33% 감소했다. 최초 진입 시 로딩·실패·재시도를 표시한다. `file://` 직접 열기 대신 공개 웹 주소 또는 HTTP 미리보기를 사용한다.
+- 미확정 1,567행을 모집 없음·전형명 불일치·인원 미공개·명칭 및 범위 미확정·연결 미확정·미조사로 구분한다. 한경국립72·한국외대41행의 근거를 추가했으며 기존 입결·인원·확정 여부는 보존했다. 사유 미등록 항목을 임의로 모집 없음이나 0명으로 바꾸지 않는다.
+
 ## 2026-10-10 공개 배포 완료
 
 릴리스 `48ed164`를 기존 GitHub Pages에 배포했다. 2027 지원현황 18,537/21,720건(85.3453%) 연결과 cutoff 점수·등급 분리 반영. 90%까지 1,011건 부족. Pages 배포 성공, 공개 HTML 4종과 릴리스 커밋의 줄바꿈 정규화 후 전체 내용 일치 확인. 실제 공개 브라우저에서 18,537건 표시 및 계명대 사회복지학과의 환산점수/등급 분리를 확인했고 수집된 콘솔 오류는 0건이다. 공개 대상 56개 파일을 검토했으며 원본 PDF·엑셀·백업·학생 자료는 전송하지 않았다. 아래의 미배포 표기는 각 작업 당시 기록이다. 실물 인쇄·학교 기기 검증은 미실행.
+
+## 공식 원문 변경 수동 점검
+
+`node scripts/check-source-updates.mjs`는 입학처·부가 2028 계획·전국 2028 공식 출처·계약학과 출처 URL을 중복 없이 조회합니다(Node 20 이상, 추가 설치 없음). 자동 예약이나 입시 데이터 수정은 수행하지 않습니다.
+
+```powershell
+node scripts/check-source-updates.mjs --list
+node scripts/check-source-updates.mjs
+node scripts/check-source-updates.mjs --match admission.ssu.ac.kr --limit 2
+node scripts/check-source-updates.mjs --retry-failed "이전 snapshot.json의 절대경로"
+node --test scripts/check-source-updates.test.mjs
+```
+
+결과는 기본적으로 `D:\Vibe coding\codex\workspace\scratch\수시 입결 검색기\source-monitor\실행시각\snapshot.json`에 저장됩니다. 전체 실행만 `latest.json`을 다음 비교 기준으로 갱신하며, 일부 주소 점검은 전체 기준을 덮어쓰지 않습니다. `--previous "이전 snapshot의 절대경로"`, `--out "저장소 밖 결과 JSON 절대경로"`로 지정할 수도 있습니다. `--import-audit "기존 r3 audit.json의 절대경로" --out "저장소 밖 baseline.json 절대경로"`는 함께 보관된 `pages` 원문을 읽어 초기 비교 자료로 변환합니다. 변환된 파일은 이후 `--previous`에 지정합니다.
+
+출력은 `changed`(해시·최종 주소·학년도 후보 변경), `new`(이전 정상 기준 없음), `unreachable`(실패·차단·용량 초과 등), `unchanged`로 구분합니다. 실패한 주소는 마지막 정상 해시를 보존합니다. 병렬 4개·주소당 25초·50MB가 기본이며 `--concurrency`, `--timeout-ms`, `--max-mb`로 조정합니다. Windows에서는 Node의 연결·인증서 오류에 한해 시스템 `curl.exe`로 남은 제한 시간 안에서 재시도하며, Windows 인증서 검증을 그대로 사용합니다. HTTP 403이나 방화벽 응답에는 이 재시도를 적용하지 않습니다. TLS 검증을 끄거나 인증·방화벽을 우회하지 않습니다. 결과의 `transport`, `nodeFailure`, `problem`으로 전송 방식과 실패 종류를 구분합니다.
+
+`--retry-failed`는 지정한 이전 결과에서 실패했던 주소 중 현재 출처 목록에 남아 있는 것만 점검합니다. `--match`·`--limit`과 함께 사용할 수 있고, 재시도 결과는 부분 결과로 저장하여 전체 `latest.json`을 덮어쓰지 않습니다. 재시도 파일에 없는 주소는 이번에 확인하지 않은 것으로 해석합니다.
+
+원문 HTML·PDF, 응답 본문·쿠키·학생 입력은 결과에 저장하지 않습니다. 결과에는 공식 URL·공개 대학 출처 식별자·확인 시각·HTTP 상태·최종 주소·문서 유형·SHA256·학년도 후보만 남깁니다. HTML은 동적 영역 때문에 내용상 변화 없이 해시가 달라질 수 있습니다. HTML의 학년도는 후보이며, PDF 학년도는 압축·이미지 본문을 판독하지 않아 URL 힌트와 분리합니다. 정상 응답·동일 해시만으로 자료 정확성이나 최신 학년도를 확정하지 않으며, 변경 신호는 원문을 다시 검토할 대상으로 사용합니다.
 
 # 2028 대입 상담 탐색 V12.0.0
 
