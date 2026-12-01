@@ -361,7 +361,8 @@ body {
 
 /* ── 사이드바 ── */
 #searchLayout { grid-template-columns: 276px minmax(0, 1fr); transition: grid-template-columns .24s ease; }
-#searchLayout.sidebar-collapsed { grid-template-columns: 44px minmax(0, 1fr); }
+#searchLayout.sidebar-collapsed { grid-template-columns: minmax(0, 1fr); }
+#searchLayout.sidebar-collapsed > .sidebar { display:none; }
 #searchLayout > .result-area { min-width: 0; }
 .sidebar-toggle { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; min-height:42px; padding:10px 14px; border:0; border-bottom:1px solid var(--border2); background:var(--glass-strong); color:var(--text2); font-family:inherit; font-size:12px; font-weight:600; cursor:pointer; white-space:nowrap; }
 .sidebar-toggle:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; }
@@ -369,9 +370,6 @@ body {
 .sidebar-body { display:grid; grid-template-rows:1fr; flex:1; min-height:0; transition:grid-template-rows .24s ease, opacity .18s ease, visibility .24s; }
 .sidebar-content { display:flex; flex-direction:column; min-height:0; overflow:hidden; }
 .sidebar-collapsed .sidebar-body { grid-template-rows:0fr; opacity:0; visibility:hidden; }
-.sidebar-collapsed .sidebar-toggle-label { display:none; }
-.sidebar-collapsed .sidebar-toggle { justify-content:center; padding-inline:8px; }
-.sidebar-collapsed .sidebar-toggle-icon { transform:rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { #searchLayout, .sidebar-body, .sidebar-toggle-icon { transition:none; } }
 .sidebar {
   min-width:0;
@@ -897,10 +895,6 @@ tr:hover td { background: var(--row-hover); }
 @media (max-width: 860px) {
   #searchLayout, #searchLayout.sidebar-collapsed { grid-template-columns:minmax(0, 1fr); }
   #searchLayout .sidebar-body { flex:0 1 auto; }
-  .sidebar-toggle-icon { transform:rotate(90deg); }
-  .sidebar-collapsed .sidebar-toggle-icon { transform:rotate(270deg); }
-  .sidebar-collapsed .sidebar-toggle-label { display:inline; }
-  .sidebar-collapsed .sidebar-toggle { justify-content:space-between; padding-inline:14px; }
   .main { width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); height: auto; min-height: calc(100vh - 52px); overflow: hidden; }
   .sidebar { width: 100%; min-width: 0; border-right: none; border-bottom: 1px solid var(--border); }
   .sidebar-scroll { min-width: 0; }
@@ -958,7 +952,6 @@ __WORKSPACE_STYLES__</style>
 <section class="workspace-panel" id="workspace-search" role="tabpanel" aria-labelledby="workspace-tab-search">
 <div class="main" id="searchLayout">
   <div class="sidebar">
-    <button class="sidebar-toggle" id="searchSidebarToggle" type="button" aria-expanded="true" aria-controls="searchSidebarBody" aria-label="검색 조건 접기" title="검색 조건 접기"><span class="sidebar-toggle-label">검색 조건</span><span class="sidebar-toggle-icon" aria-hidden="true">‹</span></button>
     <div class="sidebar-body" id="searchSidebarBody"><div class="sidebar-content">
     <div class="sidebar-scroll">
       <div class="filter-section">
@@ -1078,10 +1071,13 @@ __WORKSPACE_STYLES__</style>
   </div>
 
   <div class="result-area">
+    <div class="result-toolbar">
     <div class="tabs" role="tablist" aria-label="입결 보기 방식">
       <button type="button" class="tab active" id="tab-list" data-tab="list" role="tab" aria-controls="view-list" aria-selected="true" tabindex="0">목록</button>
       <button type="button" class="tab" id="tab-compare" data-tab="compare" role="tab" aria-controls="view-compare" aria-selected="false" tabindex="-1">교과 vs 종합 비교</button>
       <button type="button" class="tab" id="tab-picked" data-tab="picked" role="tab" aria-controls="view-picked" aria-selected="false" tabindex="-1">상담 후보 비교</button>
+    </div>
+    <button class="sidebar-toggle" id="searchSidebarToggle" type="button" aria-expanded="true" aria-controls="searchSidebarBody" aria-label="검색 조건 접기" title="검색 조건 접기">검색 조건 접기</button>
     </div>
     <div class="table-wrap">
       <div id="view-list" role="tabpanel" aria-labelledby="tab-list">
@@ -1762,8 +1758,10 @@ byId('searchSidebarToggle').addEventListener('click', () => {
   const collapsed = byId('searchLayout').classList.toggle('sidebar-collapsed');
   const toggle = byId('searchSidebarToggle');
   toggle.setAttribute('aria-expanded', String(!collapsed));
-  toggle.setAttribute('aria-label', collapsed ? '검색 조건 펼치기' : '검색 조건 접기');
-  toggle.title = collapsed ? '검색 조건 펼치기' : '검색 조건 접기';
+  const label = collapsed ? '검색 조건 열기' : '검색 조건 접기';
+  toggle.textContent = label;
+  toggle.setAttribute('aria-label', label);
+  toggle.title = label;
   byId('searchSidebarBody').inert = collapsed;
 });
 
