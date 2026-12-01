@@ -9,6 +9,10 @@
     "verify:2028": "node modules/admission-2028/scripts/verify.cjs",
     "validate": "node scripts/validate-public.mjs",
     "build:contracts": "node modules/contracts-2028/build.mjs",
-    "verify:contracts": "node modules/contracts-2028/verify.cjs"
+    "verify:contracts": "node modules/contracts-2028/verify.cjs",
+    "build:contracts:check": "node modules/contracts-2028/build.mjs --check",
+    "verify:workspace": "node scripts/verify-workspace.cjs",
+    "check": "node scripts/check-all.mjs",
+    "build:all": "node scripts/check-all.mjs --build"
   }
 }

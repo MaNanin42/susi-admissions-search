@@ -43,9 +43,9 @@ test('current 2028 denominator and research boundary', () => {
   const active = data.records.filter(record => !record.legacyDisposition2028);
   const verified = active.filter(record => record.official);
   const research = active.filter(record => !record.official);
-  assert.equal(data.records.length, 22751);
-  assert.equal(active.length, 21720);
-  assert.equal(verified.length, 20153);
+  assert.equal(data.records.length, 22752);
+  assert.equal(active.length, 21721);
+  assert.equal(verified.length, 20154);
   assert.equal(research.length, 1567);
   assert.equal(data.records.length - active.length, 1031);
   assert.ok(research.every(record => record.researchStatus === 'needs-research'));
@@ -53,12 +53,51 @@ test('current 2028 denominator and research boundary', () => {
 });
 
 test('coverage figures and historical source rows remain intact', () => {
-  assert.equal(data.meta.current2028Candidates, 21720);
-  assert.equal(data.meta.current2028Verified, 20153);
-  assert.equal(data.meta.current2028Percent, 92.7854511970534);
+  assert.equal(data.meta.current2028Candidates, 21721);
+  assert.equal(data.meta.current2028Verified, 20154);
+  assert.equal(data.meta.current2028Percent, 92.78578334330831);
   assert.equal(data.meta.sourceRecords, 16412);
   assert.equal(data.meta.source, 'local source CSV excluded; integrity retained in sourceSHA256');
   assert.match(data.meta.sourceSHA256, /^[a-f0-9]{64}$/);
+});
+
+test('December official refresh adds Changshin nursing regional quota without historical cuts', () => {
+ const nursing=data.records.filter(r=>r.uni==='창신대학교'&&r.major==='간호학과'&&r.track==='지역인재전형');
+ assert.equal(nursing.length,1);
+ const r=nursing[0],o=r.official;
+ assert.equal(o.recruitment2028,5);
+ assert.equal(o.method,'교과 90% + 출결 10%');
+ assert.equal(o.minimum.kind,'none');
+ assert.equal(o.type,'regional');
+ assert.deepEqual(o.regionalEligibility.provinces,['경남','부산','울산']);
+ assert.equal(o.regionalEligibility.schoolYears,3);
+ assert.equal(r.planOnly,true);
+ assert.equal(r.cut70,null);
+ assert.equal(r.year,null);
+ assert.deepEqual(r.history,[]);
+ assert.equal(o.reviewed,'2026-12-01');
+ assert.match(o.url,/admission\.cs\.ac\.kr\/api\/attach\/view/);
+ const regional=data.records.filter(r=>r.uni==='창신대학교'&&r.track==='지역인재전형'&&r.official);
+ assert.equal(regional.reduce((sum,r)=>sum+r.official.recruitment2028,0),52);
+});
+
+test('reviewed legacy Tongmyong and Changshin tracks remain unresolved with source evidence', () => {
+ const reviewed=data.records.filter(r=>['동명대학교','창신대학교'].includes(r.uni)&&r.researchReview);
+ assert.equal(reviewed.length,72);
+ for(const r of reviewed){
+  assert.equal(r.official,null);
+  assert.equal(r.researchStatus,'needs-research');
+  assert.ok(!r.legacyDisposition2028);
+  assert.equal(r.researchReview.reviewed,'2026-12-01');
+  assert.equal(r.researchReview.status,'matching-unresolved');
+  assert.match(r.researchReview.sourceUrl,/^https:\/\//);
+  assert.match(r.researchReview.sourceSHA256,/^[a-f0-9]{64}$/);
+  assert.ok(r.researchReview.pages.length>0);
+  assert.ok(r.researchReview.reason.length>20);
+ }
+ const prior=data.records.filter(r=>['동명대학교','창신대학교'].includes(r.uni)&&r.official&&r.id!=='PLAN-3f42037bc21b847a');
+ assert.equal(prior.length,139);
+ assert.ok(prior.every(r=>r.official.sourceRefresh?.reviewed==='2026-12-01'));
 });
 
 test('maintained UI sources are embedded in the built module', () => {
@@ -213,19 +252,20 @@ test('candidate selection toggles by stable identity and rejects archived record
 test('full browse keeps manual eligibility visible but excludes explicit regular admissions and separate contracts',()=>{
  const {context:c,profile:p}=candidateContext();
  const contract=JSON.parse(fs.readFileSync(path.join(root,'..','contracts-2028','data.json'),'utf8'));
- c.CONTRACT_IDENTITIES=contract.records.filter(r=>r.status==='plan2028').map(r=>({uni:r.uni,major:r.major}));
+ c.CONTRACT_IDENTITIES=JSON.parse(html.match(/const CONTRACT_IDENTITIES=(.*);/)[1]);
  const rows=c.candidates({...p,browseMode:'all',family:'unknown',economic:[],single:'unknown',regional:{enabled:false}});
  assert.ok(rows.some(r=>r.type==='manual'));
  assert.ok(rows.every(r=>!/정시/.test(r.official?.admissionsSeason||'')));
- assert.ok(rows.every(r=>!c.CONTRACT_IDENTITIES.some(x=>x.uni===r.uni&&x.major===r.major)));
+ assert.ok(rows.every(r=>!c.isSeparateContract(r)));
+ const cau=rows.filter(r=>r.uni==='중앙대학교'&&r.major==='산업보안학과(자연)');assert.equal(cau.length,3);assert.ok(cau.every(r=>r.official));
  const chemistry=c.candidates({...p,browseMode:'all',programQuery:'화학'});
  assert.ok(chemistry.length>0&&chemistry.every(r=>[r.uni,r.major,r.track].join(' ').includes('화학')));
 });
 
 test('course data preserves public fields and does not invent a missing-subject verdict',()=>{
  const courses=JSON.parse(fs.readFileSync(path.join(root,'data','recommended-courses.json'),'utf8'));
- assert.equal(courses.rows.length,914);assert.equal(new Set(courses.rows.map(r=>r.university)).size,44);assert.equal(courses.policies.length,45);
- const allowed=new Set(['university','campus','major_group','core_subjects','recommended_subjects','quantitative_criteria','evaluation_method','sourceId','sourcePage','subjectClassification','year']);
+ assert.equal(courses.rows.length,961);assert.equal(new Set(courses.rows.map(r=>r.university)).size,45);assert.equal(courses.policies.length,46);
+ const allowed=new Set(['university','campus','major_group','core_subjects','recommended_subjects','quantitative_criteria','evaluation_method','sourceId','sourcePage','subjectClassification','year','aliases']);
  assert.ok(courses.rows.every(r=>Object.keys(r).every(k=>allowed.has(k))&&r.university&&r.major_group));
  assert.ok(!html.includes('<summary>자료·조건 안내</summary>'));
  assert.ok(!html.includes('usePastCut'));
@@ -410,10 +450,10 @@ test('education university final summaries agree with single-unit guide quotas a
  const cje=data.records.find(r=>r.uni==='청주교육대학교'&&r.track==='배움나눔인재전형'&&r.application2027);
  assert.equal(cje.application2027.ratio,23.8);assert.equal(cje.application2027.ratioPrecision,1);
 });
-test('90 percent attempt reports actual coverage with unchanged denominator',()=>{
+test('current application coverage includes newly verified Changshin regional nursing',()=>{
  const active=data.records.filter(r=>!r.legacyDisposition2028);
- assert.equal(active.length,21720);
- assert.equal(active.filter(r=>r.application2027).length,18537);
+ assert.equal(active.length,21721);
+ assert.equal(active.filter(r=>r.application2027).length,18538);
  assert.ok(active.filter(r=>r.application2027).length/active.length>=.85);
  assert.ok(active.filter(r=>r.application2027).length/active.length<.90);
 });
@@ -523,9 +563,91 @@ test('highschool context preserves campus, historical year and aggregate scope',
  assert.ok(!realUi.includes('출신 고교 구성 자료 미확인'));
  assert.ok(!realUi.includes("detailRow([['공식 근거'"));
 });
+test('contract exclusions require a verified matching track and preserve other seasons and campuses',()=>{
+ const {context:c}=candidateContext();
+ c.CONTRACT_IDENTITIES=[{uni:'테스트대학교',major:'반도체공학과',campus:'서울',year:2028,season:'수시',tracks:['계약전형']}];
+ const row={uni:'테스트대학교',major:'반도체공학과',campus:'서울',track:'계약전형',official:{admissionsSeason:'수시'}};
+ assert.equal(c.isSeparateContract(row),true);
+ for(const diff of [{track:'일반전형'},{campus:'다른캠퍼스'},{official:null},{official:{admissionsSeason:'정시 나군'}}])assert.equal(c.isSeparateContract({...row,...diff}),false);
+ c.CONTRACT_IDENTITIES[0].season='정시 나군';assert.equal(c.isSeparateContract(row),false);
+ c.CONTRACT_IDENTITIES[0].season='수시';delete c.CONTRACT_IDENTITIES[0].tracks;assert.equal(c.isSeparateContract(row),false);
+});
+test('new contract links exclude verified PNU tracks without promoting unresolved KNU history',()=>{
+ const {context:c}=candidateContext();const built=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ c.CONTRACT_IDENTITIES=JSON.parse(built.match(/const CONTRACT_IDENTITIES=(.*);\r?\n/)[1]);
+ const pnu=data.records.filter(r=>r.uni==='부산대학교'&&r.major==='스마트가전공학과'&&r.official);
+ const knu=data.records.filter(r=>r.uni==='경북대학교'&&r.major==='전자공학부모바일공학전공');
+ assert.equal(pnu.length,2);assert.equal(knu.length,1);
+ for(const row of pnu){assert.equal(c.isSeparateContract(row),true);assert.equal(c.isSeparateContract({...row,track:'다른전형'}),false)}
+ assert.equal(knu[0].official,null);assert.equal(c.isSeparateContract(knu[0]),false);
+});
+
+test('search and sorting caches preserve results and invalidate on applied conditions',()=>{
+ const {context:c,profile:p}=candidateContext();
+ const first=c.cachedCandidates({...p,browseMode:'all'},true);
+ assert.equal(c.cachedCandidates({...p,browseMode:'all'},true),first);
+ assert.deepEqual(c.cachedCandidates({...p,browseMode:'all',programQuery:'간호'},true).map(r=>r.id),c.candidates({...p,browseMode:'all',programQuery:'간호'}).map(r=>r.id));
+ c.samples=first;vm.runInContext("resultSort={key:'uni',direction:1}",c);
+ const sorted=c.cachedSortedResults(first);assert.equal(c.cachedSortedResults(first),sorted);
+ vm.runInContext("resultSort={key:'uni',direction:-1}",c);assert.notEqual(c.cachedSortedResults(first),sorted);
+ c.invalidateCandidateCache();assert.notEqual(c.cachedCandidates({...p,browseMode:'all'},true),first);
+});
+test('condition reset retains candidates while new consultation clears them',()=>{
+ const {context:c}=candidateContext();c.renderPicked=()=>{};
+ const row=data.records.find(r=>!r.legacyDisposition2028);c.toggleCandidate(row.id);
+ c.resetCandidateSelection(false);assert.equal(vm.runInContext('pickedCandidates.size',c),1);
+ c.resetCandidateSelection(true);assert.equal(vm.runInContext('pickedCandidates.size',c),0);
+ const template=fs.readFileSync(path.join(root,'src/index.template.html'),'utf8');
+ assert.ok(template.includes("$('resetFilters').addEventListener('click',()=>clearAll(false))"));
+ assert.ok(template.includes("$('restart').addEventListener('click',()=>clearAll(true))"));
+});
+test('course navigation preserves ambiguous campuses and normalized AND search',()=>{
+ const source=fs.readFileSync(path.join(root,'scripts/course-ui.js'),'utf8');
+ const shared=fs.readFileSync(path.join(root,'../../src/shared-ui.js'),'utf8');const window={};window.parent=window;
+ const c={window,URL};vm.createContext(c);vm.runInContext(shared,c);vm.runInContext(source.slice(0,source.indexOf('function navigateCourseUniversity')),c);
+ assert.deepEqual(Array.from(c.resolveCourseUniversity('서울대학교',['서울대'])),['서울대']);
+ assert.deepEqual(Array.from(c.resolveCourseUniversity('건국대학교',['건국대','건국대(글로컬)'])),['건국대','건국대(글로컬)']);
+ assert.equal(c.resolveCourseUniversity('미수록대학교',['서울대']).length,0);
+ assert.equal(c.courseQueryMatches({university:'서울대',major_group:'AI 화학',campus:'관악'},'서울대학교, ａｉ'),true);
+ assert.equal(c.courseQueryMatches({university:'서울대',major_group:'화학',campus:'관악'},'서울대 간호'),false);
+ assert.equal(c.courseQueryMatches({university:'연세대(서울)',major_group:'의예과',campus:'서울캠퍼스 모집'},'연세대학교'),true);
+ const elements={courseUniversity:{value:'',focus(){}},courseMajor:{value:''},coursePolicyPanel:{open:true},courseNavigationStatus:{textContent:''}};
+ c.$=id=>elements[id];c.renderCourseGuide=()=>{};c.courseUniversities=['연세대(서울)'];
+ vm.runInContext(source.slice(source.indexOf('function navigateCourseUniversity'),source.indexOf('function renderCourseGuide')),c);
+ c.navigateCourseUniversity('연세대학교');assert.equal(elements.courseUniversity.value,'');assert.equal(elements.courseMajor.value,'연세대학교');assert.ok(elements.courseNavigationStatus.textContent.includes('캠퍼스 선택 필요'));
+});
+
+test('2028 KHU official course table keeps core, elective alternatives and admissions-season scope',()=>{
+ const courses=JSON.parse(fs.readFileSync(path.join(root,'data/recommended-courses.json'),'utf8'));
+ const rows=courses.rows.filter(r=>r.university==='경희대'),find=name=>rows.find(r=>r.major_group===name);
+ assert.equal(rows.length,39);assert.ok(rows.every(r=>r.sourceId==='khu2028-plan-20260601'&&[66,67].includes(r.sourcePage)));
+ assert.equal(courses.sources['khu2028-plan-20260601'].reviewed,'2026-12-01');
+ assert.ok(find('소프트웨어융합학과').core_subjects.includes('미적분Ⅱ, 기하'));
+ assert.equal(find('소프트웨어융합학과').recommended_subjects,'인공지능 수학');
+ for(const major of ['의예과','약학과','한약학과','약과학과'])assert.ok(find(major).core_subjects.includes('중 3과목'));
+ for(const major of ['한의예과 (자연)','치의예과'])assert.ok(find(major).recommended_subjects.includes('중 1과목'));
+ assert.ok(find('간호학과').recommended_subjects.includes('미적분Ⅱ'));
+ assert.equal(find('미래정보디스플레이학부').campus,'서울');assert.equal(find('건축학과(5년제)').campus,'국제');
+ assert.ok(find('미래정보디스플레이학부').aliases.includes('정보디스플레이학과'));
+ assert.ok(rows.filter(r=>r.campus!=='공통').every(r=>r.quantitative_criteria.includes('정량 가·감점 없음')));
+ const policy=courses.policies.find(p=>p['대학명']==='경희대');assert.ok(policy['권장 이유'].includes('수능·학생부형'));assert.ok(policy['권장 이유'].includes('수능형은 이수 가산점 없음'));assert.ok(policy['권장 이유'].includes('3학년 2학기까지 선택과목(일반·진로·융합)'));
+});
+
+test('2028 Yonsei official course guide preserves elective choices and Seoul admission scope',()=>{
+ const courses=JSON.parse(fs.readFileSync(path.join(root,'data/recommended-courses.json'),'utf8'));
+ const rows=courses.rows.filter(r=>r.university==='연세대(서울)'),find=major=>rows.find(r=>r.major_group===major);
+ assert.equal(rows.length,47);assert.equal(rows.filter(r=>r.sourcePage===3).length,33);assert.equal(rows.filter(r=>r.sourcePage===2).length,14);
+ assert.ok(rows.every(r=>r.sourceId==='yonsei2028-courses-202604'&&r.campus==='서울캠퍼스 모집'&&r.subjectClassification==='common'));
+ assert.ok(find('치의예과').recommended_subjects.includes('물리학·화학·생명과학 중 1과목'));
+ assert.ok(find('약학과').recommended_subjects.includes('생명과학 또는 화학'));
+ assert.ok(find('간호대학 전 모집단위').recommended_subjects.includes('미제시'));
+ assert.ok(rows.filter(r=>r.sourcePage===3).every(r=>r.recommended_subjects.includes('3과목 이상')&&r.recommended_subjects.includes('기하, 미적분Ⅱ')));
+ assert.equal(courses.sources['yonsei2028-courses-202604'].reviewed,'2026-12-01');
+});
+
 console.log(`PASS ${checks} integrated 2028 checks`);
 
-fs.writeFileSync(path.join(root, 'data', 'verification.json'), `${JSON.stringify({
+if(!process.argv.includes('--read-only'))fs.writeFileSync(path.join(root, 'data', 'verification.json'), `${JSON.stringify({
   checks,
   passed: true,
   records: data.records.length,

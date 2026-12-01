@@ -168,4 +168,4 @@
 
 원문: https://cutoff.co.kr/susi.php
 
-재현 근거: workspace/artifacts/susi-refresh-20261009/audit의 current-cutoff-manifest.json, current-cutoff/*.json, current-row-audit.json, site-all-metrics-audit.json. 원문 응답은 공개 필드만 저장했으며 인증 쿠키는 저장하지 않았다.
+재현 근거: workspace/artifacts/수시 입결 검색기/susi-refresh-20261009/audit의 current-cutoff-manifest.json, current-cutoff/*.json, current-row-audit.json, site-all-metrics-audit.json. 원문 응답은 공개 필드만 저장했으며 인증 쿠키는 저장하지 않았다.

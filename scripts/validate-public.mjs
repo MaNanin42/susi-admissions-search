@@ -55,14 +55,14 @@ check(!html.includes('id="resultInsight"') && !html.includes('id="counselBoard"'
 const admission2028Active = admission2028Data.records.filter(record => !record.legacyDisposition2028);
 const admission2028Verified = admission2028Active.filter(record => record.official);
 const admission2028Research = admission2028Active.filter(record => !record.official);
-check(admission2028Data.records.length === 22751, `2028 record count: ${admission2028Data.records.length}`);
-check(admission2028Active.length === 21720, `2028 active denominator: ${admission2028Active.length}`);
-check(admission2028Verified.length === 20153, `2028 verified count: ${admission2028Verified.length}`);
+check(admission2028Data.records.length === 22752, `2028 record count: ${admission2028Data.records.length}`);
+check(admission2028Active.length === 21721, `2028 active denominator: ${admission2028Active.length}`);
+check(admission2028Verified.length === 20154, `2028 verified count: ${admission2028Verified.length}`);
 check(admission2028Research.length === 1567, `2028 needs-research count: ${admission2028Research.length}`);
 check(admission2028Research.every(record => record.researchStatus === 'needs-research' && record.researchLabel === '추가조사 필요'), '2028 research status boundary changed');
 check(admission2028Data.records.length - admission2028Active.length === 1031, '2028 archived count changed');
 check(admission2028Data.meta.sourceRecords === 16412, '2028 historical source-row count changed');
-check(admission2028Data.meta.current2028Percent === 92.7854511970534, '2028 verified percent changed');
+check(Math.abs(admission2028Data.meta.current2028Percent - 100 * admission2028Verified.length / admission2028Active.length) < 1e-9, '2028 verified percent changed');
 check(!/[A-Z]:\\/i.test(admission2028DataText), '2028 data contains an absolute Windows path');
 check(admission2028Html.includes('추가조사 필요') && admission2028Html.includes('과거 입결 참고'), '2028 research labels missing');
 check(admission2028Html.includes('id="verifiedOnly" type="checkbox" checked'), '2028 verified-only default missing');
@@ -250,7 +250,14 @@ for (const [key, link] of Object.entries(admissionsOfficeLinks.links)) {
 }
 check(admissionsOfficeLinks.links['서울|고려대']?.url === 'https://oku.korea.ac.kr/oku/cms/FR_CON/index.do?MENU_ID=680', 'Korea University Seoul guideline URL');
 check(admissionsOfficeLinks.links['서울|건국대']?.url === 'https://admission.konkuk.ac.kr/admission/37859/subview.do', 'Konkuk University Seoul guideline URL');
-check(admissionsOfficeLinks.links['서울|세종대']?.url === 'https://ipsi.sejong.ac.kr/sub_page/sub1/0106_view.asp?B_CATEGORY=1&B_CODE=BOARD_1455878015&IDX=1128&gotopage=35&search_category=&searchstring=&tab1=1', 'Sejong University guideline URL');
+for (const key of ['서울|경기대', '경인권|경기대']) {
+  check(admissionsOfficeLinks.links[key]?.url === 'https://enter.kyonggi.ac.kr/cms/FR_CON/index.do?MENU_ID=120', `Kyonggi University rolling guideline URL: ${key}`);
+}
+check(admissionsOfficeLinks.links['경인권|한경국립대']?.url === 'https://ipsi.hknu.ac.kr/mojib/mojib.php?m_type=SUSI', 'Hankyong University current guideline URL without old year');
+check(admissionsOfficeLinks.links['충청권|고려대(세종)']?.url === 'https://oku.korea.ac.kr/sejong/cms/FR_CON/index.do?MENU_ID=420', 'Korea University Sejong current guideline URL');
+check(admissionsOfficeLinks.links['서울|세종대']?.url === 'https://ipsi.sejong.ac.kr/ipsi/early/recruitment-guidelines.do', 'Sejong University guideline URL');
+check(admissionsOfficeLinks.links['경상권|고신대']?.url === 'https://www.kosin.ac.kr/dream/index.php?CgCode=002&idx=2752&mode=view&pCode=MN7000055', 'Kosin University guideline URL');
+check(admissionsOfficeLinks.links['경상권|영남대']?.url === 'https://enter.yu.ac.kr/10000006', 'Yeungnam University guideline URL');
 check(admissionsOfficeLinks.links['강원권|가톨릭관동대']?.url === 'https://ipsi.cku.ac.kr/bbs/iphak/1059/365245/artclView.do', 'Catholic Kwandong University guideline URL');
 check(admissionsOfficeLinks.links['충청권|금강대']?.url === 'https://www.ggu.ac.kr/matriculation/sub0401/view/id/56385', 'Geumgang University guideline URL');
 check(admissionsOfficeLinks.links['경상권|경남대']?.url === 'https://ipsi.kyungnam.ac.kr/bbs/ipsi/1213/25547/artclView.do?layout=unknown', 'Kyungnam University guideline URL');
@@ -266,7 +273,8 @@ check(admissionsOfficeLinks.links['충청권|대전신학대']?.url === 'https:/
 check(admissionsOfficeLinks.links['충청권|중원대']?.url === 'http://ipsi.jwu.ac.kr/site/siteView.jwu?categoryId=D2_4461&depth=2', 'Jungwon University guideline URL');
 check(admissionsOfficeLinks.links['경상권|대신대']?.url === 'https://www.daeshin.ac.kr/html/02_admission/01_1.php', 'Daeshin University guideline URL');
 check(admissionsOfficeLinks.links['경상권|영남신학대']?.url === 'https://entra.ytus.ac.kr/board/view/early_admissions/281', 'Youngnam Theological University guideline URL');
-check(admissionsOfficeLinks.links['경상권|해군사관']?.url === 'https://www.navy.ac.kr:4443/iphak/1637/subview.do', 'Republic of Korea Naval Academy guideline URL');
+check(admissionsOfficeLinks.links['경상권|해군사관']?.url === 'https://sunae-h.goesn.kr/upload/sunae-h/na/bbs_14330/2026/05/BA38F09C-2E7C-FE4A-DD23-E9A11F160C10.pdf', 'Republic of Korea Naval Academy education-office copy URL');
+check(admissionsOfficeLinks.links['경상권|해군사관']?.linkLabel === '교육청 원문 사본 ↗', 'Republic of Korea Naval Academy education-office source label');
 check(Object.keys(minimums).length === 3576, `CSAT minimum count: ${Object.keys(minimums).length}`);
 check(sha256(admissionsText) === manifest.admissions.sha256, 'admissions hash mismatch');
 check(sha256(minimumText) === manifest.suneungMinimum.sha256, 'CSAT minimum hash mismatch');
@@ -278,6 +286,7 @@ generated = generated.replace('__ADMISSIONS_OFFICE_LINKS__', admissionsOfficeLin
 generated = generated.replace('__PROGRAM_TAGS__', programTagsText);
 generated = generated.replace('__CONTRACT_PROGRAM_DETAILS__', contractProgramDetailsText);
 check(!generated.includes('__RAW_DATA__') && !generated.includes('__SNT_DATA__') && !generated.includes('__ADMISSIONS_OFFICE_LINKS__') && !generated.includes('__PROGRAM_TAGS__') && !generated.includes('__CONTRACT_PROGRAM_DETAILS__'), 'build placeholder remains');
+for (const [token,file] of [['__SHARED_STYLES__','shared-ui.css'],['__WORKSPACE_STYLES__','workspace.css'],['__SHARED_UI__','shared-ui.js'],['__WORKSPACE_UI__','workspace-ui.js']]) generated=generated.replace(token,()=>fs.readFileSync(path.join(root,'src',file),'utf8').replace(/\r\n/g,'\n'));
 check(generated === html, 'generated HTML differs from index.html');
 
 const sourceManifest = JSON.parse(fs.readFileSync(path.join(root, 'sources', 'source-manifest.json'), 'utf8'));
@@ -322,7 +331,7 @@ for (const entry of fs.readdirSync(root)) {
   check(allowedRoot.has(entry), `unexpected public path: ${entry}`);
 }
 for (const file of fs.readdirSync(path.join(root, 'scripts'))) {
-  check(['audit-source.py', 'build.mjs', 'extract-baseline.mjs', 'generate-program-tags.py', 'validate-public.mjs', 'link-application-2027.cjs', 'audit-cutoff-workbook.py', 'audit-cutoffs.cjs', 'import-cutoff-current.cjs', 'verify-cutoff-metrics.cjs'].includes(file), `unexpected script: ${file}`);
+  check(['audit-source.py', 'build.mjs', 'extract-baseline.mjs', 'generate-program-tags.py', 'validate-public.mjs', 'link-application-2027.cjs', 'audit-cutoff-workbook.py', 'audit-cutoffs.cjs', 'import-cutoff-current.cjs', 'refresh-cutoff-current.cjs', 'verify-cutoff-metrics.cjs', 'check-all.mjs', 'verify-workspace.cjs'].includes(file), `unexpected script: ${file}`);
 }
 
 const admission2028Allowed = new Set([
@@ -351,7 +360,7 @@ for (const expected of admission2028Allowed) {
 }
 
 const contractsRoot=path.join(root,'modules','contracts-2028');
-const contractsAllowed=new Set(['data.json','template.html','ui.js','build.mjs','verify.cjs','index.html']);
+const contractsAllowed=new Set(['data.json','template.html','ui.js','styles.css','build.mjs','verify.cjs','index.html']);
 for(const file of listFiles(contractsRoot))check(contractsAllowed.has(path.relative(contractsRoot,file).replaceAll('\\','/')),`unexpected contract module file: ${path.relative(contractsRoot,file)}`);
 for(const file of contractsAllowed)check(fs.existsSync(path.join(contractsRoot,file)),`missing contract module file: ${file}`);
 const contractsHtml=fs.readFileSync(path.join(contractsRoot,'index.html'),'utf8');
@@ -362,7 +371,7 @@ const courses=JSON.parse(fs.readFileSync(path.join(admission2028Root,'data','rec
 const courseHtml=fs.readFileSync(path.join(admission2028Root,'courses.html'),'utf8');
 check(html.includes('id="workspace-tab-courses"')&&html.includes('id="coursesFrame"'),'separate recommended-courses tab missing');
 check(courseHtml.includes("connect-src 'none'")&&!/localStorage|sessionStorage|indexedDB|sendBeacon|fetch\(|XMLHttpRequest|WebSocket/.test(courseHtml),'course document network/storage boundary failed');
-check(courses.rows.length===914&&new Set(courses.rows.map(r=>r.university)).size===44&&courses.policies.length===45,'public recommended-course dataset coverage changed');
+check(courses.rows.length===961&&new Set(courses.rows.map(r=>r.university)).size===45&&courses.policies.length===46,'public recommended-course dataset coverage changed');
 
 if (errors.length) {
   console.error(errors.map(error => `[FAIL] ${error}`).join('\n'));
@@ -384,6 +393,6 @@ console.log('[PASS] 35 contract-program detail records and badge-to-detail navig
 console.log('[PASS] contract detail admissions results: 23 programs, 35 published rows, 18 unpublished rows');
 console.log('[PASS] synchronized contract grade-range controls and light-red match-card rules');
 console.log('[PASS] official-web enrichment: 12 programs, 17 source links, 4 unique official URLs');
-console.log('[PASS] integrated 2028 explorer: 21,720 active, 20,153 verified, 1,567 needs research');
+console.log('[PASS] integrated 2028 explorer: 21,721 active, 20,154 verified, 1,567 needs research');
 console.log('[PASS] 260813 and program-tag source audits plus public source-binary boundary');
 console.log('[PASS] recovery project file allowlist');

@@ -1,0 +1,232 @@
+const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const root = path.resolve(__dirname, '..');
+const read = relative => fs.readFileSync(path.join(root, relative), 'utf8');
+const sha256 = content => crypto.createHash('sha256').update(content).digest('hex');
+const markupOnly = html => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
+const attributes = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(["'])(.*?)\2/g)].map(match => [match[1].toLowerCase(), match[3]]));
+let checks = 0;
+const test = (name, fn) => { fn(); checks += 1; console.log(`[PASS] ${name}`); };
+
+const html = read('index.html');
+const markup = markupOnly(html);
+const tags = [...markup.matchAll(/<[a-z][^>]*>/gi)].map(match => ({ tag: match[0], attributes: attributes(match[0]) }));
+const find = id => tags.find(item => item.attributes.id === id);
+const workspaces = ['search', 'admission2028', 'contracts', 'admissions', 'courses'];
+
+function sharedContext(embedded) {
+  const messages = [];
+  const events = [];
+  const window = { dispatchEvent: event => events.push(event.detail) };
+  window.parent = embedded ? { postMessage: message => messages.push(message) } : window;
+  const context = { window, CustomEvent: function (type, options) { this.type = type; this.detail = options.detail; } };
+  vm.createContext(context);
+  vm.runInContext(read('src/shared-ui.js'), context);
+  return { api: window.AdmissionsUI, messages, events };
+}
+
+test('shared search normalizes width, case, separators and combined keywords', () => {
+  const { api } = sharedContext(true);
+  const values = ['한국과학기술원 KAIST', 'AI공학과', '일반전형', '대전'];
+  for (const query of ['kaist ai', 'ＫＡＩＳＴ，ＡＩ', '  KAIST,  대전  ', 'AI\t일반']) {
+    assert.equal(api.matchesQuery(values, query), true, query);
+  }
+  assert.equal(api.matchesQuery(values, 'KAIST 부산'), false);
+  assert.equal(api.matchesQuery(['가천대학교'], '가천'.normalize('NFD')), true);
+  assert.equal(api.matchesQuery(values, ''), true);
+  assert.equal(api.matchesQuery(values, ' ,， '), true);
+  assert.equal(api.matchesQuery(null, 'AI'), false);
+  assert.equal(api.normalize(null), '');
+});
+
+test('cross-workspace helpers send only bounded public navigation and counts', () => {
+  const { api, messages } = sharedContext(true);
+  api.navigate('courses', '가'.repeat(130));
+  api.reportCandidates('contracts', 2);
+  api.navigate('unknown', '대학');
+  api.navigate('admissions', { student: 'not a university name' });
+  api.reportCandidates('search', 1);
+  api.reportCandidates('contracts', -1);
+  api.reportCandidates('contracts', 0.5);
+  assert.equal(messages.length, 2);
+  assert.deepEqual(Object.keys(messages[0]).sort(), ['target', 'type', 'university']);
+  assert.equal(messages[0].university.length, 120);
+  assert.equal(messages[0].target, 'courses');
+  assert.deepEqual(Object.keys(messages[1]).sort(), ['count', 'scope', 'type']);
+  assert.equal(messages[1].count, 2);
+  const standalone = sharedContext(false);
+  standalone.api.navigate('admissions', '가천대학교');
+  assert.equal(standalone.events.length, 1);
+  assert.equal(standalone.messages.length, 0);
+});
+
+function rootContext() {
+  const template = read('src/index.template.html');
+  const functionSource = name => {
+    const match = template.match(new RegExp(`^function ${name}\\([^]*?^\\}`, 'm'));
+    assert.ok(match, `root function missing: ${name}`);
+    return match[0];
+  };
+  const elements = new Map();
+  const events = new Map();
+  const printed = [];
+  const element = id => {
+    if (!elements.has(id)) elements.set(id, {
+      value: '', textContent: '', style: {}, contentWindow: {},
+      addEventListener() {}, setCustomValidity() {}, checkValidity: () => true,
+      reportValidity() {}, remove() {}, focus() {},
+    });
+    return elements.get(id);
+  };
+  const context = {
+    window: { addEventListener: (type, listener) => events.set(type, listener), print() {}, confirm: () => true },
+    document: { addEventListener() {}, querySelectorAll: () => [], createElement: () => ({}), body: { appendChild: sheet => printed.push(sheet) } },
+    byId: element, $$: () => [],
+    DOM: Object.fromEntries(['grade', 'gradeDisplay', 'slider', 'rangeVal', 'rangeDesc', 'changeCount', 'viewList', 'viewCompare', 'viewPicked'].map(id => [id, element(id)])),
+    SNT_INPUT_IDS: ['sntK', 'sntM', 'sntE', 'sntS1', 'sntS2', 'sntH'],
+    grades: { K: 2, M: 3, E: 2 }, pickedItems: [], persisted: 0,
+    getSntGrades: () => context.grades,
+    getSNInfo: () => ({ sn: { grade: '2개 합 6등급', area: '국수영' }, state: 'exact' }),
+    esc: value => String(value ?? ''), pickedScoreText: () => '70% 3.50',
+    friendlySntLabel: status => status.state, sntRiskText: () => '',
+    persistPickedItems: () => { context.persisted += 1; },
+    clearSntGradeInputs: () => { context.grades = {}; }, setChecked() {}, resetVisibleLimit() {},
+    switchTab() {}, setHTML: (target, value) => { target.innerHTML = value; },
+    renderPickedCompare() {}, syncContractGradeControls() {}, contractDirectoryReady: false,
+    currentResults: [], sortState: {},
+  };
+  vm.createContext(context);
+  vm.runInContext(['hasSntInput', 'checkSntStatus', 'doReset'].map(functionSource).join('\n'), context);
+  vm.runInContext(read('src/workspace-ui.js'), context);
+  return { context, elements, events, printed };
+}
+
+test('picked candidates recalculate current minimum status for comparison and print', () => {
+  const { context: c, printed } = rootContext();
+  const item = { id: 'fixture', univ: '예시대학', dept: '예시학과', name: '일반전형', sntState: 'fail', sntLabel: 'stale' };
+  c.pickedItems = [item];
+  assert.equal(c.getPickedStatus(item).state, 'ok');
+  assert.match(c.renderCandidateSection(), /sn-status-ok/);
+  c.grades = { K: 5, M: 5, E: 5 };
+  assert.equal(c.getPickedStatus(item).state, 'fail');
+  assert.match(c.renderCandidateSection(), /sn-status-fail/);
+  c.printCandidateSheet();
+  assert.equal(printed.length, 1);
+  assert.match(printed[0].innerHTML, />fail<br>/);
+  assert.ok(!printed[0].innerHTML.includes('stale'));
+  c.grades = {};
+  assert.equal(c.getPickedStatus(item).state, 'check');
+  assert.equal(item.sntState, 'fail', 'saved candidate object was unexpectedly rewritten');
+});
+
+test('root condition reset preserves candidates; new counseling clears them', () => {
+  const { context: c, elements } = rootContext();
+  c.pickedItems = [{ id: 'fixture', univ: '예시대학', dept: '예시학과', name: '일반전형' }];
+  c.doReset();
+  assert.equal(c.pickedItems.length, 1);
+  assert.equal(c.persisted, 0);
+  assert.equal(c.getPickedStatus(c.pickedItems[0]).state, 'check');
+  assert.equal(elements.get('allCandidateCount').textContent, 1);
+  c.startNewCounseling();
+  assert.equal(c.pickedItems.length, 0);
+  assert.equal(c.persisted, 1);
+  assert.equal(elements.get('allCandidateCount').textContent, 0);
+});
+
+test('root accepts candidate counts only from the matching known module frame', () => {
+  const { events, elements } = rootContext();
+  const receive = events.get('message');
+  const data = { type: 'admissions:candidates', scope: 'contracts', count: 4 };
+  receive({ source: {}, data });
+  assert.equal(elements.has('allCandidateCount'), false);
+  receive({ source: elements.get('contracts2028Frame').contentWindow, data: { ...data, scope: 'admission2028' } });
+  assert.equal(elements.has('allCandidateCount'), false);
+  receive({ source: elements.get('contracts2028Frame').contentWindow, data });
+  assert.equal(elements.get('allCandidateCount').textContent, 4);
+  receive({ source: elements.get('contracts2028Frame').contentWindow, data: { ...data, count: -1 } });
+  assert.equal(elements.get('allCandidateCount').textContent, 4);
+});
+
+test('all five workspaces have matching named tabs and panels', () => {
+  assert.equal(tags.filter(item => item.attributes.role === 'tab' && item.attributes.id?.startsWith('workspace-tab-')).length, 5);
+  for (const name of workspaces) {
+    const tab = find(`workspace-tab-${name}`)?.attributes;
+    const panel = find(`workspace-${name}`);
+    assert.ok(tab && panel, `missing workspace: ${name}`);
+    assert.equal(tab.role, 'tab');
+    assert.equal(tab['aria-controls'], panel.attributes.id);
+    assert.equal(panel.attributes.role, 'tabpanel');
+    assert.equal(panel.attributes['aria-labelledby'], tab.id);
+    assert.equal(tab['aria-selected'], String(name === 'search'));
+    assert.equal(/\shidden(?:\s|=|>)/i.test(panel.tag), name !== 'search');
+  }
+});
+
+test('module frames preserve local lazy-loading and sandbox boundaries', () => {
+  const frames = tags.filter(item => /^<iframe\b/i.test(item.tag));
+  const expected = new Set(['modules/admission-2028/index.html', 'modules/contracts-2028/index.html', 'modules/admission-2028/courses.html']);
+  assert.equal(frames.length, expected.size);
+  for (const { attributes: attrs } of frames) {
+    assert.ok(expected.delete(attrs['data-src']), `unexpected or duplicate frame: ${attrs.id}`);
+    assert.ok(attrs.title?.trim(), `missing frame title: ${attrs.id}`);
+    assert.ok(!attrs.src, `frame must load on first workspace use: ${attrs.id}`);
+    assert.ok(attrs.sandbox?.split(/\s+/).includes('allow-scripts'));
+    assert.ok(!attrs.sandbox.split(/\s+/).includes('allow-same-origin'));
+    assert.ok(fs.existsSync(path.join(root, attrs['data-src'])));
+  }
+  assert.equal(expected.size, 0);
+});
+
+const pages = ['index.html', 'modules/admission-2028/index.html', 'modules/contracts-2028/index.html', 'modules/admission-2028/courses.html'];
+test('generated pages have unique static IDs and valid local code/style assets', () => {
+  for (const page of pages) {
+    const source = read(page);
+    const body = markupOnly(source);
+    const ids = [...body.matchAll(/\bid\s*=\s*(["'])(.*?)\1/g)].map(match => match[2]);
+    assert.equal(new Set(ids).size, ids.length, `duplicate static IDs: ${page}`);
+    for (const match of source.matchAll(/<(?:script|link)\b[^>]*>/gi)) {
+      const attrs = attributes(match[0]);
+      const target = /^<script\b/i.test(match[0]) ? attrs.src : attrs.rel === 'stylesheet' ? attrs.href : null;
+      if (!target) continue;
+      assert.ok(!/^(?:[a-z][a-z\d+.-]*:|\/\/|\/)/i.test(target), `nonlocal code/style asset: ${page}`);
+      const resolved = path.resolve(path.dirname(path.join(root, page)), decodeURIComponent(target.split(/[?#]/)[0]));
+      const relative = path.relative(root, resolved);
+      assert.ok(relative && !relative.startsWith(`..${path.sep}`) && relative !== '..' && !path.isAbsolute(relative), `asset outside project: ${page}`);
+      assert.ok(fs.statSync(resolved).isFile(), `missing code/style asset: ${page}`);
+    }
+  }
+});
+
+const args = process.argv.slice(2);
+if (args.length) {
+  assert.equal(args.length, 2, 'usage: node scripts/verify-workspace.cjs [--data-manifest path]');
+  assert.equal(args[0], '--data-manifest');
+  const manifest = JSON.parse(fs.readFileSync(path.resolve(args[1]), 'utf8'));
+  test('all source JSON files match the external pre-change byte manifest', () => {
+    assert.equal(manifest.schemaVersion, 1);
+    assert.ok(Array.isArray(manifest.files) && manifest.files.length > 0);
+    const collect = directory => fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+      const file = path.join(directory, entry.name);
+      return entry.isDirectory() ? collect(file) : entry.isFile() && entry.name.endsWith('.json') ? [path.relative(root, file).replaceAll('\\', '/')] : [];
+    });
+    // This report is generated by verify.cjs; it is not admission source data.
+    const generatedReports = new Set(['modules/admission-2028/data/verification.json']);
+    const originals = manifest.files.filter(item => !generatedReports.has(item.path));
+    const current = [...collect(path.join(root, 'data')), ...collect(path.join(root, 'modules/admission-2028/data')), 'modules/contracts-2028/data.json', 'sources/source-manifest.json'].filter(file => !generatedReports.has(file)).sort();
+    assert.deepEqual(originals.map(item => item.path).sort(), current, 'source JSON set changed');
+    for (const item of originals) {
+      const bytes = fs.readFileSync(path.join(root, item.path));
+      assert.equal(bytes.length, item.bytes, `source byte size changed: ${item.path}`);
+      assert.equal(sha256(bytes), item.sha256, `source content changed: ${item.path}`);
+    }
+    console.log(`[INFO] ${originals.length} source JSON files compared; generated verification.json is excluded`);
+  });
+} else {
+  console.log('[INFO] external source-data byte comparison not requested; pass --data-manifest to include it');
+}
+
+console.log(`[PASS] ${checks} workspace integration checks`);

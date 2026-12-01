@@ -12,7 +12,8 @@ data.records=applicationLinker.linkApplications(data.records,applications);
 data.application2027Scope=applications.scope;
 const linked=data.records.filter(r=>r.application2027||r.application2027Options?.length);
 const coverage='2027 자료 연결: '+new Set(linked.map(r=>r.uni)).size+'개 대학 · '+linked.length+'개 학과. 미연결은 -입니다.';
-const html=read('template.html').replace('__APPLICATION_COVERAGE__',coverage).replace('__DATA__',JSON.stringify(data).replace(/</g,'\\u003c')).replace('__UI__',read('ui.js'));
+const shared=f=>fs.readFileSync(path.join(root,'../../src',f),'utf8').replace(/\r\n/g,'\n');
+const html=read('template.html').replace('__SHARED_STYLES__',shared('shared-ui.css')).replace('__SHARED_UI__',shared('shared-ui.js')).replace('__STYLES__',read('styles.css')).replace('__APPLICATION_COVERAGE__',coverage).replace('__DATA__',JSON.stringify(data).replace(/</g,'\\u003c')).replace('__UI__',read('ui.js'));
 if(process.argv.includes('--check')){if(read('index.html')!==html)throw Error('Contract module build differs');}
 else fs.writeFileSync(path.join(root,'index.html'),html);
 console.log('[PASS] 2028 contract module build');

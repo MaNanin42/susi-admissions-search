@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>대입 상담 탐색 | 2028학년도 V12.0.0 공개용</title>
-<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
 /* ── Professional Calm 테마 변수 ── */
 :root {
@@ -934,6 +934,8 @@ tr:hover td { background: var(--row-hover); }
 }
 .university-with-plan{display:flex;flex-direction:column;align-items:stretch;gap:7px}.university-with-plan>.university-link{display:flex;justify-content:space-between;align-items:center;gap:8px;color:inherit;text-decoration:none}.university-plan-link{font-size:12px;color:#165c94;text-decoration:underline;text-underline-offset:3px}
 </style>
+<style>__SHARED_STYLES__
+__WORKSPACE_STYLES__</style>
 </head>
 <body>
 
@@ -947,6 +949,7 @@ tr:hover td { background: var(--row-hover); }
     <button type="button" class="workspace-tab" id="workspace-tab-courses" data-workspace="courses" role="tab" aria-selected="false" aria-controls="workspace-courses" tabindex="-1">대학별 권장과목</button>
   </div>
   <div class="header-right">
+    <details class="candidate-switcher" id="candidateSwitcher"><summary>후보 <span id="allCandidateCount" aria-live="polite">0</span></summary><div class="candidate-menu"><button type="button" data-show-candidates="search">2026 입결 <strong id="candidateCount-search">0개</strong></button><button type="button" data-show-candidates="admission2028">2028 전형 <strong id="candidateCount-admission2028">0개</strong></button><button type="button" data-show-candidates="contracts">계약학과 <strong id="candidateCount-contracts">0개</strong></button><p>자료별 후보를 구분해 비교합니다.</p></div></details>
     <span class="header-version">2028학년도 V12.0.0</span>
     <span class="change-notice" id="headerChangeCount" style="display:none"></span>
   </div>
@@ -958,12 +961,18 @@ tr:hover td { background: var(--row-hover); }
     <button class="sidebar-toggle" id="searchSidebarToggle" type="button" aria-expanded="true" aria-controls="searchSidebarBody" aria-label="검색 조건 접기" title="검색 조건 접기"><span class="sidebar-toggle-label">검색 조건</span><span class="sidebar-toggle-icon" aria-hidden="true">‹</span></button>
     <div class="sidebar-body" id="searchSidebarBody"><div class="sidebar-content">
     <div class="sidebar-scroll">
+      <div class="filter-section">
+        <div class="filter-label">대학 / 모집단위 검색</div>
+        <input type="text" class="search-input" id="univSearch" placeholder="대학명  (예: 고려대)">
+        <input type="text" class="search-input" id="deptSearch" placeholder="모집단위  (예: 간호, 컴퓨터)">
+      </div>
+
 
       <div class="filter-section">
-        <div class="filter-label">학생 내신 등급</div>
+        <div class="filter-label">과거 입결 기준 · 9등급제</div>
         <div class="grade-wrap">
           <div class="grade-row">
-            <label>학생 내신 기준</label>
+            <label for="gradeInput">비교 등급</label>
             <input type="number" class="grade-input" id="gradeInput" min="1" max="9" step="0.01" placeholder="2.50">
             <span class="grade-status" id="gradeDisplay">미입력</span>
           </div>
@@ -972,7 +981,7 @@ tr:hover td { background: var(--row-hover); }
               <span class="range-label">범위 (±)</span>
               <span class="range-val" id="rangeVal">±0.30</span>
             </div>
-            <input type="range" class="range-slider" id="rangeSlider" min="0.1" max="1.5" step="0.05" value="0.3">
+            <input type="range" class="range-slider" id="rangeSlider" aria-label="입결 비교 허용 범위" min="0.1" max="1.5" step="0.05" value="0.3">
             <div class="range-desc">대표 수치 기준 &nbsp;<span id="rangeDesc">—</span></div>
           </div>
         </div>
@@ -981,25 +990,25 @@ tr:hover td { background: var(--row-hover); }
       <div class="filter-section">
         <div class="filter-label">계열</div>
         <div class="chip-group" id="gyeolGroup">
-          <div class="chip active" data-val="">전체</div>
-          <div class="chip" data-val="인문">인문</div>
-          <div class="chip" data-val="자연">자연</div>
-          <div class="chip" data-val="예체능">예체능</div>
-          <div class="chip" data-val="공통">공통</div>
+          <button type="button" class="chip active" data-val="" aria-pressed="true">전체</button>
+          <button type="button" class="chip" data-val="인문" aria-pressed="false">인문</button>
+          <button type="button" class="chip" data-val="자연" aria-pressed="false">자연</button>
+          <button type="button" class="chip" data-val="예체능" aria-pressed="false">예체능</button>
+          <button type="button" class="chip" data-val="공통" aria-pressed="false">공통</button>
         </div>
       </div>
 
       <div class="filter-section">
         <div class="filter-label">권역</div>
         <div class="chip-group" id="regionGroup">
-          <div class="chip active" data-val="">전체</div>
-          <div class="chip" data-val="서울">서울</div>
-          <div class="chip" data-val="경인권">경인권</div>
-          <div class="chip" data-val="충청권">충청권</div>
-          <div class="chip" data-val="경상권">경상권</div>
-          <div class="chip" data-val="전라권">전라권</div>
-          <div class="chip" data-val="강원권">강원권</div>
-          <div class="chip" data-val="제주권">제주권</div>
+          <button type="button" class="chip active" data-val="" aria-pressed="true">전체</button>
+          <button type="button" class="chip" data-val="서울" aria-pressed="false">서울</button>
+          <button type="button" class="chip" data-val="경인권" aria-pressed="false">경인권</button>
+          <button type="button" class="chip" data-val="충청권" aria-pressed="false">충청권</button>
+          <button type="button" class="chip" data-val="경상권" aria-pressed="false">경상권</button>
+          <button type="button" class="chip" data-val="전라권" aria-pressed="false">전라권</button>
+          <button type="button" class="chip" data-val="강원권" aria-pressed="false">강원권</button>
+          <button type="button" class="chip" data-val="제주권" aria-pressed="false">제주권</button>
         </div>
       </div>
 
@@ -1019,77 +1028,72 @@ tr:hover td { background: var(--row-hover); }
 
       <div class="filter-section">
         <div class="filter-label">학과 특성</div>
-        <select class="select-input" id="programTypeFilter">
+        <select class="select-input" id="programTypeFilter" aria-label="학과 특성">
           <option value="">전체 학과</option>
           <option value="contract">계약학과만</option>
           <option value="advanced">첨단학과만</option>
         </select>
       </div>
 
-      <div class="filter-section">
-        <div class="filter-label">대학 / 모집단위 검색</div>
-        <input type="text" class="search-input" id="univSearch" placeholder="대학명  (예: 고려대)">
-        <input type="text" class="search-input" id="deptSearch" placeholder="모집단위  (예: 간호, 컴퓨터)">
-      </div>
 
       <div class="filter-section">
         <div class="filter-label">수능 등급<span style="font-weight:400;color:var(--text3)"> &nbsp;·&nbsp; 자동 참고 판정</span></div>
         <div class="snt-grid">
           <div class="snt-row">
-            <div class="snt-cell"><span class="snt-cell-label">국어</span><input type="number" class="snt-cell-input" id="sntK" min="1" max="9" placeholder="—"></div>
-            <div class="snt-cell"><span class="snt-cell-label">수학</span><input type="number" class="snt-cell-input" id="sntM" min="1" max="9" placeholder="—"></div>
+            <div class="snt-cell"><span class="snt-cell-label">국어</span><input type="number" class="snt-cell-input" id="sntK" aria-label="국어 수능 등급" min="1" max="9" step="1" placeholder="—"></div>
+            <div class="snt-cell"><span class="snt-cell-label">수학</span><input type="number" class="snt-cell-input" id="sntM" aria-label="수학 수능 등급" min="1" max="9" step="1" placeholder="—"></div>
           </div>
           <div class="snt-row">
-            <div class="snt-cell"><span class="snt-cell-label">영어</span><input type="number" class="snt-cell-input" id="sntE" min="1" max="9" placeholder="—"></div>
-            <div class="snt-cell"><span class="snt-cell-label">탐구①</span><input type="number" class="snt-cell-input" id="sntS1" min="1" max="9" placeholder="—"></div>
+            <div class="snt-cell"><span class="snt-cell-label">영어</span><input type="number" class="snt-cell-input" id="sntE" aria-label="영어 수능 등급" min="1" max="9" step="1" placeholder="—"></div>
+            <div class="snt-cell"><span class="snt-cell-label">탐구①</span><input type="number" class="snt-cell-input" id="sntS1" aria-label="탐구① 수능 등급" min="1" max="9" step="1" placeholder="—"></div>
           </div>
           <div class="snt-row">
             <div class="snt-cell">
               <span class="snt-cell-label">탐구②</span>
-              <input type="number" class="snt-cell-input" id="sntS2" min="1" max="9" placeholder="—">
+              <input type="number" class="snt-cell-input" id="sntS2" aria-label="탐구② 수능 등급" min="1" max="9" step="1" placeholder="—">
             </div>
             <div class="snt-cell">
               <span class="snt-cell-label">한국사</span>
-              <input type="number" class="snt-cell-input" id="sntH" min="1" max="9" placeholder="—">
+              <input type="number" class="snt-cell-input" id="sntH" aria-label="한국사 수능 등급" min="1" max="9" step="1" placeholder="—">
             </div>
           </div>
         </div>
         <label class="check-item"><input type="checkbox" id="chkHideFail"><span>미충족 전형 숨기기</span></label>
         <select class="select-input" id="sntStatusFilter" aria-label="수능최저 판정 필터">
           <option value="">전체 보기</option>
-          <option value="ok">자동 판정 가능만</option>
+          <option value="ok">입력 기준 충족만</option>
           <option value="check">모집요강 확인만</option>
           <option value="none">최저자료 없음만</option>
           <option value="missing">전형명 확인만</option>
-          <option value="fail">자동 미충족만</option>
+          <option value="fail">입력 기준 미충족만</option>
         </select>
       </div>
 
     </div>
     <div class="sidebar-footer">
-      <button class="btn-search" id="searchBtn">🔍 &nbsp;검색</button>
-      <button class="btn-reset" id="resetBtn">초기화</button>
+      <button class="btn-search" id="searchBtn">검색</button>
+      <button class="btn-reset" id="resetBtn">검색 조건 초기화</button><button type="button" class="new-counsel" id="newCounselingBtn">새 상담 시작</button>
     </div>
     </div></div>
   </div>
 
   <div class="result-area">
-    <div class="tabs">
-      <div class="tab active" id="tab-list" data-tab="list">목록</div>
-      <div class="tab" id="tab-compare" data-tab="compare">교과 vs 종합 비교</div>
-      <div class="tab" id="tab-picked" data-tab="picked">상담 후보 비교</div>
+    <div class="tabs" role="tablist" aria-label="입결 보기 방식">
+      <button type="button" class="tab active" id="tab-list" data-tab="list" role="tab" aria-controls="view-list" aria-selected="true" tabindex="0">목록</button>
+      <button type="button" class="tab" id="tab-compare" data-tab="compare" role="tab" aria-controls="view-compare" aria-selected="false" tabindex="-1">교과 vs 종합 비교</button>
+      <button type="button" class="tab" id="tab-picked" data-tab="picked" role="tab" aria-controls="view-picked" aria-selected="false" tabindex="-1">상담 후보 비교</button>
     </div>
     <div class="table-wrap">
-      <div id="view-list">
+      <div id="view-list" role="tabpanel" aria-labelledby="tab-list">
         <div class="empty-state">
           <div class="empty-icon">🔍</div>
-          <div class="empty-title">검색 조건을 선택해 주세요</div>
+          <div class="empty-title">대학·학과로 입결을 찾아보세요</div>
         </div>
       </div>
-      <div id="view-compare" style="display:none">
+      <div id="view-compare" role="tabpanel" aria-labelledby="tab-compare" style="display:none">
         <div class="empty-state"><div class="empty-icon">⚖️</div><div class="empty-title">검색 후 비교 탭을 확인하세요</div></div>
       </div>
-      <div id="view-picked" style="display:none">
+      <div id="view-picked" role="tabpanel" aria-labelledby="tab-picked" style="display:none">
         <div class="empty-state"><div class="empty-icon">★</div><div class="empty-title">상담 후보를 담으면 이곳에서 비교합니다</div></div>
       </div>
     </div>
@@ -1104,16 +1108,17 @@ tr:hover td { background: var(--row-hover); }
     </div>
     <div class="admissions-office-total">
       <strong id="admissionsUniversityTotal">—</strong>개 대학·캠퍼스
-      <span class="admissions-link-status" id="admissionsLinkStatus">검증 링크 —개 확인</span>
+      <span id="admissionsLinkStatus" hidden></span>
     </div>
   </div>
+  <div class="admissions-search-tools"><label for="admissionsSearch">대학 검색</label><input type="search" id="admissionsSearch" placeholder="대학명·캠퍼스 검색"><button type="button" class="ui-button" id="admissionsSearchReset">검색 지우기</button></div>
   <div class="admissions-region-filters" id="admissionsRegionFilters" role="group" aria-label="입학처 권역 필터"></div>
   <div class="admissions-directory" id="admissionsDirectory" aria-live="polite"></div>
 </section>
 
 <section class="workspace-panel contract-program-panel" id="workspace-contracts" role="tabpanel" aria-labelledby="workspace-tab-contracts" hidden>
   <iframe id="contracts2028Frame" title="2028 계약학과 조건별 탐색" class="admission-2028-frame" data-src="modules/contracts-2028/index.html" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals" style="height:calc(100vh - 85px);flex-shrink:0"></iframe>
-  <details id="legacyContracts" style="padding:12px"><summary>2027 계약학과·과거 입결 참고 자료 펼치기</summary><p>아래는 2027 자료입니다. 2028 지원자 성적과 직접 비교하지 마세요.</p>
+  <details id="legacyContracts" style="padding:12px"><summary>2027 계약학과 · 9등급제 입결</summary>
   <div class="contract-program-head">
     <div class="contract-program-heading">계약학과 모아보기</div>
     <div class="contract-program-summary"><strong id="contractProgramTotal">—</strong>개 모집단위</div>
@@ -1127,14 +1132,14 @@ tr:hover td { background: var(--row-hover); }
     </select>
     <div class="contract-grade-control">
       <label for="contractGradeInput">과거 입결 기준값 (9등급제)</label>
-      <input class="contract-grade-input" id="contractGradeInput" type="number" min="1" max="9" step="0.01" placeholder="2.50" inputmode="decimal">
+      <input class="contract-grade-input" id="contractGradeInput" type="number" min="1" max="9" step="0.01" placeholder="예: 2.50" inputmode="decimal">
     </div>
     <div class="contract-range-control">
       <label for="contractRangeInput">범위</label>
       <input class="contract-range-input" id="contractRangeInput" type="range" min="0.1" max="1.5" step="0.05" value="0.3">
       <output class="contract-range-value" id="contractRangeValue" for="contractRangeInput">±0.30</output>
     </div>
-    <span class="contract-match-count" id="contractMatchCount" aria-live="polite">내신을 입력하면 범위 해당 학과를 표시합니다.</span>
+    <span class="contract-match-count" id="contractMatchCount" aria-live="polite">비교 등급 미입력</span>
   </div>
   <div class="contract-program-body">
     <nav class="contract-program-list" id="contractProgramList" aria-label="계약학과 목록"></nav>
@@ -1157,6 +1162,7 @@ tr:hover td { background: var(--row-hover); }
 <section class="workspace-panel admission-2028-panel" id="workspace-courses" role="tabpanel" aria-labelledby="workspace-tab-courses" hidden><iframe class="admission-2028-frame" id="coursesFrame" title="대학별 권장과목 자료 조회" data-src="modules/admission-2028/courses.html" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe></section>
 
 <script>
+__SHARED_UI__
 const RAW = __RAW_DATA__;
 const CUTOFF_CURRENT = __CUTOFF_CURRENT__;
 RAW.forEach((row,i)=>{row.cutoffCurrent=CUTOFF_CURRENT[i+1]||{}});
@@ -1311,8 +1317,8 @@ const SNT_INPUT_IDS = ['sntK', 'sntM', 'sntE', 'sntS1', 'sntS2', 'sntH'];
 const PAGE_SIZE = 100;
 const HAS_SCORE_TYPE_ROWS = RAW.some(row => row.su||Object.values(row.cutoffCurrent||{}).some(cutoffHasPoints));
 const SORT_LABELS = { region: '권역', univ: '대학명', gyeol: '계열', dept: '모집단위', k50: '교과 50%', j50: '종합 50%' };
-const SNT_STATE_LABELS = { ok: '자동 확정', fail: '자동 미충족', check: '요강확인 필요', none: '최저자료 없음', missing: '전형명확인 필요' };
-const SNT_FILTER_LABELS = { ok: '자동 판정 가능만', check: '모집요강 확인만', none: '최저자료 없음만', missing: '전형명 확인만', fail: '자동 미충족만' };
+const SNT_STATE_LABELS = { ok: '입력 기준 충족', fail: '입력 기준 미충족', check: '요강확인 필요', none: '최저자료 없음', missing: '전형명확인 필요' };
+const SNT_FILTER_LABELS = { ok: '입력 기준 충족만', check: '모집요강 확인만', none: '최저자료 없음만', missing: '전형명 확인만', fail: '입력 기준 미충족만' };
 
 const SCORE_DATA_FILTER_LABELS = { known: '입결 공개만', missing: '입결 미공개만' };
 const PROGRAM_TYPE_LABELS = { contract: '계약학과', advanced: '첨단학과' };
@@ -1416,7 +1422,7 @@ $$('#gyeolGroup .chip, #regionGroup .chip').forEach(chip => {
 
 // ── 즉시 반영 이벤트 ──
 SNT_INPUT_IDS.forEach(id => {
-  byId(id).addEventListener('input', () => { if (currentResults.length) rerender(); });
+  byId(id).addEventListener('input', () => { if (currentResults.length || pickedItems.length) rerender(); });
 });
 byId('chkHideFail').addEventListener('change', () => { if (currentResults.length) rerender(); });
 byId('sntStatusFilter').addEventListener('change', () => {
@@ -1461,9 +1467,10 @@ function formatUniversityDisplayName(name) {
 }
 
 function renderAdmissionsDirectory(region = 'all') {
+  directoryRegion = region;
   const regions = region === 'all' ? ADMISSIONS_REGION_ORDER : [region];
   const sections = regions.map(regionName => {
-    const universities = ADMISSIONS_DIRECTORY.filter(item => item.region === regionName);
+    const universities = ADMISSIONS_DIRECTORY.filter(item => item.region === regionName && AdmissionsUI.matchesQuery([item.sourceName,item.displayName].map(n=>n.replace(/대학교/g,'대')), byId('admissionsSearch').value.replace(/대학교/g,'대')));
     if (!universities.length) return '';
     return '<section class="university-region-section" data-region="' + esc(regionName) + '" aria-labelledby="region-' + esc(regionName) + '">' +
       '<div class="university-region-head"><h2 class="university-region-title" id="region-' + esc(regionName) + '">' + esc(regionName) + '</h2>' +
@@ -1571,12 +1578,12 @@ function renderContractAdmissionResults(program) {
   const result = getContractAdmissionResults(program);
   const publishedCount = result.entries.filter(entry => entry.s50 || entry.s70).length;
   const sourceRowNote = result.sourceRowCount > 1
-    ? ' 같은 대학·모집단위 키의 원본 ' + result.sourceRowCount.toLocaleString() + '개 행을 합쳐 중복을 제거해 표시합니다.'
+    ? ' 원본 ' + result.sourceRowCount.toLocaleString() + '개 행 통합'
     : '';
   if (!result.entries.length) {
     return '<section class="contract-admission-section" aria-labelledby="contractAdmissionHeading">' +
       '<div class="contract-admission-head"><h3 id="contractAdmissionHeading">현재 입결자료</h3><span class="contract-admission-count">연결 전형 없음</span></div>' +
-      '<p class="contract-admission-note">현재 입결 기준선에 연결된 전형명이 없습니다. 입결 없음으로 단정하지 말고 대학 발표자료를 확인하세요.</p></section>';
+      '<p class="contract-admission-note">전형 자료 미연결</p></section>';
   }
   const rows = result.entries.map(entry => {
     const hasScore = Boolean(entry.s50 || entry.s70);
@@ -1665,7 +1672,7 @@ function renderContractProgramList() {
   const grade = parseGrade();
   const matchedPrograms = isNaN(grade) ? [] : filtered.filter(contractProgramMatchesGrade);
   byId('contractMatchCount').textContent = isNaN(grade)
-    ? '내신을 입력하면 범위 해당 학과를 표시합니다.'
+    ? '비교 등급 미입력'
     : '성적 범위 해당 ' + matchedPrograms.length.toLocaleString() + '개 · 50%·70% 중 하나 기준';
   if (!filtered.some(program => program.id === selectedContractProgramId)) {
     selectedContractProgramId = filtered[0]?.id || null;
@@ -1818,6 +1825,8 @@ function switchTab(tab) {
   ['list', 'compare', 'picked'].forEach(t => {
     byId('view-' + t).style.display = t === tab ? 'block' : 'none';
     byId('tab-' + t).classList.toggle('active', t === tab);
+    byId('tab-' + t).setAttribute('aria-selected', String(t === tab));
+    byId('tab-' + t).tabIndex = t === tab ? 0 : -1;
   });
   if (tab === 'compare' && currentResults.length) renderCompare();
   if (tab === 'picked') renderPickedCompare();
@@ -1893,8 +1902,8 @@ function rowMatchesSearch(row, opt) {
   if (row.su && !opt.showScoreType) return false;
   if (opt.gyeolVals.length && !opt.gyeolVals.includes(row.c)) return false;
   if (opt.regionVals.length && !opt.regionVals.includes(row.r)) return false;
-  if (opt.univQ && !row.u.includes(opt.univQ)) return false;
-  if (opt.deptQ && !(row.m || '').includes(opt.deptQ)) return false;
+  if (!AdmissionsUI.matchesQuery(row.u, opt.univQ)) return false;
+  if (!AdmissionsUI.matchesQuery(row.m || '', opt.deptQ)) return false;
   return true;
 }
 
@@ -1934,6 +1943,8 @@ function resetVisibleLimit() {
 }
 
 function doSearch() {
+  if (!validateRootInputs()) return;
+  rootHasSearched = true;
   const opt = getSearchOptions();
 
   const results = [];
@@ -1973,6 +1984,7 @@ function doSearch() {
 
 // ── 재렌더 ──
 function rerender() {
+  updateRootCandidates();
   if (currentTab === 'list')    renderList();
   if (currentTab === 'compare') renderCompare();
   if (currentTab === 'picked')  renderPickedCompare();
@@ -2005,7 +2017,7 @@ function formatScore(v, isScore) {
 function getSntGrades() {
   const v = id => {
     const n = parseFloat(val(id));
-    return (isFinite(n) && n >= 1) ? n : null;
+    return (Number.isInteger(n) && n >= 1 && n <= 9) ? n : null;
   };
   return { K: v('sntK'), M: v('sntM'), E: v('sntE'), S1: v('sntS1'), S2: v('sntS2'), H: v('sntH') };
 }
@@ -2233,12 +2245,12 @@ function sntReliabilityText(snt, sn = null) {
 }
 function sntRiskText(snt, sn = null) {
   if (snt.state === 'ok') return '';
-  if (snt.state === 'fail') return '입력 등급 기준 자동 미충족입니다. 최종 판단 전 모집요강의 반영 과목을 확인하세요.';
-  if (snt.state === 'missing') return '같은 모집단위의 최저 자료는 있으나 전형명이 맞지 않습니다. 원문 전형명을 대조하세요.';
-  if (snt.state === 'none') return '연결된 수능최저 자료가 없습니다. 최저 없음으로 단정하지 말고 모집요강을 확인하세요.';
-  if (snt.label && snt.label.includes('입력')) return '입력 등급이 부족해 자동 판정을 보류했습니다.';
-  if (sn && (sn._matchState === 'normalized' || sn._matchState === 'alias')) return '전형명이 자동 보정으로 연결되었습니다. 원본 모집요강 확인이 필요합니다.';
-  return '필수 과목, 탐구 평균, 비고 조건 중 하나가 있어 자동 확정으로 보지 않습니다.';
+  if (snt.state === 'fail') return '모집요강의 반영 과목 확인 필요';
+  if (snt.state === 'missing') return '전형명 불일치 · 판정 보류';
+  if (snt.state === 'none') return '수능최저 자료 미연결';
+  if (snt.label && snt.label.includes('입력')) return '수능 등급 미입력 · 판정 보류';
+  if (sn && (sn._matchState === 'normalized' || sn._matchState === 'alias')) return '전형명 유사 연결 · 원문 확인 필요';
+  return '필수 과목·탐구 반영·추가 조건 확인 필요';
 }
 function sntCardClass(snt) {
   if (snt.state === 'fail') return 'snt-fail';
@@ -2277,7 +2289,7 @@ function loadPickedItems() {
   }
 }
 function persistPickedItems() {
-  try { sessionStorage.setItem(PICK_STORAGE_KEY, JSON.stringify(pickedItems)); } catch (error) {}
+  try { sessionStorage.setItem(PICK_STORAGE_KEY, JSON.stringify(pickedItems.map(({id,region,category,univ,dept,type,name})=>({id,region,category,univ,dept,type,name})))); } catch (error) {}
 }
 function pickIdFor(univ, dept, type, name) {
   return [univ, dept, type, name].join('|');
@@ -2320,29 +2332,13 @@ function bindPickButtons() {
     btn.addEventListener('click', () => togglePick(payload));
   });
 }
-function selectedCompareSection() {
-  if (!pickedItems.length) return '';
-  const rows = pickedItems.map(item => '<tr><td>' + esc(item.region || '-') + '</td><td><strong>' + esc(item.univ) + '</strong><br><span style="color:var(--text3)">' + esc(item.dept) + '</span></td><td>' + esc(item.type) + '</td><td>' + esc(item.name) + '</td><td>' + esc(pickedScoreText(item)) + '</td><td><span class="sn-status sn-status-' + esc(item.sntState) + '">' + esc(item.sntLabel) + '</span><br><span style="font-size:11px;color:var(--text3)">' + esc(item.sntRisk) + '</span></td></tr>').join('');
-  return '<div class="compare-section"><div class="compare-section-head"><span style="font-size:16px">★</span><span class="compare-section-title">상담 후보 선택 비교</span><span class="compare-section-sub">직접 담은 전형 · ' + pickedItems.length.toLocaleString() + '개</span></div><div class="selected-compare-note">후보함에 담은 전형만 모아 본 표입니다. 자동 비교보다 실제 상담 후보 검토에 우선 사용하세요.</div><table class="cmp-table"><thead><tr><th>권역</th><th>대학·모집단위</th><th>유형</th><th>전형명</th><th>입결 지표</th><th>수능최저</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
-}
+function selectedCompareSection() { return renderCandidateSection(); }
 function pickedScoreText(item){
  const matches=RAW.filter(r=>r.u===item.univ&&r.m===item.dept).flatMap(r=>buildJtypes(r,true,true)).filter(t=>t.type===item.type&&t.name===item.name);
  const values=[...new Set(matches.map(t=>{const labels=admissionScoreLabels(t);return labels[0]+' '+(t.s50||'-')+' / '+labels[1]+' '+(t.s70||'-')+' · '+cutoffSourceText(t)}))];
  return values.length===1?values[0]:(item.scoreText||'-')+' · 저장 당시 자료, 현재 원문 연결 재확인';
 }
-function printPicked() {
-  if (!pickedItems.length) return;
-  const rows = pickedItems.map((item, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(item.univ) + '<br>' + esc(item.dept) + '</td><td>' + esc(item.type) + '<br>' + esc(item.name) + '</td><td>' + esc(pickedScoreText(item)) + '</td><td>' + esc(item.sntLabel) + '<br>' + esc(item.sntRisk) + '</td></tr>').join('');
-  const previous = document.getElementById('printSheet');
-  if (previous) previous.remove();
-  const sheet = document.createElement('section');
-  sheet.id = 'printSheet';
-  sheet.className = 'print-sheet print-only';
-  sheet.innerHTML = '<h1>\uC218\uC2DC \uC785\uACB0 \uC0C1\uB2F4 \uD6C4\uBCF4\uC9C0</h1><div class="meta">V11.0.0 \u00B7 \uC0DD\uC131 \uC2DC\uAC01 ' + esc(new Date().toLocaleString('ko-KR')) + ' \u00B7 \uC218\uB2A5\uCD5C\uC800 \uC790\uB3D9 \uD45C\uC2DC\uB294 \uC0C1\uB2F4 \uCC38\uACE0\uC6A9</div><table><thead><tr><th>No</th><th>\uB300\uD559\u00B7\uBAA8\uC9D1\uB2E8\uC704</th><th>\uC804\uD615</th><th>\uC785\uACB0 \uC9C0\uD45C</th><th>\uC218\uB2A5\uCD5C\uC800 \uD655\uC778</th></tr></thead><tbody>' + rows + '</tbody></table><h2 style="font-size:15px;margin-top:18px">\uC0C1\uB2F4 \uBA54\uBAA8</h2><table><tr><td style="height:72px"></td></tr></table>';
-  document.body.appendChild(sheet);
-  window.print();
-  setTimeout(() => sheet.remove(), 500);
-}
+function printPicked() { printCandidateSheet(); }
 // ── 카드 렌더 ──
 function renderCard(t, univ, dept, grades, isScore, region = '', category = '') {
   isScore=Boolean(isScore||t.isScore);
@@ -2620,66 +2616,7 @@ function bindSortHeaders() {
 }
 
 // ── 목록 렌더 ──
-function renderList() {
-  renderPickPayloads = [];
-  const grades   = getSntGrades();
-  const sorted = getVisibleRows(grades);
-
-  if (!sorted.length) {
-    setHTML(DOM.viewList,
-      '<div class="empty-state"><div class="empty-icon">🔍</div>' +
-      '<div class="empty-title">검색 결과 없음</div>' +
-      '<div class="empty-desc">현재 조건과 맞는 전형이 없습니다. 아래 항목부터 완화해 보세요.</div>' +
-      buildEmptyHint() + '</div>');
-    return;
-  }
-
-  const mkTh = (col, label) =>
-    `<th class="${thClass(col)}" data-sort="${col}" tabindex="0"><span class="si">${label}</span></th>`;
-
-  let html = `<table><colgroup>
-    <col class="col-region"><col class="col-univ"><col class="col-gyeol"><col class="col-dept"><col class="col-k"><col class="col-j">
-  </colgroup><thead><tr>
-    ${mkTh('region', '권역')}
-    ${mkTh('univ',   '대학명')}
-    ${mkTh('gyeol',  '계열')}
-    ${mkTh('dept',   '모집단위')}
-    ${mkTh('k50',    '교과전형 <small style="font-weight:400;letter-spacing:0;text-transform:none;color:var(--text3)">(대표 수치 낮은순)</small>')}
-    ${mkTh('j50',    '종합전형 <small style="font-weight:400;letter-spacing:0;text-transform:none;color:var(--text3)">(대표 수치 낮은순)</small>')}
-  </tr></thead><tbody>`;
-
-  const visibleRows = sorted.slice(0, visibleLimit);
-  for (const row of visibleRows) {
-    const grouped = splitJtypesByType(row.jtypes);
-    const kList = grouped.k;
-    const jList = grouped.j;
-    let badges = '';
-    if (row.tc && row.tc !== '유지') badges += `<span class="badge-change">${esc(row.tc)}</span>`;
-    if (row.mc && row.mc !== '유지') badges += `<span class="badge-change">${esc(row.mc)}</span>`;
-    if (row.su) badges += '<span class="badge-score">점수형</span>';
-    if (rowHasSntCaution(row, grades)) badges += '<span class="badge-check">최저확인</span>';
-    badges += renderProgramBadges(row.program);
-
-    html += `<tr>
-      <td><span class="region-tag">${esc(row.r)}</span></td>
-      <td class="t-univ">${esc(row.u)}</td>
-      <td><span class="gyeol-${classToken(row.c)}">${esc(row.c)}</span></td>
-      <td class="t-dept">${esc(row.m)}${badges}</td>
-      <td>${renderCol(kList, row.u, row.m, grades, row.su, row.r, row.c)}</td>
-      <td>${renderCol(jList, row.u, row.m, grades, row.su, row.r, row.c)}</td>
-    </tr>`;
-  }
-  html += '</tbody></table>';
-  if (sorted.length > visibleRows.length) {
-    html += '<div class="pager"><button id="loadMoreBtn" type="button">결과 더 보기</button><span>' +
-      visibleRows.length.toLocaleString() + ' / ' + sorted.length.toLocaleString() + '개 표시 중</span></div>';
-  }
-  setHTML(DOM.viewList, html);
-  bindSortHeaders();
-  bindLoadMore(sorted.length);
-  bindPickButtons();
-}
-
+function renderList() { renderEntranceList(); }
 // ── 비교 탭 렌더 ──
 function renderPickedCompare() {
   const grades = getSntGrades();
@@ -2772,7 +2709,7 @@ function renderCompare() {
   if (same.length) html += section('⚖️', '공개 수치 유사', '차이 0.1 이내', same);
   const excludedMetricCount = rows.reduce((sum, row) => sum + row.jtypes.filter(t => t.isScore||t.metricUnverified||t.metricKind==='donggukOfficial').length, 0);
   const excludedMetricText = excludedMetricCount ? ' 지표가 달라 자동 비교에서 제외된 전형 ' + excludedMetricCount.toLocaleString() + '개.' : '';
-  const metricNote = '<div class="compare-metric-note"><strong>수치 비교 주의</strong> 교과·종합은 산출 과목과 방식이 다를 수 있어, 유불리 판정이 아닌 공개 수치 차이만 표시합니다.' + excludedMetricText + '</div>';
+  const metricNote = '<div class="compare-metric-note">산출 방식이 다른 교과·종합의 단순 수치 비교' + excludedMetricText + '</div>';
   setHTML(DOM.viewCompare, '<div class="compare-wrap">' + metricNote + html + '</div>');
 }
 
@@ -2784,6 +2721,7 @@ function doReset() {
   byId('deptSearch').value = '';
   $$('#gyeolGroup .chip').forEach((c, i) => c.classList.toggle('active', i === 0));
   $$('#regionGroup .chip').forEach((c, i) => c.classList.toggle('active', i === 0));
+  $$('#gyeolGroup .chip, #regionGroup .chip').forEach(c => c.setAttribute('aria-pressed', String(c.classList.contains('active'))));
   setChecked('chkKwagwa', true);
   setChecked('chkJonghap', true);
   setChecked('chkScoreType', false);
@@ -2794,8 +2732,9 @@ function doReset() {
 
   clearSntGradeInputs();
   DOM.changeCount.style.display = 'none';
-  pickedItems = [];
-  persistPickedItems();
+  rootHasSearched = false;
+  rootOpenDetails.clear();
+  updateRootCandidates();
   resetVisibleLimit();
   currentResults = [];
   sortState      = { col: null, dir: null };
@@ -2806,16 +2745,19 @@ function doReset() {
     `<div class="empty-title">검색 조건을 설정하고 검색하세요</div></div>`;
   setHTML(DOM.viewList, emptyHtml('🔍'));
   setHTML(DOM.viewCompare, emptyHtml('⚖️'));
-  setHTML(DOM.viewPicked, emptyHtml('?'));
+  renderPickedCompare();
   syncContractGradeControls();
   if (contractDirectoryReady) renderContractProgramList();
 }
+
+__WORKSPACE_UI__
 
 // ── Enter 키 검색 ──
 setupScoreTypeAvailability();
 
 resetVisibleLimit();
 pickedItems = loadPickedItems();
+updateRootCandidates();
 
 $$('input').forEach(inp => {
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });

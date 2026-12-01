@@ -25,13 +25,20 @@ const gradeUi = fs.readFileSync(path.join(root, 'scripts', 'grade-ui.js'), 'utf8
 const realUi = fs.readFileSync(path.join(root, 'scripts', 'real-ui.js'), 'utf8').replace(/\r\n/g, '\n');
 const highschoolContext = JSON.parse(fs.readFileSync(path.join(root, 'data', 'highschool-context.json'), 'utf8'));
 
-if (dataset.records.length !== 22751) throw new Error(`2028 record count changed: ${dataset.records.length}`);
-if (dataset.meta.current2028Candidates !== 21720) throw new Error('2028 active denominator changed');
-if (dataset.meta.current2028Verified !== 20153) throw new Error('2028 verified count changed');
+if (dataset.records.length !== 22752) throw new Error(`2028 record count changed: ${dataset.records.length}`);
+if (dataset.meta.current2028Candidates !== 21721) throw new Error('2028 active denominator changed');
+if (dataset.meta.current2028Verified !== 20154) throw new Error('2028 verified count changed');
 
 const courses=JSON.parse(fs.readFileSync(path.join(root,'data','recommended-courses.json'),'utf8'));
 const contractData=JSON.parse(fs.readFileSync(path.join(root,'..','contracts-2028','data.json'),'utf8'));
-const identities=contractData.records.filter(r=>r.status==='plan2028').map(r=>({uni:r.uni,major:r.major}));
+const identities=contractData.records.filter(r=>r.status==='plan2028').flatMap(r=>{
+  const scope={uni:r.uni,campus:r.campus||null,year:r.year,season:r.official?.admissionsSeason||'수시'};
+  return [{...scope,major:r.major,tracks:[...new Set([r.track,...(r.tracks||[]).map(t=>t.name)].filter(Boolean))]},...(r.explorerIdentities||[]).map(identity=>({...scope,major:identity.major,tracks:identity.tracks}))];
+});
+const sharedRoot=path.join(root,'..','..','src');
+const sharedStyles=fs.readFileSync(path.join(sharedRoot,'shared-ui.css'),'utf8');
+const sharedUi=fs.readFileSync(path.join(sharedRoot,'shared-ui.js'),'utf8');
+const withShared=content=>content.replace('__SHARED_STYLES__',()=>sharedStyles).replace('__SHARED_UI__',()=>sharedUi);
 const courseUi=fs.readFileSync(path.join(root,'scripts','course-ui.js'),'utf8').replace(/\r\n/g,'\n');
 const payload = [
   `const HIGHSCHOOL_CONTEXT=${JSON.stringify(highschoolContext).replace(/</g,'\\u003c')};`,
@@ -42,7 +49,7 @@ const payload = [
   '/* REAL_DATA_END */'
 ].join('\n');
 
-const generated = template
+const generated = withShared(template)
   .replace('__REAL_DATA__', payload)
   .replace('__GRADE_UI__', gradeUi)
   .replace('__REAL_UI__', realUi);
@@ -52,7 +59,7 @@ for (const placeholder of ['__REAL_DATA__', '__GRADE_UI__', '__REAL_UI__']) {
 }
 
 const courseTemplate=fs.readFileSync(path.join(root,'src','courses.template.html'),'utf8').replace(/\r\n/g,'\n');
-const courseGenerated=courseTemplate.replace('__COURSE_DATA__',JSON.stringify(courses).replace(/</g,'\\u003c')).replace('__COURSE_UI__',courseUi);
+const courseGenerated=withShared(courseTemplate).replace('__COURSE_DATA__',JSON.stringify(courses).replace(/</g,'\\u003c')).replace('__COURSE_UI__',courseUi);
 for(const [destination,content] of [[outputPath,generated],[path.join(root,'courses.html'),courseGenerated]]){
  if(process.argv.includes('--check')){
   if(fs.readFileSync(destination,'utf8').replace(/\r\n/g,'\n')!==content)throw new Error('Generated HTML differs: '+destination);

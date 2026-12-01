@@ -34,6 +34,8 @@ built = replaceOnce(built, '__ADMISSIONS_OFFICE_LINKS__', admissionsOfficeLinks)
 built = replaceOnce(built, '__PROGRAM_TAGS__', programTags);
 built = replaceOnce(built, '__CONTRACT_PROGRAM_DETAILS__', contractProgramDetails);
 
+for (const [token,file] of [['__SHARED_STYLES__','shared-ui.css'],['__WORKSPACE_STYLES__','workspace.css'],['__SHARED_UI__','shared-ui.js'],['__WORKSPACE_UI__','workspace-ui.js']]) built=replaceOnce(built,token,normalize(fs.readFileSync(path.join(root,'src',file),'utf8')));
+
 const target = path.join(root, 'index.html');
 if (args.has('--write')) {
   fs.writeFileSync(target, built, 'utf8');

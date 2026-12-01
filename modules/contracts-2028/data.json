@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "targetYear": 2028,
   "reviewed": "2026-11-06",
-  "scope": "2028 시행계획 확인 59개 모집단위. 2027 참고 1개 별도 유지. 복수 수시 전형은 대표 전형 인원을 표시하고 전형별 인원은 상세에서 구분. 전남대 4개 학과는 공동 모집인원만 확인.",
+  "scope": "2028 시행계획 확인 61개 모집단위. 2027 참고 1개 별도 유지. 복수 수시 전형은 대표 전형 인원을 표시하고 전형별 인원은 상세에서 구분. 전남대 4개 학과는 공동 모집인원만 확인.",
   "sources": {
     "tuk": {
       "university": "한국공학대학교",
@@ -19,7 +19,9 @@
       "reviewed": "2026-10-04",
       "documentDate": "2026-04-30",
       "sha256": "974546be85c65c0ff4ec2d2e358146a99aa5f8fbc784bad4e48873149cf88e06",
-      "access": "기존 보관 공식 원문 재검토 · 최신 개정 여부는 입학처 확인"
+      "access": "기존 보관 공식 원문 재검토 · 최신 개정 여부는 입학처 확인",
+      "fileChecked": "2026-12-01",
+      "fileCheckScope": "공식 시행계획 공지 13529의 첨부와 기존 SHA256 동일 확인."
     },
     "kiu": {
       "university": "경일대학교",
@@ -51,38 +53,47 @@
       "reviewed": "2026-10-04",
       "documentDate": "2028 시행계획 (2026-09-25 대조)",
       "sha256": "7af0c936b00c15d16626f6f25a4ee35ee688f7fed9286f5fe63a16869b31cc61",
-      "access": "기존 보관 공식 원문 재검토 · 최신 개정 여부는 입학처 확인"
+      "access": "기존 보관 공식 원문 재검토 · 최신 개정 여부는 입학처 확인",
+      "fileChecked": "2026-12-01",
+      "fileCheckScope": "기존 공식 URL 재다운로드·SHA256 동일 확인. 다른 공지의 추가 개정 여부는 별도 확인."
     },
     "gachon": {
       "university": "가천대학교",
       "year": 2028,
       "title": "가천대학교 2028학년도 대학입학전형 시행계획",
-      "url": "https://admission.gachon.ac.kr/admission/html/counsel/noticeView.asp?BOARD_IDX=29980",
+      "url": "https://admission.gachon.ac.kr/upload/BBS0004/20261019125401RX4UF4.PDF",
       "file": "gachon-2028.pdf",
       "pages": [
         5,
         19
       ],
-      "reviewed": "2026-10-04",
+      "reviewed": "2026-12-01",
       "documentDate": "2026-04-29",
-      "sha256": "ad7e3377895e8b6c460f23f6dfcac81af0b808bb3196cd3dc19ee9b848ad290c",
-      "access": "기존 보관 공식 원문 재검토 · 최신 개정 여부는 입학처 확인"
+      "sha256": "3215059fc012b6ce391dea85c9c1d05df4a7ea99d8359cdd280b39bb92b9c2f3",
+      "access": "공식 공지 현재 첨부 PDF 5·19쪽 재대조. 계약학과 5개 260명·지원자격·전형방법 동일.",
+      "previousSha256": "ad7e3377895e8b6c460f23f6dfcac81af0b808bb3196cd3dc19ee9b848ad290c",
+      "noticeUrl": "https://admission.gachon.ac.kr/admission/html/counsel/noticeView.asp?BOARD_IDX=29980",
+      "attachmentName": "20261019125401RX4UF4.PDF"
     },
     "deu": {
       "university": "동의대학교",
       "year": 2028,
       "title": "동의대학교 2028학년도 대학입학전형 시행계획",
-      "url": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876954&q_fileId=e052bc0b-792b-4b04-8d67-0875a9f95c01",
-      "file": "dongeui-2028.pdf",
+      "url": "https://ipsi.deu.ac.kr/file/download.do?sfn=20260715055856632_2028%ed%95%99%eb%85%84%eb%8f%84+%eb%8c%80%ed%95%99%ec%9e%85%ed%95%99%ec%a0%84%ed%98%95+%ec%8b%9c%ed%96%89%ea%b3%84%ed%9a%8d(%eb%8f%99%ec%9d%98%eb%8c%80)_%ea%b3%b5%ea%b3%a0%ec%9a%a9.pdf&sfp=board%2f58%2f9737%2f&ofn=2028%ed%95%99%eb%85%84%eb%8f%84+%eb%8c%80%ed%95%99%ec%9e%85%ed%95%99%ec%a0%84%ed%98%95+%ec%8b%9c%ed%96%89%ea%b3%84%ed%9a%8d(%eb%8f%99%ec%9d%98%eb%8c%80)_%ea%b3%b5%ea%b3%a0%ec%9a%a9.pdf",
+      "file": "deu-2028-official.pdf",
       "pages": [
         9,
         10,
         22
       ],
-      "reviewed": "2026-10-04",
-      "documentDate": "2028 시행계획 (2026-09-25 대조)",
-      "sha256": "1d7aea7c040fe9998339627b9d93abb174f32d66dcd8ad0468bdbdf1d6eaaaa1",
-      "access": "기존 보관 공식 원문 재검토 · 최신 개정 여부는 입학처 확인"
+      "reviewed": "2026-12-01",
+      "documentDate": "2026-04-29",
+      "sha256": "be32112b7a6449ca86c8c2ee04c913ff75aadf1e7bfc52af233838c4c741f80e",
+      "access": "대학 입학처 현재 게시 PDF 직접 대조",
+      "previousMirrorUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876954&q_fileId=e052bc0b-792b-4b04-8d67-0875a9f95c01",
+      "noticeUrl": "https://ipsi.deu.ac.kr/detail.do?menuUrl=JETkhzlXXhAnzp6D4CXG7g%3D%3D&board_seq=9737&row_num=24&now_notice_yn=Y",
+      "nameConflict": "2028 대학 PDF 10쪽은 소프트웨어융합학과 25명, 2027 최종 경쟁률은 디지털융합학과로 표기. 동일 모집단위 여부 미확정.",
+      "documentDateBasis": "입학처 게시글 등록일; 첨부 원문의 개정일은 미확정"
     },
     "sch": {
       "university": "순천향대학교",
@@ -113,7 +124,9 @@
       "reviewed": "2026-10-04",
       "documentDate": "2028 시행계획 2026-04-30 공고 (2026-09-26 공식 PDF 대조)",
       "sha256": "a7342cbaf5cf9108ef22e7a5d0248a4a8e3bc7ee76515a31eb4853f65b846d21",
-      "access": "기존 보관 공식 원문 재검토 · 최신 개정 여부는 입학처 확인"
+      "access": "기존 보관 공식 원문 재검토 · 최신 개정 여부는 입학처 확인",
+      "fileChecked": "2026-12-01",
+      "fileCheckScope": "기존 공식 URL 재다운로드·SHA256 동일 확인. 다른 공지의 추가 개정 여부는 별도 확인."
     },
     "koreatech": {
       "university": "한국기술교육대학교",
@@ -128,7 +141,9 @@
       "reviewed": "2026-10-04",
       "documentDate": "2028 시행계획 2026-04-29 공고, 본문4월30일 (2026-09-26 대조)",
       "sha256": "796848a4d1eba2c6ee79f750a9d1c985476f9034c04a605f9f1d2493846fb5b5",
-      "access": "기존 보관 공식 원문 재검토 · 최신 개정 여부는 입학처 확인"
+      "access": "기존 보관 공식 원문 재검토 · 최신 개정 여부는 입학처 확인",
+      "fileChecked": "2026-12-01",
+      "fileCheckScope": "기존 공식 URL 재다운로드·SHA256 동일 확인. 다른 공지의 추가 개정 여부는 별도 확인."
     },
     "elite-8": {
       "university": "성균관대학교",
@@ -268,7 +283,9 @@
       "reviewed": "2026-10-09",
       "documentDate": "2026-04-30",
       "sha256": "b1b700f9e8af4a9a13a0a85cf57467c87e71c0e18fc579b0d9b1deb462009104",
-      "access": "입학처 공식 PDF 직접 확인"
+      "access": "입학처 공식 PDF 직접 확인",
+      "fileChecked": "2026-12-01",
+      "fileCheckScope": "기존 공식 URL 재다운로드·SHA256 동일 확인. 다른 공지의 추가 개정 여부는 별도 확인."
     },
     "postech-2028": {
       "university": "포항공과대학교",
@@ -498,6 +515,136 @@
       "pages": "책자 33쪽",
       "reviewed": "2026-11-06",
       "access": "대학 발행 시행계획 · 교육청 공개본 대조"
+    },
+    "hanyang-applications2027": {
+      "university": "한양대학교",
+      "title": "한양대학교(서울) 경쟁률 서비스 · 2027 수시 최종",
+      "url": "https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11640591.html",
+      "reviewed": "2026-12-01",
+      "status": "final",
+      "finalEvidence": "최종 마감 현황",
+      "validatedTrackTotals": 13,
+      "evidenceSha256": "c376ff1d5f9be8a5fb50ecdbb553840ccf0a030c23eb6756db1ee1f77a1a3658",
+      "sourceCampus": "한양대",
+      "lastChecked": "2026-12-01",
+      "year": 2027,
+      "season": "수시",
+      "verificationMethod": "department-rows-and-track-totals-reconciled",
+      "pages": "웹 표 · 전형별 모집단위",
+      "sha256": "c376ff1d5f9be8a5fb50ecdbb553840ccf0a030c23eb6756db1ee1f77a1a3658"
+    },
+    "yu-applications2027": {
+      "university": "영남대학교",
+      "title": "영남대학교 경/쟁/률/서/비/스 · 2027 수시 최종",
+      "url": "https://ratio.uwayapply.com/Sl5KOmJKZiUmOiZKN2ZUZg==",
+      "reviewed": "2026-12-01",
+      "status": "final",
+      "finalEvidence": "최종현황",
+      "validatedTrackTotals": 16,
+      "evidenceSha256": "13eb6258ee9f460ddf54057513761774187bf4612b4f1b07b6c8b38b30a6b08f",
+      "sourceCampus": "영남대",
+      "lastChecked": "2026-12-01",
+      "year": 2027,
+      "season": "수시",
+      "verificationMethod": "source-bytes-unchanged",
+      "pages": "웹 표 · 전형별 모집단위",
+      "sha256": "13eb6258ee9f460ddf54057513761774187bf4612b4f1b07b6c8b38b30a6b08f"
+    },
+    "gist-applications2027": {
+      "university": "광주과학기술원",
+      "year": 2027,
+      "title": "2027학년도 GIST 수시모집 경쟁률 안내",
+      "url": "https://www.gist.ac.kr/uadm/html/sub03/0301.html?mode=V&no=223678",
+      "pages": "웹 표 · 일반전형 반도체공학과",
+      "documentDate": "2026-09-14",
+      "reviewed": "2026-12-01",
+      "finalEvidence": "원서접수 마감 기준"
+    },
+    "tuk-current-benefits": {
+      "university": "한국공학대학교",
+      "title": "한국공학대학교 조기취업형 계약학과 현행 장학제도",
+      "url": "https://early.tukorea.ac.kr/api/file/ZwtGVa3FsyClen7fM.pdf",
+      "pages": "PDF 1쪽 · 책자 14쪽",
+      "reviewed": "2026-12-01",
+      "sha256": "f8644054b9a194a657b9f105809d6a93ea141fa9818fb0457eb3d88544d200f0",
+      "access": "공식 원문 직접 대조. 2028 입학생 적용은 최종 모집요강·약정 확인."
+    },
+    "sch-current-terms": {
+      "university": "순천향대학교",
+      "title": "순천향대학교 조기취업형 계약학과 현행 입학안내",
+      "url": "https://home.sch.ac.kr/early/04/0101.jsp",
+      "pages": "등록금 제도·유의사항",
+      "reviewed": "2026-12-01",
+      "sha256": "c912aebcc20172eb1f2eeff8136a1e2c176e764326d4df282e394b4925d9cf7b",
+      "access": "공식 원문 직접 대조. 2028 입학생 적용은 최종 모집요강·약정 확인."
+    },
+    "koreatech-current-faq": {
+      "university": "한국기술교육대학교",
+      "title": "한국기술교육대학교 충남형 계약학과 현행 FAQ",
+      "url": "https://cndual.koreatech.ac.kr/cndual/user/faq/faqList.do?menuId=2025MENU0000382",
+      "pages": "학사과정 등록금·기숙사·군휴학",
+      "reviewed": "2026-12-01",
+      "sha256": "5229c52203858468bafd644c66cd3596fa90e07db3c428662fc1a30ae2d3faa8",
+      "access": "공식 원문 직접 대조. 2028 입학생 적용은 최종 모집요강·약정 확인."
+    },
+    "pnu-2028": {
+      "university": "부산대학교",
+      "year": 2028,
+      "title": "부산대학교 2028학년도 대학입학전형 기본계획(2026.8.31. 통합 반영)",
+      "url": "https://go.pusan.ac.kr/_common/new_download_file.asp?menu=boardfile&file_no=4421",
+      "pages": [
+        9,
+        10,
+        13,
+        16,
+        17,
+        18,
+        20
+      ],
+      "reviewed": "2026-12-01",
+      "documentDate": "2026-08-31",
+      "sha256": "f438ed13e52eb252f7ae3136c0531037038aecd47d5f480c590c640d6d890f1f",
+      "access": "대학 최신 공식 원문 모집표·지원자격·전형방법 직접 대조"
+    },
+    "pnu-2027-terms": {
+      "university": "부산대학교",
+      "title": "부산대학교 2027학년도 수시모집요강 · 스마트가전공학과 특전·의무사항",
+      "url": "https://go.pusan.ac.kr/down/mojib/RF%280%29_260611154120.pdf",
+      "pages": "PDF 10쪽 · 책자 2쪽",
+      "reviewed": "2026-12-01",
+      "sha256": "9dad1ad962e1133d92ee69ca5dc506bd68b58b2d8f7c486ddbd233a2aa5ab3d5",
+      "access": "공식 원문 직접 대조. 2028 입학생 적용은 최종 모집요강·약정 확인.",
+      "year": 2027
+    },
+    "knu-2028": {
+      "university": "경북대학교",
+      "year": 2028,
+      "title": "경북대학교 2028학년도 대학입학전형 시행계획(안)",
+      "url": "https://ipsi1.knu.ac.kr/upload_data/mojib/20260602095809_31.pdf",
+      "pages": [
+        5,
+        10,
+        12,
+        31,
+        42,
+        50
+      ],
+      "reviewed": "2026-12-01",
+      "sha256": "b3de91d77dc7dbfaf56a4e883177d2e96e60cbef17bdd6339d073f227aa28b6b",
+      "access": "대학 공식 2028 원문 직접 대조. 2027 최종요강의 모바일AI공학전공과 명칭·인원 차이 있어 추후 개정 확인 필요."
+    },
+    "knu-2027-terms": {
+      "university": "경북대학교",
+      "year": 2027,
+      "title": "경북대학교 2027학년도 수시모집요강 수정공고",
+      "url": "https://ipsi1.knu.ac.kr/upload_data/mojib/20260904091056_32.pdf",
+      "pages": [
+        18,
+        95
+      ],
+      "reviewed": "2026-12-01",
+      "sha256": "e8bdf91045aaa7281aef479b82854953358c139d3125de51ee77dac33d9d4c20",
+      "access": "PDF18 모집단위명과 PDF95 모바일공학 장학금 행을 렌더 대조. 장학제도는 원문상 2026학년도 1학기 기준; 모바일AI공학 5년 항목과 구분."
     }
   },
   "records": [
@@ -518,7 +665,7 @@
       "graduateEligible": true,
       "workStudy": true,
       "attendance": "수시 면접 평가: 성실성·직무적합성·공동체의식. 정시 이월 전형의 출석 60%와 혼동 주의.",
-      "support": "2028 장학금·학생 부담금 세부조건 확인 필요",
+      "support": "현행 안내 참고 · 1학년 등록금 전액과 취·창업지원금 총 400만원(학기당 200만원, 최대 2회). 대한민국 국적 및 한국장학재단 희망사다리Ⅰ 자격 충족 필요. 2~3학년 등록금은 기업 50%·학생 50% 부담. 2028 적용 조건은 최종 확인.",
       "obligations": "2028 기업별 채용확약·고용유지·퇴직 시 학적·장학금 반환 조건 확인 필요",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
       "dormitory": "2028 기숙사 입사·기업 근무지 주거 조건 미확인",
@@ -542,6 +689,9 @@
       ],
       "sourceIds": [
         "tuk"
+      ],
+      "termSourceIds": [
+        "tuk-current-benefits"
       ]
     },
     {
@@ -561,7 +711,7 @@
       "graduateEligible": true,
       "workStudy": true,
       "attendance": "수시 면접 평가: 성실성·직무적합성·공동체의식. 정시 이월 전형의 출석 60%와 혼동 주의.",
-      "support": "2028 장학금·학생 부담금 세부조건 확인 필요",
+      "support": "현행 안내 참고 · 1학년 등록금 전액과 취·창업지원금 총 400만원(학기당 200만원, 최대 2회). 대한민국 국적 및 한국장학재단 희망사다리Ⅰ 자격 충족 필요. 2~3학년 등록금은 기업 50%·학생 50% 부담. 2028 적용 조건은 최종 확인.",
       "obligations": "2028 기업별 채용확약·고용유지·퇴직 시 학적·장학금 반환 조건 확인 필요",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
       "dormitory": "2028 기숙사 입사·기업 근무지 주거 조건 미확인",
@@ -585,6 +735,9 @@
       ],
       "sourceIds": [
         "tuk"
+      ],
+      "termSourceIds": [
+        "tuk-current-benefits"
       ]
     },
     {
@@ -604,7 +757,7 @@
       "graduateEligible": true,
       "workStudy": true,
       "attendance": "수시 면접 평가: 성실성·직무적합성·공동체의식. 정시 이월 전형의 출석 60%와 혼동 주의.",
-      "support": "2028 장학금·학생 부담금 세부조건 확인 필요",
+      "support": "현행 안내 참고 · 1학년 등록금 전액과 취·창업지원금 총 400만원(학기당 200만원, 최대 2회). 대한민국 국적 및 한국장학재단 희망사다리Ⅰ 자격 충족 필요. 2~3학년 등록금은 기업 50%·학생 50% 부담. 2028 적용 조건은 최종 확인.",
       "obligations": "2028 기업별 채용확약·고용유지·퇴직 시 학적·장학금 반환 조건 확인 필요",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
       "dormitory": "2028 기숙사 입사·기업 근무지 주거 조건 미확인",
@@ -628,6 +781,9 @@
       ],
       "sourceIds": [
         "tuk"
+      ],
+      "termSourceIds": [
+        "tuk-current-benefits"
       ]
     },
     {
@@ -647,7 +803,7 @@
       "graduateEligible": true,
       "workStudy": true,
       "attendance": "수시 면접 평가: 성실성·직무적합성·공동체의식. 정시 이월 전형의 출석 60%와 혼동 주의.",
-      "support": "2028 장학금·학생 부담금 세부조건 확인 필요",
+      "support": "현행 안내 참고 · 1학년 등록금 전액과 취·창업지원금 총 400만원(학기당 200만원, 최대 2회). 대한민국 국적 및 한국장학재단 희망사다리Ⅰ 자격 충족 필요. 2~3학년 등록금은 기업 50%·학생 50% 부담. 2028 적용 조건은 최종 확인.",
       "obligations": "2028 기업별 채용확약·고용유지·퇴직 시 학적·장학금 반환 조건 확인 필요",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
       "dormitory": "2028 기숙사 입사·기업 근무지 주거 조건 미확인",
@@ -671,6 +827,9 @@
       ],
       "sourceIds": [
         "tuk"
+      ],
+      "termSourceIds": [
+        "tuk-current-benefits"
       ]
     },
     {
@@ -1247,7 +1406,17 @@
       "history": [],
       "sourceIds": [
         "deu"
-      ]
+      ],
+      "nameReview": {
+        "reviewed": "2026-12-01",
+        "status": "unresolved",
+        "planName": "소프트웨어융합학과",
+        "currentName": "디지털융합학과",
+        "planSourceId": "deu",
+        "planPage": 10,
+        "currentSource": "https://ratio.uwayapply.com/Sl5KOmBWSmYlJjomSjdmVGY=",
+        "note": "2028 대학 원문도 소프트웨어융합학과 25명으로 표기하여 디지털융합과 동일성 미확정. 인원 중복 합산 제외."
+      }
     },
     {
       "id": "c28-022",
@@ -1266,14 +1435,17 @@
       "graduateEligible": true,
       "workStudy": true,
       "attendance": "미기재 · 면접·학생부 평가에서 별도 확인",
-      "support": "2028 장학금·학생 부담금 세부조건 확인 필요",
-      "obligations": "2028 기업별 채용확약·고용유지·퇴직 시 학적·장학금 반환 조건 확인 필요",
+      "support": "현행 안내 참고 · 학기 중 등록금 전액 환급, 계절학기 수업료 지원. 직전학기 백분위 80점 이상·매학기 국가장학금 신청 및 지원구간 산출·필수 이수학점 취득 조건. 2028 적용 조건은 최종 확인.",
+      "obligations": "현행 안내 참고 · 졸업까지 고용계약 유지. 자발적 퇴직은 입학취소 또는 제적, 도산·구조조정·권고사직·임금체납 등 불가피한 퇴직은 별도 심의. 일반휴학은 불가하며 질병·출산·입대휴학은 예외(입대일 기업 사전협의). 2028 약정 별도 확인.",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
       "dormitory": "2028 기숙사 입사·기업 근무지 주거 조건 미확인",
       "schoolTypeEvidence": "unknown",
       "history": [],
       "sourceIds": [
         "sch"
+      ],
+      "termSourceIds": [
+        "sch-current-terms"
       ]
     },
     {
@@ -1401,16 +1573,19 @@
       "graduateEligible": true,
       "workStudy": true,
       "attendance": "미기재 · 면접·학생부 평가에서 별도 확인",
-      "support": "2028 장학금·학생 부담금 세부조건 확인 필요",
-      "obligations": "2028 기업별 채용확약·고용유지·퇴직 시 학적·장학금 반환 조건 확인 필요",
+      "support": "현행 안내 참고 · 1학년 등록금 전액을 사업비로 지원. 2~3학년은 사업비 50%·학생 50% 부담(기업 등록금 부담 없음). 2028 적용 조건은 최종 확인.",
+      "obligations": "현행 안내 참고 · 입학 시 기업과 채용약정, 2학년부터 취업하여 학업 병행. 1학년 군휴학 불가, 2학년 취업 후 기업의 군휴직 인정 필요. 2028 고용유지·중도퇴직 반환조건은 약정 확인.",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
-      "dormitory": "2028 기숙사 입사·기업 근무지 주거 조건 미확인",
+      "dormitory": "현행 안내 참고 · 학사과정 1학년 기숙사 제공, 기숙사 비용은 학생 부담. 2028 적용 확인 필요.",
       "schoolTypeEvidence": "unknown",
       "history": [],
       "sourceIds": [
         "koreatech"
       ],
-      "track": "충남형계약학과(조기취업형)"
+      "track": "충남형계약학과(조기취업형)",
+      "termSourceIds": [
+        "koreatech-current-faq"
+      ]
     },
     {
       "id": "c28-028",
@@ -1970,6 +2145,71 @@
       ],
       "termSourceIds": [
         "hanyang-semi-rules"
+      ],
+      "application2027Options": [
+        {
+          "university": "한양대학교",
+          "major": "반도체공학과",
+          "track": "학생부교과(추천형)",
+          "campus": "",
+          "year": 2027,
+          "season": "수시",
+          "status": "final",
+          "recruitment": 6,
+          "applicants": 86,
+          "ratio": 14.33,
+          "ratioPrecision": 2,
+          "sourceId": "n038",
+          "sourceTable": 1,
+          "sourceRow": 20,
+          "source": "https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11640591.html",
+          "reviewed": "2026-12-01",
+          "sourceLocation": "웹 표 1 · 행 20"
+        },
+        {
+          "university": "한양대학교",
+          "major": "반도체공학과",
+          "track": "논술",
+          "campus": "",
+          "year": 2027,
+          "season": "수시",
+          "status": "final",
+          "recruitment": 4,
+          "applicants": 844,
+          "ratio": 211,
+          "ratioPrecision": 2,
+          "sourceId": "n038",
+          "sourceTable": 7,
+          "sourceRow": 14,
+          "source": "https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11640591.html",
+          "reviewed": "2026-12-01",
+          "sourceLocation": "웹 표 7 · 행 14"
+        }
+      ],
+      "resultSourceIds": [
+        "hanyang-applications2027"
+      ],
+      "applicationReferences": [
+        {
+          "university": "한양대학교",
+          "major": "반도체공학과",
+          "track": "학생부종합(서류형)",
+          "campus": "",
+          "year": 2027,
+          "season": "수시",
+          "status": "final",
+          "recruitment": 22,
+          "applicants": 491,
+          "ratio": 22.32,
+          "ratioPrecision": 2,
+          "sourceId": "n038",
+          "sourceTable": 3,
+          "sourceRow": 21,
+          "source": "https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11640591.html",
+          "reviewed": "2026-12-01",
+          "sourceLocation": "웹 표 3 · 행 21",
+          "referenceReason": "2028 학생부종합(학업형)과 전형명이 달라 별도 참고"
+        }
       ]
     },
     {
@@ -2037,7 +2277,17 @@
       ],
       "legacyPages": [
         7
-      ]
+      ],
+      "nameReview": {
+        "reviewed": "2026-12-01",
+        "status": "unresolved",
+        "planName": "소프트웨어융합학과",
+        "currentName": "디지털융합학과",
+        "planSourceId": "deu",
+        "planPage": 10,
+        "currentSource": "https://ratio.uwayapply.com/Sl5KOmBWSmYlJjomSjdmVGY=",
+        "note": "2028 대학 원문도 소프트웨어융합학과 25명으로 표기하여 디지털융합과 동일성 미확정. 인원 중복 합산 제외."
+      }
     },
     {
       "id": "contract-019",
@@ -2107,7 +2357,52 @@
       ],
       "track": "군사학특별전형",
       "minimumText": "국어·수학·영어 중 1개 5등급 이내, 한국사 필수 응시",
-      "quotaNote": "수시 군사학특별전형 30명(남 22명·여 8명)"
+      "quotaNote": "수시 군사학특별전형 30명(남 22명·여 8명)",
+      "application2027Options": [
+        {
+          "university": "영남대학교",
+          "major": "군사학과(남)",
+          "track": "정원내 [학생부교과] 군사학특별전형",
+          "campus": "",
+          "year": 2027,
+          "season": "수시",
+          "status": "final",
+          "recruitment": 22,
+          "applicants": 128,
+          "ratio": 5.82,
+          "ratioPrecision": 2,
+          "sourceId": "n148",
+          "sourceTable": 12,
+          "sourceRow": 1,
+          "source": "https://ratio.uwayapply.com/Sl5KOmJKZiUmOiZKN2ZUZg==",
+          "reviewed": "2026-12-01",
+          "sourceLocation": "웹 표 12 · 행 1",
+          "quotaGroup": "남"
+        },
+        {
+          "university": "영남대학교",
+          "major": "군사학과(여)",
+          "track": "정원내 [학생부교과] 군사학특별전형",
+          "campus": "",
+          "year": 2027,
+          "season": "수시",
+          "status": "final",
+          "recruitment": 8,
+          "applicants": 39,
+          "ratio": 4.88,
+          "ratioPrecision": 2,
+          "sourceId": "n148",
+          "sourceTable": 12,
+          "sourceRow": 2,
+          "source": "https://ratio.uwayapply.com/Sl5KOmJKZiUmOiZKN2ZUZg==",
+          "reviewed": "2026-12-01",
+          "sourceLocation": "웹 표 12 · 행 2",
+          "quotaGroup": "여"
+        }
+      ],
+      "resultSourceIds": [
+        "yu-applications2027"
+      ]
     },
     {
       "id": "contract-025",
@@ -2263,6 +2558,26 @@
       "aliases": [
         "GIST",
         "지스트"
+      ],
+      "applicationReferences": [
+        {
+          "year": 2027,
+          "season": "수시",
+          "status": "final",
+          "track": "일반전형",
+          "major": "반도체공학과",
+          "recruitment": 25,
+          "applicants": 289,
+          "ratio": 11.56,
+          "ratioPrecision": 2,
+          "source": "https://www.gist.ac.kr/uadm/html/sub03/0301.html?mode=V&no=223678",
+          "sourceLocation": "웹 표 · 일반전형 반도체공학과",
+          "reviewed": "2026-12-01",
+          "referenceReason": "2028 반도체공학인재전형 신설로 전년도 다른 전형 참고"
+        }
+      ],
+      "resultSourceIds": [
+        "gist-applications2027"
       ]
     },
     {
@@ -2643,6 +2958,141 @@
       "termSourceIds": [
         "unist-support"
       ]
+    },
+    {
+      "id": "c28-045",
+      "uni": "부산대학교",
+      "major": "스마트가전공학과",
+      "region": "부산",
+      "field": "융합공학",
+      "status": "plan2028",
+      "year": 2028,
+      "kind": "employment",
+      "quota": 6,
+      "track": "학생부종합(서류전형)",
+      "method": "서류평가 100%(학업역량 40%·탐구역량 40%·사회역량 20%)",
+      "interviewWeight": 0,
+      "minimum": "required",
+      "eligibility": "서류전형은 국내 정규 고교 졸업(예정) 또는 동등학력. 탐구전형은 2026년 이후 국내 정규 고교 졸업(예정), 국내 학생부 성적 3학기 이상(2025년 12월 졸업 포함). 탐구전형은 마이스터·예술·체육·특성화고, 일반고 전문계반·방송통신고·고등기술학교·각종학교 제외. 지역전형은 부산·울산·경남 고교 전 교육과정 이수, 영재학교·고등기술학교·각종학교 등 동등학력 제외. 교과지역은 2022년 이후 졸업(2021년 12월 포함).",
+      "graduateEligible": true,
+      "workStudy": false,
+      "attendance": "교과지역전형의 학업역량평가 20%에 출결 등 반영.",
+      "support": "2027 참고 · 성적 등 지급 기준 충족 시 1~2학년 등록금 전액. 2학년 4학기 최소채용절차 통과자에 한해 3~4학년 등록금 전액·연 600만원 특별장학금(각 연 1회)·LG전자 인턴십 제공. 2028 적용 조건은 최종 약정 확인.",
+      "obligations": "2027 참고 · LG전자 입사 및 최소 4년 의무근무. 군필 또는 면제, 졸업연도 신입공채 어학요건(공채 미실시 시 직전 공채 기준), 해외여행 결격사유 없음 필요. 2028 적용 조건은 최종 약정 확인.",
+      "partners": "LG전자",
+      "dormitory": "미확인",
+      "schoolTypeEvidence": "unknown",
+      "history": [],
+      "sourceIds": [
+        "pnu-2028"
+      ],
+      "termSourceIds": [
+        "pnu-2027-terms"
+      ],
+      "quotaNote": "수시 22명(서류 6명·탐구 6명·교과지역 5명·면접지역 5명), 정시 다군 8명. 정원외 채용조건형 계약학과.",
+      "tracks": [
+        {
+          "name": "학생부종합(서류전형)",
+          "quota": 6,
+          "method": "서류 100%. 수능최저 국·수·영·사/과탐 중 수학 포함 2개 합 6, 한국사 응시. 탐구 상위 1과목."
+        },
+        {
+          "name": "학생부교과(탐구전형)",
+          "quota": 6,
+          "method": "1단계 교과 100%(10배수), 최종 교과 60%·교과역량면접 40%. 수능최저 없음."
+        },
+        {
+          "name": "학생부교과(교과지역전형)",
+          "quota": 5,
+          "method": "교과성적 80%·학업역량평가 20%. 수능최저 국·수·영·사/과탐 중 수학 포함 2개 합 5, 한국사 응시. 탐구 상위 1과목."
+        },
+        {
+          "name": "학생부종합(면접지역전형)",
+          "quota": 5,
+          "method": "1단계 서류 100%(3배수), 최종 서류 70%·면접 30%. 수능최저 없음."
+        }
+      ],
+      "official": {
+        "admissionsSeason": "수시"
+      },
+      "explorerIdentities": [
+        {
+          "major": "스마트가전공학과",
+          "tracks": [
+            "서류전형",
+            "탐구전형",
+            "교과지역전형",
+            "면접지역전형"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c28-046",
+      "uni": "경북대학교",
+      "major": "전자공학부 모바일공학전공",
+      "region": "대구",
+      "field": "전기·전자·반도체",
+      "status": "plan2028",
+      "year": 2028,
+      "kind": "employment",
+      "quota": 5,
+      "track": "학생부종합(모바일과학인재전형)",
+      "method": "1단계 서류 100%(5배수), 최종 서류 50%·면접 50%. 면접점수가 면접반영점수의 60% 미만이면 불합격.",
+      "interviewWeight": 50,
+      "minimum": "required",
+      "eligibility": "고교 졸업(예정, 2028년 2월 말 이전) 또는 동등학력. 수시 두 전형 모두 수학·탐구 포함 3개 영역 등급 합 5 이내, 한국사 응시. 탐구는 통합사회·통합과학 평균의 소수점 절사.",
+      "graduateEligible": true,
+      "workStudy": false,
+      "attendance": "2028 계획에 별도 출결 배점 미기재. 논술은 학생부 교과 30% 반영.",
+      "support": "2027 모집요강 참고(장학제도 2026학년도 1학기 기준) · 모바일공학은 성적 유지·기한 내 입사절차 완료 조건으로 4년(8학기) 등록금 전액, 삼성전자 인턴 기회(수당·숙식). 모바일AI공학의 5년 지원 항목과 구분하며 2028 적용 조건은 최종 약정 확인.",
+      "obligations": "2027 모집요강 참고 · 졸업 전 삼성전자 채용절차(서류·S/W 역량테스트·면접·OPIc 일정 수준 등) 통과, 입사 및 장학금 수혜기간에 따라 최대 4년 의무근무. 2028 적용 조건은 최종 약정 확인.",
+      "partners": "삼성전자",
+      "dormitory": "2027 모집요강 참고 · 생활관 우선선발 대상자 추천. 정시 추가합격자는 1학년 1학기 우선선발 제외, 생활관 규정 적용. 2028 적용 확인 필요.",
+      "schoolTypeEvidence": "unknown",
+      "history": [],
+      "sourceIds": [
+        "knu-2028"
+      ],
+      "termSourceIds": [
+        "knu-2027-terms"
+      ],
+      "quotaNote": "2028 공시: 수시 20명(모바일과학인재 5명·논술 15명), 정시 가군 10명. 2027 최종요강은 모바일AI공학전공으로 표기하므로 2028 명칭·정원 개정 여부 확인 필요.",
+      "official": {
+        "admissionsSeason": "수시"
+      },
+      "tracks": [
+        {
+          "name": "학생부종합(모바일과학인재전형)",
+          "quota": 5,
+          "method": "1단계 서류 100%(5배수), 최종 서류 50%·면접 50%. 면접점수 60% 미만 불합격. 수학·탐구 포함 3합5, 탐구 2과목 평균 소수점 절사, 한국사 응시."
+        },
+        {
+          "name": "논술(AAT)전형",
+          "quota": 15,
+          "method": "논술 70%·학생부교과 30%. 자연계열Ⅰ 수학·교과통합형, 100분. 수학·탐구 포함 3합5, 탐구 2과목 평균 소수점 절사, 한국사 응시."
+        }
+      ],
+      "nameReview": {
+        "reviewed": "2026-12-01",
+        "status": "unresolved",
+        "planName": "전자공학부 모바일공학전공",
+        "currentName": "전자공학부 모바일AI공학전공",
+        "planSourceId": "knu-2028",
+        "planPage": 5,
+        "currentSourceId": "knu-2027-terms",
+        "currentPage": 18,
+        "note": "2028 공식 시행계획은 모바일공학전공 수시20·정시10, 2027 최종요강은 모바일AI공학전공 수시13 및 학·석사통합과정. 2028 개정·승계 여부 미확정이므로 2027 모집인원·경쟁률 자동 연결 및 별도 중복 계상 금지."
+      },
+      "explorerIdentities": [
+        {
+          "major": "전자공학부모바일공학전공",
+          "tracks": [
+            "모바일과학인재전형"
+          ]
+        }
+      ]
     }
-  ]
+  ],
+  "lastIncrementalReview": "2026-12-01"
 }
