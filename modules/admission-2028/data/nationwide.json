@@ -1299537,7 +1299537,20 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          21
+        ],
+        "status": "historical-track-no-recruitment",
+        "reason": "과거 교과우수전형을 현행 교과인재전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
+        "year2028Track": "교과인재전형",
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+      }
     },
     {
       "id": "RES-023262",
@@ -1299587,7 +1299600,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          21
+        ],
+        "status": "no-recruitment",
+        "reason": "2028 모집표 건축학과 교과인재전형 칸이 -임. 모집인원이 있는 전형으로 승격하지 않음.",
+        "year2028Track": "교과인재전형"
+      }
     },
     {
       "id": "RES-023033",
@@ -1299911,7 +1299936,20 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          21
+        ],
+        "status": "historical-track-no-recruitment",
+        "reason": "과거 교과우수전형을 현행 교과인재전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
+        "year2028Track": "교과인재전형",
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+      }
     },
     {
       "id": "RES-023263",
@@ -1299961,7 +1299999,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          21
+        ],
+        "status": "no-recruitment",
+        "reason": "2028 모집표 경영학과 교과인재전형 칸이 -임. 모집인원이 있는 전형으로 승격하지 않음.",
+        "year2028Track": "교과인재전형"
+      }
     },
     {
       "id": "RES-023034",
@@ -1300229,7 +1300279,20 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          21
+        ],
+        "status": "historical-track-no-recruitment",
+        "reason": "과거 창의면접전형을 현행 교과면접전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
+        "year2028Track": "교과면접전형",
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+      }
     },
     {
       "id": "PLAN-e4abe07f96c91233",
@@ -1301521,7 +1301584,20 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          21
+        ],
+        "status": "historical-track-no-recruitment",
+        "reason": "과거 창의면접전형을 현행 교과면접전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
+        "year2028Track": "교과면접전형",
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+      }
     },
     {
       "id": "RES-023177",
@@ -1302229,7 +1302305,20 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          21
+        ],
+        "status": "historical-track-no-recruitment",
+        "reason": "과거 창의면접전형을 현행 교과면접전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
+        "year2028Track": "교과면접전형",
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+      }
     },
     {
       "id": "PLAN-f02ca334ce4a2212",
@@ -1302335,7 +1302424,20 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          21
+        ],
+        "status": "historical-track-no-recruitment",
+        "reason": "과거 교과우수전형을 현행 교과인재전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
+        "year2028Track": "교과인재전형",
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+      }
     },
     {
       "id": "RES-023269",
@@ -1302385,7 +1302487,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          21
+        ],
+        "status": "no-recruitment",
+        "reason": "2028 모집표 데이터사이언스학과 교과인재전형 칸이 -임. 모집인원이 있는 전형으로 승격하지 않음.",
+        "year2028Track": "교과인재전형"
+      }
     },
     {
       "id": "RES-023040",
@@ -1302653,7 +1302767,20 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          21
+        ],
+        "status": "historical-track-no-recruitment",
+        "reason": "과거 창의면접전형을 현행 교과면접전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
+        "year2028Track": "교과면접전형",
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+      }
     },
     {
       "id": "PLAN-730216c456454c98",
@@ -1302833,7 +1302960,20 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          22
+        ],
+        "status": "historical-track-no-recruitment",
+        "reason": "과거 교과우수전형을 현행 교과인재전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
+        "year2028Track": "교과인재전형",
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+      }
     },
     {
       "id": "RES-023270",
@@ -1302885,7 +1303025,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          22
+        ],
+        "status": "no-recruitment",
+        "reason": "2028 모집표 동물보건복지학과 교과인재전형 칸이 -임. 모집인원이 있는 전형으로 승격하지 않음.",
+        "year2028Track": "교과인재전형"
+      }
     },
     {
       "id": "RES-023041",
@@ -1302937,7 +1303089,20 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          22
+        ],
+        "status": "historical-track-no-recruitment",
+        "reason": "과거 담임추천전형을 현행 미래인재전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
+        "year2028Track": "미래인재전형",
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+      }
     },
     {
       "id": "RES-023088",
@@ -1304570,7 +1304735,20 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          21
+        ],
+        "status": "historical-track-no-recruitment",
+        "reason": "과거 교과우수전형을 현행 교과인재전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
+        "year2028Track": "교과인재전형",
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+      }
     },
     {
       "id": "RES-023274",
@@ -1304618,7 +1304796,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          21
+        ],
+        "status": "no-recruitment",
+        "reason": "2028 모집표 문헌정보학과 교과인재전형 칸이 -임. 모집인원이 있는 전형으로 승격하지 않음.",
+        "year2028Track": "교과인재전형"
+      }
     },
     {
       "id": "RES-023045",
@@ -1305566,7 +1305756,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          22
+        ],
+        "status": "no-recruitment",
+        "reason": "2028 모집표 방사선학과 일반전형 칸이 -임. 모집인원이 있는 전형으로 승격하지 않음.",
+        "year2028Track": "일반전형"
+      }
     },
     {
       "id": "RES-023141",
@@ -1305848,7 +1306050,20 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          21
+        ],
+        "status": "historical-track-no-recruitment",
+        "reason": "과거 담임추천전형을 현행 미래인재전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
+        "year2028Track": "미래인재전형",
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+      }
     },
     {
       "id": "RES-023096",
@@ -1306615,7 +1306830,21 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          5,
+          9,
+          22
+        ],
+        "status": "pooled-quota-unresolved",
+        "reason": "생활체육 특기자 합계 15명. PDF9 축구·태권도·유도·탁구(여)·사격 명시. 종목별 인원 없음. 15명 개별 복제 금지.",
+        "year2028Track": "특기자전형"
+      }
     },
     {
       "id": "RES-023221",
@@ -1306665,7 +1306894,21 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          5,
+          9,
+          22
+        ],
+        "status": "pooled-quota-unresolved",
+        "reason": "생활체육 특기자 합계 15명. PDF9 축구·태권도·유도·탁구(여)·사격 명시. 종목별 인원 없음. 15명 개별 복제 금지.",
+        "year2028Track": "특기자전형"
+      }
     },
     {
       "id": "RES-023222",
@@ -1306715,7 +1306958,21 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          5,
+          9,
+          22
+        ],
+        "status": "pooled-quota-unresolved",
+        "reason": "생활체육 특기자 합계 15명. PDF9 축구·태권도·유도·탁구(여)·사격 명시. 종목별 인원 없음. 15명 개별 복제 금지.",
+        "year2028Track": "특기자전형"
+      }
     },
     {
       "id": "RES-023223",
@@ -1306765,7 +1307022,21 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          5,
+          9,
+          22
+        ],
+        "status": "pooled-quota-unresolved",
+        "reason": "생활체육 특기자 합계 15명. PDF9 축구·태권도·유도·탁구(여)·사격 명시. 종목별 인원 없음. 15명 개별 복제 금지.",
+        "year2028Track": "특기자전형"
+      }
     },
     {
       "id": "RES-023224",
@@ -1306815,7 +1307086,21 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          5,
+          9,
+          22
+        ],
+        "status": "pooled-quota-unresolved",
+        "reason": "생활체육 특기자 합계 15명. PDF9 축구·태권도·유도·탁구(여)·사격 명시. 종목별 인원 없음. 15명 개별 복제 금지.",
+        "year2028Track": "특기자전형"
+      }
     },
     {
       "id": "RES-023242",
@@ -1306866,7 +1307151,20 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          21
+        ],
+        "status": "historical-track-no-recruitment",
+        "reason": "과거 교과우수전형을 현행 교과인재전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
+        "year2028Track": "교과인재전형",
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+      }
     },
     {
       "id": "RES-023278",
@@ -1306917,7 +1307215,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          21
+        ],
+        "status": "no-recruitment",
+        "reason": "2028 모집표 수학교육과 교과인재전형 칸이 -임. 모집인원이 있는 전형으로 승격하지 않음.",
+        "year2028Track": "교과인재전형"
+      }
     },
     {
       "id": "RES-023049",
@@ -1307189,7 +1307499,20 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          21
+        ],
+        "status": "historical-track-no-recruitment",
+        "reason": "과거 창의면접전형을 현행 교과면접전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
+        "year2028Track": "교과면접전형",
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+      }
     },
     {
       "id": "PLAN-2677e3c1d67895a9",
@@ -1307366,7 +1307689,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          22
+        ],
+        "status": "no-recruitment",
+        "reason": "2028 모집표 스포츠재활학과 예체능전형 칸이 -임. 모집인원이 있는 전형으로 승격하지 않음.",
+        "year2028Track": "예체능전형"
+      }
     },
     {
       "id": "RES-023099",
@@ -1308926,7 +1309261,20 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          22
+        ],
+        "status": "historical-track-no-recruitment",
+        "reason": "과거 창의면접전형을 현행 교과면접전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
+        "year2028Track": "교과면접전형",
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+      }
     },
     {
       "id": "RES-023199",
@@ -1309479,7 +1309827,20 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          21
+        ],
+        "status": "historical-track-no-recruitment",
+        "reason": "과거 교과우수전형을 현행 교과인재전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
+        "year2028Track": "교과인재전형",
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+      }
     },
     {
       "id": "RES-023283",
@@ -1309529,7 +1309890,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          21
+        ],
+        "status": "no-recruitment",
+        "reason": "2028 모집표 영어영문학과 교과인재전형 칸이 -임. 모집인원이 있는 전형으로 승격하지 않음.",
+        "year2028Track": "교과인재전형"
+      }
     },
     {
       "id": "RES-023054",
@@ -1309861,7 +1310234,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          21
+        ],
+        "status": "major-identity-unresolved",
+        "reason": "신소재화학과 교과면접 4명은 RES-023197로 이미 연결됨. 응용화학과와 계승 관계 확인 없이 별도 4명 연결 시 중복 가능.",
+        "year2028Track": "교과면접전형"
+      }
     },
     {
       "id": "RES-023202",
@@ -1310993,7 +1311378,20 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          22
+        ],
+        "status": "historical-track-no-recruitment",
+        "reason": "과거 교과우수전형을 현행 교과인재전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
+        "year2028Track": "교과인재전형",
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+      }
     },
     {
       "id": "RES-023286",
@@ -1311043,7 +1311441,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          22
+        ],
+        "status": "no-recruitment",
+        "reason": "2028 모집표 자유전공학부 교과인재전형 칸이 -임. 모집인원이 있는 전형으로 승격하지 않음.",
+        "year2028Track": "교과인재전형"
+      }
     },
     {
       "id": "RES-023057",
@@ -1313936,7 +1314346,20 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          22
+        ],
+        "status": "historical-track-no-recruitment",
+        "reason": "과거 교과우수전형을 현행 교과인재전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
+        "year2028Track": "교과인재전형",
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+      }
     },
     {
       "id": "RES-023293",
@@ -1313986,7 +1314409,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          22
+        ],
+        "status": "no-recruitment",
+        "reason": "2028 모집표 항공기계공학과 교과인재전형 칸이 -임. 모집인원이 있는 전형으로 승격하지 않음.",
+        "year2028Track": "교과인재전형"
+      }
     },
     {
       "id": "RES-023064",
@@ -1314747,7 +1315182,20 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          21
+        ],
+        "status": "historical-track-no-recruitment",
+        "reason": "과거 창의면접전형을 현행 교과면접전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
+        "year2028Track": "교과면접전형",
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+      }
     },
     {
       "id": "RES-023218",
@@ -1315465,7 +1315913,20 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-01",
+        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
+        "sourceFile": "cju-2028-official.pdf",
+        "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
+        "pages": [
+          21
+        ],
+        "status": "historical-track-no-recruitment",
+        "reason": "과거 창의면접전형을 현행 교과면접전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
+        "year2028Track": "교과면접전형",
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+      }
     },
     {
       "id": "RES-018651",

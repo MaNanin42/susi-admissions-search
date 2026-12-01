@@ -100,6 +100,25 @@ test('reviewed legacy Tongmyong and Changshin tracks remain unresolved with sour
  assert.ok(prior.every(r=>r.official.sourceRefresh?.reviewed==='2026-12-01'));
 });
 
+test('Cheongju research does not duplicate pooled quotas or promote unmatched tracks', () => {
+ const reviewed=data.records.filter(r=>r.uni==='청주대학교'&&r.researchReview);
+ assert.equal(reviewed.length,36);
+ const counts={};
+ for(const r of reviewed){
+  assert.equal(r.official,null);
+  assert.equal(r.count,null);
+  assert.equal(r.researchStatus,'needs-research');
+  assert.ok(!r.legacyDisposition2028);
+  const review=r.researchReview;
+  counts[review.status]=(counts[review.status]||0)+1;
+  assert.equal(review.sourceSHA256,'ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b');
+  assert.ok(review.pages.length>0);
+  if(review.status==='historical-track-no-recruitment') assert.ok(review.trackMappingBasis);
+ }
+ assert.deepEqual(counts,{'historical-track-no-recruitment':19,'no-recruitment':11,'pooled-quota-unresolved':5,'major-identity-unresolved':1});
+ assert.equal(data.records.find(r=>r.id==='RES-023197').official.recruitment2028,4);
+});
+
 test('maintained UI sources are embedded in the built module', () => {
   assert.ok(html.includes(realUi));
   assert.ok(html.includes(gradeUi));

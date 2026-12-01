@@ -244,10 +244,15 @@ for (const [key, link] of Object.entries(admissionsOfficeLinks.links)) {
   check(usesOfficialProtocol, `admissions-office link must use HTTPS, except verified official HTTP pages: ${key}`);
   check(link.target === '수시 모집요강', `admissions-office link target mismatch: ${key}`);
   check(/^\d{4}-\d{2}-\d{2}$/.test(link.verifiedAt), `admissions-office link verification date: ${key}`);
+  check(['confirmed', 'partial'].includes(link.linkCheck?.status), `admissions-office audit status missing: ${key}`);
+  check(link.linkCheck?.checkedAt === '2026-12-01', `admissions-office audit date: ${key}`);
   if (link.linkLabel !== undefined) {
     check(typeof link.linkLabel === 'string' && link.linkLabel.length > 0, `admissions-office link label: ${key}`);
   }
 }
+const limitedOfficeLinks = Object.entries(admissionsOfficeLinks.links).filter(([, link]) => link.linkCheck.status === 'partial').map(([key]) => key).sort();
+check(JSON.stringify(limitedOfficeLinks) === JSON.stringify(['서울|건국대', '서울|성공회대', '경인권|칼빈대'].sort()), 'attachment access limits must remain explicit');
+check(admissionsOfficeLinks.links['경상권|영남신학대'].linkLabel === '대입정보포털 원문 ↗', 'Youngnam theological fallback source must be labeled');
 check(admissionsOfficeLinks.links['서울|고려대']?.url === 'https://oku.korea.ac.kr/oku/cms/FR_CON/index.do?MENU_ID=680', 'Korea University Seoul guideline URL');
 check(admissionsOfficeLinks.links['서울|건국대']?.url === 'https://admission.konkuk.ac.kr/admission/37859/subview.do', 'Konkuk University Seoul guideline URL');
 for (const key of ['서울|경기대', '경인권|경기대']) {
@@ -261,7 +266,7 @@ check(admissionsOfficeLinks.links['경상권|영남대']?.url === 'https://enter
 check(admissionsOfficeLinks.links['강원권|가톨릭관동대']?.url === 'https://ipsi.cku.ac.kr/bbs/iphak/1059/365245/artclView.do', 'Catholic Kwandong University guideline URL');
 check(admissionsOfficeLinks.links['충청권|금강대']?.url === 'https://www.ggu.ac.kr/matriculation/sub0401/view/id/56385', 'Geumgang University guideline URL');
 check(admissionsOfficeLinks.links['경상권|경남대']?.url === 'https://ipsi.kyungnam.ac.kr/bbs/ipsi/1213/25547/artclView.do?layout=unknown', 'Kyungnam University guideline URL');
-check(admissionsOfficeLinks.links['경상권|계명대']?.url === 'https://webtoon.kmu.ac.kr/webtoon/7314/subview.do', 'Keimyung University guideline URL');
+check(admissionsOfficeLinks.links['경상권|계명대']?.url === 'https://www.gokmu.ac.kr/guide/paper.htm?ctg_cd=susi', 'Keimyung University guideline URL');
 check(admissionsOfficeLinks.links['경상권|부산교대']?.url === 'https://enter.bnue.ac.kr/content/susi01', 'Busan National University of Education guideline URL');
 check(admissionsOfficeLinks.links['경인권|루터대']?.url === 'https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000251956&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000108&searchSyr=2027', 'Luther University public portal guideline URL');
 check(admissionsOfficeLinks.links['경인권|루터대']?.linkLabel === '대입정보포털 원문 ↗', 'Luther University public portal source label');
@@ -269,10 +274,10 @@ check(admissionsOfficeLinks.links['경인권|한세대']?.url === 'https://ipsi.
 check(admissionsOfficeLinks.links['충청권|가톨릭꽃동네대']?.url === 'https://www.kkot.ac.kr/ipsi/board/read?boardManagementNo=1143&boardNo=26171&menuLevel=2&menuNo=120', 'Catholic Kkottongnae University guideline URL');
 check(admissionsOfficeLinks.links['충청권|공군사관']?.url === 'https://www.goesn.kr/upload/sunae-h/na/bbs_14330/2026/05/10A2157C-604E-E695-74C8-23418E723695.pdf', 'Republic of Korea Air Force Academy education-office copy URL');
 check(admissionsOfficeLinks.links['충청권|공군사관']?.linkLabel === '교육청 원문 사본 ↗', 'Republic of Korea Air Force Academy education-office source label');
-check(admissionsOfficeLinks.links['충청권|대전신학대']?.url === 'https://ipsi.daejeon.ac.kr/', 'Daejeon Theological University guideline URL');
-check(admissionsOfficeLinks.links['충청권|중원대']?.url === 'http://ipsi.jwu.ac.kr/site/siteView.jwu?categoryId=D2_4461&depth=2', 'Jungwon University guideline URL');
+check(admissionsOfficeLinks.links['충청권|대전신학대']?.url === 'https://ipsi.daejeon.ac.kr/guide.php?id=1', 'Daejeon Theological University guideline URL');
+check(admissionsOfficeLinks.links['충청권|중원대']?.url === 'https://ipsi.jwu.ac.kr/boards/admission-guidelines/73', 'Jungwon University guideline URL');
 check(admissionsOfficeLinks.links['경상권|대신대']?.url === 'https://www.daeshin.ac.kr/html/02_admission/01_1.php', 'Daeshin University guideline URL');
-check(admissionsOfficeLinks.links['경상권|영남신학대']?.url === 'https://entra.ytus.ac.kr/board/view/early_admissions/281', 'Youngnam Theological University guideline URL');
+check(admissionsOfficeLinks.links['경상권|영남신학대']?.url === 'https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000257933&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000153&searchSyr=2027', 'Youngnam Theological University guideline URL');
 check(admissionsOfficeLinks.links['경상권|해군사관']?.url === 'https://sunae-h.goesn.kr/upload/sunae-h/na/bbs_14330/2026/05/BA38F09C-2E7C-FE4A-DD23-E9A11F160C10.pdf', 'Republic of Korea Naval Academy education-office copy URL');
 check(admissionsOfficeLinks.links['경상권|해군사관']?.linkLabel === '교육청 원문 사본 ↗', 'Republic of Korea Naval Academy education-office source label');
 check(Object.keys(minimums).length === 3576, `CSAT minimum count: ${Object.keys(minimums).length}`);
@@ -380,12 +385,12 @@ if (errors.length) {
 console.log('[PASS] V12.0.0 public label, top workspace tabs, core UI, and inline JavaScript');
 console.log('[PASS] student mock-exam data and loader remain excluded');
 console.log('[PASS] baseline counts, 223 university-campus directory entries, and SHA-256 fingerprints');
-console.log(`[PASS] all ${seoulDirectoryPairs.size} Seoul and all ${gyeonginDirectoryPairs.size} Gyeongin university-campus entries have verified rolling-admissions guideline links`);
-console.log(`[PASS] all ${jejuDirectoryPairs.size} Jeju university-campus entries have verified official rolling-admissions guideline links`);
-console.log(`[PASS] all ${gangwonDirectoryPairs.size} Gangwon university-campus entries have verified official rolling-admissions guideline links`);
-console.log(`[PASS] all ${chungcheongDirectoryPairs.size} Chungcheong university-campus entries have verified rolling-admissions guideline links`);
-console.log(`[PASS] all ${jeollaDirectoryPairs.size} Jeolla university-campus entries have verified official rolling-admissions guideline links`);
-console.log(`[PASS] all ${gyeongsangDirectoryPairs.size} Gyeongsang university-campus entries have verified rolling-admissions guideline links`);
+console.log(`[PASS] all ${seoulDirectoryPairs.size} Seoul and all ${gyeonginDirectoryPairs.size} Gyeongin university-campus entries have configured rolling-admissions guideline links (structure only)`);
+console.log(`[PASS] all ${jejuDirectoryPairs.size} Jeju university-campus entries have configured official rolling-admissions guideline links (structure only)`);
+console.log(`[PASS] all ${gangwonDirectoryPairs.size} Gangwon university-campus entries have configured official rolling-admissions guideline links (structure only)`);
+console.log(`[PASS] all ${chungcheongDirectoryPairs.size} Chungcheong university-campus entries have configured rolling-admissions guideline links (structure only)`);
+console.log(`[PASS] all ${jeollaDirectoryPairs.size} Jeolla university-campus entries have configured official rolling-admissions guideline links (structure only)`);
+console.log(`[PASS] all ${gyeongsangDirectoryPairs.size} Gyeongsang university-campus entries have configured rolling-admissions guideline links (structure only)`);
 console.log('[PASS] fallback source labels identify the public admissions portal and education-office copy');
 console.log('[PASS] template build reproduces index.html');
 console.log('[PASS] 252 verified contract/advanced program keys, filters, badges, and source pages');
