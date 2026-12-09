@@ -7,9 +7,10 @@
     const haystack = normalize(Array.isArray(values) ? values.join(' ') : values);
     return tokens(query).every(token => haystack.includes(token));
   };
-  function navigate(target, university) {
+  function navigate(target, university, campus = '') {
     if (!['admissions', 'courses'].includes(target) || typeof university !== 'string') return;
     const detail = { type: 'admissions:navigate', target, university: university.slice(0, 120) };
+    if (typeof campus === 'string' && campus.trim()) detail.campus = campus.trim().slice(0, 80);
     if (window.parent !== window) window.parent.postMessage(detail, '*');
     else window.dispatchEvent(new CustomEvent('admissions:navigate', { detail }));
   }

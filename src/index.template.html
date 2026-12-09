@@ -1382,12 +1382,18 @@ function updateRangeDesc() {
   DOM.rangeDesc.textContent = isNaN(g) ? '—'
     : Math.max(1, g - r).toFixed(2) + ' ~ ' + Math.min(9, g + r).toFixed(2);
 }
+function refreshRootSearchFromFilters() {
+  if (!rootHasSearched) return;
+  // Do not interrupt unfinished numeric input with a validation popup.
+  if (!['gradeInput', ...SNT_INPUT_IDS].every(id => byId(id).checkValidity())) return;
+  doSearch();
+}
 DOM.slider.addEventListener('input', () => {
   DOM.rangeVal.textContent = '±' + parseRange().toFixed(2);
   updateRangeDesc();
   syncContractGradeControls();
   if (contractDirectoryReady) renderContractProgramList();
-  if (currentResults.length) rerender();
+  refreshRootSearchFromFilters();
 });
 DOM.grade.addEventListener('input', () => {
   const g = parseGrade();
@@ -1395,7 +1401,7 @@ DOM.grade.addEventListener('input', () => {
   updateRangeDesc();
   syncContractGradeControls();
   if (contractDirectoryReady) renderContractProgramList();
-  if (currentResults.length) rerender();
+  refreshRootSearchFromFilters();
 });
 
 // ── 칩 ──
@@ -1425,8 +1431,8 @@ byId('sntStatusFilter').addEventListener('change', () => {
 
   if (currentResults.length) rerender();
 });
-byId('chkScoreType').addEventListener('change', () => { if (currentResults.length) doSearch(); });
-byId('scoreDataFilter').addEventListener('change', () => { if (currentResults.length) doSearch(); });
+byId('chkScoreType').addEventListener('change', refreshRootSearchFromFilters);
+byId('scoreDataFilter').addEventListener('change', refreshRootSearchFromFilters);
 byId('programTypeFilter').addEventListener('change', doSearch);
 DOM.searchBtn.addEventListener('click', doSearch);
 DOM.resetBtn.addEventListener('click', doReset);

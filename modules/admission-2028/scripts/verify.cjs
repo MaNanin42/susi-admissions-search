@@ -253,6 +253,25 @@ test('minimum filters partition actual candidates without promoting unknown rule
   for(const state of ['pass','fail'])assert.ok(c.candidates({...entered,minimumState:state}).length>0);
 });
 
+test('minimum needs only the rule input areas while retaining inquiry and Korean history requirements',()=>{
+ const {context:c}=candidateContext();
+ const row=data.records.find(r=>r.id==='RES-001762');
+ assert.deepEqual(row.minimum.areas,[0,1,2,4]);
+ assert.equal(c.evaluateMinimum(row,{exam:[1,1,1,null,1,null]}).state,'pass');
+ assert.equal(c.evaluateMinimum(row,{exam:[9,9,9,null,9,null]}).state,'fail');
+ assert.equal(c.evaluateMinimum(row,{exam:[1,1,1,null,null,null]}).state,'pending');
+ const history={...row,minimum:{...row.minimum,historyMax:4}};
+ assert.equal(c.evaluateMinimum(history,{exam:[1,1,1,null,1,null]}).state,'pending');
+ assert.equal(c.evaluateMinimum(history,{exam:[1,1,1,null,1,5]}).state,'fail');
+ assert.equal(c.evaluateMinimum(history,{exam:[1,1,1,null,1,4]}).state,'pass');
+ const allAreas={...row,minimum:{kind:'bestN',areas:[0,1,2,3,4],count:3,sum:6,historyRequired:true}};
+ assert.equal(c.evaluateMinimum(allAreas,{exam:[1,1,1,null,1,1]}).state,'pending');
+ assert.equal(c.evaluateMinimum(allAreas,{exam:[1,1,1,1,1,null]}).state,'pending');
+ const grouped={...row,minimum:{kind:'grouped',areas:[0,1,3],count:2,sum:5,inquiry:'average'}};
+ assert.equal(c.evaluateMinimum(grouped,{exam:[2,3,null,2,2,null]}).state,'pass');
+ assert.equal(c.evaluateMinimum(grouped,{exam:[2,3,null,2,null,null]}).state,'pending');
+});
+
 test('no-cut mode bypasses historical range but retains official, interest and interview filters', () => {
   const { context:c,profile:p }=candidateContext();
   const rows=c.candidates({...p,dataMode:'no-cut',cutMin:1,cutMax:1});
@@ -657,9 +676,64 @@ test('course navigation preserves ambiguous campuses and normalized AND search',
  assert.equal(c.courseQueryMatches({university:'서울대',major_group:'화학',campus:'관악'},'서울대 간호'),false);
  assert.equal(c.courseQueryMatches({university:'연세대(서울)',major_group:'의예과',campus:'서울캠퍼스 모집'},'연세대학교'),true);
  const elements={courseUniversity:{value:'',focus(){}},courseMajor:{value:''},coursePolicyPanel:{open:true},courseNavigationStatus:{textContent:''}};
- c.$=id=>elements[id];c.renderCourseGuide=()=>{};c.courseUniversities=['연세대(서울)'];
+ c.$=id=>elements[id];c.renderCourseGuide=()=>{};c.courseUniversities=['연세대(서울)'];c.COURSE_DATA={rows:[{university:'연세대(서울)',campus:'서울캠퍼스 모집'}]};
  vm.runInContext(source.slice(source.indexOf('function navigateCourseUniversity'),source.indexOf('function renderCourseGuide')),c);
- c.navigateCourseUniversity('연세대학교');assert.equal(elements.courseUniversity.value,'');assert.equal(elements.courseMajor.value,'연세대학교');assert.ok(elements.courseNavigationStatus.textContent.includes('캠퍼스 선택 필요'));
+ c.navigateCourseUniversity('연세대학교');assert.equal(elements.courseUniversity.value,'');assert.equal(elements.courseMajor.value,'연세대학교');assert.ok(elements.courseNavigationStatus.textContent.includes('캠퍼스 범위 확인'));
+});
+
+test('campus navigation rejects unavailable campuses and restricts matching university variants',()=>{
+ const source=fs.readFileSync(path.join(root,'scripts/course-ui.js'),'utf8');
+ const courses=JSON.parse(fs.readFileSync(path.join(root,'data/recommended-courses.json'),'utf8'));
+ const available=[...new Set(courses.rows.map(r=>r.university))];
+ const elements={courseUniversity:{value:'',focus(){}},courseMajor:{value:''},coursePolicyPanel:{open:true},courseNavigationStatus:{textContent:''}};
+ const c={COURSE_DATA:courses,courseUniversities:available,$:id=>elements[id],renderCourseGuide:()=>{}};
+ vm.createContext(c);vm.runInContext(source.slice(0,source.indexOf('function renderCourseGuide')),c);
+ for(const campus of ['원주','강릉','삼척']){
+  c.navigateCourseUniversity('강원대학교',campus);
+  assert.equal(elements.courseUniversity.value,'');assert.ok(elements.courseNavigationStatus.textContent.includes(campus+' · 해당 캠퍼스 권장과목 자료 미연결'));
+ }
+ c.navigateCourseUniversity('강원대학교','춘천');
+ assert.equal(elements.courseUniversity.value,'강원대');assert.equal(vm.runInContext('courseNavigationCampus',c),'춘천');
+ assert.equal(c.courseNavigationScope('강원대학교','본교',available,courses.rows).selected,'');
+ assert.equal(c.courseNavigationScope('연세대학교','미래',available,courses.rows).selected,'');
+ assert.equal(c.courseNavigationScope('연세대학교','서울',available,courses.rows).selected,'연세대(서울)');
+ assert.equal(c.courseNavigationScope('건국대학교','글로컬',available,courses.rows).selected,'건국대(글로컬)');
+ assert.equal(c.courseNavigationScope('단국대학교','천안',available,courses.rows).selected,'단국대(천안)');
+ const scope=c.courseNavigationScope('한양대학교','ERICA',available,courses.rows);
+ assert.equal(scope.selected,'한양대');assert.equal(scope.campus,'erica');
+ const matches=courses.rows.filter(row=>row.university===scope.selected&&c.courseRowCampus(row)===scope.campus);
+ assert.ok(matches.length>0);assert.ok(matches.every(row=>row.campus==='ERICA'),'do not silently treat ambiguous common rows as ERICA rows');
+});
+
+test('bounded campus navigation survives parent forwarding and lazy-frame reload',()=>{
+ const shared=fs.readFileSync(path.join(root,'../../src/shared-ui.js'),'utf8'),workspace=fs.readFileSync(path.join(root,'../../src/workspace-ui.js'),'utf8');
+ const sent=[],events={},window={parent:{postMessage:message=>sent.push(message)},addEventListener:(type,fn)=>events[type]=fn};
+ const c={window};vm.createContext(c);vm.runInContext(shared,c);
+ window.AdmissionsUI.navigate('courses','강원대학교','원주');assert.equal(sent[0].campus,'원주');
+ window.AdmissionsUI.navigate('courses','대학','가'.repeat(100));assert.equal(sent[1].campus.length,80);
+ const frameEvents={},frame={contentWindow:{postMessage:message=>sent.push(message)},addEventListener:(type,fn)=>frameEvents[type]=fn};
+ c.byId=id=>id==='coursesFrame'?frame:{contentWindow:{}};c.switchWorkspace=()=>{};
+ vm.runInContext("let pendingUniversity='',pendingCampus='';\n"+workspace.slice(workspace.indexOf('function navigateUniversity'),workspace.indexOf("byId('admissionsSearch').addEventListener")),c);
+ c.navigateUniversity('courses','강원대학교','원주');frameEvents.load();
+ assert.equal(sent.at(-1).campus,'원주');assert.equal(sent.at(-1).university,'강원대학교');
+ assert.equal(sent.at(-2).campus,'원주');
+});
+
+test('course counselling preserves completion states in comparison and print without changing candidates',()=>{
+ const {context:c,profile:p}=candidateContext();
+ const applied={...p,courseStates:{'물리학':'done','화학':'current','미적분Ⅱ':'planned'}};
+ assert.equal(JSON.stringify(c.candidates(p).map(r=>r.id)),JSON.stringify(c.candidates(applied).map(r=>r.id)));
+ assert.equal(JSON.stringify(c.rank(p).map(r=>r.id)),JSON.stringify(c.rank(applied).map(r=>r.id)));
+ const nodes={};c.$=id=>nodes[id]||(nodes[id]={replaceChildren(){this.children=[]},append(...children){this.children.push(...children)},children:[]});
+ c.node=(tag,text)=>({tag,text,children:[],append(...children){this.children.push(...children)},setAttribute(){}});
+ c.document={querySelectorAll:()=>[]};c.comparisonTable=()=>({text:'comparison'});
+ c.profile=applied;c.record=data.records.find(r=>!r.legacyDisposition2028);
+ vm.runInContext('currentProfile=profile;pickedCandidates.set(record.id,record)',c);
+ c.renderPicked();c.preparePrint();
+ const texts=node=>[node.text||'',...(node.children||[]).map(texts)].join(' ');
+ for(const node of [nodes.pickedComparison,nodes.printSheet])for(const expected of ['이수: 물리학','이수 중: 화학','이수 예정: 미적분Ⅱ'])assert.ok(texts(node).includes(expected),expected);
+ c.profile={...p,courseStates:{}};vm.runInContext('currentProfile=profile',c);c.renderPicked();c.preparePrint();
+ assert.ok(!texts(nodes.pickedComparison).includes('물리학'));assert.ok(!texts(nodes.printSheet).includes('물리학'));
 });
 
 test('2028 KHU official course table keeps core, elective alternatives and admissions-season scope',()=>{

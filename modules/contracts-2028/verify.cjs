@@ -124,3 +124,60 @@ assert.equal(knu.nameReview.status,'unresolved');assert.equal(c.currentApplicati
 assert.match(knu.support,/4년\(8학기\)/);assert.match(knu.support,/2026학년도 1학기 기준/);
 assert.equal(db.records.filter(r=>r.uni==='경북대학교').length,1,'do not double count unconfirmed mobile-AI succession');
 console.log('PASS KNU: 2028 5+15 early/10 regular, interview rejection threshold, unresolved 2027 naming and no auto-link');
+
+// Structured minimum filters must retain the matching track, not the representative quota.
+for(const r of db.records)for(const track of r.tracks||[])assert.ok(['none','required','check'].includes(track.minimum),r.id+' structured track minimum');
+assert.equal(search({query:'부산',noMinimum:true}).some(r=>r.id===pnu.id),true);
+const pnuView=c.trackPresentation(pnu,{...base,noMinimum:true});
+assert.equal(pnuView.tracks.map(t=>t.name).join('|'),'학생부교과(탐구전형)|학생부종합(면접지역전형)');
+assert.equal(pnuView.tracks.map(t=>t.quota).join(','),'6,5');
+assert.match(pnuView.quota,/탐구전형\) 6명/);assert.match(pnuView.quota,/면접지역전형\) 5명/);
+assert.doesNotMatch(pnuView.method,/서류전형|교과지역전형/);
+assert.match(pnuView.tracks[1].eligibility,/부산·울산·경남 고교 전 교육과정/);
+assert.match(pnuView.tracks[0].eligibility,/특성화고/);
+assert.equal(c.trackPresentation(pnu,base).quota,'6명');
+assert.equal(search({query:'한양대학교 반도체공학과'}).some(r=>r.id===hy.id),true,'graduate filter must retain Hanyang');
+assert.equal(c.matchingTracks(hy,{...base,noMinimum:true}).length,0);
+assert.equal(c.matchingTracks(db.records.find(r=>r.id==='contract-004'),{...base,noMinimum:true}).map(t=>t.name).join('|'),'학생부종합 일반Ⅰ');
+
+// Render actual catalog, print and detail functions into a small in-memory DOM.
+// Input values are synthetic; no student information is stored or transmitted.
+class Element{
+ constructor(tag){this.tag=tag;this.children=[];this.dataset={};this.attributes={};this.listeners={};this.classList={add(){},remove(){},toggle(){}};this.value='';this.checked=false;this.hidden=false;this._text='';}
+ set textContent(value){this._text=String(value??'');this.children=[];}
+ get textContent(){return this._text+this.children.map(x=>typeof x==='string'?x:x.textContent).join(' ');}
+ append(...items){this.children.push(...items);}prepend(...items){this.children.unshift(...items);}replaceChildren(...items){this._text='';this.children=[...items];}
+ setAttribute(key,value){this.attributes[key]=String(value);}addEventListener(key,fn){this.listeners[key]=fn;}focus(){}scrollIntoView(){}after(){}remove(){}
+ querySelector(){return null;}
+}
+const controls={};for(const key of ['query','field','region','kind','work','evaluation','resultSchool','graduate','noMinimum','references','dorm','grade5','school','printArea','detail'])controls[key]=new Element('div');
+controls.graduate.checked=true;controls.noMinimum.checked=true;controls.grade5.value='2.35';controls.school.value='일반고';
+const directory=new Element('div');
+c.document={getElementById:id=>controls[id],createElement:tag=>new Element(tag),querySelector:selector=>selector==='.directory'?directory:null,querySelectorAll:()=>[]};
+const catalog=c.catalog([pnu]);
+assert.match(catalog.textContent,/탐구전형\) 6명/);assert.match(catalog.textContent,/면접지역전형\) 5명/);assert.doesNotMatch(catalog.textContent,/서류전형/);
+vm.runInContext("selected.clear();selected.add('c28-045');preparePrint()",c);
+const printText=controls.printArea.textContent;
+assert.ok(printText.includes(pnu.support),'print preserves complete scholarship/cost conditions');
+assert.ok(printText.includes(pnu.obligations),'print preserves obligations');
+assert.match(printText,/5등급제 내신 평균: 2\.35등급/);assert.match(printText,/학생 고교 유형: 일반고/);
+assert.match(printText,/과거 9등급제 입결과 직접 비교하거나 지원 자격을 자동 판정한 값이 아닙니다/);
+assert.match(printText,/부산·울산·경남 고교 전 교육과정/);
+assert.match(printText,/2027 참고/);
+c.showDetail(hy.id,false);
+const descendants=root=>[root,...root.children.filter(x=>typeof x!=='string').flatMap(descendants)];
+assert.match(catalog.textContent,/평가방법 \(일치 전형\)/);
+assert.equal(descendants(catalog).some(e=>['quota','method','minimum'].includes(e.dataset.sort)),false,'filtered track columns must not sort by the hidden representative');
+controls.noMinimum.checked=false;
+assert.ok(descendants(c.catalog([pnu])).some(e=>e.dataset.sort==='quota'),'representative quota sorting remains available without track filter');
+controls.noMinimum.checked=true;
+const groups=descendants(controls.detail).filter(e=>e.className==='source-group');
+const official=groups.find(e=>e.textContent.includes('2028 시행계획 원문'));
+const historic=groups.find(e=>e.textContent.includes('과거 입결·지원현황 출처'));
+assert.ok(official&&historic,'2028 and historical sources must have separate groups');
+assert.ok(descendants(official).some(e=>e.href===db.sources[hy.sourceIds[0]].url));
+assert.ok(descendants(historic).some(e=>e.href===db.sources[hy.resultSourceIds[0]].url));
+controls.grade5.value='';controls.school.value='';assert.match(c.consultationContext(),/내신 평균: 미입력/);
+controls.grade5.value='6';assert.match(c.consultationContext(),/내신 평균: 미입력/);
+vm.runInContext('selected.clear()',c);
+console.log('PASS contract fixes: per-track minimum and quota display, PNU regional eligibility, Hanyang graduate inclusion, print support/context, separate official/history sources');

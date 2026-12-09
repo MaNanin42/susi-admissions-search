@@ -105,6 +105,111 @@ function rootContext() {
   return { context, elements, events, printed };
 }
 
+function liveRootSearchContext() {
+  const template = read('src/index.template.html');
+  const elements = new Map(), handlers = new Map();
+  const element = id => {
+    if (!elements.has(id)) elements.set(id, {
+      value: '', checked: false, textContent: '', style: {}, badInput: false,
+      addEventListener(type, fn) { handlers.set(`${id}:${type}`, fn); },
+      checkValidity() { return !this.badInput && (this.value === '' || !['gradeInput', 'sntK'].includes(id) || (Number(this.value) >= 1 && Number(this.value) <= 9)); },
+    });
+    return elements.get(id);
+  };
+  const raw = JSON.parse(read('data/baseline/admissions.json'));
+  const cutoff = JSON.parse(read('data/cutoff-current.json')).baseline;
+  raw.forEach((row, i) => { row.cutoffCurrent = cutoff[i + 1] || {}; });
+  const c = {
+    RAW: raw, AdmissionsUI: sharedContext(false).api, byId: element,
+    DOM: { grade: element('gradeInput'), slider: element('rangeSlider'), gradeDisplay: element('gradeDisplay'), rangeVal: element('rangeVal'), rangeDesc: element('rangeDesc'), changeCount: element('changeCount') },
+    SNT_INPUT_IDS: ['sntK'], rootHasSearched: false, currentResults: [], pickedItems: [{ id: 'saved-candidate' }], renders: 0,
+    checked: id => element(id).checked, val: id => element(id).value, trimVal: id => element(id).value.trim(),
+    activeChipValues: () => [], getProgramInfo: () => null, syncContractGradeControls() {}, contractDirectoryReady: false,
+    resetVisibleLimit() {}, rerender() { c.renders++; },
+    validateRootInputs: () => ['gradeInput', 'sntK'].every(id => element(id).checkValidity()),
+  };
+  element('rangeSlider').value = '0.3';
+  element('chkKwagwa').checked = element('chkJonghap').checked = true;
+  vm.createContext(c);
+  const functionSource = name => {
+    const match = template.match(new RegExp(`^function ${name}\\([^\\n]*\\{[^\\n]*\\}$|^function ${name}\\([^]*?^\\}`, 'm'));
+    assert.ok(match, `missing search function: ${name}`);
+    return match[0];
+  };
+  vm.runInContext(template.match(/^const ENTRANCE_SLOTS = \[[^]*?^\];/m)[0], c);
+  vm.runInContext(['cutoffHasPoints', 'cutoffEntrance', 'parseGrade', 'parseRange', 'updateRangeDesc', 'refreshRootSearchFromFilters', 'selectedEntranceTypes', 'buildJtypes', 'getSearchOptions', 'rowMatchesSearch', 'entranceInGradeRange', 'hasAdmissionScore', 'entranceMatchesScoreDataFilter', 'doSearch'].map(functionSource).join('\n'), c);
+  const gradeEvents = template.slice(template.indexOf("DOM.slider.addEventListener('input'"), template.indexOf('// ── 칩 ──'));
+  vm.runInContext(gradeEvents, c);
+  for (const id of ['chkScoreType', 'scoreDataFilter']) {
+    const line = template.split(/\r?\n/).find(line => line.startsWith(`byId('${id}').addEventListener('change'`));
+    assert.ok(line, `missing change handler: ${id}`);
+    vm.runInContext(line, c);
+  }
+  return { c, element, fire: (id, event) => handlers.get(`${id}:${event}`)(), result: () => JSON.stringify(c.currentResults) };
+}
+
+test('real search events keep the initial state and automatically apply valid grade/range edits', () => {
+  const { c, element, fire, result } = liveRootSearchContext();
+  element('gradeInput').value = '3';
+  for (const [id, event] of [['gradeInput', 'input'], ['rangeSlider', 'input'], ['scoreDataFilter', 'change'], ['chkScoreType', 'change']]) fire(id, event);
+  assert.equal(c.renders, 0, 'editing initial conditions must not start a search');
+  c.doSearch();
+  const first = result();
+  assert.ok(c.currentResults.length > 0);
+  element('gradeInput').value = '5'; fire('gradeInput', 'input');
+  const changed = result();
+  assert.notEqual(changed, first);
+  c.doSearch(); assert.equal(result(), changed, 'automatic grade edit must equal explicit search');
+  element('rangeSlider').value = '1'; fire('rangeSlider', 'input');
+  const expanded = result();
+  assert.notEqual(expanded, changed);
+  c.doSearch(); assert.equal(result(), expanded, 'automatic range edit must equal explicit search');
+  assert.equal(JSON.stringify(c.pickedItems), '[{"id":"saved-candidate"}]');
+});
+
+test('zero-result score availability and score-type changes recover using real admission records', () => {
+  const first = liveRootSearchContext(), { c, element, fire } = first;
+  const known = c.RAW.find(row => { const types = c.buildJtypes(row, true, true); return !row.su && types.length && types.every(t => !t.isScore && c.hasAdmissionScore(t)); });
+  assert.ok(known); c.RAW = [known];
+  element('scoreDataFilter').value = 'missing'; c.doSearch(); assert.equal(c.currentResults.length, 0);
+  element('scoreDataFilter').value = ''; fire('scoreDataFilter', 'change'); assert.equal(c.currentResults.length, 1);
+  const second = liveRootSearchContext();
+  const points = second.c.RAW.find(row => { const types = second.c.buildJtypes(row, true, true); return types.length && types.every(t => t.isScore); });
+  assert.ok(points); second.c.RAW = [points]; second.c.doSearch(); assert.equal(second.c.currentResults.length, 0);
+  second.element('chkScoreType').checked = true; second.fire('chkScoreType', 'change'); assert.equal(second.c.currentResults.length, 1);
+  assert.equal(c.pickedItems.length, 1); assert.equal(second.c.pickedItems.length, 1);
+});
+
+test('incomplete or out-of-range numeric edits do not run a search; valid correction resumes it', () => {
+  const { c, element, fire, result } = liveRootSearchContext();
+  element('gradeInput').value = '3'; c.doSearch();
+  const before = result(), renders = c.renders;
+  element('gradeInput').value = '0'; fire('gradeInput', 'input');
+  assert.equal(result(), before); assert.equal(c.renders, renders);
+  element('gradeInput').value = ''; element('gradeInput').badInput = true; fire('gradeInput', 'input');
+  assert.equal(result(), before); assert.equal(c.renders, renders);
+  element('gradeInput').badInput = false; element('gradeInput').value = '5'; fire('gradeInput', 'input');
+  assert.notEqual(result(), before); assert.equal(c.renders, renders + 1);
+  element('gradeInput').value = ''; fire('gradeInput', 'input');
+  assert.ok(c.currentResults.length > 0, 'intentional blank grade must remove the grade restriction');
+});
+
+test('grade and range changes also recover an empty search without clearing candidates', () => {
+  const { c, element, fire } = liveRootSearchContext();
+  const row = c.RAW.find(row => {
+    const types = c.buildJtypes(row, true, true);
+    return !row.su && types.length === 1 && !types[0].isScore && !types[0].metricUnverified && Number(types[0].s50) > 1.5 && Number(types[0].s50) < 8.5;
+  });
+  assert.ok(row); c.RAW = [row];
+  const grade = Number(c.buildJtypes(row, true, true)[0].s50);
+  element('gradeInput').value = String(grade + 0.2); element('rangeSlider').value = '0.1';
+  c.doSearch(); assert.equal(c.currentResults.length, 0);
+  element('rangeSlider').value = '0.3'; fire('rangeSlider', 'input'); assert.equal(c.currentResults.length, 1);
+  element('rangeSlider').value = '0.1'; fire('rangeSlider', 'input'); assert.equal(c.currentResults.length, 0);
+  element('gradeInput').value = String(grade); fire('gradeInput', 'input'); assert.equal(c.currentResults.length, 1);
+  assert.equal(c.pickedItems.length, 1);
+});
+
 test('picked candidates recalculate current minimum status for comparison and print', () => {
   const { context: c, printed } = rootContext();
   const item = { id: 'fixture', univ: '예시대학', dept: '예시학과', name: '일반전형', sntState: 'fail', sntLabel: 'stale' };

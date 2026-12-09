@@ -1314,9 +1314,10 @@ input:invalid { border-color:#ab342e; }
     const haystack = normalize(Array.isArray(values) ? values.join(' ') : values);
     return tokens(query).every(token => haystack.includes(token));
   };
-  function navigate(target, university) {
+  function navigate(target, university, campus = '') {
     if (!['admissions', 'courses'].includes(target) || typeof university !== 'string') return;
     const detail = { type: 'admissions:navigate', target, university: university.slice(0, 120) };
+    if (typeof campus === 'string' && campus.trim()) detail.campus = campus.trim().slice(0, 80);
     if (window.parent !== window) window.parent.postMessage(detail, '*');
     else window.dispatchEvent(new CustomEvent('admissions:navigate', { detail }));
   }
@@ -5050,12 +5051,18 @@ function updateRangeDesc() {
   DOM.rangeDesc.textContent = isNaN(g) ? '—'
     : Math.max(1, g - r).toFixed(2) + ' ~ ' + Math.min(9, g + r).toFixed(2);
 }
+function refreshRootSearchFromFilters() {
+  if (!rootHasSearched) return;
+  // Do not interrupt unfinished numeric input with a validation popup.
+  if (!['gradeInput', ...SNT_INPUT_IDS].every(id => byId(id).checkValidity())) return;
+  doSearch();
+}
 DOM.slider.addEventListener('input', () => {
   DOM.rangeVal.textContent = '±' + parseRange().toFixed(2);
   updateRangeDesc();
   syncContractGradeControls();
   if (contractDirectoryReady) renderContractProgramList();
-  if (currentResults.length) rerender();
+  refreshRootSearchFromFilters();
 });
 DOM.grade.addEventListener('input', () => {
   const g = parseGrade();
@@ -5063,7 +5070,7 @@ DOM.grade.addEventListener('input', () => {
   updateRangeDesc();
   syncContractGradeControls();
   if (contractDirectoryReady) renderContractProgramList();
-  if (currentResults.length) rerender();
+  refreshRootSearchFromFilters();
 });
 
 // ── 칩 ──
@@ -5093,8 +5100,8 @@ byId('sntStatusFilter').addEventListener('change', () => {
 
   if (currentResults.length) rerender();
 });
-byId('chkScoreType').addEventListener('change', () => { if (currentResults.length) doSearch(); });
-byId('scoreDataFilter').addEventListener('change', () => { if (currentResults.length) doSearch(); });
+byId('chkScoreType').addEventListener('change', refreshRootSearchFromFilters);
+byId('scoreDataFilter').addEventListener('change', refreshRootSearchFromFilters);
 byId('programTypeFilter').addEventListener('change', doSearch);
 DOM.searchBtn.addEventListener('click', doSearch);
 DOM.resetBtn.addEventListener('click', doReset);
@@ -6422,6 +6429,7 @@ const rootCandidateCounts = { search: 0, admission2028: 0, contracts: 0 };
 let rootHasSearched = false;
 let directoryRegion = 'all';
 let pendingUniversity = '';
+let pendingCampus = '';
 
 function getPickedStatus(item, grades = getSntGrades()) {
   const info = getSNInfo(item.univ, item.name, item.dept);
@@ -6523,8 +6531,9 @@ function renderEntranceList() {
   bindSortHeaders(); bindLoadMore(sorted.length); bindPickButtons();
 }
 
-function navigateUniversity(target, university) {
+function navigateUniversity(target, university, campus = '') {
   if (!['admissions','courses'].includes(target)||typeof university!=='string') return;
+  campus = typeof campus === 'string' ? campus.slice(0,80) : '';
   switchWorkspace(target);
   if (target==='admissions') {
     byId('admissionsSearch').value=university.replace(/대학교/g,'대');
@@ -6534,17 +6543,18 @@ function navigateUniversity(target, university) {
     byId('admissionsSearch').focus();
   } else {
     pendingUniversity=university;
-    byId('coursesFrame').contentWindow.postMessage({type:'admissions:university',university},'*');
+    pendingCampus=campus;
+    byId('coursesFrame').contentWindow.postMessage({type:'admissions:university',university,campus},'*');
   }
 }
 byId('coursesFrame').addEventListener('load',()=>{
-  if(pendingUniversity) byId('coursesFrame').contentWindow.postMessage({type:'admissions:university',university:pendingUniversity},'*');
+  if(pendingUniversity) byId('coursesFrame').contentWindow.postMessage({type:'admissions:university',university:pendingUniversity,campus:pendingCampus},'*');
 });
-window.addEventListener('admissions:navigate', e=>navigateUniversity(e.detail.target,e.detail.university));
+window.addEventListener('admissions:navigate', e=>navigateUniversity(e.detail.target,e.detail.university,e.detail.campus));
 window.addEventListener('message',e=>{
   const sourceScope = ['admission2028','contracts','courses'].find(scope=>byId({admission2028:'admission2028Frame',contracts:'contracts2028Frame',courses:'coursesFrame'}[scope]).contentWindow===e.source);
   if(!sourceScope||!e.data||typeof e.data!=='object')return;
-  if(e.data.type==='admissions:navigate'&&typeof e.data.university==='string'&&e.data.university.length<=120) navigateUniversity(e.data.target,e.data.university);
+  if(e.data.type==='admissions:navigate'&&typeof e.data.university==='string'&&e.data.university.length<=120&&(e.data.campus===undefined||(typeof e.data.campus==='string'&&e.data.campus.length<=80))) navigateUniversity(e.data.target,e.data.university,e.data.campus);
   if(e.data.type==='admissions:candidates'&&e.data.scope===sourceScope&&['admission2028','contracts'].includes(sourceScope)&&Number.isInteger(e.data.count)&&e.data.count>=0&&e.data.count<=30000){rootCandidateCounts[sourceScope]=e.data.count;updateRootCandidates();}
 });
 byId('admissionsSearch').addEventListener('input',()=>renderAdmissionsDirectory(directoryRegion));
