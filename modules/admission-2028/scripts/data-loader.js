@@ -1,4 +1,4 @@
-function createExplorerLoader({url, recordCount, initialize}) {
+function createExplorerLoader({url, recordCount, initialize, localData}) {
   const status = document.getElementById('explorerLoadStatus');
   const message = document.getElementById('explorerLoadMessage');
   const retry = document.getElementById('explorerLoadRetry');
@@ -17,9 +17,14 @@ function createExplorerLoader({url, recordCount, initialize}) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 60000);
     try {
-      const response = await fetch(url, {method: 'GET', credentials: 'omit', signal: controller.signal});
-      if (!response.ok) throw new Error('자료 응답 오류');
-      const packed = await response.json();
+      let packed;
+      if (localData && window.location.protocol === 'file:') {
+        packed = JSON.parse(localData.textContent);
+      } else {
+        const response = await fetch(url, {method: 'GET', credentials: 'omit', signal: controller.signal});
+        if (!response.ok) throw new Error('자료 응답 오류');
+        packed = await response.json();
+      }
       message.textContent = '검색 준비 중…';
       await new Promise(resolve => setTimeout(resolve, 0));
       const records = unpack(packed);
@@ -33,7 +38,7 @@ function createExplorerLoader({url, recordCount, initialize}) {
       ready = true;
     } catch (error) {
       message.textContent = window.location.protocol === 'file:'
-        ? '웹 주소로 열어 주세요. 로컬 파일에서는 탐색 자료를 불러올 수 없습니다.'
+        ? '탐색 자료를 열 수 없습니다. 로컬 파일을 다시 빌드하거나 웹 주소에서 열어 주세요.'
         : '자료를 불러오지 못했습니다. 연결을 확인하고 다시 시도해 주세요.';
       retry.textContent = started ? '새로고침' : '다시 시도';
       retry.hidden = false;

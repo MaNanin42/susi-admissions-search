@@ -38,20 +38,31 @@ async function main() {
   assert.ok(gzipSync(packedText).length < gzipSync(oldPayload).length * 0.8, 'gzip transfer reduction');
   for (const script of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) new vm.Script(script[1]);
 
-  function harness(fetchImpl, initialize = () => {}) {
+  function harness(fetchImpl, initialize = () => {}, localData = null) {
     const elements = Object.fromEntries(['explorerLoadStatus', 'explorerLoadMessage', 'explorerLoadRetry', 'explorerApp'].map(id => [id, {
       hidden: id !== 'explorerLoadStatus', inert: id === 'explorerApp', textContent: '', attributes: {},
       setAttribute(key, value) { this.attributes[key] = value; }, addEventListener(type, fn) { this[type] = fn; }
     }]));
     let reloads = 0;
-    const context = {document: {getElementById: id => elements[id]}, window: {location: {protocol: 'http:', reload() { reloads++; }}},
+    const context = {document: {getElementById: id => elements[id]}, window: {location: {protocol: localData ? 'file:' : 'http:', reload() { reloads++; }}},
       AbortController, setTimeout, clearTimeout, fetch: fetchImpl, unpack};
     vm.createContext(context);
     vm.runInContext(read(path.join(root, 'scripts/data-loader.js')), context);
-    const controller = context.createExplorerLoader({url: 'explorer-data.json?v=test', recordCount: 1, initialize});
+    const controller = context.createExplorerLoader({url: 'explorer-data.json?v=test', recordCount: 1, initialize, localData});
     return {elements, controller, reloads: () => reloads};
   }
   const small = pack([{id: 'sample', quota: null}]);
+  const localPath=path.join(root,'offline.html');
+  if(fs.existsSync(localPath)){
+    const embedded=read(localPath).match(/<script type="application\/json" id="localExplorerData">([\s\S]*?)<\/script>/);
+    assert.ok(embedded&&JSON.stringify(JSON.parse(embedded[1]))===packedText,'offline payload must match online records');
+  }
+  let offlineReady=false;
+  const offline=harness(()=>assert.fail('file mode must not fetch'),data=>{
+    assert.deepEqual(Array.from(data),[{id:'sample',quota:null}]);offlineReady=true;
+  },{textContent:JSON.stringify(small)});
+  await offline.controller.load();
+  assert.ok(offlineReady&&offline.elements.explorerLoadStatus.hidden);
   let calls = 0, initialized = 0;
   const retrying = harness(async (url, options) => {
     calls++; assert.equal(url, 'explorer-data.json?v=test'); assert.equal(options.method, 'GET'); assert.equal(options.credentials, 'omit'); assert.equal(options.body, undefined);

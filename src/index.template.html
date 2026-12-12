@@ -1016,7 +1016,7 @@ __WORKSPACE_STYLES__</style>
         <select class="select-input" id="interestField"><option value="">전체 관심 계열</option></select>
       </div>
       <div class="filter-section">
-        <div class="filter-label">모집 계열 <small>원자료 기준</small></div>
+        <div class="filter-label">모집 계열 <small>모집단위 기준</small></div>
         <div class="chip-group" id="gyeolGroup">
           <button type="button" class="chip active" data-val="" aria-pressed="true">전체</button>
           <button type="button" class="chip" data-val="인문" aria-pressed="false">인문</button>
@@ -1202,7 +1202,12 @@ function cutoffEntrance(row,prefix){
  const points=cutoffHasPoints(s),text=v=>Number.isFinite(v)?String(v):'';
  return {cutoff:s,isScore:points,metricKind:points?'cutoffPoints':'cutoffGrades',s50:text(points?s.point50:s.grade50),s70:text(points?s.point70:s.grade70)};
 }
-function cutoffSourceText(t){const s=t.cutoff;if(s?.status!=='matched')return 'cutoff 현재 원문 미연결 · 점수 기준 미확인';return 'cutoff 2026 대조 · '+(cutoffHasPoints(s)?'환산점수 자료 · 만점 '+(s.perfectScore??'미공개')+' · 원문 등급컷 50% '+(s.grade50??'-')+' / 70% '+(s.grade70??'-')+' (참고, 등급 비교 제외)':'등급컷 자료')}
+function metricContext(t){
+ if(t.metricKind==='donggukOfficial')return '전 교과 평균등급';
+ if(t.cutoff?.status!=='matched')return '산출 기준 미확인';
+ if(cutoffHasPoints(t.cutoff))return (t.cutoff.perfectScore!=null?t.cutoff.perfectScore+'점 만점':'만점 미공개')+' · 내신 등급 비교 제외';
+ return '9등급제';
+}
 
 const SN  = __SNT_DATA__;
 
@@ -1818,6 +1823,7 @@ function switchWorkspace(workspace) {
     const frame = byId('admission2028Frame');
     if (!frame.getAttribute('src')) {
       const version = encodeURIComponent(frame.dataset.version || 'current');
+      if (window.location.protocol==='file:') frame.dataset.src='modules/admission-2028/offline.html';
       frame.setAttribute('src', `${frame.dataset.src}?v=${version}`);
     }
   }
@@ -1964,7 +1970,7 @@ function setupScoreTypeAvailability() {
   if (!HAS_SCORE_TYPE_ROWS) {
     scoreType.checked = false;
     scoreType.disabled = true;
-    scoreType.title = '현재 원본에는 점수형 전형 행이 없습니다.';
+    scoreType.title = '환산점수가 있는 전형이 없습니다.';
   } else {
     scoreType.checked = true;
   }
@@ -2300,20 +2306,15 @@ function admissionScoreLabels(t) {
   return t.metricKind === 'donggukOfficial' ? ['\uB4F1\uB85D\uD3C9\uADE0', '\uB4F1\uB85D\uCD5C\uC800'] : ['50%', '70%'];
 }
 function admissionMetricHelp(t) {
-  if (t.metricKind === 'donggukOfficial') return '\uB3D9\uAD6D\uB300 2026 \uACF5\uC2DD PDF \u00B7 \uC804 \uAD50\uACFC\uBAA9 \uD3C9\uADE0\uB4F1\uAE09 \u00B7 \uC9C0\uC6D0\uC790 \uD3C9\uADE0 ' + formatScore(t.applicantAverage, false);
-  if (t.type === '\uAD50\uACFC') return '\uB300\uD559\uBCC4 \uD658\uC0B0\u00B7\uACF5\uAC1C \uB4F1\uAE09 \u00B7 \uD559\uC0DD \uD3C9\uADE0\uB4F1\uAE09\uACFC \uC9C1\uC811 \uBE44\uAD50 \uC8FC\uC758';
-  return '\uB300\uD559 \uACF5\uAC1C \uAE30\uC900 \u00B7 \uC0B0\uCD9C \uACFC\uBAA9\uACFC \uBC29\uC2DD\uC774 \uB300\uD559\uBCC4\uB85C \uB2E4\uB984';
-}
-function admissionSourceNotice(t) {
-  if (t.metricKind !== 'donggukOfficial') return '';
-  return '\uACF5\uC2DD PDF \uBC18\uC601 \u00B7 \uAE30\uC874 \uC218\uC2DCNAVI 50%/70% ' + (t.navi50 || '\uBBF8\uACF5\uAC1C') + ' / ' + (t.navi70 || '\uBBF8\uACF5\uAC1C') + ' \uBCF4\uC874';
+  if(t.metricKind==='donggukOfficial')return '전 교과 평균등급'+(t.applicantAverage?' · 지원자 평균 '+formatScore(t.applicantAverage,false)+'등급':'');
+  return t.metricUnverified?'산출 기준 미확인':'대학별 반영 과목과 산출 방식이 다릅니다.';
 }
 function admissionScoreWarning(t) {
   if (t.metricKind === 'donggukOfficial') return '';
   const s50 = parseFloat(t.s50);
   const s70 = parseFloat(t.s70);
   if (!isFinite(s50) || !isFinite(s70)) return '';
-  if (s50 > s70) return '50%\u00B770% \uC21C\uC11C \uC5ED\uC804 \u00B7 \uC6D0\uBCF8 \uD655\uC778 \uD544\uC694';
+  if (s50 > s70) return '50%와 70%의 등급 순서가 뒤바뀌어 해석에 주의가 필요합니다.';
   if (s50 === 1 || Math.abs(s70 - s50) >= 0.5) return '\uAC12 \uD3B8\uCC28 \uD07C \u00B7 \uB300\uD559 \uACF5\uC2DD \uACB0\uACFC \uBCD1\uD589 \uD655\uC778';
   return '';
 }
@@ -2342,7 +2343,7 @@ function buildPickPayload(region, category, univ, dept, t, snt) {
     type: t.type, name: t.name,
     s50: t.s50 || '', s70: t.s70 || '',
     sntState: snt.state, sntLabel: friendlySntLabel(snt), sntRisk: sntRiskText(snt),
-    scoreText: t.isScore ? '환산점수 50% '+(t.s50||'-')+' / 70% '+(t.s70||'-')+' · '+cutoffSourceText(t) : t.metricKind === 'donggukOfficial'
+    scoreText: t.isScore ? '환산점수 50% '+(t.s50||'-')+' / 70% '+(t.s70||'-')+' · '+metricContext(t) : t.metricKind === 'donggukOfficial'
       ? '\uB4F1\uB85D\uD3C9\uADE0 ' + (t.s50 || '\uBBF8\uACF5\uAC1C') + ' / \uB4F1\uB85D\uCD5C\uC800 ' + (t.s70 || '\uBBF8\uACF5\uAC1C')
       : '50% ' + (t.s50 || '\uBBF8\uACF5\uAC1C') + ' / 70% ' + (t.s70 || '\uBBF8\uACF5\uAC1C')
   };
@@ -2373,8 +2374,8 @@ function bindPickButtons() {
 function selectedCompareSection() { return renderCandidateSection(); }
 function pickedScoreText(item){
  const matches=RAW.filter(r=>r.u===item.univ&&r.m===item.dept).flatMap(r=>buildJtypes(r,true,true)).filter(t=>t.type===item.type&&t.name===item.name);
- const values=[...new Set(matches.map(t=>{const labels=admissionScoreLabels(t);return labels[0]+' '+(t.s50||'-')+' / '+labels[1]+' '+(t.s70||'-')+' · '+cutoffSourceText(t)}))];
- return values.length===1?values[0]:(item.scoreText||'-')+' · 저장 당시 자료, 현재 원문 연결 재확인';
+ const values=[...new Set(matches.map(t=>{const labels=admissionScoreLabels(t);return labels[0]+' '+(t.s50||'-')+' / '+labels[1]+' '+(t.s70||'-')+' · '+metricContext(t)}))];
+ return values.length===1?values[0]:(item.scoreText||'-').split(' · cutoff ')[0]+' · 저장 당시 기준';
 }
 function printPicked() { printCandidateSheet(); }
 // ── 카드 렌더 ──
@@ -2401,17 +2402,14 @@ function renderCard(t, univ, dept, grades, isScore, region = '', category = '') 
     if (has50) scoreHtml += `<span class="score-label score-label-50">${esc(scoreLabels[0])}</span><span class="score-num ${scoreClass(t.s50, isScore)}">${formatScore(t.s50, isScore)}</span>`;
     if (has70) scoreHtml += `<span class="score-label score-label-70">${esc(scoreLabels[1])}</span><span class="score-num-70 ${score70Class(t.s70, isScore)}">${formatScore(t.s70, isScore)}</span>`;
     scoreHtml += '</div>';
-    if (isScore) scoreHtml += '<span class="score-help">점수형 자료 · 내신 등급 색상 비교 제외</span>';
-    else {
+    if (!isScore) {
       scoreHtml += '<span class="score-help metric-help">' + esc(admissionMetricHelp(t, univ)) + '</span>';
-      const sourceNotice = admissionSourceNotice(t);
-      if (sourceNotice) scoreHtml += '<span class="score-source-official">' + esc(sourceNotice) + '</span>';
       const scoreWarning = admissionScoreWarning(t, univ);
       if (scoreWarning) scoreHtml += '<span class="score-quality-warning">' + esc(scoreWarning) + '</span>';
     }
   }
 
-  scoreHtml += '<span class="score-help">'+esc(cutoffSourceText(t))+'</span>';
+  if(isScore)scoreHtml += '<span class="score-help">'+esc(metricContext(t))+'</span>';
   // note: 줄바꿈 처리 후 esc 적용 (순서 수정)
   let snHtml = '';
   if (sn) {

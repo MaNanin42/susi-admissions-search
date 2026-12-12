@@ -315,6 +315,137 @@ button:disabled { cursor: default; }
   #results .detail-row .detail,#results .detail-row .candidate-disclosure { padding:10px; }
 }
 
+/* Explorer workspace: search, condition groups and compact results toolbar. */
+@media screen {
+ #explorerApp {padding:14px 18px 24px;max-width:1920px;margin:auto;color:#18354e}
+ #explorerApp #profile,#explorerApp #step2 {min-width:0}
+ #explorerApp #searchPanel {padding:14px 16px 11px;border:1px solid #cedee9;border-radius:10px;margin:0;background:#fff}
+ #explorerApp #searchPanel .filter-searchbar {display:grid;grid-template-columns:auto minmax(180px,1fr) auto auto auto;gap:10px;align-items:center}
+ #explorerApp .filter-searchbar :is(input,button,select) {margin:0;height:42px;min-height:42px;padding:7px 14px;font-size:14px;border-radius:6px}
+ #explorerApp .filter-searchbar label {font-size:14px;font-weight:650;margin:0}
+ #explorerApp .browse-mode {gap:10px;margin-left:10px}
+ #explorerApp .filter-searchbar #quickSearch {min-width:82px}
+ #explorerApp #searchPanel #step0 {margin-top:10px;padding:0;overflow:visible;max-height:none}
+ #explorerApp #advancedSearch {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border:0;padding:0;margin:0}
+ #explorerApp #advancedSearch>.optional-filter {border:0;min-width:0;margin:0;padding:0}
+ #explorerApp #advancedSearch>.optional-filter>summary {display:flex;align-items:center;justify-content:space-between;gap:4px;padding:8px 12px;min-height:38px;list-style:none;color:#2b4865;background:#f2f6fa;border-radius:6px;font-weight:600;cursor:pointer;white-space:normal}
+ #explorerApp #advancedSearch>.optional-filter>summary::after {content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);flex-shrink:0;margin:-4px 2px 0 0}
+ #explorerApp #advancedSearch>.optional-filter[open] {grid-column:1/-1}
+ #explorerApp #advancedSearch>.optional-filter[open]>summary::after {transform:rotate(225deg);margin-top:4px}
+ #explorerApp #advancedSearch>.optional-filter:is([open],:hover)>summary {background:#e1f3f0;color:#096961}
+ #explorerApp #advancedSearch>.optional-filter>.optional-content {padding:12px 4px;min-width:0}
+ #explorerApp #step2:not([hidden]) {margin:0;height:auto;display:block;overflow:visible}
+ #explorerApp #resultTop {display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:12px 0;min-height:58px;position:static;background:transparent}
+ #explorerApp .result-heading {display:contents}
+ #explorerApp .result-heading h2 {order:-2;font-size:18px;margin:0;line-height:1.4}
+ #explorerApp #openStandalone {font-size:12px;text-decoration:none;order:0}
+ #explorerApp #resultTop #summary {margin:0;padding:0;order:-1;font-size:14px;font-weight:600;color:#086a6c}
+ #explorerApp #resultPager {margin-left:auto}
+ #explorerApp #results .result-more {display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 16px;color:#48617b;font-size:13px;padding:14px 0}
+ #explorerApp #results .result-more button {background:#fff;color:#086a6c;padding:7px 14px;min-height:40px;font-weight:650}
+ #explorerApp #results tr.result {scroll-margin-top:48px}
+ #explorerApp #results tr.result:focus-visible {outline:2px solid #087875;outline-offset:-2px}
+ #explorerApp #resultPager .actions {padding:0;border:0;gap:12px;align-items:center;font-weight:600;font-variant-numeric:tabular-nums;font-size:13px}
+ #explorerApp #resultPager button {min-height:34px;background:#fff;color:#284c68}
+ #explorerApp #resultTop .picked-toolbar {order:5;flex-basis:100%;margin:2px 0 0;padding:8px 0 0;border:0;border-top:1px solid #ccdae5}
+ #explorerApp #resultScroll {overflow:visible;max-height:none;scrollbar-gutter:auto}
+ #explorerApp #results {overflow:visible}
+ #explorerApp .compact-sort {display:none}
+ #explorerApp #results .result-grid {border-collapse:separate;border-spacing:0;min-width:0;table-layout:fixed;width:100%;font-variant-numeric:tabular-nums}
+ #explorerApp #results .result-grid>thead th {position:sticky;top:0;padding:0;background:#193854;color:white;z-index:2;height:43px;text-align:center;font-size:13px}
+ #explorerApp #results .result-grid>thead th:first-child {border-radius:8px 0 0 0}
+ #explorerApp #results .result-grid>thead th:last-child {border-radius:0 8px 0 0}
+ #explorerApp #results .result-grid>thead th button {width:100%;min-height:43px;background:none;border:0;color:inherit;font-weight:600;font-size:13px;white-space:nowrap;padding:4px 2px}
+ #explorerApp #results .result-grid>thead th:is([aria-sort=ascending],[aria-sort=descending],:hover) {background:#0e7075}
+ #explorerApp .result-grid>thead th:nth-child(1) {width:13%}
+ #explorerApp .result-grid>thead th:nth-child(2) {width:14%}
+ #explorerApp .result-grid>thead th:nth-child(3) {width:10%}
+ #explorerApp .result-grid>thead th:nth-child(4) {width:auto}
+ #explorerApp .result-grid>thead th:nth-child(5) {width:10%}
+ #explorerApp .result-grid>thead th:nth-child(6) {width:8%}
+ #explorerApp .result-grid>thead th:nth-child(7) {width:9%}
+ #explorerApp .result-grid>thead th:nth-child(8) {width:10%}
+ #explorerApp .result-grid>thead th:nth-child(9) {width:65px}
+ #explorerApp .result-grid>thead th:nth-child(10) {width:86px}
+ #explorerApp #results .result-grid .result>td {vertical-align:middle;line-height:1.45;padding:10px 7px;border:0;border-bottom:1px solid #dbe5ee;color:#223e59;background:transparent;text-align:center}
+ #explorerApp #results .result-grid .result>td:is(:nth-child(2),:nth-child(4)) {text-align:left}
+ #explorerApp #results .result-grid .result>td:nth-child(2) {font-weight:700}
+ #explorerApp #results .result-grid .result>td:nth-child(8) {color:#086a6c;font-weight:700}
+ #explorerApp #results .result-grid .result>td .cut-basis {font-size:12px;color:#526a80;display:block}
+ #explorerApp #results .result-grid .result.expanded {background:#e5f4f2}
+ #explorerApp #results .result-grid .result.expanded .detail-toggle {background:#0a706e;color:#fff;border-color:transparent}
+ #explorerApp #results .detail-row>td {padding:0;border:0}
+ #explorerApp #results .candidate-disclosure {background:#f7fbfc;padding:15px 18px 12px;border:0;border-left:4px solid #087875;border-bottom:1px solid #a4cdcc;border-radius:0;text-align:left}
+ #explorerApp .plan-detail {display:grid;grid-template-columns:1.12fr 1fr;gap:12px 28px}
+ #explorerApp .plan-detail section {min-width:0}
+ #explorerApp .plan-detail h3 {font-size:15px;line-height:1.5;margin:0 0 6px;color:#096965}
+ #explorerApp .plan-detail dl {display:block;margin:0}
+ #explorerApp .plan-detail dl>div {display:grid;grid-template-columns:105px minmax(0,1fr);font-size:14px;line-height:1.55;padding:5px 0;border-top:1px solid #dae5eb}
+ #explorerApp .plan-detail :is(dt,dd) {margin:0;word-break:keep-all;overflow-wrap:anywhere}
+ #explorerApp .plan-detail dt {color:#48617b;font-weight:600}
+ #explorerApp .plan-detail dd {color:#173551}
+ #explorerApp .plan-detail .plan-emphasis dd {font-weight:700}
+ #explorerApp .plan-detail .plan-caution dd {color:#914800}
+ #explorerApp .candidate-disclosure .related-links {display:flex;gap:8px;justify-content:flex-end;padding:6px 0 0;margin:0}
+ #explorerApp .candidate-disclosure .related-links button {font-size:13px;padding:6px 12px;min-height:34px}
+ #explorerLoadStatus:not([hidden]) {margin:20px auto;max-width:660px;background:white;border:1px solid #dae5eb;border-radius:8px;text-align:center;color:#254561}
+}
+@media screen and (max-width:1100px){
+ #explorerApp #searchPanel .filter-searchbar {grid-template-columns:minmax(120px,1fr) auto auto auto}
+ #explorerApp .filter-searchbar>label,#explorerApp .browse-mode label {position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ #explorerApp #results .result-grid>thead {display:none}
+ #explorerApp .compact-sort {display:flex;align-items:center;gap:6px}
+ #explorerApp .compact-sort :is(select,button) {font-size:13px;min-height:35px;width:auto;margin:0;padding:4px 8px}
+ #explorerApp .compact-sort label {font-size:13px;margin:0}
+ #explorerApp #results .result-grid,#explorerApp #results .result-body,#explorerApp #results .detail-row:not([hidden]),#explorerApp #results .detail-row>td {display:block;width:100%}
+ #explorerApp #results .result-grid .result {display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 84px 94px;margin:0 0 10px;padding:11px 14px;gap:6px 10px;border:1px solid #cfdeea;border-radius:9px}
+ #explorerApp #results .result-grid .result>td {display:block;padding:0;text-align:left;min-width:0;width:auto;border:0;word-break:keep-all;overflow-wrap:anywhere}
+ #explorerApp #results .result-grid .result>td:first-child {grid-area:1/1/2/3}
+ #explorerApp #results .result-grid .result>td:nth-child(2) {grid-area:1/3/2/5;font-size:16px}
+ #explorerApp #results .result-grid .result>td:nth-child(3) {grid-area:1/5/2/7;text-align:right;color:#516982}
+ #explorerApp #results .result-grid .result>td:nth-child(4) {grid-area:2/1/3/-1}
+ #explorerApp #results .result-grid .result>.history-cell::before {content:attr(data-label);display:block;font-size:12px;font-weight:500;color:#506781}
+ #explorerApp #results .result-grid .result>.history-cell {font-weight:650}
+ #explorerApp #results .result-grid .result :is(.candidate-cell,.detail-cell) button {width:100%;min-height:38px}
+ #explorerApp #results .result-grid .result.expanded {margin-bottom:0;border-radius:8px 8px 0 0}
+ #explorerApp #results .detail-row>td {margin-bottom:10px}
+ #explorerApp .plan-detail {grid-template-columns:1fr}
+ #explorerApp #resultPager .actions {border:0}
+ #explorerApp #results .result-grid .result .history-cell {grid-area:auto}
+ #explorerApp #results .result-grid .result .cut-basis {font-size:12px}
+}
+@media screen and (max-width:760px){
+ #explorerApp {padding:9px}
+ #explorerApp #searchPanel {padding:10px}
+ #explorerApp #searchPanel .filter-searchbar {grid-template-columns:minmax(0,1fr) auto auto;gap:7px}
+ #explorerApp #searchPanel .filter-searchbar #quickQuery {grid-column:1/-1;width:100%}
+ #explorerApp #searchPanel .filter-searchbar .browse-mode {grid-column:auto;min-width:0;margin:0}
+ #explorerApp .filter-searchbar :is(input,button,select),#explorerApp .filter-searchbar #quickSearch {padding:5px 8px;min-width:0;font-size:14px}
+ #explorerApp .filter-searchbar select {width:100%}
+ #explorerApp #advancedSearch {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #explorerApp #advancedSearch>.optional-filter>summary {font-size:13px;padding:6px 8px;line-height:1.3}
+ #explorerApp #advancedSearch>.optional-filter>.optional-content {display:block;padding:10px 1px}
+ #explorerApp #resultTop {gap:7px 10px;padding:12px 0 8px}
+ #explorerApp #resultTop #summary {font-size:13px}
+ #explorerApp .result-heading h2 {font-size:16px}
+ #explorerApp #resultPager {width:100%;order:3}
+ #explorerApp #openStandalone {margin-left:auto}
+ #explorerApp .compact-sort {width:100%}
+ #explorerApp .compact-sort select {flex:1;min-width:0}
+ #explorerApp .compact-sort :is(select,button) {min-height:38px}
+ #explorerApp .plan-detail dl>div {gap:7px}
+ #explorerApp #advancedSearch>.optional-filter>summary {height:100%}
+ #explorerApp #advancedSearch>.optional-filter[open]>summary {height:auto}
+ #explorerApp #resultPager .actions {justify-content:space-between}
+ #explorerApp #results .result-grid .result {grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:6px 10px}
+ #explorerApp #results .result-grid .result>td:first-child {grid-area:1/1/2/2}
+ #explorerApp #results .result-grid .result>td:nth-child(2) {grid-area:2/1/3/-1}
+ #explorerApp #results .result-grid .result>td:nth-child(3) {grid-area:1/2/2/3}
+ #explorerApp #results .result-grid .result>td:nth-child(4) {grid-area:3/1/4/-1;padding-bottom:8px;border-bottom:1px solid #dbe5ee}
+ #explorerApp .plan-detail dl>div {grid-template-columns:84px minmax(0,1fr);font-size:13px}
+ #explorerApp #results .candidate-disclosure {padding:10px}
+}
+
 </style></head>
 <body>
 
@@ -324,10 +455,10 @@ button:disabled { cursor: default; }
 
 <div class="layout"><nav class="rail" aria-label="탐색 단계"><ol><li class="active"><button type="button" data-step="0">01 <span>관심·학업 정보</span></button></li><li><button type="button" data-step="1">02 <span>추가 지원자격</span></button></li><li><button type="button" data-step="2">03 <span>추천·비교</span></button></li></ol></nav>
 <div class="panel"><form id="profile" autocomplete="off">
-<section id="searchPanel" data-component="search-panel" aria-label="대학 검색"><div class="filter-searchbar" data-component="search-query-controls"><label for="quickQuery">대학·학과·전형</label><input id="quickQuery" data-component="university-major-search" type="search" maxlength="80" placeholder="대학·학과·전형명 검색"><div class="browse-mode"><label for="browseMode">탐색 방식</label><select id="browseMode"><option value="all" title="전체 모집정보 검색 · 자격은 별도 확인">전체 모집정보</option><option value="matched" title="조건 연결 후보 · 일반/특별 각각 최대 10개">조건별 후보</option></select></div><button id="quickSearch" data-component="search-button" type="button" class="primary">검색</button><button id="resetFilters" type="button">검색 조건 초기화</button></div><section id="step0" data-component="search-filter-panel" aria-label="검색 조건"><div hidden=""><select id="quickField"><option value="">전체 계열</option></select><select id="quickRegion"><option value="">전국</option></select><input id="programQuery" type="search" maxlength="80" placeholder="예: 화학, 경기, 면접"><button type="button" id="next">추가 지원자격 확인 →</button><button type="button" class="primary" id="directBrowse">바로 검색</button><button type="button" id="back">← 관심·학업 정보</button><button type="button" class="primary" id="recommend">추천 후보 보기 →</button></div><div id="advancedSearch" data-component="search-filter-groups"><details id="scopeFilters" class="filter-column optional-filter" data-component="scopeFilters"><summary>계열·지역·전형 조건</summary><div class="optional-content"><fieldset><legend>관심 계열</legend><div class="chips" id="interests"></div></fieldset><fieldset id="detailField" hidden=""><legend>세부 관심 분야</legend><div id="majorOptions"></div><div id="customMajors"></div><p id="majorSelected" class="muted" aria-live="polite"></p></fieldset><fieldset><legend>희망 대학 소재지</legend><div class="region-controls"><div id="regions" class="chips"></div><select id="regionMode" aria-label="지역 조건"><option value="prefer" title="선택한 지역 우선">지역 우선</option><option value="only" title="선택한 지역만 추천">선택 지역만</option></select></div><p id="regionSelected" class="region-footer muted" aria-live="polite">전국 · 제한 없음</p></fieldset><fieldset class="preference-pair" data-component="extra-search-options"><legend>추가 조건</legend><div class="chips"><label title="면접 없는 전형만 보기"><input id="interview" type="checkbox"> 면접 없는 전형</label><label><input id="excludeWomen" type="checkbox">여대 제외</label></div></fieldset><div class="chips"><label title="2028 시행계획으로 확인한 모집단위·전형만 표시"><input id="verifiedOnly" type="checkbox" checked=""> 2028 확인 자료만</label></div><div class="field"><label for="researchState">미확정 사유</label><select id="researchState"><option value="all">전체 자료</option><option value="unconfirmed">미확정 전체</option><option value="no-recruitment">미모집</option><option value="track-mismatch">전형명 불일치</option><option value="quota-unpublished">인원 미공개</option><option value="identity-unresolved">명칭·범위 미확정</option><option value="matching-unresolved">연결 미확정</option><option value="unreviewed">미조사</option></select></div></div></details><details id="admissionFilters" class="filter-column optional-filter" data-component="admissionFilters"><summary>학업·입결 조건</summary><div class="optional-content"><div class="explore-filters"><div><label for="dataMode">입결 자료 조건</label><select id="dataMode"><option value="all">전체 후보</option><option value="with-cut">입결 있는 후보</option><option value="grades">등급자료만 (환산점수 제외)</option><option value="points">환산점수 자료만</option><option value="no-cut">입결 없는 공식 후보</option></select></div><div><label for="minimumState">수능최저 상태</label><select id="minimumState"><option value="all">전체 상태</option><option value="none">수능최저 없음</option><option value="pass">입력 기준 충족</option><option value="fail">입력 기준 미충족</option><option value="pending">판정 보류·미검수</option></select></div></div><section class="course-section" id="pastCutOptions" data-component="pastCutOptions"><div class="grid"><fieldset class="field" aria-label="내신 평균과 입결 허용 범위"><div class="grade-averages"><div><label for="grade9">과거 입결 기준 (9등급제)</label><input id="grade9" type="number" min="1" max="9" step="0.01" placeholder="예: 3.0"></div><div><label for="cutDelta">허용 범위 (±)</label><input id="cutDelta" type="number" min="0" max="8" step="0.01" placeholder="예: 0.5"></div></div><p id="cutRangeFeedback" class="range-feedback" aria-live="polite"></p></fieldset></div></section><details id="gradeDetails" class="course-section" data-component="gradeDetails"><summary>과목별 내신 세부 입력 <small>5등급제<span id="gradeDetailCount"></span></small></summary><div id="gradeRows"></div><button type="button" id="addGrade">+ 과목 추가</button><p id="gradeSummary" class="muted" aria-live="polite"></p></details></div></details><details id="eligibilityFilters" class="filter-column optional-filter" data-component="eligibilityFilters"><summary>모의고사·지원자격</summary><div class="optional-content"><section id="examDetails" class="course-section" data-component="examDetails"><h3>모의고사 등급 <small>1~9등급</small></h3><div class="grid" id="exam"></div></section><section data-component="eligibility-filters" aria-label="추가 지원자격" id="step1"><h2 tabindex="-1">추가 지원자격</h2>
+<section id="searchPanel" data-component="search-panel" aria-label="대학 검색"><div class="filter-searchbar" data-component="search-query-controls"><label for="quickQuery">대학·학과·전형</label><input id="quickQuery" data-component="university-major-search" type="search" maxlength="80" placeholder="대학·학과·전형 검색"><div class="browse-mode"><label for="browseMode">탐색 방식</label><select id="browseMode"><option value="all" title="전체 모집정보 검색 · 자격은 별도 확인">전체 모집정보</option><option value="matched" title="조건 연결 후보 · 일반/특별 각각 최대 10개">조건별 후보</option></select></div><button id="quickSearch" data-component="search-button" type="button" class="primary">검색</button><button id="resetFilters" type="button">초기화</button></div><section id="step0" data-component="search-filter-panel" aria-label="검색 조건"><div hidden=""><select id="quickField"><option value="">전체 계열</option></select><select id="quickRegion"><option value="">전국</option></select><input id="programQuery" type="search" maxlength="80" placeholder="예: 화학, 경기, 면접"><button type="button" id="next">추가 지원자격 확인 →</button><button type="button" class="primary" id="directBrowse">바로 검색</button><button type="button" id="back">← 관심·학업 정보</button><button type="button" class="primary" id="recommend">추천 후보 보기 →</button></div><div id="advancedSearch" data-component="search-filter-groups"><details id="scopeFilters" class="filter-column optional-filter" data-component="scopeFilters"><summary>계열·지역·전형 조건</summary><div class="optional-content"><fieldset><legend>관심 계열</legend><div class="chips" id="interests"></div></fieldset><fieldset id="detailField" hidden=""><legend>세부 관심 분야</legend><div id="majorOptions"></div><div id="customMajors"></div><p id="majorSelected" class="muted" aria-live="polite"></p></fieldset><fieldset><legend>희망 대학 소재지</legend><div class="region-controls"><div id="regions" class="chips"></div><select id="regionMode" aria-label="지역 조건"><option value="prefer" title="선택한 지역 우선">지역 우선</option><option value="only" title="선택한 지역만 추천">선택 지역만</option></select></div><p id="regionSelected" class="region-footer muted" aria-live="polite">전국 · 제한 없음</p></fieldset><fieldset class="preference-pair" data-component="extra-search-options"><legend>추가 조건</legend><div class="chips"><label title="면접 없는 전형만 보기"><input id="interview" type="checkbox"> 면접 없는 전형</label><label><input id="excludeWomen" type="checkbox">여대 제외</label></div></fieldset><div class="chips"><label title="2028 시행계획으로 확인한 모집단위·전형만 표시"><input id="verifiedOnly" type="checkbox" checked=""> 2028 확인 자료만</label></div><div class="field"><label for="researchState">미확정 사유</label><select id="researchState"><option value="all">전체 자료</option><option value="unconfirmed">미확정 전체</option><option value="no-recruitment">미모집</option><option value="track-mismatch">전형명 불일치</option><option value="quota-unpublished">인원 미공개</option><option value="identity-unresolved">명칭·범위 미확정</option><option value="matching-unresolved">연결 미확정</option><option value="unreviewed">미조사</option></select></div></div></details><details id="admissionFilters" class="filter-column optional-filter" data-component="admissionFilters"><summary>학업·입결 조건</summary><div class="optional-content"><div class="explore-filters"><div><label for="dataMode">입결 자료 조건</label><select id="dataMode"><option value="all">전체 후보</option><option value="with-cut">입결 있는 후보</option><option value="grades">등급자료만 (환산점수 제외)</option><option value="points">환산점수 자료만</option><option value="no-cut">입결 없는 공식 후보</option></select></div><div><label for="minimumState">수능최저 상태</label><select id="minimumState"><option value="all">전체 상태</option><option value="none">수능최저 없음</option><option value="pass">입력 기준 충족</option><option value="fail">입력 기준 미충족</option><option value="pending">판정 보류·미검수</option></select></div></div><section class="course-section" id="pastCutOptions" data-component="pastCutOptions"><div class="grid"><fieldset class="field" aria-label="내신 평균과 입결 허용 범위"><div class="grade-averages"><div><label for="grade9">과거 입결 기준 (9등급제)</label><input id="grade9" type="number" min="1" max="9" step="0.01" placeholder="예: 3.0"></div><div><label for="cutDelta">허용 범위 (±)</label><input id="cutDelta" type="number" min="0" max="8" step="0.01" placeholder="예: 0.5"></div></div><p id="cutRangeFeedback" class="range-feedback" aria-live="polite"></p></fieldset></div></section><details id="gradeDetails" class="course-section" data-component="gradeDetails"><summary>과목별 내신 세부 입력 <small>5등급제<span id="gradeDetailCount"></span></small></summary><div id="gradeRows"></div><button type="button" id="addGrade">+ 과목 추가</button><p id="gradeSummary" class="muted" aria-live="polite"></p></details></div></details><details id="eligibilityFilters" class="filter-column optional-filter" data-component="eligibilityFilters"><summary>모의고사·지원자격</summary><div class="optional-content"><section id="examDetails" class="course-section" data-component="examDetails"><h3>모의고사 등급 <small>1~9등급</small></h3><div class="grid" id="exam"></div></section><section data-component="eligibility-filters" aria-label="추가 지원자격" id="step1"><h2 tabindex="-1">추가 지원자격</h2>
 <fieldset class="eligibility"><legend>탐색할 지원자격</legend><div class="chips"><label><input id="family" type="checkbox">다자녀</label><label title="한부모 관련 증명서 발급 대상"><input id="single" type="checkbox"> 한부모 증명서 대상</label><label title="기초생활수급 관련 자격"><input id="basic" type="checkbox"> 기초생활수급 자격</label><label title="차상위 관련 자격"><input id="near" type="checkbox"> 차상위 자격</label><label><input id="regional" type="checkbox">지역인재</label><label><input id="eligibilityNone" type="checkbox">해당 없음</label></div><div id="familyMore" class="family-inline" hidden=""><label for="children">본인 포함 자녀 수</label><input id="children" type="number" min="1" step="1" inputmode="numeric" placeholder="명"></div><div id="regionalMore" hidden=""><fieldset><legend>고교 전과정 이수 지역</legend><div id="schoolProvinces" class="chips"><label><input type="checkbox" value="서울">서울</label><label><input type="checkbox" value="부산">부산</label><label><input type="checkbox" value="대구">대구</label><label><input type="checkbox" value="인천">인천</label><label><input type="checkbox" value="광주">광주</label><label><input type="checkbox" value="대전">대전</label><label><input type="checkbox" value="울산">울산</label><label><input type="checkbox" value="세종">세종</label><label><input type="checkbox" value="경기">경기</label><label><input type="checkbox" value="강원">강원</label><label><input type="checkbox" value="충북">충북</label><label><input type="checkbox" value="충남">충남</label><label><input type="checkbox" value="전북">전북</label><label><input type="checkbox" value="전남">전남</label><label><input type="checkbox" value="경북">경북</label><label><input type="checkbox" value="경남">경남</label><label><input type="checkbox" value="제주">제주</label></div><div class="field"><label for="regionalSchoolType">고교 유형</label><select id="regionalSchoolType"><option value="">선택 / 미확인</option><option value="general">일반고</option><option value="autonomous">자율고</option><option value="other">그 외 유형</option></select></div><label><input id="regionalComplete" type="checkbox">선택한 지역의 국내 고교에서 전 교육과정을 이수했거나 졸업 때까지 이수할 예정입니다.</label></fieldset></div></fieldset>
 </section></div></details><details id="courseFilters" class="filter-column optional-filter" data-component="courseFilters"><summary>선택과목 상담 기록</summary><div class="optional-content"><section id="courseSection" class="course-section" data-component="courseSection"><h3>선택과목 이수 현황 <small><span id="courseCount">0</span>과목 선택</small></h3><p class="muted">비교·상담지에 표시 · 지원자격 판정에는 미사용</p><label for="subjectSearch">과목 찾기</label><input id="subjectSearch" type="search" placeholder="예: 화학, 미적분, 데이터"><p id="subjectSelected" class="muted" aria-live="polite">선택한 과목 없음</p><div id="subjects"></div><p id="subjectEmpty" hidden="">일치하는 과목이 없습니다. 검색어를 바꿔주세요.</p></section></div></details></div><p id="error" class="error" role="alert"></p><div class="filter-apply"><button id="applyFilters" type="button" class="primary">검색 결과 보기</button></div></section></section>
-<section id="step2" data-component="search-results" aria-label="검색 결과" hidden><div id="resultTop" data-component="results-toolbar"><div class="result-heading"><h2 tabindex="-1">검색 결과</h2><a id="openStandalone" href="./index.html?view=components" target="_blank" rel="noopener noreferrer" hidden>이 화면만 열기 ↗</a></div><p id="summary" class="muted"></p><p id="appliedFilters" class="footnote"></p><div class="picked-toolbar"><strong id="pickedCount" tabindex="-1" role="status" aria-live="polite">담은 후보 0개</strong><button type="button" id="comparePicked" disabled>선택 비교</button><button type="button" id="printPicked" disabled>상담지 인쇄</button><button type="button" id="clearPicked" disabled>후보 비우기</button></div><div id="resultPager" data-component="pagination"></div></div><div id="resultScroll" data-component="results-scroll" tabindex="0" aria-label="대학 모집정보 목록"><details id="pickedDetails" data-component="candidate-comparison"><summary>담은 후보 비교표</summary><div id="pickedComparison"></div></details><div id="results"></div><div class="actions"><button type="button" id="edit">← 조건 수정</button><button type="button" id="restart">새 상담 시작</button></div></div></section>
+<section id="step2" data-component="search-results" aria-label="검색 결과" hidden><div id="resultTop" data-component="results-toolbar"><div class="result-heading"><h2 tabindex="-1">검색 결과</h2><a id="openStandalone" href="./index.html?view=components" target="_blank" rel="noopener noreferrer" hidden>이 화면만 열기 ↗</a></div><p id="summary" class="muted"></p><p id="appliedFilters" class="footnote"></p><div class="picked-toolbar"><strong id="pickedCount" tabindex="-1" role="status" aria-live="polite">담은 후보 0개</strong><button type="button" id="comparePicked" disabled>선택 비교</button><button type="button" id="printPicked" disabled>상담지 인쇄</button><button type="button" id="clearPicked" disabled>후보 비우기</button></div><div class="compact-sort"><label for="sortBy">정렬</label><select id="sortBy"><option value="">기본 순서</option></select><button type="button" id="sortOrder" disabled>오름차순</button></div><div id="resultPager" data-component="pagination"></div></div><div id="resultScroll" data-component="results-scroll" tabindex="0" aria-label="대학 모집정보 목록"><details id="pickedDetails" data-component="candidate-comparison"><summary>담은 후보 비교표</summary><div id="pickedComparison"></div></details><div id="results"></div><div class="actions"><button type="button" id="edit">← 조건 수정</button><button type="button" id="restart">새 상담 시작</button></div></div></section>
 </form></div></div></main>
 <section id="printSheet" aria-label="인쇄용 상담지"></section>
 <script>
@@ -387,7 +518,7 @@ function unpack(payload) {
   }
   return decode(payload.data);
 }
-function createExplorerLoader({url, recordCount, initialize}) {
+function createExplorerLoader({url, recordCount, initialize, localData}) {
   const status = document.getElementById('explorerLoadStatus');
   const message = document.getElementById('explorerLoadMessage');
   const retry = document.getElementById('explorerLoadRetry');
@@ -406,9 +537,14 @@ function createExplorerLoader({url, recordCount, initialize}) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 60000);
     try {
-      const response = await fetch(url, {method: 'GET', credentials: 'omit', signal: controller.signal});
-      if (!response.ok) throw new Error('자료 응답 오류');
-      const packed = await response.json();
+      let packed;
+      if (localData && window.location.protocol === 'file:') {
+        packed = JSON.parse(localData.textContent);
+      } else {
+        const response = await fetch(url, {method: 'GET', credentials: 'omit', signal: controller.signal});
+        if (!response.ok) throw new Error('자료 응답 오류');
+        packed = await response.json();
+      }
       message.textContent = '검색 준비 중…';
       await new Promise(resolve => setTimeout(resolve, 0));
       const records = unpack(packed);
@@ -422,7 +558,7 @@ function createExplorerLoader({url, recordCount, initialize}) {
       ready = true;
     } catch (error) {
       message.textContent = window.location.protocol === 'file:'
-        ? '웹 주소로 열어 주세요. 로컬 파일에서는 탐색 자료를 불러올 수 없습니다.'
+        ? '탐색 자료를 열 수 없습니다. 로컬 파일을 다시 빌드하거나 웹 주소에서 열어 주세요.'
         : '자료를 불러오지 못했습니다. 연결을 확인하고 다시 시도해 주세요.';
       retry.textContent = started ? '새로고침' : '다시 시도';
       retry.hidden = false;
@@ -640,7 +776,7 @@ function cutBasis2026(d){
 function historicalCut70(d){return (d.cutoffCurrent&&!currentSource2026(d))||pointSource2026(d)||cutBasis2026(d)?null:rawCut2026(d)}
 function hasCut2026(d){return Number.isFinite(rawCut2026(d))||Number.isFinite(currentSource2026(d)?.point70)}
 function historicalYear(d){return hasCut2026(d)?2026:null}
-function cutDisplay2026(d){const value=rawCut2026(d),basis=cutBasis2026(d);if(pointSource2026(d))return pointDisplay2026(d)+' · 원문 등급컷 '+(value??'-')+' (참고)';return value===null?'-':value.toFixed(2)+(basis?' · '+basis.label:'')+(d.cutoffCurrent&&!currentSource2026(d)?' · 기준 미확인':'')}
+function cutDisplay2026(d){const value=rawCut2026(d),basis=cutBasis2026(d);if(pointSource2026(d))return pointDisplay2026(d);return value===null?'-':value.toFixed(2)+(basis?' · '+basis.label:'')+(d.cutoffCurrent&&!currentSource2026(d)?' · 기준 미확인':'')}
 function cut2026(d){return historicalCut70(d)}
 function resultNumber(d,key){return key==='cut2026'?cut2026(d):key==='recruitment2027'?recruitment2027(d):key==='recruitment2028'?recruitment2028(d):Number.isFinite(d.application2027?.ratio)?d.application2027.ratio:null}
 function campusLabel(d){return d.campus==='본교'&&d.region?'본교 ('+d.region+')':d.campus||'미확인'}
@@ -659,17 +795,22 @@ function createResultsTable(){
  for(const [key,label] of [['detail','상세'],['candidate','후보 담기']]){const th=node('th',label);th.id='result-column-'+key;th.scope='col';th.dataset.component=key+'-column';headerRow.append(th)}
  heading.append(headerRow);grid.append(heading);const resultBody=node('tbody','','result-body');resultBody.id='admissionResultsBody';grid.append(resultBody);return{grid,resultBody};
 }
-function createResultRow(d){
+function createResultRow(d,p){
  const key=encodeURIComponent(d.id),row=node('tr','','result');row.id='result-row-'+key;row.dataset.resultId=d.id;row.dataset.component='admission-result-row';
  [d.uni,d.major,campusLabel(d),d.category+' · '+d.track].forEach((text,i)=>{const cell=node('td',text,i<2?'result-name':'');cell.id='result-'+key+'-'+resultColumns[i][0];cell.dataset.component='result-'+resultColumns[i][0];cell.setAttribute('headers','result-column-'+resultColumns[i][0]);if(i===0){const schoolButton=highschoolButton(d);if(schoolButton)cell.append(schoolButton)}row.append(cell)});
- const cut=rawCut2026(d),basis=cutBasis2026(d),cutCell=node('td',cut===null?'-':cut.toFixed(2),'history-cell');cutCell.setAttribute('headers','result-column-cut2026');cutCell.title=basis?basis.note:cut===null?(d.year===2025?'2025 입결만 연결되어 있습니다. 2026 동일 전형 입결은 미연결입니다.':'2026 동일 캠퍼스·학과·전형 입결 미연결'):(d.baseline2026?'2026 입결 현황 자료 연결 · ':'')+'2026학년도 입결 · 대학별 반영교과 차이 있음 · 2028 합격 예측값 아님';if(basis){cutCell.classList.add('separate-cut');cutCell.append(node('small',basis.label,'cut-basis'))}if(pointSource2026(d)){cutCell.textContent=pointDisplay2026(d);cutCell.append(node('small','원문 등급컷 '+(cut??'-')+' · 참고','cut-basis'));cutCell.title='환산점수 자료 · 공통 내신 범위·숫자 정렬 제외'}if(d.cutoffCurrent&&!currentSource2026(d)&&cut!==null)cutCell.append(node('small','기준 미확인','cut-basis'));row.append(cutCell);
+ const cut=rawCut2026(d),basis=cutBasis2026(d),cutCell=node('td',cut===null?'-':cut.toFixed(2)+'등급','history-cell');cutCell.setAttribute('headers','result-column-cut2026');cutCell.title=basis?basis.note:cut===null?(d.year===2025?'2025 입결만 연결되어 있습니다. 2026 동일 전형 입결은 미연결입니다.':'2026 동일 캠퍼스·학과·전형 입결 미연결'):(d.baseline2026?'2026 입결 현황 자료 연결 · ':'')+'2026학년도 입결 · 대학별 반영교과 차이 있음 · 2028 합격 예측값 아님';if(basis){cutCell.classList.add('separate-cut');cutCell.append(node('small',basis.label,'cut-basis'))}if(pointSource2026(d)){
+  const s=pointSource2026(d);
+  cutCell.textContent=s.point70==null?'미공개':s.point70+'점';
+  cutCell.append(node('small','환산점수'+(s.perfectScore?' / '+s.perfectScore+'점':''),'cut-basis'));
+  cutCell.title='환산점수는 내신 범위와 등급 정렬에서 제외됩니다.';
+ }if(d.cutoffCurrent&&!currentSource2026(d)&&cut!==null)cutCell.append(node('small','기준 미확인','cut-basis'));cutCell.dataset.label='2026 70% 컷';row.append(cutCell);
  const detailRow=node('tr','','detail-row');detailRow.hidden=true;detailRow.id='detail-'+key;detailRow.dataset.component='admission-result-detail';
- for(const [column,value] of [['recruitment2027',countText(recruitment2027(d))],['ratio2027',showRatio(d)],['recruitment2028',countText(recruitment2028(d))]]){const cell=node('td',value,'history-cell');cell.setAttribute('headers','result-column-'+column);cell.title=column==='recruitment2028'?'2028학년도 시행계획 · 최종 모집요강에서 변경 가능':d.application2027?'2027학년도 수시 최종 마감 · '+d.application2027.track:'2027 동일 모집단위·전형 최종 자료 미연결';if(column==='recruitment2028'&&!d.official){const badge=node('small',researchStateLabels[researchState(d)],'tag warn');badge.title=d.researchReview?.reason||d.universityPlan?.note||'모집단위·전형별 2028 원문 대조 전';cell.append(badge)}if(column==='ratio2027'&&d.application2027?.linkCategoryChanged)cell.append(node('small','전형 유형 변경','footnote'));row.append(cell)}
+ for(const [column,value] of [['recruitment2027',countText(recruitment2027(d))],['ratio2027',showRatio(d)],['recruitment2028',countText(recruitment2028(d))]]){const cell=node('td',value,'history-cell');cell.dataset.label=resultColumns.find(([key])=>key===column)[1];cell.setAttribute('headers','result-column-'+column);cell.title=column==='recruitment2028'?'2028학년도 시행계획 · 최종 모집요강에서 변경 가능':d.application2027?'2027학년도 수시 최종 마감 · '+d.application2027.track:'2027 동일 모집단위·전형 최종 자료 미연결';if(column==='recruitment2028'&&!d.official){const badge=node('small',researchStateLabels[researchState(d)],'tag warn');badge.title=d.researchReview?.reason||d.universityPlan?.note||'모집단위·전형별 2028 원문 대조 전';cell.append(badge)}if(column==='ratio2027'&&d.application2027?.linkCategoryChanged)cell.append(node('small','전형 유형 변경','footnote'));row.append(cell)}
  const detailCell=node('td','');detailCell.colSpan=10;const disclosure=node('div','','candidate-disclosure');detailCell.append(disclosure);detailRow.append(detailCell);
- disclosure.append(node('span',d.official?'2028 시행계획 대조':researchStateLabels[researchState(d)],d.official?'tag':'tag warn'));
- const actions=node('td','','detail-cell'),detailButton=node('button','상세','detail-toggle');actions.setAttribute('headers','result-column-detail');detailButton.id='detail-toggle-'+key;detailButton.dataset.component='detail-button';detailButton.type='button';detailButton.setAttribute('aria-label',d.uni+' '+d.major+' '+d.track+' 상세');detailButton.setAttribute('aria-expanded','false');detailButton.setAttribute('aria-controls',detailRow.id);detailButton.addEventListener('click',()=>{detailRow.hidden=!detailRow.hidden;detailButton.setAttribute('aria-expanded',String(!detailRow.hidden));detailButton.textContent=detailRow.hidden?'상세':'닫기'});actions.append(detailButton);row.append(actions);
+ const actions=node('td','','detail-cell'),detailButton=node('button','상세','detail-toggle');actions.setAttribute('headers','result-column-detail');detailButton.id='detail-toggle-'+key;detailButton.dataset.component='detail-button';detailButton.type='button';detailButton.setAttribute('aria-label',d.uni+' '+d.major+' '+d.track+' 상세');detailButton.setAttribute('aria-expanded','false');detailButton.setAttribute('aria-controls',detailRow.id);detailButton.addEventListener('click',()=>{if(!disclosure.firstChild)fillResultDetail(disclosure,d,p);
+ detailRow.hidden=!detailRow.hidden;row.classList.toggle('expanded',!detailRow.hidden);detailButton.setAttribute('aria-expanded',String(!detailRow.hidden));detailButton.textContent=detailRow.hidden?'상세':'닫기'});actions.append(detailButton);row.append(actions);
  const candidateCell=node('td','','candidate-cell');candidateCell.setAttribute('headers','result-column-candidate');row.append(candidateCell);
- return{row,detailRow,disclosure,candidateCell,key};
+ return{row,detailRow,candidateCell,key};
 }
 const candidateCache=new Map();
 function cachedCandidates(profile,verifiedOnly){
@@ -680,51 +821,147 @@ function cachedCandidates(profile,verifiedOnly){
  return rows;
 }
 function invalidateCandidateCache(){candidateCache.clear();sortedCandidateCache=new WeakMap()}
-function render(page=0){
- if(!valid()){show(0);return}
- const p=read(),baseCandidates=cachedCandidates(p,$('verifiedOnly').checked),all=p.browseMode==='all'?cachedSortedResults(baseCandidates):baseCandidates,offset=(typeof page==='number'?page:0)*30,groups=p.browseMode==='all'?[{label:'모집정보 · 지원자격 별도 확인',available:all.length,rows:all.slice(offset,offset+30)}]:candidateGroups(p,all),rows=groups.flatMap(g=>g.rows);
- $('results').replaceChildren();$('resultPager').replaceChildren();$('resultScroll').scrollTop=0;
- if(p.browseMode==='all'){
-  const pager=node('div','','actions'),prev=node('button','이전 30개'),next=node('button','다음 30개');prev.type=next.type='button';prev.disabled=offset===0;next.disabled=offset+30>=all.length;prev.addEventListener('click',()=>render(page-1));next.addEventListener('click',()=>render(page+1));pager.append(prev,node('span',all.length?String(offset+1)+'~'+Math.min(offset+30,all.length)+' / '+all.length:'0개'),next);$('resultPager').append(pager);
- }
-
- $('summary').textContent=(p.regions.length?p.regions.join(' · ')+(p.only?' 한정':' 우선'):'전국')+' · '+(p.fields.length===fields.length?'전체 계열':p.fields.join(' · '))+' · '+all.length+'건';
- if(p.dataMode!=='no-cut'&&hasCutRange(p)){const before=cachedCandidates({...p,cutMin:null,cutMax:null},$('verifiedOnly').checked),missing=before.filter(d=>rawCut2026(d)===null).length,separate=before.filter(d=>rawCut2026(d)!==null&&!Number.isFinite(historicalCut70(d))).length,outside=before.filter(d=>Number.isFinite(historicalCut70(d))&&!cutRangeMatch(d,p)).length;$('results').append(node('p','입결 70% 컷 범위: '+(p.cutMin??1)+'~'+(p.cutMax??9)+'등급 (9등급제) · 범위 밖 '+outside+'개 / 별도 반영 '+separate+'개 / 입결 자료 없는 '+missing+'개 제외','cut-range-status'))}
- const detailGrade=weightedGrade(p.gradeDetails);if(detailGrade.average!==null)$('results').append(node('p','세부 내신 (5등급제): 입력한 '+detailGrade.count+'과목의 학점 가중평균 '+detailGrade.average.toFixed(2)+'등급 · 대학별 환산성적 아님','footnote'));
- if(p.family==='yes'||p.single==='yes'||p.economic.length||p.regional?.enabled){$('results').append(node('p',qualificationStatus(p,all,rows),'qualification-status'))}
- p.customMajors.forEach(m=>$('results').append(node('p','학과명: '+m.name,'footnote')));
- if(!rows.length)$('results').append(node('p','검색 결과가 없습니다. 검색어나 조건을 변경하세요.','empty'));
- const {grid,resultBody}=createResultsTable();$('results').append(grid);
- groups.forEach(group=>{
- if(p.browseMode!=='all'){const sectionRow=node('tr','','group-heading'),th=node('th',group.label+' · '+group.rows.length+'개');th.colSpan=10;th.scope='rowgroup';sectionRow.append(th);resultBody.append(sectionRow)}
- sortResults(group.rows).forEach((d,i)=>{
-  const {row:a,detailRow:detailRowElement,disclosure,candidateCell,key}=createResultRow(d);
-  const table=node('section','','candidate-facts-section');table.setAttribute('aria-label',d.uni+' '+d.major+' 전형 상세');const body=node('dl','','candidate-facts');
-  function detailRow(entries){let item;entries.forEach(([label,value])=>{item=node('div','',entries.length===1?'fact fact-wide':'fact');item.append(node('dt',label),node('dd',value));body.insertBefore(item,entries.length>1?body.querySelector('.fact-wide'):null)});return item}
-  detailRow([['입결 학년도',historicalYear(d)==null?'자료 없음':historicalYear(d)+'학년도'],['2028 확인',d.official?'시행계획 대조 완료':researchStateLabels[researchState(d)]]]);
-  if(!d.official&&d.researchReview?.reason){const reviewed=detailRow([['현재 확인',d.researchReview.reason]]);try{const source=new URL(d.researchReview.sourceUrl);if(['https:','http:'].includes(source.protocol))reviewed.querySelector('dd').append(document.createTextNode(' '),link('2028 원문',source.href))}catch{}}
-  detailRow([['2026 70% 컷',cutDisplay2026(d)],['2027 최종 경쟁률',showRatio(d)]]);
-  const cs=currentSource2026(d);if(cs){const cr=detailRow([['2026 입결 지표','등급컷 50% '+(cs.grade50??'-')+' / 70% '+(cs.grade70??'-')+' · 환산컷 50% '+(cs.point50??'-')+' / 70% '+(cs.point70??'-')+' · 만점 '+(cs.perfectScore??'미공개')+' · '+(pointSource2026(d)?'점수자료: 공통 내신 범위·숫자 정렬 제외':'등급자료')]]);}
-  const basis=cutBasis2026(d);if(basis){const basisRow=detailRow([['입결 반영 기준',basis.note]]);}
-  detailRow([['2027 수시 모집인원',countText(recruitment2027(d))],['2028 모집예정 인원',countText(recruitment2028(d))+' (시행계획)']]);
-  if(d.application2027){const h=d.application2027;detailRow([['2027 지원현황',h.track+' · 모집 '+h.recruitment+'명 / 지원 '+h.applicants+'명']])}
-  detailRow([['관심 분야',d.details.filter(x=>p.details.includes(x)).join(' · ')||d.field],['지원자격 연결',qualificationLabel(d,p)]]);
-  detailRow([['면접',d.interview===null?'미검수':d.interview?'있음':'없음'],['수능최저',minimum(d,p)]]);
-  detailRow([['2028 전형방법',d.official?d.official.method:'추가조사 필요 · 현재 모집 여부와 전형방법 미확정']]);
-  detailRow([['지원 전 확인',d.official?d.official.eligibility+' · 최종 모집요강 확인':'과거 입결 참고용 · 2028 모집단위·전형 유지 여부 및 지원자격 추가조사 필요']]);
-  if(d.official?.assessment){const assessment=detailRow([['서류 평가요소',d.official.assessment]]);}
-  if(d.universityPlan){const context=detailRow([['대학 공통 변경사항',d.universityPlan.note]]);}
-  if(d.unitStatus2028)detailRow([['모집단위 변경',d.unitStatus2028.label+' · '+d.unitStatus2028.note]]);
-  if(rawCut2026(d)===null)detailRow([['과거 입결','2026 동일 모집단위·전형 70% 컷 미연결']]);
-  table.append(body);disclosure.append(table);
-  const related=node('div','','related-links');for(const [target,label] of [['admissions','입학처'],['courses','권장과목']]){const button=node('button',label);button.type='button';button.addEventListener('click',()=>window.AdmissionsUI.navigate(target,d.uni,d.campus));related.append(button)}const planSource=officialSourceUrl(d);if(planSource)related.append(link('2028 원문',planSource));disclosure.append(related);
-  const pickButton=node('button','');pickButton.type='button';pickButton.dataset.pickId=d.id;pickButton.id='candidate-pick-'+key;pickButton.dataset.component='candidate-button';pickButton.addEventListener('click',()=>toggleCandidate(d.id));candidateCell.append(pickButton);
+function fillResultDetail(disclosure,d,p){
+  const table=node('div','','plan-detail');
+  const group=title=>{
+   const section=node('section',''),list=node('dl','');
+   section.append(node('h3',title),list);table.append(section);
+   return (label,value,cls='')=>{
+    if(value==null||value==='')return;
+    const item=node('div','',cls);item.append(node('dt',label),node('dd',String(value)));list.append(item);
+   };
+  };
+  const plan=group(d.official?'2028 시행계획':'2028 모집 여부 · 추가조사 필요');
+  if(d.official){
+   plan('모집인원',(recruitment2028(d)===null?'학과별 인원 미확인':countText(recruitment2028(d)))+(d.interview==null?' · 면접 미확인':' · 면접 '+(d.interview?'있음':'없음')),'plan-emphasis');
+   plan('전형방법',d.official.method);
+   plan('지원자격',d.official.eligibility);
+   if(matchedQualifications(d,p).length)plan('입력 조건',qualificationLabel(d,p)+' · 지원 가능 여부는 별도 판단');
+   plan('수능최저',minimum(d,p).replace(/^수능최저 /,''));
+   plan('서류 평가',d.official.assessment);
+  }else{
+   plan('상태',researchStateLabels[researchState(d)],'plan-caution');
+   plan('모집 정보',d.researchReview?.reason||'과거 입결 참고용입니다. 2028 모집단위와 지원자격은 미확정입니다.');
+  }
+  plan('대학 변경사항',d.universityPlan?.note);
+  if(d.unitStatus2028)plan('모집단위 변경',[d.unitStatus2028.label,d.unitStatus2028.note].filter(Boolean).join(' · '));
+  const history=group('이전 학년도 입결·지원 결과');
+  const h=d.application2027,cs=currentSource2026(d),points=pointSource2026(d),basis=cutBasis2026(d);
+  if(h){
+   history('2027 수시',h.track+(h.linkCategoryChanged?' · 전형 유형 변경':''));
+   history('모집·지원',countText(recruitment2027(d))+' 모집 · '+(h.applicants==null?'지원 인원 미공개':h.applicants+'명 지원')+' · '+showRatio(d),'plan-emphasis');
+  }else history('2027 수시','같은 모집단위·전형의 지원 결과 미연결');
+  const unit=points?'점':'등급',cut50=points?cs.point50:cs?.grade50,cut70=points?cs.point70:rawCut2026(d);
+  const showValue=v=>Number.isFinite(v)?(points?v:v.toFixed(2))+unit:'미공개';
+  if(Number.isFinite(cut50)||Number.isFinite(cut70)){
+   history(points?'2026 환산점수':'2026 내신','50% '+showValue(cut50)+' · 70% '+showValue(cut70),'plan-emphasis');
+   if(points)history('점수 기준',(cs.perfectScore?cs.perfectScore+'점 만점':'만점 미공개')+' · 내신 등급 비교 제외');
+   else history('등급 기준',d.cutoffCurrent&&!cs?'산출 기준 미확인 · 등급 비교 제외':basis?.note||'9등급제');
+  }else history('2026 입결',historicalYear(d)===2025?'2025 입결만 연결됨':'같은 모집단위·전형의 입결 미연결');
+  history('관심 분야',d.details.filter(x=>p.details.includes(x)).join(' · ')||d.field);
+  disclosure.append(table);
+  const related=node('div','','related-links');for(const [target,label] of [['admissions','입학처'],['courses','권장과목']]){const button=node('button',label);button.type='button';button.addEventListener('click',()=>window.AdmissionsUI.navigate(target,d.uni,d.campus));related.append(button)}disclosure.append(related);
   if(d.uni==='경희대학교'&&d.track==='네오르네상스전형')disclosure.append(node('p','2028 네오르네상스전형은 면접형·서류형으로 분리되었습니다. 과거 통합 전형의 입결을 어느 한 유형에 옮기지 않았습니다.'));
   if(d.uni==='아주대학교'&&d.track==='ACE전형')disclosure.append(node('p','2028 ACE전형은 면접형·서류형으로 개편되어 과거 ACE 수치를 어느 한 유형의 입결로 옮기지 않았습니다.'));
   if(d.uni==='건국대학교'&&d.sourceRegion==='충북'&&d.track==='Cogito자기추천전형')disclosure.append(node('p','2028 Cogito 전형은 면접형·서류형으로 분리되었습니다. 과거 수치를 어느 한 유형의 입결로 옮기지 않았습니다.'));
-  resultBody.append(a,detailRowElement);
- });
- });
+}
+function syncPickButton(button,d){
+ const picked=pickedCandidates.has(d.id),label=picked?'후보 제외':'후보 담기';
+ button.textContent=label;button.setAttribute('aria-pressed',String(picked));
+ button.setAttribute('aria-label',d.uni+' '+d.major+' '+d.track+' '+label);
+}
+function appendResults(resultBody,rows,p){
+ const batch=document.createDocumentFragment();
+ for(const d of rows){
+  const {row,detailRow,candidateCell,key}=createResultRow(d,p);
+  const pickButton=node('button','');pickButton.type='button';pickButton.dataset.pickId=d.id;pickButton.id='candidate-pick-'+key;pickButton.dataset.component='candidate-button';pickButton.addEventListener('click',()=>toggleCandidate(d.id));candidateCell.append(pickButton);
+  syncPickButton(pickButton,d);
+  batch.append(row,detailRow);
+ }
+ resultBody.append(batch);
+}
+
+const resultBatchSize=30;
+let resultObserver=null;
+function resultBatch(all,start){
+ return all.slice(start,start+resultBatchSize);
+}
+function attachResultPaging(all,offset,p,resultBody,qualification){
+ const pager=node('div','','actions'),prev=node('button','이전 30개'),next=node('button','다음 30개'),range=node('span','');
+ const footer=node('div','','result-more'),progress=node('span',''),more=node('button','');
+ let end=Math.min(offset+resultBatchSize,all.length);
+ prev.type=next.type=more.type='button';prev.disabled=offset===0;
+ prev.addEventListener('click',()=>render(offset/resultBatchSize-1));
+ next.addEventListener('click',()=>render(end/resultBatchSize));
+ pager.append(prev,range,next);$('resultPager').append(pager);
+ progress.setAttribute('role','status');more.setAttribute('aria-controls',resultBody.id);
+ footer.append(progress,more);
+ if(all.length>resultBatchSize)$('results').append(footer);
+ const total=all.length.toLocaleString('ko-KR');
+ function update(){
+  const remaining=all.length-end;
+  const text=all.length?(offset+1).toLocaleString('ko-KR')+'~'+end.toLocaleString('ko-KR')+' / '+total:'0개';
+  range.textContent=text;next.disabled=!remaining;
+  progress.textContent=remaining?text+'건 표시':'마지막 결과 · 전체 '+total+'건';
+  more.hidden=!remaining;
+  more.textContent='다음 '+Math.min(resultBatchSize,remaining)+'개 더 보기';
+  if(!remaining)resultObserver?.disconnect();
+ }
+ function extend(manual){
+  if(!resultBody.isConnected||end>=all.length)return;
+  const batch=resultBatch(all,end);
+  appendResults(resultBody,batch,p);
+  end+=batch.length;
+  if(qualification)qualification.textContent=qualificationStatus(p,all,all.slice(offset,end));
+  update();
+  if(manual){
+   const first=$('result-row-'+encodeURIComponent(batch[0].id));
+   first.tabIndex=-1;first.focus({preventScroll:true});first.scrollIntoView({block:'start'});
+  }
+ }
+ more.addEventListener('click',()=>extend(true));
+ update();
+ if(end<all.length&&typeof IntersectionObserver==='function'){
+  // The iframe has its own scroll viewport. A stale search must never append to a new table.
+  resultObserver=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting)&&!footer.contains(document.activeElement))extend(false);
+  },{root:document,rootMargin:'0px 0px 360px 0px'});
+  resultObserver.observe(footer);
+ }
+}
+function render(page=0){
+ if(!valid()){show(0);return}
+ resultObserver?.disconnect();resultObserver=null;
+ const p=read(),baseCandidates=cachedCandidates(p,$('verifiedOnly').checked),browse=p.browseMode==='all';
+ const all=browse?cachedSortedResults(baseCandidates):baseCandidates;
+ const offset=Number.isInteger(page)&&page>0&&page*resultBatchSize<all.length?page*resultBatchSize:0;
+ const groups=browse?[]:candidateGroups(p,all);
+ const rows=browse?resultBatch(all,offset):groups.flatMap(g=>g.rows);
+ const previousGrid=$('results').querySelector('.result-grid');
+ const scrolled=previousGrid&&previousGrid.getBoundingClientRect().top<0;
+ $('results').replaceChildren();$('resultPager').replaceChildren();$('resultScroll').scrollTop=0;
+ $('summary').textContent=(p.regions.length?p.regions.join(' · ')+(p.only?' 한정':' 우선'):'전국')+' · '+(p.fields.length===fields.length?'전체 계열':p.fields.join(' · '))+' · '+all.length.toLocaleString('ko-KR')+'건';
+ if(p.dataMode!=='no-cut'&&hasCutRange(p)){const before=cachedCandidates({...p,cutMin:null,cutMax:null},$('verifiedOnly').checked),missing=before.filter(d=>rawCut2026(d)===null).length,separate=before.filter(d=>rawCut2026(d)!==null&&!Number.isFinite(historicalCut70(d))).length,outside=before.filter(d=>Number.isFinite(historicalCut70(d))&&!cutRangeMatch(d,p)).length;$('results').append(node('p','입결 70% 컷 범위: '+(p.cutMin??1)+'~'+(p.cutMax??9)+'등급 (9등급제) · 범위 밖 '+outside+'개 / 별도 반영 '+separate+'개 / 입결 자료 없는 '+missing+'개 제외','cut-range-status'))}
+ const detailGrade=weightedGrade(p.gradeDetails);if(detailGrade.average!==null)$('results').append(node('p','세부 내신 (5등급제): 입력한 '+detailGrade.count+'과목의 학점 가중평균 '+detailGrade.average.toFixed(2)+'등급 · 대학별 환산성적 아님','footnote'));
+ let qualification=null;
+ if(p.family==='yes'||p.single==='yes'||p.economic.length||p.regional?.enabled){
+  qualification=node('p',qualificationStatus(p,all,rows),'qualification-status');$('results').append(qualification);
+ }
+ p.customMajors.forEach(m=>$('results').append(node('p','학과명: '+m.name,'footnote')));
+ if(!rows.length)$('results').append(node('p','검색 결과가 없습니다. 검색어나 조건을 변경하세요.','empty'));
+ $('sortBy').value=resultSort.key||'';
+ $('sortOrder').disabled=!resultSort.key;
+ $('sortOrder').textContent=resultSort.direction===1?'오름차순':'내림차순';
+ const {grid,resultBody}=createResultsTable();$('results').append(grid);
+ if(browse){
+  appendResults(resultBody,rows,p);
+  attachResultPaging(all,offset,p,resultBody,qualification);
+ }else for(const group of groups){
+  const sectionRow=node('tr','','group-heading'),th=node('th',group.label+' · '+group.rows.length+'개');
+  th.colSpan=10;th.scope='rowgroup';sectionRow.append(th);resultBody.append(sectionRow);
+  appendResults(resultBody,sortResults(group.rows),p);
+ }
+ if(scrolled)$('resultTop').scrollIntoView({block:'start'});
  $('appliedFilters').textContent='입결 자료: '+({all:'전체', 'with-cut':'입결 있음','no-cut':'입결 없는 공식 후보'}[p.dataMode]||'전체')+' · 수능최저: '+minimumStateLabels[p.minimumState||'all']+(p.researchState&&p.researchState!=='all'?' · '+researchStateLabels[p.researchState]:'');
  currentProfile=p;currentCandidateIds=new Set(all.map(d=>d.id));renderPicked();show(2)
 }
@@ -737,9 +974,14 @@ const minimumStateLabels={all:'전체',none:'최저 없음',pass:'입력 기준 
 function officialSourceUrl(d){
  try{const url=new URL(d.official?.landingUrl||d.official?.url);return ['https:','http:'].includes(url.protocol)?url.href:null}catch{return null}
 }
+let recordIndex;
+function resultRecordIndex(){
+ if(!recordIndex)recordIndex=new Map(DATA.map(d=>[d.id,d]));
+ return recordIndex;
+}
 function toggleCandidate(id){
  if(pickedCandidates.has(id))pickedCandidates.delete(id);
- else{const d=DATA.find(d=>d.id===id&&!d.legacyDisposition2028);if(d)pickedCandidates.set(id,d)}
+ else{const d=resultRecordIndex().get(id);if(d&&!d.legacyDisposition2028)pickedCandidates.set(id,d)}
  renderPicked();
 }
 function comparisonTable(printing=false){
@@ -777,7 +1019,10 @@ function renderPicked(){
  $('pickedComparison').replaceChildren();
   if(pickedCandidates.size&&currentProfile){const courses=courseCounselSection(currentProfile);if(courses)$('pickedComparison').append(courses);$('pickedComparison').append(comparisonTable());}
  else $('pickedComparison').append(node('p','비교할 후보를 결과에서 담아주세요.','muted'));
- document.querySelectorAll('[data-pick-id]').forEach(button=>{const picked=pickedCandidates.has(button.dataset.pickId);button.textContent=picked?'후보 제외':'후보 담기';button.setAttribute('aria-pressed',String(picked));const record=DATA.find(d=>d.id===button.dataset.pickId);if(record)button.setAttribute('aria-label',record.uni+' '+record.major+' '+record.track+' '+(picked?'후보 제외':'후보 담기'))});
+ document.querySelectorAll('[data-pick-id]').forEach(button=>{
+  const record=resultRecordIndex().get(button.dataset.pickId);
+  if(record)syncPickButton(button,record);
+ });
 }
 function preparePrint(){
  const sheet=$('printSheet');sheet.replaceChildren();
@@ -795,6 +1040,15 @@ window.addEventListener('beforeprint',preparePrint);
 window.addEventListener('afterprint',()=>$('printSheet').replaceChildren());
 }
 
+for(const [key,label] of resultColumns){
+ const option=node('option',label);option.value=key;$('sortBy').append(option);
+}
+$('sortBy').addEventListener('change',()=>{
+ resultSort={key:$('sortBy').value||null,direction:1};render();
+});
+$('sortOrder').addEventListener('click',()=>{
+ if(resultSort.key){resultSort.direction*=-1;render()}
+});
 let gradeRowId=0;
 function gradeDetails(){return Array.from($('gradeRows').children).map(row=>({semester:row.querySelector('[data-part="semester"]').value,subject:row.querySelector('[data-part="subject"]').value.trim(),credits:row.querySelector('[data-part="credits"]').value,grade:row.querySelector('[data-part="grade"]').value,achievement:row.querySelector('[data-part="achievement"]').value})).filter(r=>r.subject||r.credits||r.grade||r.achievement)}
 function weightedGrade(rows){const counted=rows.filter(r=>r.subject&&Number.isInteger(Number(r.credits))&&Number(r.credits)>=1&&Number(r.credits)<=20&&Number.isInteger(Number(r.grade))&&Number(r.grade)>=1&&Number(r.grade)<=5);const credits=counted.reduce((s,r)=>s+Number(r.credits),0);return{count:counted.length,credits,average:credits?counted.reduce((s,r)=>s+Number(r.credits)*Number(r.grade),0)/credits:null}}
@@ -847,5 +1101,10 @@ $('quickQuery').addEventListener('input',()=>$('programQuery').value=$('quickQue
 ['interests','regions','programQuery'].forEach(id=>$(id).addEventListener('change',syncQuickControls));
 $('restart').addEventListener('click',()=>clearAll(true));$('profile').addEventListener('submit',e=>e.preventDefault());window.addEventListener('pageshow',e=>{if(e.persisted)clearAll(false,false)});clearAll(false,false);
 }
-createExplorerLoader({url:'explorer-data.json?v=f96ef0abcab389a7',recordCount:22766,initialize:initializeExplorer}).load();
+const localData=document.getElementById('localExplorerData');
+if(window.location.protocol==='file:'&&!localData){
+ window.location.replace('offline.html'+window.location.search+window.location.hash);
+}else{
+ createExplorerLoader({url:'explorer-data.json?v=f96ef0abcab389a7',recordCount:22766,initialize:initializeExplorer,localData}).load();
+}
 </script></body></html>

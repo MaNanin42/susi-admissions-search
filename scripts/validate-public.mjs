@@ -256,8 +256,10 @@ for (const [key, link] of Object.entries(admissionsOfficeLinks.links)) {
   }
 }
 const officePlans = Object.entries(admissionsOfficeLinks.links).filter(([, link]) => link.plan2028);
-check(officePlans.length === 102 && new Set(officePlans.map(([, link]) => link.plan2028.url)).size === 90, '2028 office plan coverage');
+check(officePlans.length === 164 && new Set(officePlans.map(([, link]) => link.plan2028.url)).size === 148, '2028 office plan coverage');
+check(admissionsOfficeLinks.links['서울|상명대'].plan2028.url !== admissionsOfficeLinks.links['충청권|상명대(천안)'].plan2028.url, 'Sangmyung campuses need separate plans');
 for (const [key, { plan2028: plan }] of officePlans) {
+  if (/(^|\.)use\.go\.kr$/.test(new URL(plan.url).hostname)) check(plan.title.includes('교육청 사본'), 'missing education office label ' + key);
   check(new URL(plan.url).protocol === 'https:' && plan.title.includes('2028'), 'invalid plan link ' + key);
   check(plan.linkCheck?.academicYear === 2028 && plan.linkCheck.status === 'confirmed' && plan.linkCheck.checkedAt === plan.verifiedAt, 'unverified plan ' + key);
 }
@@ -378,7 +380,7 @@ const admission2028Allowed = new Set([
 ]);
 for (const file of listFiles(admission2028Root)) {
   const relative = path.relative(admission2028Root, file).replaceAll('\\', '/');
-  check(admission2028Allowed.has(relative), `unexpected 2028 module path: ${relative}`);
+  check(relative==='offline.html'||admission2028Allowed.has(relative), `unexpected 2028 module path: ${relative}`);
 }
 for (const expected of admission2028Allowed) {
   check(fs.existsSync(path.join(admission2028Root, ...expected.split('/'))), `missing 2028 module path: ${expected}`);
@@ -396,7 +398,7 @@ const courses=JSON.parse(fs.readFileSync(path.join(admission2028Root,'data','rec
 const courseHtml=fs.readFileSync(path.join(admission2028Root,'courses.html'),'utf8');
 check(html.includes('id="workspace-tab-courses"')&&html.includes('id="coursesFrame"'),'separate recommended-courses tab missing');
 check(courseHtml.includes("connect-src 'none'")&&!/localStorage|sessionStorage|indexedDB|sendBeacon|fetch\(|XMLHttpRequest|WebSocket/.test(courseHtml),'course document network/storage boundary failed');
-check(courses.rows.length===1030&&new Set(courses.rows.map(r=>r.university)).size===45&&courses.policies.length===46,'public recommended-course dataset coverage changed');
+check(courses.rows.length===1292&&courses.rows.every(row=>courses.sources[row.sourceId]&&row.sourcePage>0)&&new Set(courses.rows.map(r=>r.university)).size===47&&courses.policies.length===48,'public recommended-course dataset coverage changed');
 
 if (errors.length) {
   console.error(errors.map(error => `[FAIL] ${error}`).join('\n'));

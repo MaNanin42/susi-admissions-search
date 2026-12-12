@@ -7,3 +7,4 @@ sources/local/
 *.xlsx
 *.xls
 *.pdf
+/modules/admission-2028/offline.html

@@ -349,9 +349,41 @@ test('full browse keeps manual eligibility visible but excludes explicit regular
 
 test('course data preserves public fields and does not invent a missing-subject verdict',()=>{
  const courses=JSON.parse(fs.readFileSync(path.join(root,'data','recommended-courses.json'),'utf8'));
- assert.equal(courses.rows.length,1030);assert.equal(new Set(courses.rows.map(r=>r.university)).size,45);assert.equal(courses.policies.length,46);
- assert.equal(courses.rows.filter(r=>r.sourceId).length,526);
- for(const [university,total] of [['강원대',108],['경북대',90],['전남대',98]]){
+ assert.equal(courses.rows.length,1292);assert.equal(new Set(courses.rows.map(r=>r.university)).size,47);assert.equal(courses.policies.length,48);
+ assert.ok(courses.rows.every(r=>courses.sources[r.sourceId]?.year===2028&&Number.isInteger(r.sourcePage)&&r.sourcePage>0));
+ assert.equal(Object.values(courses.unconfirmedNames).flat().length,24);
+ for(const [university,names] of Object.entries(courses.unconfirmedNames)){
+  assert.ok(!courses.rows.some(r=>r.university===university&&names.includes(r.major_group)));
+ }
+ const entry=(u,m)=>courses.rows.find(r=>r.university===u&&r.major_group===m);
+ assert.match(entry('고려대','의과대학').recommended_subjects,/미적분Ⅱ.*2과목 이상/);
+ assert.match(entry('경기대','수학과').recommended_subjects,/기하, 미적분Ⅱ 중 1과목 이상/);
+ assert.equal(entry('경기대','미디어영상학과').campus,'서울');
+ assert.equal(entry('경기대','화학과').campus,'수원');
+ assert.match(entry('서울시립대','컴퓨터과학부').recommended_subjects,/물리학을 포함해.*2과목 이상/);
+ assert.doesNotMatch(entry('서울시립대','인공지능학과').recommended_subjects,/2과목 이상/);
+ assert.match(entry('인하대','의예과').recommended_subjects,/우선권장 생명과학.*권장 화학/);
+ assert.match(entry('충남대','간호대학').recommended_subjects,/생물의 유전 중 1과목 이상/);
+ assert.match(entry('부산대','의예과').recommended_subjects,/3과목 이상/);
+ assert.equal(entry('한양대','자연계열').campus,'서울');
+ assert.equal(entry('한양대','약학과').campus,'ERICA');
+ assert.ok(entry('전북대','공학계열2').aliases.includes('컴퓨터인공지능학부'));
+ assert.ok(!entry('전북대','공학계열1').aliases.includes('컴퓨터인공지능학부'));
+ for(const u of ['서강대','성균관대'])assert.match(entry(u,'전 모집단위').recommended_subjects,/미지정/);
+ const medicine=courses.rows.find(r=>r.university==='건양대'&&r.major_group==='의학과');
+ assert.equal(medicine.campus,'메디컬캠퍼스');
+ assert.equal(medicine.quantitative_criteria,'수시전형 서류평가');
+ assert.match(medicine.recommended_subjects,/화학, 생명과학.*중 2과목/);
+ const subjects=(u,m)=>courses.rows.find(r=>r.university===u&&r.major_group===m).recommended_subjects;
+ assert.match(subjects('서울대','간호대학'),/제2외국어.*기하 또는 미적분Ⅱ.*3과목 이상/);
+ assert.match(subjects('서울대','의과대학'),/세포와 물질대사, 생물의 유전을 포함해 3과목 이상/);
+ assert.doesNotMatch(subjects('서울대','경영대학'),/확률과 통계/);
+ assert.match(subjects('한국항공대','항공·경영대학(사회적성)'),/과학은 별도 추천 없음/);
+ assert.match(subjects('중앙대(자연)','의학부'),/중 3과목 이상/);
+ assert.match(subjects('중앙대(자연)','화학과'),/화학과 물리학 또는 화학과 생명과학.*중 2과목 이상/);
+ assert.match(subjects('이화여대','의예과'),/미적분Ⅱ 또는 기하.*화학, 생명과학.*중 2과목/);
+ assert.doesNotMatch(subjects('이화여대','물리학과'),/지구과학/);
+ for(const [university,total] of [['강원대',108],['경북대',90],['전남대',98],['서울대',50],['중앙대(자연)',25],['한국항공대',8],['이화여대',25],['건양대',1]]){
   const updated=courses.rows.filter(r=>r.university===university);
   assert.equal(updated.length,total);assert.ok(updated.every(r=>courses.sources[r.sourceId]&&r.sourcePage));
   assert.equal(new Set(updated.map(r=>r.campus+'|'+r.major_group)).size,total);
@@ -689,6 +721,32 @@ test('search and sorting caches preserve results and invalidate on applied condi
  const sorted=c.cachedSortedResults(first);assert.equal(c.cachedSortedResults(first),sorted);
  vm.runInContext("resultSort={key:'uni',direction:-1}",c);assert.notEqual(c.cachedSortedResults(first),sorted);
  c.invalidateCandidateCache();assert.notEqual(c.cachedCandidates({...p,browseMode:'all'},true),first);
+});
+test('scrolling appends sorted batches once, stops on the last partial batch and ignores old results',()=>{
+ const {context:c}=candidateContext();
+ const control=()=>({children:[],append(...items){this.children.push(...items)},addEventListener(){},setAttribute(){},contains(){return false}});
+ const roots={results:control(),resultPager:control()};
+ let intersect,disconnected=false;
+ c.node=control;c.$=id=>roots[id];c.document={};
+ c.IntersectionObserver=class{
+  constructor(callback){intersect=()=>callback([{isIntersecting:true}])}
+  observe(){}
+  disconnect(){disconnected=true}
+ };
+ const body={isConnected:true,id:'results-test'};
+ const data=Array.from({length:81},(_,i)=>({id:String(i),application2027:{ratio:(i*37)%81}}));
+ c.sample=data;
+ const sorted=vm.runInContext("resultSort={key:'ratio2027',direction:-1};cachedSortedResults(sample)",c);
+ const shown=c.resultBatch(sorted,0);
+ c.appendResults=(_,batch)=>shown.push(...batch);
+ c.attachResultPaging(sorted,0,{},body,null);
+ assert.equal(shown.length,30);
+ body.isConnected=false;intersect();assert.equal(shown.length,30);
+ body.isConnected=true;intersect();assert.equal(shown.length,60);
+ intersect();intersect();assert.deepEqual(shown,sorted);
+ assert.ok(disconnected);
+ assert.equal(roots.results.children[0].children[1].hidden,true);
+ assert.equal(roots.resultPager.children[0].children[2].disabled,true);
 });
 test('condition reset retains candidates while new consultation clears them',()=>{
  const {context:c}=candidateContext();c.renderPicked=()=>{};

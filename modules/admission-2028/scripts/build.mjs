@@ -77,3 +77,15 @@ for(const [destination,content] of [[outputPath,generated],[path.join(root,'cour
   console.log('[PASS] build reproduces '+path.relative(root,destination));
  }else{fs.writeFileSync(destination,content,'utf8');console.log('[PASS] wrote '+path.relative(root,destination))}
 }
+
+// Local Chromium cannot fetch a sibling JSON file from a sandboxed file: frame.
+// Build a self-contained copy from the same serialized records, outside the web path.
+const localPath=path.join(root,'offline.html');
+const localHtml=generated.replace('<body>',()=>'<body><script type="application/json" id="localExplorerData">'+dataText.replace(/</g,'\\u003c')+'</script>');
+if(localHtml===generated)throw new Error('Offline explorer insertion failed');
+if(process.argv.includes('--check')){
+ if(fs.existsSync(localPath)&&fs.readFileSync(localPath,'utf8').replace(/\r\n/g,'\n')!==localHtml)throw new Error('Offline explorer differs from web build');
+}else{
+ fs.writeFileSync(localPath,localHtml,'utf8');
+ console.log('[PASS] wrote local offline.html');
+}

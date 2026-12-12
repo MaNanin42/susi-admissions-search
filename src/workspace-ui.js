@@ -76,6 +76,30 @@ function startNewCounseling() {
   updateRootCandidates();
 }
 
+function entranceDetail(row,t,info,status) {
+  const points=Boolean(row.su||t.isScore),labels=admissionScoreLabels(t),sn=info.sn;
+  const stats=[t.s50,t.s70].map((value,i)=>{
+    const missing=value==null||value==='';
+    const label=labels[i].replace(' 환산점수','');
+    const display=missing?'미공개':formatScore(value,points)+(points?'':'등급');
+    return '<div><dt>'+esc(label)+'</dt><dd'+(missing?' class="not-published"':'')+'>'+display+'</dd></div>';
+  }).join('');
+  const note=points?metricContext(t):admissionMetricHelp(t);
+  const caution=!points&&admissionScoreWarning(t);
+  const metric=points?'환산점수':t.metricKind==='donggukOfficial'?'등록자 내신':'내신 등급';
+  const head='<h3>2026 '+metric+'</h3>';
+  const empty=[t.s50,t.s70].every(value=>value==null||value==='');
+  const scores=empty?'<section>'+head+'<strong>입결 미공개</strong></section>':'<section>'+head+'<dl>'+stats+'</dl><p>'+esc(note)+'</p>'+(caution?'<p class="decision-note">'+esc(caution)+'</p>':'')+'</section>';
+  const heading='<h3>수능최저학력기준</h3>';
+  const risk=sntRiskText(status,sn);
+  const minimum=sn?'<div class="minimum-line"><strong>'+esc(sn.grade||'세부 기준 확인 필요')+'</strong><span class="sn-status sn-status-'+esc(status.state)+'">'+esc(friendlySntLabel(status))+'</span></div>'+
+    (sn.area?'<p>'+esc(sn.area)+'</p>':'')+
+    (risk?'<p class="decision-note">'+esc(risk)+'</p>':'')+
+    (sn.note?'<details><summary>반영 조건 보기</summary><p>'+esc(sn.note)+'</p></details>':''):
+    status.state==='missing'?'<strong>전형명 일치 여부 미확인</strong><p>해당 전형의 최저 기준을 판정할 수 없습니다.</p>':
+    '<strong>기준 자료 없음</strong><p>최저 기준이 적용되는지 알 수 없습니다.</p>';
+  return scores+'<section>'+heading+minimum+'</section>';
+}
 function renderEntranceList() {
   renderPickPayloads = [];
   const grades = getSntGrades();
@@ -97,8 +121,8 @@ function renderEntranceList() {
     const open = rootOpenDetails.has(payload.id);
     const labels = admissionScoreLabels(t);
     const scoreCell = (value,label) => `<span class="root-score">${value ? formatScore(value,!!(row.su||t.isScore)) : '미공개'}</span>${label!=='50%'&&label!=='70%'?'<span class="root-minor">'+esc(label)+'</span>':''}`;
-    html += `<tr class="entrance-result"><td><span class="root-university">${esc(row.u)}</span><br><strong>${esc(row.m)}</strong><span class="root-minor">${esc(row.c)} ${row.tc&&row.tc!=='유지'?esc(row.tc):''} ${row.mc&&row.mc!=='유지'?esc(row.mc):''}</span>${renderProgramBadges(row.program)}</td><td>${esc(row.r)}</td><td><span class="root-minor">${esc(t.type)}</span>${esc(t.name)}</td><td>${scoreCell(t.s50,labels[0])}</td><td>${scoreCell(t.s70,labels[1])}</td><td><span class="sn-status sn-status-${esc(status.state)}">${esc(friendlySntLabel(status))}</span><span class="root-minor">${esc(info.sn?.grade||'')}</span></td><td class="root-actions"><button type="button" data-root-detail="${esc(payload.id)}" aria-expanded="${open}" aria-controls="root-detail-${index}" aria-label="${esc(row.u+' '+row.m+' '+t.name+' 상세')}">${open?'닫기':'상세'}</button><button type="button" class="pick-btn ${isPicked(payload.id)?'is-picked':''}" data-pick-index="${index}" aria-pressed="${isPicked(payload.id)}" aria-label="${esc(row.u+' '+row.m+' '+t.name+' '+(isPicked(payload.id)?'후보 제외':'후보 담기'))}">${isPicked(payload.id)?'제외':'담기'}</button></td></tr>`;
-    html += `<tr id="root-detail-${index}" ${open?'':'hidden'}><td colspan="7" class="root-detail-cell">${open?'<div class="root-detail-layout">'+renderCard(t,row.u,row.m,grades,row.su,row.r,row.c)+`<div class="related-links"><button type="button" data-related="admissions" data-university="${esc(row.u)}">입학처</button><button type="button" data-related="courses" data-university="${esc(row.u)}">권장과목</button></div></div>`:''}</td></tr>`;
+    html += `<tr class="entrance-result" data-expanded="${open}"><td><span class="root-university">${esc(row.u)}</span><br><strong>${esc(row.m)}</strong><span class="root-minor">${esc(row.c)} ${row.tc&&row.tc!=='유지'?esc(row.tc):''} ${row.mc&&row.mc!=='유지'?esc(row.mc):''}</span>${renderProgramBadges(row.program)}</td><td>${esc(row.r)}</td><td><span class="root-minor">${esc(t.type)}</span>${esc(t.name)}</td><td>${scoreCell(t.s50,labels[0])}</td><td>${scoreCell(t.s70,labels[1])}</td><td><span class="sn-status sn-status-${esc(status.state)}">${esc(friendlySntLabel(status))}</span><span class="root-minor">${esc(info.sn?.grade||'')}</span></td><td class="root-actions"><button type="button" data-root-detail="${esc(payload.id)}" aria-expanded="${open}" aria-controls="root-detail-${index}" aria-label="${esc(row.u+' '+row.m+' '+t.name+' 상세')}">${open?'닫기':'상세'}</button><button type="button" class="pick-btn ${isPicked(payload.id)?'is-picked':''}" data-pick-index="${index}" aria-pressed="${isPicked(payload.id)}" aria-label="${esc(row.u+' '+row.m+' '+t.name+' '+(isPicked(payload.id)?'후보 제외':'후보 담기'))}">${isPicked(payload.id)?'제외':'담기'}</button></td></tr>`;
+    html += `<tr id="root-detail-${index}" ${open?'':'hidden'}><td colspan="7" class="root-detail-cell">${open?'<div class="root-detail-layout">'+entranceDetail(row,t,info,status)+`<div class="related-links"><button type="button" data-related="admissions" data-university="${esc(row.u)}">입학처</button><button type="button" data-related="courses" data-university="${esc(row.u)}">권장과목</button></div></div>`:''}</td></tr>`;
   }
   html += '</tbody></table>';
   if (sorted.length>shown.length) html += `<div class="pager"><button id="loadMoreBtn" type="button">결과 더 보기</button><span>${shown.length.toLocaleString()} / ${sorted.length.toLocaleString()}개 모집단위 표시</span></div>`;
