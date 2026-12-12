@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import codec from './data-codec.cjs';
 import baselineLinker from './link-baseline.cjs';
+import catalog from '../../contracts-2028/student-catalog.cjs';
 import applicationLinker from '../../../scripts/link-application-2027.cjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -27,12 +28,12 @@ const gradeUi = fs.readFileSync(path.join(root, 'scripts', 'grade-ui.js'), 'utf8
 const realUi = fs.readFileSync(path.join(root, 'scripts', 'real-ui.js'), 'utf8').replace(/\r\n/g, '\n');
 const highschoolContext = JSON.parse(fs.readFileSync(path.join(root, 'data', 'highschool-context.json'), 'utf8'));
 
-if (dataset.records.length !== 22752) throw new Error(`2028 record count changed: ${dataset.records.length}`);
-if (dataset.meta.current2028Candidates !== 21721) throw new Error('2028 active denominator changed');
-if (dataset.meta.current2028Verified !== 20154) throw new Error('2028 verified count changed');
+if (dataset.records.length !== 22766) throw new Error(`2028 record count changed: ${dataset.records.length}`);
+if (dataset.meta.current2028Candidates !== 21735) throw new Error('2028 active denominator changed');
+if (dataset.meta.current2028Verified !== 20169) throw new Error('2028 verified count changed');
 
 const courses=JSON.parse(fs.readFileSync(path.join(root,'data','recommended-courses.json'),'utf8'));
-const contractData=JSON.parse(fs.readFileSync(path.join(root,'..','contracts-2028','data.json'),'utf8'));
+const contractData=catalog.studentCatalog(JSON.parse(fs.readFileSync(path.join(root,'..','contracts-2028','data.json'),'utf8')));
 const identities=contractData.records.filter(r=>r.status==='plan2028').flatMap(r=>{
   const scope={uni:r.uni,campus:r.campus||null,year:r.year,season:r.official?.admissionsSeason||'수시'};
   return [{...scope,major:r.major,tracks:[...new Set([r.track,...(r.tracks||[]).map(t=>t.name)].filter(Boolean))]},...(r.explorerIdentities||[]).map(identity=>({...scope,major:identity.major,tracks:identity.tracks}))];

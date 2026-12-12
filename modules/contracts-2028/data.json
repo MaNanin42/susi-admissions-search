@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "targetYear": 2028,
-  "reviewed": "2026-11-06",
-  "scope": "2028 시행계획 확인 61개 모집단위. 2027 참고 1개 별도 유지. 복수 수시 전형은 대표 전형 인원을 표시하고 전형별 인원은 상세에서 구분. 전남대 4개 학과는 공동 모집인원만 확인.",
+  "reviewed": "2026-12-12",
+  "scope": "2028학년도 시행계획 36개 대학 81개 모집단위, 2027학년도 참고 1개. 수시 합계는 수록 전형 기준이며 정시·공동 모집인원은 별도 표시. 나사렛대 별도 자격 전형과 재직자형은 기본 검색에서 제외.",
   "sources": {
     "tuk": {
       "university": "한국공학대학교",
@@ -20,8 +20,8 @@
       "documentDate": "2026-04-30",
       "sha256": "974546be85c65c0ff4ec2d2e358146a99aa5f8fbc784bad4e48873149cf88e06",
       "access": "기존 보관 공식 원문 재검토 · 최신 개정 여부는 입학처 확인",
-      "fileChecked": "2026-12-01",
-      "fileCheckScope": "공식 시행계획 공지 13529의 첨부와 기존 SHA256 동일 확인."
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인."
     },
     "kiu": {
       "university": "경일대학교",
@@ -38,7 +38,9 @@
       "reviewed": "2026-10-04",
       "documentDate": "2028 시행계획 (2026-09-25 대조)",
       "sha256": "11f2b07413298ee4073c331efb09b84ccd43b41da58ba56771662bb211d13923",
-      "access": "기존 보관 공식 원문 재검토 · 최신 개정 여부는 입학처 확인"
+      "access": "기존 보관 공식 원문 재검토 · 최신 개정 여부는 입학처 확인",
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인."
     },
     "erica": {
       "university": "한양대학교 ERICA",
@@ -47,15 +49,19 @@
       "url": "https://goerica.hanyang.ac.kr/upload/BBS0004/202608250953389WKAUX.PDF",
       "file": "erica-official-2028.pdf",
       "pages": [
+        6,
         7,
+        8,
+        9,
+        29,
         30
       ],
       "reviewed": "2026-10-04",
       "documentDate": "2028 시행계획 (2026-09-25 대조)",
       "sha256": "7af0c936b00c15d16626f6f25a4ee35ee688f7fed9286f5fe63a16869b31cc61",
       "access": "기존 보관 공식 원문 재검토 · 최신 개정 여부는 입학처 확인",
-      "fileChecked": "2026-12-01",
-      "fileCheckScope": "기존 공식 URL 재다운로드·SHA256 동일 확인. 다른 공지의 추가 개정 여부는 별도 확인."
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인."
     },
     "gachon": {
       "university": "가천대학교",
@@ -73,7 +79,9 @@
       "access": "공식 공지 현재 첨부 PDF 5·19쪽 재대조. 계약학과 5개 260명·지원자격·전형방법 동일.",
       "previousSha256": "ad7e3377895e8b6c460f23f6dfcac81af0b808bb3196cd3dc19ee9b848ad290c",
       "noticeUrl": "https://admission.gachon.ac.kr/admission/html/counsel/noticeView.asp?BOARD_IDX=29980",
-      "attachmentName": "20261019125401RX4UF4.PDF"
+      "attachmentName": "20261019125401RX4UF4.PDF",
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인."
     },
     "deu": {
       "university": "동의대학교",
@@ -108,7 +116,9 @@
       "reviewed": "2026-10-04",
       "documentDate": "2028 시행계획 (2026-09-25 대조)",
       "sha256": "7834f1b45fe05271465b08a89758a7bfa42d852be108825e3f4a931a9f586daa",
-      "access": "기존 보관 공식 원문 재검토 · 최신 개정 여부는 입학처 확인"
+      "access": "기존 보관 공식 원문 재검토 · 최신 개정 여부는 입학처 확인",
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인."
     },
     "u1": {
       "university": "유원대학교",
@@ -125,8 +135,8 @@
       "documentDate": "2028 시행계획 2026-04-30 공고 (2026-09-26 공식 PDF 대조)",
       "sha256": "a7342cbaf5cf9108ef22e7a5d0248a4a8e3bc7ee76515a31eb4853f65b846d21",
       "access": "기존 보관 공식 원문 재검토 · 최신 개정 여부는 입학처 확인",
-      "fileChecked": "2026-12-01",
-      "fileCheckScope": "기존 공식 URL 재다운로드·SHA256 동일 확인. 다른 공지의 추가 개정 여부는 별도 확인."
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인."
     },
     "koreatech": {
       "university": "한국기술교육대학교",
@@ -142,8 +152,8 @@
       "documentDate": "2028 시행계획 2026-04-29 공고, 본문4월30일 (2026-09-26 대조)",
       "sha256": "796848a4d1eba2c6ee79f750a9d1c985476f9034c04a605f9f1d2493846fb5b5",
       "access": "기존 보관 공식 원문 재검토 · 최신 개정 여부는 입학처 확인",
-      "fileChecked": "2026-12-01",
-      "fileCheckScope": "기존 공식 URL 재다운로드·SHA256 동일 확인. 다른 공지의 추가 개정 여부는 별도 확인."
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인."
     },
     "elite-8": {
       "university": "성균관대학교",
@@ -154,7 +164,10 @@
       "pages": "PDF13 정원·계약 /16 학폭 /18 탐구 /21 과학",
       "reviewed": "2026-09-27",
       "documentDate": "2028 시행계획, 2026-09-27 대조",
-      "access": "기존 데이터 검수 근거 · 2026-10-04 온라인 재검증 아님"
+      "access": "기존 데이터 검수 근거 · 2026-10-04 온라인 재검증 아님",
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인.",
+      "sha256": "223953687faad5b77a370b0c2cc215c3a8595e0e4ed02bb223e1df1c1d14cb6f"
     },
     "elite-9": {
       "university": "성균관대학교",
@@ -165,7 +178,10 @@
       "pages": "PDF13 정원·계약 /16 학폭 /18 탐구 /21 과학",
       "reviewed": "2026-09-27",
       "documentDate": "2028 시행계획, 2026-09-27 대조",
-      "access": "기존 데이터 검수 근거 · 2026-10-04 온라인 재검증 아님"
+      "access": "기존 데이터 검수 근거 · 2026-10-04 온라인 재검증 아님",
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인.",
+      "sha256": "223953687faad5b77a370b0c2cc215c3a8595e0e4ed02bb223e1df1c1d14cb6f"
     },
     "elite-10": {
       "university": "연세대학교",
@@ -176,7 +192,10 @@
       "pages": "PDF10~11 정원·계약,15~16 자격·최저",
       "reviewed": "2026-09-27",
       "documentDate": "2028 시행계획, 2026-09-27 직접대조",
-      "access": "기존 데이터 검수 근거 · 2026-10-04 온라인 재검증 아님"
+      "access": "기존 데이터 검수 근거 · 2026-10-04 온라인 재검증 아님",
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인.",
+      "sha256": "2bc7f42304374cba302285866697d9416f507e3d6a0d8dbf25a5274f8429b524"
     },
     "elite-11": {
       "university": "연세대학교",
@@ -187,7 +206,10 @@
       "pages": "PDF10~11 정원·계약,15~16 자격·최저",
       "reviewed": "2026-09-27",
       "documentDate": "2028 시행계획, 2026-09-27 직접대조",
-      "access": "기존 데이터 검수 근거 · 2026-10-04 온라인 재검증 아님"
+      "access": "기존 데이터 검수 근거 · 2026-10-04 온라인 재검증 아님",
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인.",
+      "sha256": "2bc7f42304374cba302285866697d9416f507e3d6a0d8dbf25a5274f8429b524"
     },
     "legacy": {
       "year": 2027,
@@ -212,7 +234,9 @@
       "reviewed": "2026-10-04",
       "documentDate": "2028 시행계획 · 교육청 공개 게시본",
       "sha256": "5b0712a380eb0dfdc292b57d3d253b795ae6ce2720956195759b6b16ca941e0f",
-      "access": "2026-10-04 교육청 공개 PDF 재다운로드·본문 대조. 대학 입학처 최신 개정 여부 별도 확인."
+      "access": "2026-10-04 교육청 공개 PDF 재다운로드·본문 대조. 대학 입학처 최신 개정 여부 별도 확인.",
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인."
     },
     "bu": {
       "university": "백석대학교",
@@ -230,7 +254,9 @@
       "reviewed": "2026-10-04",
       "documentDate": "2028 시행계획 · 교육청 공개 게시본",
       "sha256": "5c0dc2c2ce2d63a36f931c3cc9d4e71cc79c46b4f4a1ecf2a22a72255f792712",
-      "access": "2026-10-04 교육청 공개 PDF 재다운로드·본문 대조. 대학 입학처 최신 개정 여부 별도 확인."
+      "access": "2026-10-04 교육청 공개 PDF 재다운로드·본문 대조. 대학 입학처 최신 개정 여부 별도 확인.",
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인."
     },
     "jnu": {
       "university": "전남대학교",
@@ -250,7 +276,9 @@
       "reviewed": "2026-10-04",
       "documentDate": "2028 시행계획 · 교육청 공개 게시본",
       "sha256": "1c06280def9ffebdb6a54d96c7160cb86100879b35acec6a7f291f4eb2ea7f37",
-      "access": "2026-10-04 교육청 공개 PDF 재다운로드·본문 대조. 대학 입학처 최신 개정 여부 별도 확인."
+      "access": "2026-10-04 교육청 공개 PDF 재다운로드·본문 대조. 대학 입학처 최신 개정 여부 별도 확인.",
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인."
     },
     "korea-2028": {
       "university": "고려대학교",
@@ -261,13 +289,19 @@
       "pages": [
         5,
         6,
+        8,
         13,
-        14
+        14,
+        19,
+        24,
+        25
       ],
       "reviewed": "2026-10-09",
       "documentDate": "2026-04-30",
       "sha256": "57280290e01288001ef7101b9684a240022027a79d14288f7af97e8d75fb585a",
-      "access": "입학처 공식 PDF 직접 확인"
+      "access": "입학처 공식 PDF 직접 확인",
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인."
     },
     "ssu-2028": {
       "university": "숭실대학교",
@@ -284,8 +318,8 @@
       "documentDate": "2026-04-30",
       "sha256": "b1b700f9e8af4a9a13a0a85cf57467c87e71c0e18fc579b0d9b1deb462009104",
       "access": "입학처 공식 PDF 직접 확인",
-      "fileChecked": "2026-12-01",
-      "fileCheckScope": "기존 공식 URL 재다운로드·SHA256 동일 확인. 다른 공지의 추가 개정 여부는 별도 확인."
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인."
     },
     "postech-2028": {
       "university": "포항공과대학교",
@@ -294,7 +328,10 @@
       "url": "https://adm-u.postech.ac.kr/wp-content/uploads/2026/03/2028학년도_POSTECH_대학입학전형_시행계획_통합.pdf",
       "pages": "책자 2·9쪽",
       "reviewed": "2026-11-06",
-      "access": "대학 시행계획 원문 대조"
+      "access": "대학 시행계획 원문 대조",
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인.",
+      "sha256": "0f63baca87187cf5a7493b28e656fcdc64d8c2f40a8f0096e9816d040fbe0323"
     },
     "postech-faq": {
       "university": "포항공과대학교",
@@ -319,7 +356,10 @@
       "url": "https://adm-u.unist.ac.kr/admission/community/entire.do?articleNo=280136&attachNo=575151&mode=download",
       "pages": "주요 변경사항·모집인원·일반전형",
       "reviewed": "2026-11-06",
-      "access": "대학 시행계획 원문 대조"
+      "access": "대학 시행계획 원문 대조",
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인.",
+      "sha256": "31f171b6992c0f28045433f0093b515c29ca49010b0b9c6dc0fb97163836043b"
     },
     "unist-support": {
       "university": "울산과학기술원",
@@ -342,7 +382,10 @@
         13
       ],
       "reviewed": "2026-11-06",
-      "access": "대학 시행계획 원문 대조"
+      "access": "대학 시행계획 원문 대조",
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인.",
+      "sha256": "2d76d33b7f5e86f50a94390b9c27053903293fb4e19a5075ca48d2219ee8edcb"
     },
     "ajou-service": {
       "university": "아주대학교",
@@ -388,7 +431,10 @@
         21
       ],
       "reviewed": "2026-11-06",
-      "access": "대학 시행계획 원문 대조"
+      "access": "대학 시행계획 원문 대조",
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인.",
+      "sha256": "39610c1170c208271cea559496e124b220bf589eb57d916cb7538c60c1f51030"
     },
     "hanyang-semi-rules": {
       "university": "한양대학교",
@@ -451,7 +497,10 @@
         18
       ],
       "reviewed": "2026-11-06",
-      "access": "입학처 공식 PDF"
+      "access": "입학처 공식 PDF",
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인.",
+      "sha256": "f802d637191ab01dba0d343f0c4f70eb31f20a052fa2fcb6aa61134b8814b9b4"
     },
     "sogang-semi": {
       "university": "서강대학교",
@@ -471,7 +520,10 @@
         3
       ],
       "reviewed": "2026-11-06",
-      "access": "대학 발행 시행계획 · 교육청 공개본 대조"
+      "access": "대학 발행 시행계획 · 교육청 공개본 대조",
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인.",
+      "sha256": "4e090f1b031c93ed1a17e727c48c5fbd7404ba61aba31afbc14614cb56cff491"
     },
     "gist-2028": {
       "university": "광주과학기술원",
@@ -483,7 +535,10 @@
         4
       ],
       "reviewed": "2026-11-06",
-      "access": "대학 발행 시행계획 · 교육청 공개본 대조"
+      "access": "대학 발행 시행계획 · 교육청 공개본 대조",
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인.",
+      "sha256": "035bea7254c7d9bde8fc56ab2536ead875f37895a106864e2f74daa5812b69a6"
     },
     "kaist-2028": {
       "university": "한국과학기술원",
@@ -494,7 +549,10 @@
         13
       ],
       "reviewed": "2026-11-06",
-      "access": "대학 발행 시행계획 · 교육청 공개본 대조"
+      "access": "대학 발행 시행계획 · 교육청 공개본 대조",
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인.",
+      "sha256": "6f889ffc74483e4c412a52a551f4019c25cbac2c0a8667b6de07ececdf982624"
     },
     "yu-military-2028": {
       "university": "영남대학교",
@@ -505,7 +563,10 @@
         15
       ],
       "reviewed": "2026-11-06",
-      "access": "대학 발행 시행계획 · 교육청 공개본 대조"
+      "access": "대학 발행 시행계획 · 교육청 공개본 대조",
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인.",
+      "sha256": "2e91f27a3f8fe7d5e66e56ff26cecbbd0221b7a13c490f4018ecc24857a4d1ee"
     },
     "cau-contract-2028": {
       "university": "중앙대학교",
@@ -514,7 +575,10 @@
       "url": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876417&q_fileId=40078ca7-a40c-41e2-aa6e-09282e8ecdb8",
       "pages": "책자 33쪽",
       "reviewed": "2026-11-06",
-      "access": "대학 발행 시행계획 · 교육청 공개본 대조"
+      "access": "대학 발행 시행계획 · 교육청 공개본 대조",
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인.",
+      "sha256": "931ae1e85a718edaff5cc0a9bb32e01744782d562f912c86c02fd678820c3857"
     },
     "hanyang-applications2027": {
       "university": "한양대학교",
@@ -604,7 +668,9 @@
       "reviewed": "2026-12-01",
       "documentDate": "2026-08-31",
       "sha256": "f438ed13e52eb252f7ae3136c0531037038aecd47d5f480c590c640d6d890f1f",
-      "access": "대학 최신 공식 원문 모집표·지원자격·전형방법 직접 대조"
+      "access": "대학 최신 공식 원문 모집표·지원자격·전형방법 직접 대조",
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인."
     },
     "pnu-2027-terms": {
       "university": "부산대학교",
@@ -631,7 +697,9 @@
       ],
       "reviewed": "2026-12-01",
       "sha256": "b3de91d77dc7dbfaf56a4e883177d2e96e60cbef17bdd6339d073f227aa28b6b",
-      "access": "대학 공식 2028 원문 직접 대조. 2027 최종요강의 모바일AI공학전공과 명칭·인원 차이 있어 추후 개정 확인 필요."
+      "access": "대학 공식 2028 원문 직접 대조. 2027 최종요강의 모바일AI공학전공과 명칭·인원 차이 있어 추후 개정 확인 필요.",
+      "fileChecked": "2026-12-12",
+      "fileCheckScope": "기존 주소의 PDF가 이전 수집본과 SHA-256 일치. 별도 개정 공지 여부는 미확인."
     },
     "knu-2027-terms": {
       "university": "경북대학교",
@@ -645,6 +713,455 @@
       "reviewed": "2026-12-01",
       "sha256": "e8bdf91045aaa7281aef479b82854953358c139d3125de51ee77dac33d9d4c20",
       "access": "PDF18 모집단위명과 PDF95 모바일공학 장학금 행을 렌더 대조. 장학제도는 원문상 2026학년도 1학기 기준; 모바일AI공학 5년 항목과 구분."
+    },
+    "gachon-current-benefits": {
+      "university": "가천대학교",
+      "title": "가천대학교 조기취업형 계약학과 장학 및 지원혜택",
+      "url": "https://www.gachon.ac.kr/earlyuniv/8520/subview.do",
+      "pages": "등록금 지원 · 2026년 3월 입학생부터 / 희망사다리 장학금 / 학생생활관",
+      "reviewed": "2026-12-12",
+      "access": "대학 공식 웹 안내. 2028 적용 여부는 최종 모집요강·약정 확인."
+    },
+    "erica-2027-terms": {
+      "university": "한양대학교 ERICA",
+      "year": 2027,
+      "title": "한양대학교 ERICA 2027학년도 수시 모집요강 · 조기취업형 계약학과",
+      "url": "https://goerica.hanyang.ac.kr/upload/BBS0061/202610071301429KPHA9.PDF",
+      "pages": "PDF 78쪽",
+      "reviewed": "2026-12-12",
+      "sha256": "5e7f72057b2e7da44a76186dc16c363a4a208d3560d5432aca1cf4d1304779e2",
+      "access": "대학 공식 모집요강 직접 대조. 2028 적용 여부는 최종 모집요강·약정 확인."
+    },
+    "bu-2027-terms": {
+      "university": "백석대학교",
+      "year": 2027,
+      "title": "백석대학교 2027학년도 수시 모집요강 · 충남형 계약학과",
+      "url": "https://ipsi.bu.ac.kr/files/ipsi/content/202606/43de97b68b19e771a457ac79b17242ae.pdf",
+      "pages": "PDF 62쪽 · 책자 60쪽",
+      "reviewed": "2026-12-12",
+      "sha256": "a37e0b3d2779083f299848629b0f34c77ad8945ecb7d42d531c2637425120a3d",
+      "access": "대학 공식 모집요강 직접 대조. 2028 적용 여부는 최종 모집요강·약정 확인."
+    },
+    "jnu-2027-terms": {
+      "university": "전남대학교",
+      "year": 2027,
+      "title": "전남대학교 2027학년도 수시 모집요강 · 조기취업형 계약학과",
+      "url": "https://smartplant.jnu.ac.kr/bbs/smartplant/735/842623/download.do",
+      "pages": "PDF 3~5, 17쪽 · 책자 2~4, 16쪽",
+      "reviewed": "2026-12-12",
+      "sha256": "9d413866de797f40fb029f5b8240ccaf12a82fca4edaaa1b8f9955c79010688d",
+      "access": "대학 공식 모집요강 직접 대조. 2028 적용 여부는 최종 모집요강·약정 확인."
+    },
+    "deu-2027-terms": {
+      "university": "동의대학교",
+      "year": 2027,
+      "title": "동의대학교 2027학년도 수시 모집요강 · 조기취업형 계약학과",
+      "url": "https://ipsi.deu.ac.kr/file/download.do?sfn=20261001011253005_2027%ed%95%99%eb%85%84%eb%8f%84+%eb%8f%99%ec%9d%98%eb%8c%80%ed%95%99%ea%b5%90+%ec%88%98%ec%8b%9c%eb%aa%a8%ec%a7%91%ec%9a%94%ea%b0%95_(%ec%95%95%ec%b6%95).pdf&sfp=common%2f&ofn=2027%ed%95%99%eb%85%84%eb%8f%84+%eb%8f%99%ec%9d%98%eb%8c%80%ed%95%99%ea%b5%90+%ec%88%98%ec%8b%9c%eb%aa%a8%ec%a7%91%ec%9a%94%ea%b0%95_(%ec%95%95%ec%b6%95).pdf",
+      "pages": "PDF 17쪽",
+      "reviewed": "2026-12-12",
+      "sha256": "474c2e0765eed5a3bd2a794e96ae3aebc62b15f6e8f4ab4b002f8000b1573ef3",
+      "access": "2026-12-01 보관한 대학 공식 모집요강 대조. 원문 재접속 시간 초과."
+    },
+    "korea-2027-military": {
+      "university": "고려대학교",
+      "year": 2027,
+      "title": "고려대학교 2027학년도 서울캠퍼스 수시 모집요강 · 계약학과 특전",
+      "url": "https://oku.korea.ac.kr/attach/202610/1792973469910_0.pdf",
+      "pages": [
+        51
+      ],
+      "reviewed": "2026-12-12",
+      "sha256": "4fa083a9651b827cefd8590ad925094f9c243cd512a12fd494edda9cd8fd470e",
+      "access": "대학 입학처 공개 원문 직접 대조."
+    },
+    "sejong-2028": {
+      "university": "세종대학교",
+      "year": 2028,
+      "title": "세종대학교 2028학년도 대학입학전형 시행계획",
+      "url": "https://ipsi.sejong.ac.kr/ipsi/early/notice.do?articleNo=2641&attachNo=2650&mode=download",
+      "pages": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        20,
+        23
+      ],
+      "reviewed": "2026-12-12",
+      "sha256": "67aedcfe8ff7b1640cfa176e5c1777c7e00f1b62347fdb3d25178ee2a1bec2a3",
+      "access": "대학 입학처 공개 원문 직접 대조."
+    },
+    "erica-2027-military": {
+      "university": "한양대학교 ERICA",
+      "year": 2027,
+      "title": "한양대학교 ERICA 2027학년도 수시 모집요강 · 국방전략기술공학",
+      "url": "https://goerica.hanyang.ac.kr/upload/BBS0061/202610071301429KPHA9.PDF",
+      "pages": [
+        69
+      ],
+      "reviewed": "2026-12-12",
+      "sha256": "5e7f72057b2e7da44a76186dc16c363a4a208d3560d5432aca1cf4d1304779e2",
+      "access": "대학 공식 모집요강 직접 대조. 2028 적용 여부는 최종 모집요강·약정 확인."
+    },
+    "military-applications2027-n006": {
+      "university": "고려대학교",
+      "title": "고려대학교(서울) 경/쟁/률/서/비/스 · 2027 수시 최종",
+      "url": "https://ratio.uwayapply.com/Sl5KOGB9YTlKZiUmOiZKN2ZUZg==",
+      "reviewed": "2026-12-12",
+      "status": "final",
+      "finalEvidence": "최종현황",
+      "validatedTrackTotals": 9,
+      "evidenceSha256": "d57c37a42d4ce8a62a396a60394d98f8c01034cf7b70eb547835a5114abe7103",
+      "sourceCampus": "고려대",
+      "lastChecked": "2026-12-12",
+      "year": 2027,
+      "season": "수시",
+      "verificationMethod": "source-bytes-unchanged",
+      "pages": "웹 표 · 전형별 모집단위",
+      "sha256": "d57c37a42d4ce8a62a396a60394d98f8c01034cf7b70eb547835a5114abe7103"
+    },
+    "military-applications2027-n067": {
+      "university": "한양대학교",
+      "title": "한양대학교(ERICA) 경쟁률 서비스 · 2027 수시 최종",
+      "url": "https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11650731.html",
+      "reviewed": "2026-12-12",
+      "status": "final",
+      "finalEvidence": "최종 마감 현황",
+      "validatedTrackTotals": 13,
+      "evidenceSha256": "d680592002323a5bc106a7d5f6e74742049a5d8bd62d5dfbdc3fcea9b4595923",
+      "sourceCampus": "한양대(ERICA)",
+      "lastChecked": "2026-12-12",
+      "year": 2027,
+      "season": "수시",
+      "verificationMethod": "source-bytes-unchanged",
+      "pages": "웹 표 · 전형별 모집단위",
+      "sha256": "d680592002323a5bc106a7d5f6e74742049a5d8bd62d5dfbdc3fcea9b4595923"
+    },
+    "military-applications2027-n026": {
+      "university": "세종대학교",
+      "title": "세종대학교 경쟁률 서비스 · 2027 수시 최종",
+      "url": "https://addon.jinhakapply.com/RatioV1/RatioH/Ratio10950721.html",
+      "reviewed": "2026-12-12",
+      "status": "final",
+      "finalEvidence": "최종 마감 현황",
+      "validatedTrackTotals": 14,
+      "evidenceSha256": "a98cc4506fbedc139a6c486c84be1ebfdff1a0a650376b718426afc3db57ccd9",
+      "sourceCampus": "세종대",
+      "lastChecked": "2026-12-12",
+      "year": 2027,
+      "season": "수시",
+      "verificationMethod": "source-bytes-unchanged",
+      "pages": "웹 표 · 전형별 모집단위",
+      "sha256": "a98cc4506fbedc139a6c486c84be1ebfdff1a0a650376b718426afc3db57ccd9"
+    },
+    "skku-semi-aid": {
+      "university": "성균관대학교",
+      "title": "성균관대학교 반도체시스템공학과 장학제도 및 특전",
+      "url": "https://semi.skku.edu/semi/adademic/scholarship.do",
+      "pages": "장학제도 및 특전",
+      "reviewed": "2026-12-12",
+      "access": "대학 공식 자료. 2028 적용 조건은 최종 모집요강·약정 확인."
+    },
+    "skku-sw-aid": {
+      "university": "성균관대학교",
+      "title": "성균관대학교 지능형소프트웨어학과 학·석사 통합 과정 입학특전",
+      "url": "https://professor.skku.edu/intelligentsw/admission.do",
+      "pages": "학·석사 통합 과정 입학특전",
+      "reviewed": "2026-12-12",
+      "access": "대학 공식 자료. 2028 적용 조건은 최종 모집요강·약정 확인."
+    },
+    "yonsei-display-aid": {
+      "university": "연세대학교",
+      "title": "연세대학교 디스플레이융합공학과 교육목적 · 장학금 및 특전 · 졸업 후 진로",
+      "url": "https://dis.yonsei.ac.kr/?action=SiteComp&module=Html&sSubNo=5",
+      "pages": "교육목적 · 장학금 및 특전 · 졸업 후 진로",
+      "reviewed": "2026-12-12",
+      "access": "대학 공식 자료. 2028 적용 조건은 최종 모집요강·약정 확인."
+    },
+    "yonsei-system-aid": {
+      "university": "연세대학교",
+      "title": "연세대학교 시스템반도체공학과 학부 장학금 안내",
+      "url": "https://system.yonsei.ac.kr/sub2_1_d.php",
+      "pages": "학부 장학금 안내",
+      "reviewed": "2026-12-12",
+      "access": "대학 공식 자료. 2028 적용 조건은 최종 모집요강·약정 확인."
+    },
+    "cau-2027-terms": {
+      "university": "중앙대학교",
+      "title": "중앙대학교 산업보안학과(자연) 2027학년도 정시모집요강 · 계약정원 특별전형",
+      "url": "https://admission.cau.ac.kr/file/pdfDown.pdf?ofn=cau2027.pdf&sfn=20260901055935966_c1b3b13829d64e208b27824d73e5eee2.pdf",
+      "pages": [
+        2,
+        3,
+        26
+      ],
+      "reviewed": "2026-12-12",
+      "access": "대학 공식 자료. 2028 적용 조건은 최종 모집요강·약정 확인.",
+      "year": 2027,
+      "sha256": "c6e75f50785a26fb6ada474e49ffc8c0a2c7a5243f017b238fb0bf0bdacc35f9"
+    },
+    "gachon-current-study": {
+      "university": "가천대학교",
+      "title": "가천대학교 조기취업형 계약학과 교육과정과 진출 분야",
+      "url": "https://www.gachon.ac.kr/earlyuniv/8515/subview.do",
+      "pages": "2026년 3월 입학생부터 적용하는 4년 과정 · 학과별 진출 분야",
+      "reviewed": "2026-12-12",
+      "access": "대학 공식 웹 안내. 2028 적용 조건은 최종 모집요강·약정 확인."
+    },
+    "review-E001": {
+      "university": "연세대학교",
+      "year": 2028,
+      "title": "연세대학교 2028학년도 시행계획",
+      "url": "https://www2.yonsei.ac.kr/entrance/plan/2028_plan.pdf",
+      "pages": [
+        10,
+        11,
+        12,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "reviewed": "2026-12-12",
+      "sha256": "2bc7f42304374cba302285866697d9416f507e3d6a0d8dbf25a5274f8429b524"
+    },
+    "review-E006": {
+      "university": "성균관대학교",
+      "year": 2028,
+      "title": "성균관대학교 2028학년도 시행계획",
+      "url": "https://admission.skku.edu/common/download.php?fpath=board/20260430150152YP45S9.pdf&fname=%5B%EC%84%B1%EA%B7%A0%EA%B4%80%EB%8C%80%5D+2028%ED%95%99%EB%85%84%EB%8F%84+%EC%9E%85%ED%95%99%EC%A0%84%ED%98%95+%EC%8B%9C%ED%96%89%EA%B3%84%ED%9A%8D.pdf",
+      "pages": [
+        9,
+        13,
+        16,
+        17,
+        18,
+        21,
+        25,
+        32
+      ],
+      "reviewed": "2026-12-12",
+      "sha256": "223953687faad5b77a370b0c2cc215c3a8595e0e4ed02bb223e1df1c1d14cb6f"
+    },
+    "review-E004": {
+      "university": "가천대학교",
+      "year": 2027,
+      "title": "가천대학교 2027학년도 모집요강",
+      "url": "https://www.sn.ac.kr/sites/earlyuniv/files/2027%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf",
+      "pages": [
+        21
+      ],
+      "reviewed": "2026-12-12",
+      "sha256": "1817bdb355e1d2ac2dfdfd04589190d0b7042a708b63fb99f09aeff5048cb761"
+    },
+    "review-S051": {
+      "university": "숭실대학교",
+      "year": 2028,
+      "title": "숭실대학교 2028학년도 시행계획",
+      "url": "https://admission.ssu.ac.kr/upload/2028_plan.pdf",
+      "pages": [
+        8,
+        9
+      ],
+      "reviewed": "2026-12-12",
+      "sha256": "b1b700f9e8af4a9a13a0a85cf57467c87e71c0e18fc579b0d9b1deb462009104"
+    },
+    "review-S215": {
+      "university": "호서대학교",
+      "year": 2028,
+      "title": "호서대학교 2028학년도 시행계획",
+      "url": "https://ipsi.hoseo.ac.kr/file/download.do?ofn=2028%ED%95%99%EB%85%84%EB%8F%84_%EC%8B%A0%EC%9E%85%ED%95%99_%EC%A3%BC%EC%9A%94%EC%82%AC%ED%95%AD%28%EC%B5%9C%EC%A2%85%29.pdf&sfn=20260604044852483_2028%ED%95%99%EB%85%84%EB%8F%84_%EC%8B%A0%EC%9E%85%ED%95%99_%EC%A3%BC%EC%9A%94%EC%82%AC%ED%95%AD%28%EC%B5%9C%EC%A2%85%29.pdf",
+      "pages": [
+        3,
+        4,
+        10
+      ],
+      "reviewed": "2026-12-12",
+      "sha256": "8147b411ba288c5fd152cb20cfbcaebdd9bc0e7a1cea3ba9c0899bacb899da9f"
+    },
+    "review-W03": {
+      "university": "호서대학교",
+      "year": null,
+      "title": "호서대학교 학과·사업단 운영 안내",
+      "url": "https://rise.hoseo.ac.kr/main/menu?gc=1034HSDY",
+      "pages": "학과·사업단 안내",
+      "reviewed": "2026-12-12"
+    },
+    "review-E002": {
+      "university": "한서대학교",
+      "year": 2028,
+      "title": "한서대학교 2028학년도 시행계획",
+      "url": "https://helper.hanseo.ac.kr/Upl/kr/hdbook/admission2028.pdf",
+      "pages": [
+        4,
+        6,
+        8,
+        12,
+        16,
+        17
+      ],
+      "reviewed": "2026-12-12",
+      "sha256": "bc56310b377f486a7a6f827a4f7684e067148636360b28803b03ff2f8f213ffa"
+    },
+    "review-E003": {
+      "university": "한서대학교",
+      "year": 2027,
+      "title": "한서대학교 2027학년도 모집요강",
+      "url": "https://helper.hanseo.ac.kr/Upl/kr/hdbook/susi_admission.pdf",
+      "pages": [
+        22
+      ],
+      "reviewed": "2026-12-12",
+      "sha256": "dbca6ee69ae4b7c2f177e5fe267b0c12e4bce220339a3762ee3a9e07ecc1354a"
+    },
+    "review-S230": {
+      "university": "나사렛대학교",
+      "year": 2028,
+      "title": "나사렛대학교 2028학년도 시행계획",
+      "url": "https://ipsi.kornu.ac.kr/bbs/ipsi/896/110281/download.do",
+      "pages": [
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        14
+      ],
+      "reviewed": "2026-12-12",
+      "sha256": "d63ad49914a5336cddec056bc6cab35290893c77a9fceff191e2aa1b2c94720e"
+    },
+    "review-W02": {
+      "university": "나사렛대학교",
+      "year": null,
+      "title": "나사렛대학교 학과·사업단 운영 안내",
+      "url": "https://cdre.kornu.ac.kr/eec/",
+      "pages": "학과·사업단 안내",
+      "reviewed": "2026-12-12"
+    },
+    "review-S421": {
+      "university": "남서울대학교",
+      "year": 2028,
+      "title": "남서울대학교 2028학년도 시행계획",
+      "url": "https://www.namseoul.net/file/download.do?ofn=%5B%EB%82%A8%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%5D2028%ED%95%99%EB%85%84%EB%8F%84%EB%8C%80%ED%95%99%EC%9E%85%ED%95%99%EC%A0%84%ED%98%95%EC%8B%9C%ED%96%89%EA%B3%84%ED%9A%8D.pdf&sfn=20260713044336216_%5B%EB%82%A8%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%5D2028%ED%95%99%EB%85%84%EB%8F%84%EB%8C%80%ED%95%99%EC%9E%85%ED%95%99%EC%A0%84%ED%98%95%EC%8B%9C%ED%96%89%EA%B3%84%ED%9A%8D.pdf",
+      "pages": [
+        2,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "reviewed": "2026-12-12",
+      "sha256": "cd9fd72f857e6629cd26bc8943c202596a7d25da676b87e1ceb4b0a25aabef60"
+    },
+    "review-S460": {
+      "university": "건양대학교",
+      "year": 2028,
+      "title": "건양대학교 2028학년도 시행계획 (교육청 사본)",
+      "url": "https://www.use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876932&q_fileId=f9ed6e57-fe43-4d9e-9f90-b2e635b45577",
+      "pages": [
+        2,
+        3,
+        4,
+        7,
+        14
+      ],
+      "reviewed": "2026-12-12",
+      "sha256": "4b88a8e387a3355fc6eb01baf11c496043073c10419dc645a64c7fc0d087cab0"
+    },
+    "review-S461": {
+      "university": "상명대학교",
+      "year": 2028,
+      "title": "상명대학교 2028학년도 시행계획 (교육청 사본)",
+      "url": "https://www.use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876933&q_fileId=57c797ce-87ef-440a-a2e4-6568b6d0a798",
+      "pages": [
+        1,
+        3,
+        7,
+        8,
+        21,
+        22,
+        30
+      ],
+      "reviewed": "2026-12-12",
+      "sha256": "7711d4b9f1ba379b60cfb4dc0798aefd13b3f45418c2f9c6d63cc4a07290e4dc"
+    },
+    "review-W01": {
+      "university": "상명대학교",
+      "year": null,
+      "title": "상명대학교 학과·사업단 운영 안내",
+      "url": "https://cls.smu.ac.kr/early/bioFood/intro.do",
+      "pages": "학과·사업단 안내",
+      "reviewed": "2026-12-12"
+    },
+    "review-S464": {
+      "university": "청운대학교",
+      "year": 2028,
+      "title": "청운대학교 2028학년도 시행계획 (교육청 사본)",
+      "url": "https://www.use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=edb6560c-aeb9-43b3-a5b6-27c42825b300",
+      "pages": [
+        5,
+        6,
+        7,
+        8,
+        11
+      ],
+      "reviewed": "2026-12-12",
+      "sha256": "16842e9959a4f0ac65913f333183823f0209423d3d6f17464427637be883081f"
+    },
+    "review-E005": {
+      "university": "서경대학교",
+      "year": 2028,
+      "title": "서경대학교 2028학년도 시행계획",
+      "url": "https://go.skuniv.ac.kr/addons/doc_viewer/doc_viewer.php?file_srl=227569",
+      "pages": [
+        19
+      ],
+      "reviewed": "2026-12-12",
+      "sha256": "b704496ffefddbb01927324e430f23b63bbe63e9d2b05a25c125dff4908748a6"
+    },
+    "review-S358": {
+      "university": "대구한의대학교",
+      "year": 2028,
+      "title": "대구한의대학교 2028학년도 시행계획",
+      "url": "https://www.dhu.ac.kr/cmsware/bbs_download.php?download=h&mv_data=aWR4PTE1MDIwNTgmc3RhcnRQYWdlPTQwJmxpc3RObz01OTMmdGFibGU9Y3NfYmJzX2RhdGEmY29kZT1ub3RpY2UwMTEmbmF2X2NvZGU9aWJzMTYzNjUyNjgxNiZzZWFyY2hfaXRlbT0mc2VhcmNoX29yZGVyPSZvcmRlcl9saXN0PSZsaXN0X3NjYWxlPQ%3D%3D%7C%7C&seq=0",
+      "pages": [
+        3,
+        4,
+        10
+      ],
+      "reviewed": "2026-12-12",
+      "sha256": "aab3014f72aff0e93e63f36d5a52adf198d0fc61fecefd7d57fa7227b8f60ec7"
+    },
+    "review-S449": {
+      "university": "용인대학교",
+      "year": 2028,
+      "title": "용인대학교 2028학년도 시행계획 (교육청 사본)",
+      "url": "https://www.use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876520&q_fileId=bcc517a4-e711-46d5-a013-bb26a6545ebb",
+      "pages": [
+        2,
+        3,
+        11
+      ],
+      "reviewed": "2026-12-12",
+      "sha256": "17ab8a33c564b3f8433faee783bd0d29b5c2ac20d24b6efd813b3fd141db6dd1"
+    },
+    "ky-campus": {
+      "university": "건양대학교",
+      "year": null,
+      "title": "건양대학교 글로컬캠퍼스 대학 현황",
+      "url": "https://www.konyang.ac.kr/kor/sub03_01_03.do",
+      "pages": "국방산학융합원 소속 학과",
+      "reviewed": "2026-12-12"
     }
   },
   "records": [
@@ -989,14 +1506,17 @@
       "graduateEligible": true,
       "workStudy": true,
       "attendance": "학생부의 학업·진로·공동체 역량 종합평가. 대학·기업 면접위원 참여.",
-      "support": "2028 장학금·학생 부담금 세부조건 확인 필요",
-      "obligations": "2028 기업별 채용확약·고용유지·퇴직 시 학적·장학금 반환 조건 확인 필요",
+      "support": "2027 참고 · 1학년 희망사다리 장학금 비대상자는 등록금 본인 부담. 매칭 기업이 대기업 또는 3년 평균 매출 5천억원 초과 중견기업이면 의무종사 불인정으로 장학금 반환 가능. 2028 약정 확인.",
+      "obligations": "2027 참고 · 3년 6학기, 일반휴학 원칙상 불가(입대·질병 등 예외). 2~3학년 기업 재직과 야간·토요일 수업 병행. 자진퇴직·징계해고 시 제적, 폐업 등은 별도 심의. 졸업 후 의무근무는 수혜 장학별로 2028 약정 확인.",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
       "dormitory": "2028 기숙사 입사·기업 근무지 주거 조건 미확인",
       "schoolTypeEvidence": "unknown",
       "history": [],
       "sourceIds": [
         "erica"
+      ],
+      "termSourceIds": [
+        "erica-2027-terms"
       ]
     },
     {
@@ -1016,14 +1536,17 @@
       "graduateEligible": true,
       "workStudy": true,
       "attendance": "학생부의 학업·진로·공동체 역량 종합평가. 대학·기업 면접위원 참여.",
-      "support": "2028 장학금·학생 부담금 세부조건 확인 필요",
-      "obligations": "2028 기업별 채용확약·고용유지·퇴직 시 학적·장학금 반환 조건 확인 필요",
+      "support": "2027 참고 · 1학년 희망사다리 장학금 비대상자는 등록금 본인 부담. 매칭 기업이 대기업 또는 3년 평균 매출 5천억원 초과 중견기업이면 의무종사 불인정으로 장학금 반환 가능. 2028 약정 확인.",
+      "obligations": "2027 참고 · 3년 6학기, 일반휴학 원칙상 불가(입대·질병 등 예외). 2~3학년 기업 재직과 야간·토요일 수업 병행. 자진퇴직·징계해고 시 제적, 폐업 등은 별도 심의. 졸업 후 의무근무는 수혜 장학별로 2028 약정 확인.",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
       "dormitory": "2028 기숙사 입사·기업 근무지 주거 조건 미확인",
       "schoolTypeEvidence": "unknown",
       "history": [],
       "sourceIds": [
         "erica"
+      ],
+      "termSourceIds": [
+        "erica-2027-terms"
       ]
     },
     {
@@ -1043,14 +1566,17 @@
       "graduateEligible": true,
       "workStudy": true,
       "attendance": "학생부의 학업·진로·공동체 역량 종합평가. 대학·기업 면접위원 참여.",
-      "support": "2028 장학금·학생 부담금 세부조건 확인 필요",
-      "obligations": "2028 기업별 채용확약·고용유지·퇴직 시 학적·장학금 반환 조건 확인 필요",
+      "support": "2027 참고 · 1학년 희망사다리 장학금 비대상자는 등록금 본인 부담. 매칭 기업이 대기업 또는 3년 평균 매출 5천억원 초과 중견기업이면 의무종사 불인정으로 장학금 반환 가능. 2028 약정 확인.",
+      "obligations": "2027 참고 · 3년 6학기, 일반휴학 원칙상 불가(입대·질병 등 예외). 2~3학년 기업 재직과 야간·토요일 수업 병행. 자진퇴직·징계해고 시 제적, 폐업 등은 별도 심의. 졸업 후 의무근무는 수혜 장학별로 2028 약정 확인.",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
       "dormitory": "2028 기숙사 입사·기업 근무지 주거 조건 미확인",
       "schoolTypeEvidence": "unknown",
       "history": [],
       "sourceIds": [
         "erica"
+      ],
+      "termSourceIds": [
+        "erica-2027-terms"
       ]
     },
     {
@@ -1070,14 +1596,17 @@
       "graduateEligible": true,
       "workStudy": true,
       "attendance": "학생부의 학업·진로·공동체 역량 종합평가. 대학·기업 면접위원 참여.",
-      "support": "2028 장학금·학생 부담금 세부조건 확인 필요",
-      "obligations": "2028 기업별 채용확약·고용유지·퇴직 시 학적·장학금 반환 조건 확인 필요",
+      "support": "2027 참고 · 1학년 희망사다리 장학금 비대상자는 등록금 본인 부담. 매칭 기업이 대기업 또는 3년 평균 매출 5천억원 초과 중견기업이면 의무종사 불인정으로 장학금 반환 가능. 2028 약정 확인.",
+      "obligations": "2027 참고 · 3년 6학기, 일반휴학 원칙상 불가(입대·질병 등 예외). 2~3학년 기업 재직과 야간·토요일 수업 병행. 자진퇴직·징계해고 시 제적, 폐업 등은 별도 심의. 졸업 후 의무근무는 수혜 장학별로 2028 약정 확인.",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
       "dormitory": "2028 기숙사 입사·기업 근무지 주거 조건 미확인",
       "schoolTypeEvidence": "unknown",
       "history": [],
       "sourceIds": [
         "erica"
+      ],
+      "termSourceIds": [
+        "erica-2027-terms"
       ]
     },
     {
@@ -1097,14 +1626,17 @@
       "graduateEligible": true,
       "workStudy": true,
       "attendance": "학생부의 학업·진로·공동체 역량 종합평가. 대학·기업 면접위원 참여.",
-      "support": "2028 장학금·학생 부담금 세부조건 확인 필요",
-      "obligations": "2028 기업별 채용확약·고용유지·퇴직 시 학적·장학금 반환 조건 확인 필요",
+      "support": "2027 참고 · 1학년 희망사다리 장학금 비대상자는 등록금 본인 부담. 매칭 기업이 대기업 또는 3년 평균 매출 5천억원 초과 중견기업이면 의무종사 불인정으로 장학금 반환 가능. 2028 약정 확인.",
+      "obligations": "2027 참고 · 3년 6학기, 일반휴학 원칙상 불가(입대·질병 등 예외). 2~3학년 기업 재직과 야간·토요일 수업 병행. 자진퇴직·징계해고 시 제적, 폐업 등은 별도 심의. 졸업 후 의무근무는 수혜 장학별로 2028 약정 확인.",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
       "dormitory": "2028 기숙사 입사·기업 근무지 주거 조건 미확인",
       "schoolTypeEvidence": "unknown",
       "history": [],
       "sourceIds": [
         "erica"
+      ],
+      "termSourceIds": [
+        "erica-2027-terms"
       ]
     },
     {
@@ -1124,10 +1656,10 @@
       "graduateEligible": true,
       "workStudy": true,
       "attendance": "미기재 · 면접·학생부 평가에서 별도 확인",
-      "support": "2028 장학금·학생 부담금 세부조건 확인 필요",
-      "obligations": "2028 기업별 채용확약·고용유지·퇴직 시 학적·장학금 반환 조건 확인 필요",
+      "support": "현행 안내 참고 · 2026년 3월 입학생부터 1학년 희망사다리 등록금 전액과 학기당 취·창업지원금 200만원(2학기 직전 성적 70/100 이상). 2학년은 학교가, 3~4학년은 기업이 등록금 50% 지원. 나머지 50%는 학생 부담. 2028 적용 조건 확인.",
+      "obligations": "현행 안내 참고 · 희망사다리 장학금 및 3~4학년 기업부담금 수혜 시 졸업 후 기업 의무근무. 2028 의무기간·반환 기준은 약정 확인. 2027학년도 모집요강은 졸업까지 근로계약 유지를 명시합니다. 2028학년도 약정을 다시 확인하세요.",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
-      "dormitory": "2028 기숙사 입사·기업 근무지 주거 조건 미확인",
+      "dormitory": "현행 안내 참고 · 거주지와 통학거리 등을 고려해 선발. 2028 합격자 공지 확인.",
       "schoolTypeEvidence": "unknown",
       "history": [
         {
@@ -1149,7 +1681,14 @@
       ],
       "sourceIds": [
         "gachon"
-      ]
+      ],
+      "termSourceIds": [
+        "gachon-current-benefits",
+        "gachon-current-study",
+        "review-E004"
+      ],
+      "careerExamples": "제조 장비·소재·부품, 계측과 분석, 생산 자동화",
+      "studySchedule": "현행 안내 참고 · 2026년 3월 입학생부터 4년 과정. 1~2학년 전일제 수업, 3~4학년 기업 근무와 금·토 수업 병행. 2028 학사일정·근무시간은 별도 확인."
     },
     {
       "id": "c28-015",
@@ -1168,10 +1707,10 @@
       "graduateEligible": true,
       "workStudy": true,
       "attendance": "미기재 · 면접·학생부 평가에서 별도 확인",
-      "support": "2028 장학금·학생 부담금 세부조건 확인 필요",
-      "obligations": "2028 기업별 채용확약·고용유지·퇴직 시 학적·장학금 반환 조건 확인 필요",
+      "support": "현행 안내 참고 · 2026년 3월 입학생부터 1학년 희망사다리 등록금 전액과 학기당 취·창업지원금 200만원(2학기 직전 성적 70/100 이상). 2학년은 학교가, 3~4학년은 기업이 등록금 50% 지원. 나머지 50%는 학생 부담. 2028 적용 조건 확인.",
+      "obligations": "현행 안내 참고 · 희망사다리 장학금 및 3~4학년 기업부담금 수혜 시 졸업 후 기업 의무근무. 2028 의무기간·반환 기준은 약정 확인. 2027학년도 모집요강은 졸업까지 근로계약 유지를 명시합니다. 2028학년도 약정을 다시 확인하세요.",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
-      "dormitory": "2028 기숙사 입사·기업 근무지 주거 조건 미확인",
+      "dormitory": "현행 안내 참고 · 거주지와 통학거리 등을 고려해 선발. 2028 합격자 공지 확인.",
       "schoolTypeEvidence": "unknown",
       "history": [
         {
@@ -1193,7 +1732,14 @@
       ],
       "sourceIds": [
         "gachon"
-      ]
+      ],
+      "termSourceIds": [
+        "gachon-current-benefits",
+        "gachon-current-study",
+        "review-E004"
+      ],
+      "careerExamples": "반도체 설계와 공정, 소자 평가·분석",
+      "studySchedule": "현행 안내 참고 · 2026년 3월 입학생부터 4년 과정. 1~2학년 전일제 수업, 3~4학년 기업 근무와 금·토 수업 병행. 2028 학사일정·근무시간은 별도 확인."
     },
     {
       "id": "c28-016",
@@ -1212,10 +1758,10 @@
       "graduateEligible": true,
       "workStudy": true,
       "attendance": "미기재 · 면접·학생부 평가에서 별도 확인",
-      "support": "2028 장학금·학생 부담금 세부조건 확인 필요",
-      "obligations": "2028 기업별 채용확약·고용유지·퇴직 시 학적·장학금 반환 조건 확인 필요",
+      "support": "현행 안내 참고 · 2026년 3월 입학생부터 1학년 희망사다리 등록금 전액과 학기당 취·창업지원금 200만원(2학기 직전 성적 70/100 이상). 2학년은 학교가, 3~4학년은 기업이 등록금 50% 지원. 나머지 50%는 학생 부담. 2028 적용 조건 확인.",
+      "obligations": "현행 안내 참고 · 희망사다리 장학금 및 3~4학년 기업부담금 수혜 시 졸업 후 기업 의무근무. 2028 의무기간·반환 기준은 약정 확인. 2027학년도 모집요강은 졸업까지 근로계약 유지를 명시합니다. 2028학년도 약정을 다시 확인하세요.",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
-      "dormitory": "2028 기숙사 입사·기업 근무지 주거 조건 미확인",
+      "dormitory": "현행 안내 참고 · 거주지와 통학거리 등을 고려해 선발. 2028 합격자 공지 확인.",
       "schoolTypeEvidence": "unknown",
       "history": [
         {
@@ -1237,7 +1783,14 @@
       ],
       "sourceIds": [
         "gachon"
-      ]
+      ],
+      "termSourceIds": [
+        "gachon-current-benefits",
+        "gachon-current-study",
+        "review-E004"
+      ],
+      "careerExamples": "의료기기 하드웨어와 제어 소프트웨어, AI 진단 보조, 인허가",
+      "studySchedule": "현행 안내 참고 · 2026년 3월 입학생부터 4년 과정. 1~2학년 전일제 수업, 3~4학년 기업 근무와 금·토 수업 병행. 2028 학사일정·근무시간은 별도 확인."
     },
     {
       "id": "c28-017",
@@ -1256,10 +1809,10 @@
       "graduateEligible": true,
       "workStudy": true,
       "attendance": "미기재 · 면접·학생부 평가에서 별도 확인",
-      "support": "2028 장학금·학생 부담금 세부조건 확인 필요",
-      "obligations": "2028 기업별 채용확약·고용유지·퇴직 시 학적·장학금 반환 조건 확인 필요",
+      "support": "현행 안내 참고 · 2026년 3월 입학생부터 1학년 희망사다리 등록금 전액과 학기당 취·창업지원금 200만원(2학기 직전 성적 70/100 이상). 2학년은 학교가, 3~4학년은 기업이 등록금 50% 지원. 나머지 50%는 학생 부담. 2028 적용 조건 확인.",
+      "obligations": "현행 안내 참고 · 희망사다리 장학금 및 3~4학년 기업부담금 수혜 시 졸업 후 기업 의무근무. 2028 의무기간·반환 기준은 약정 확인. 2027학년도 모집요강은 졸업까지 근로계약 유지를 명시합니다. 2028학년도 약정을 다시 확인하세요.",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
-      "dormitory": "2028 기숙사 입사·기업 근무지 주거 조건 미확인",
+      "dormitory": "현행 안내 참고 · 거주지와 통학거리 등을 고려해 선발. 2028 합격자 공지 확인.",
       "schoolTypeEvidence": "unknown",
       "history": [
         {
@@ -1281,7 +1834,14 @@
       ],
       "sourceIds": [
         "gachon"
-      ]
+      ],
+      "termSourceIds": [
+        "gachon-current-benefits",
+        "gachon-current-study",
+        "review-E004"
+      ],
+      "careerExamples": "게임 기획·마케팅, 프로그래밍, 시스템 엔지니어링, 테크니컬 아트",
+      "studySchedule": "현행 안내 참고 · 2026년 3월 입학생부터 4년 과정. 1~2학년 전일제 수업, 3~4학년 기업 근무와 금·토 수업 병행. 2028 학사일정·근무시간은 별도 확인."
     },
     {
       "id": "c28-018",
@@ -1300,10 +1860,10 @@
       "graduateEligible": true,
       "workStudy": true,
       "attendance": "미기재 · 면접·학생부 평가에서 별도 확인",
-      "support": "2028 장학금·학생 부담금 세부조건 확인 필요",
-      "obligations": "2028 기업별 채용확약·고용유지·퇴직 시 학적·장학금 반환 조건 확인 필요",
+      "support": "현행 안내 참고 · 2026년 3월 입학생부터 1학년 희망사다리 등록금 전액과 학기당 취·창업지원금 200만원(2학기 직전 성적 70/100 이상). 2학년은 학교가, 3~4학년은 기업이 등록금 50% 지원. 나머지 50%는 학생 부담. 2028 적용 조건 확인.",
+      "obligations": "현행 안내 참고 · 희망사다리 장학금 및 3~4학년 기업부담금 수혜 시 졸업 후 기업 의무근무. 2028 의무기간·반환 기준은 약정 확인. 2027학년도 모집요강은 졸업까지 근로계약 유지를 명시합니다. 2028학년도 약정을 다시 확인하세요.",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
-      "dormitory": "2028 기숙사 입사·기업 근무지 주거 조건 미확인",
+      "dormitory": "현행 안내 참고 · 거주지와 통학거리 등을 고려해 선발. 2028 합격자 공지 확인.",
       "schoolTypeEvidence": "unknown",
       "history": [
         {
@@ -1325,7 +1885,14 @@
       ],
       "sourceIds": [
         "gachon"
-      ]
+      ],
+      "termSourceIds": [
+        "gachon-current-benefits",
+        "gachon-current-study",
+        "review-E004"
+      ],
+      "careerExamples": "차량 설계와 전자제어, 친환경 동력 장치, 전기·수소차와 자율주행",
+      "studySchedule": "현행 안내 참고 · 2026년 3월 입학생부터 4년 과정. 1~2학년 전일제 수업, 3~4학년 기업 근무와 금·토 수업 병행. 2028 학사일정·근무시간은 별도 확인."
     },
     {
       "id": "c28-019",
@@ -1344,14 +1911,17 @@
       "graduateEligible": true,
       "workStudy": true,
       "attendance": "면접: 지원동기·학업계획·학업역량·전공적합성. 1단계는 교과 평가이므로 성적을 배제하지 않음.",
-      "support": "2028 장학금·학생 부담금 세부조건 확인 필요",
-      "obligations": "2028 기업별 채용확약·고용유지·퇴직 시 학적·장학금 반환 조건 확인 필요",
+      "support": "2027 참고 · 1학년 희망사다리 등록금 전액 및 취업장려금 학기당 200만원, 2~3학년 매칭 기업이 등록금 50% 지원. 2028 적용 조건 확인.",
+      "obligations": "2027 참고 · 3년 학사과정, 1학년 대학 수업 60학점, 2~3학년 기업근무와 야간·주말·온라인 수업 병행. 2028 채용·의무근무·장학금 반환 조건 확인.",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
       "dormitory": "2028 기숙사 입사·기업 근무지 주거 조건 미확인",
       "schoolTypeEvidence": "unknown",
       "history": [],
       "sourceIds": [
         "deu"
+      ],
+      "termSourceIds": [
+        "deu-2027-terms"
       ]
     },
     {
@@ -1371,14 +1941,17 @@
       "graduateEligible": true,
       "workStudy": true,
       "attendance": "면접: 지원동기·학업계획·학업역량·전공적합성. 1단계는 교과 평가이므로 성적을 배제하지 않음.",
-      "support": "2028 장학금·학생 부담금 세부조건 확인 필요",
-      "obligations": "2028 기업별 채용확약·고용유지·퇴직 시 학적·장학금 반환 조건 확인 필요",
+      "support": "2027 참고 · 1학년 희망사다리 등록금 전액 및 취업장려금 학기당 200만원, 2~3학년 매칭 기업이 등록금 50% 지원. 2028 적용 조건 확인.",
+      "obligations": "2027 참고 · 3년 학사과정, 1학년 대학 수업 60학점, 2~3학년 기업근무와 야간·주말·온라인 수업 병행. 2028 채용·의무근무·장학금 반환 조건 확인.",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
       "dormitory": "2028 기숙사 입사·기업 근무지 주거 조건 미확인",
       "schoolTypeEvidence": "unknown",
       "history": [],
       "sourceIds": [
         "deu"
+      ],
+      "termSourceIds": [
+        "deu-2027-terms"
       ]
     },
     {
@@ -1408,14 +1981,16 @@
         "deu"
       ],
       "nameReview": {
-        "reviewed": "2026-12-01",
+        "reviewed": "2026-12-12",
         "status": "unresolved",
         "planName": "소프트웨어융합학과",
         "currentName": "디지털융합학과",
         "planSourceId": "deu",
         "planPage": 10,
         "currentSource": "https://ratio.uwayapply.com/Sl5KOmBWSmYlJjomSjdmVGY=",
-        "note": "2028 대학 원문도 소프트웨어융합학과 25명으로 표기하여 디지털융합과 동일성 미확정. 인원 중복 합산 제외."
+        "note": "2027 수시 모집요강 17쪽은 디지털융합학과 25명, 2028 시행계획 10쪽은 소프트웨어융합학과 25명. 동일성 미확정으로 중복 합산 제외.",
+        "additionalSourceId": "deu-2027-terms",
+        "additionalPage": 17
       }
     },
     {
@@ -1597,16 +2172,16 @@
       "year": 2028,
       "kind": "employment",
       "quota": 25,
-      "method": "1단계 학생부100%(7배수), 2단계 1단계70%+면접30%(제시문 기반 수학/과학 교과형)",
-      "interviewWeight": null,
+      "method": "학생부 100%로 7배수 → 1단계 70% + 수학·과학 제시문 면접 30%",
+      "interviewWeight": 30,
       "minimum": "none",
-      "eligibility": "고교 졸업(예정)자 또는 동등 학력 인정자. 2028년2월 2학년 수료예정자 중 상급학교 조기입학 자격 부여자 포함. 삼성전자 채용조건형 정원외 계약학과; 계약 세부조건 별도 확인 · 학교폭력1호 총점10%감점, 2~9호 총점0점",
+      "eligibility": "고교 졸업(예정) 또는 동등 이상 학력 인정. 2028년 2월 고교 2학년 수료예정자 중 상급학교 조기입학 자격 부여자 포함. 삼성전자 채용조건형 계약학과. 학교폭력 조치 1호는 총점 10% 감점, 2~9호는 0점 처리. 반도체융합공학과와 분리.",
       "graduateEligible": true,
       "workStudy": null,
       "attendance": "미기재 · 면접·학생부 평가에서 별도 확인",
-      "support": "2028 장학금·학생 부담금 세부조건 확인 필요",
-      "obligations": "기업별 채용 심사·의무근무·장학금 환수 조건 확인. 대학 합격만으로 무조건 채용되는 것으로 해석하지 않음.",
-      "partners": "2028 참여기업·직무별 공고 확인 필요",
+      "support": "현행 안내 참고 · 기준 성적을 충족하면 입학생 전원 2년간 전액 장학금. 성적 우수자에게는 별도 학업장려금 지급. 2028 적용 조건 확인.",
+      "obligations": "현행 안내 참고 · 졸업 후 입사는 삼성전자 채용절차를 통과해야 함. 근무기간과 중도 포기 시 반환 범위는 약정 확인.",
+      "partners": "삼성전자",
       "dormitory": "2028 기숙사 입사·기업 근무지 주거 조건 미확인",
       "schoolTypeEvidence": "unknown",
       "history": [
@@ -1628,6 +2203,7 @@
         }
       ],
       "sourceIds": [
+        "review-E006",
         "elite-8"
       ],
       "track": "과학인재",
@@ -1635,16 +2211,56 @@
         {
           "name": "과학인재",
           "quota": 25,
-          "method": "1단계 학생부100%(7배수), 2단계 1단계70%+면접30%(제시문 기반 수학/과학 교과형)",
-          "minimum": "none"
+          "method": "학생부 100%로 7배수 → 1단계 70% + 수학·과학 제시문 면접 30%",
+          "minimum": "none",
+          "minimumDetail": "없음",
+          "eligibility": "고교 졸업(예정) 또는 동등 이상 학력 인정. 2028년 2월 고교 2학년 수료예정자 중 상급학교 조기입학 자격 부여자 포함"
         },
         {
           "name": "탐구인재",
           "quota": 15,
-          "method": "일괄합산 학생부100%",
-          "minimum": "none"
+          "method": "학생부 100%",
+          "minimum": "none",
+          "minimumDetail": "없음",
+          "eligibility": "고교 졸업(예정) 또는 동등 이상 학력 인정. 2028년 2월 고교 2학년 수료예정자 중 상급학교 조기입학 자격 부여자 포함"
+        },
+        {
+          "name": "융합인재",
+          "quota": 10,
+          "method": "학생부 100%",
+          "minimum": "required",
+          "minimumDetail": "국어·수학·영어·사회탐구·과학탐구 중 3개 등급 합 6 이내. 5개와 한국사 필수 응시, 직업탐구 제외",
+          "eligibility": "고교 졸업(예정) 또는 동등 이상 학력 인정. 2028년 2월 고교 2학년 수료예정자 중 상급학교 조기입학 자격 부여자 포함"
+        },
+        {
+          "name": "논술(수리형)",
+          "quota": 10,
+          "method": "논술 100%",
+          "minimum": "required",
+          "minimumDetail": "국어·수학·영어·사회탐구·과학탐구 중 3개 등급 합 5 이내. 5개와 한국사 필수 응시, 직업탐구 제외",
+          "eligibility": "고교 졸업(예정) 또는 동등 이상 학력 인정. 2028년 2월 고교 2학년 수료예정자 중 상급학교 조기입학 자격 부여자 포함"
         }
-      ]
+      ],
+      "termSourceIds": [
+        "skku-semi-aid"
+      ],
+      "minimumText": "없음",
+      "regular": {
+        "group": "가군",
+        "track": "일반형",
+        "quota": 10
+      },
+      "quotaNote": "정원외 채용조건형. 정시 가군 일반형 10명은 수시 합계에서 제외.",
+      "previousTracks": {
+        "sourceId": "n024",
+        "names": {
+          "과학인재": "학생부종합(과학인재)",
+          "탐구인재": "학생부종합(탐구인재)",
+          "융합인재": "학생부종합(융합인재)",
+          "논술(수리형)": "논술위주(수리형)"
+        }
+      },
+      "campus": "자연과학(수원)"
     },
     {
       "id": "c28-029",
@@ -1656,17 +2272,17 @@
       "year": 2028,
       "kind": "employment",
       "quota": 15,
-      "method": "1단계 학생부100%(7배수), 2단계 1단계70%+면접30%(제시문 기반 수학/과학 교과형)",
-      "interviewWeight": null,
+      "method": "학생부 100%로 7배수 → 1단계 70% + 수학·과학 제시문 면접 30%",
+      "interviewWeight": 30,
       "minimum": "none",
-      "eligibility": "고교 졸업(예정)자 또는 동등 학력 인정자. 2028년2월 2학년 수료예정자 중 상급학교 조기입학 자격 부여자 포함. 삼성전자 채용조건형 정원외 계약학과; 계약 세부조건 별도 확인 · 학·석사 통합5년 과정 · 학교폭력1호 총점10%감점, 2~9호 총점0점",
+      "eligibility": "고교 졸업(예정) 또는 동등 이상 학력 인정. 2028년 2월 고교 2학년 수료예정자 중 상급학교 조기입학 자격 부여자 포함. 삼성전자 채용조건형 계약학과. 학교폭력 조치 1호는 총점 10% 감점, 2~9호는 0점 처리. 학·석사 통합 5년 과정.",
       "graduateEligible": true,
       "workStudy": null,
       "attendance": "미기재 · 면접·학생부 평가에서 별도 확인",
-      "support": "2028 장학금·학생 부담금 세부조건 확인 필요",
-      "obligations": "기업별 채용 심사·의무근무·장학금 환수 조건 확인. 대학 합격만으로 무조건 채용되는 것으로 해석하지 않음.",
-      "partners": "2028 참여기업·직무별 공고 확인 필요",
-      "dormitory": "2028 기숙사 입사·기업 근무지 주거 조건 미확인",
+      "support": "현행 안내 참고 · 학·석사 통합 5년 과정. 1~3학년은 전액 장학금, 4~5학년은 삼성전자 채용에 합격한 산학장학생에게 등록금 전액 지원. 2028 적용 조건 확인.",
+      "obligations": "현행 안내 참고 · 4~5학년 지원은 삼성전자 채용 조건. 채용 미선발 시 학위 과정과 의무근무·반환 기준은 약정 확인.",
+      "partners": "삼성전자",
+      "dormitory": "현행 안내 참고 · 1학년 기숙사 1차 신청자에 한해 1년간 우선 배정. 비용 지원 여부 및 2028 조건 확인.",
       "schoolTypeEvidence": "unknown",
       "history": [
         {
@@ -1687,6 +2303,7 @@
         }
       ],
       "sourceIds": [
+        "review-E006",
         "elite-9"
       ],
       "track": "과학인재",
@@ -1694,38 +2311,78 @@
         {
           "name": "과학인재",
           "quota": 15,
-          "method": "1단계 학생부100%(7배수), 2단계 1단계70%+면접30%(제시문 기반 수학/과학 교과형)",
-          "minimum": "none"
+          "method": "학생부 100%로 7배수 → 1단계 70% + 수학·과학 제시문 면접 30%",
+          "minimum": "none",
+          "minimumDetail": "없음",
+          "eligibility": "고교 졸업(예정) 또는 동등 이상 학력 인정. 2028년 2월 고교 2학년 수료예정자 중 상급학교 조기입학 자격 부여자 포함"
         },
         {
           "name": "탐구인재",
           "quota": 10,
-          "method": "일괄합산 학생부100%",
-          "minimum": "none"
+          "method": "학생부 100%",
+          "minimum": "none",
+          "minimumDetail": "없음",
+          "eligibility": "고교 졸업(예정) 또는 동등 이상 학력 인정. 2028년 2월 고교 2학년 수료예정자 중 상급학교 조기입학 자격 부여자 포함"
+        },
+        {
+          "name": "융합인재",
+          "quota": 10,
+          "method": "학생부 100%",
+          "minimum": "required",
+          "minimumDetail": "국어·수학·영어·사회탐구·과학탐구 중 3개 등급 합 6 이내. 5개와 한국사 필수 응시, 직업탐구 제외",
+          "eligibility": "고교 졸업(예정) 또는 동등 이상 학력 인정. 2028년 2월 고교 2학년 수료예정자 중 상급학교 조기입학 자격 부여자 포함"
+        },
+        {
+          "name": "논술(수리형)",
+          "quota": 5,
+          "method": "논술 100%",
+          "minimum": "required",
+          "minimumDetail": "국어·수학·영어·사회탐구·과학탐구 중 3개 등급 합 5 이내. 5개와 한국사 필수 응시, 직업탐구 제외",
+          "eligibility": "고교 졸업(예정) 또는 동등 이상 학력 인정. 2028년 2월 고교 2학년 수료예정자 중 상급학교 조기입학 자격 부여자 포함"
         }
-      ]
+      ],
+      "termSourceIds": [
+        "skku-sw-aid"
+      ],
+      "minimumText": "없음",
+      "regular": {
+        "group": "나군",
+        "track": "일반형",
+        "quota": 10
+      },
+      "quotaNote": "정원외 채용조건형. 정시 나군 일반형 10명은 수시 합계에서 제외.",
+      "previousTracks": {
+        "sourceId": "n024",
+        "names": {
+          "과학인재": "학생부종합(과학인재)",
+          "탐구인재": "학생부종합(탐구인재)",
+          "융합인재": "학생부종합(융합인재)",
+          "논술(수리형)": "논술위주(수리형)"
+        }
+      },
+      "campus": "자연과학(수원)"
     },
     {
       "id": "c28-030",
       "uni": "연세대학교",
       "major": "디스플레이융합공학과",
       "region": "서울·인천",
-      "field": "컴퓨터·소프트웨어·AI",
+      "field": "전기·전자·반도체",
       "status": "plan2028",
       "year": 2028,
       "kind": "employment",
       "quota": 5,
-      "method": "1단계 교과100%(5배수),2단계 교과80%+서류20%",
-      "interviewWeight": null,
-      "minimum": "check",
-      "eligibility": "국내고 3학년 재학생·2028년2월 졸업예정·고교 전교육과정 국내 이수·학교장추천(학교당 최대10명). 특성화/마이스터 과정, 일반/종합고 직업과정, 영재학교, 검정고시 제외. 학폭 처분자 제외. LG디스플레이 채용조건형 정원외 계약학과. 계약세부자격 수동확인.",
+      "method": "교과 100%로 5배수 → 교과 80% + 서류 20%",
+      "interviewWeight": 0,
+      "minimum": "required",
+      "eligibility": "LG디스플레이 채용조건형 계약학과. 추천형에만 학교장 추천이 필요합니다. 전형별 지원 자격과 기업의 채용 조건을 따로 확인하세요.",
       "graduateEligible": true,
       "workStudy": null,
       "attendance": "미기재 · 면접·학생부 평가에서 별도 확인",
-      "support": "2028 장학금·학생 부담금 세부조건 확인 필요",
-      "obligations": "기업별 채용 심사·의무근무·장학금 환수 조건 확인. 대학 합격만으로 무조건 채용되는 것으로 해석하지 않음.",
-      "partners": "2028 참여기업·직무별 공고 확인 필요",
-      "dormitory": "2028 기숙사 입사·기업 근무지 주거 조건 미확인",
+      "support": "현행 안내 참고 · 1~2학년 등록금 전액, 3~4학년은 LG디스플레이 장학생 선발자에 한해 등록금 전액. 장학생 전형에 합격한 4학년에게 인턴십 제공. 2028 적용 조건 확인.",
+      "obligations": "현행 안내 참고 · 2학년 2학기에 LG디스플레이 장학생 선발 절차를 거치며 불합격 시 재응시 가능. 선발자에게 입사 보장. 근무기간·반환 기준은 약정 확인.",
+      "partners": "LG디스플레이",
+      "dormitory": "현행 안내 참고 · 1학년 기숙사비 전액 지원. 입사 신청·배정 및 2028 조건 확인.",
       "schoolTypeEvidence": "unknown",
       "history": [
         {
@@ -1738,6 +2395,7 @@
         }
       ],
       "sourceIds": [
+        "review-E001",
         "elite-10"
       ],
       "track": "추천형",
@@ -1745,10 +2403,55 @@
         {
           "name": "추천형",
           "quota": 5,
-          "method": "1단계 교과100%(5배수),2단계 교과80%+서류20%",
-          "minimum": "check"
+          "method": "교과 100%로 5배수 → 교과 80% + 서류 20%",
+          "minimum": "required",
+          "minimumDetail": "국어·수학·사회탐구·과학탐구 중 수학 포함 2개 등급 합 5 이내, 영어 3·한국사 4등급 이내",
+          "eligibility": "2028년 2월 국내고 졸업예정인 3학년 재학생, 국내 고교 전 과정 이수 및 학교장 추천(학교당 10명). 학교폭력 조치, 특성화·마이스터 과정(일반·종합고 직업과정 포함), 영재학교, 검정고시 등 제외 조건 확인"
+        },
+        {
+          "name": "종합인재형",
+          "quota": 9,
+          "method": "서류 100%로 4배수 → 서류 70% + 면접 30%",
+          "minimum": "required",
+          "minimumDetail": "국어·수학·사회탐구·과학탐구 중 수학 포함 2개 등급 합 5 이내, 영어 3·한국사 4등급 이내",
+          "eligibility": "국내외 고교 졸업(예정) 또는 동등 이상 학력 인정(검정고시 포함)"
+        },
+        {
+          "name": "탐구인재형(일반)",
+          "quota": 6,
+          "method": "서류 100%로 4배수 → 서류 60% + 면접 40%",
+          "minimum": "none",
+          "minimumDetail": "없음",
+          "eligibility": "국내외 고교 졸업(예정) 또는 동등 이상 학력 인정(검정고시 포함)"
+        },
+        {
+          "name": "논술전형",
+          "quota": 4,
+          "method": "논술 100%",
+          "minimum": "required",
+          "minimumDetail": "국어·수학·사회탐구·과학탐구 중 국어와 수학 포함 3개 등급 합 6 이내, 영어 3·한국사 4등급 이내",
+          "eligibility": "국내외 고교 졸업(예정) 또는 동등 이상 학력 인정(검정고시 포함)"
         }
-      ]
+      ],
+      "termSourceIds": [
+        "yonsei-display-aid"
+      ],
+      "minimumText": "국어·수학·사회탐구·과학탐구 중 수학 포함 2개 등급 합 5 이내, 영어 3·한국사 4등급 이내",
+      "regular": {
+        "group": "가군",
+        "track": "일반",
+        "quota": 6
+      },
+      "quotaNote": "정원외 채용조건형. 정시 가군 일반 6명은 수시 합계에서 제외.",
+      "campus": "서울·국제(학년·전공별)",
+      "previousTracks": {
+        "sourceId": "n029",
+        "names": {
+          "추천형": "학생부교과전형 (추천형)",
+          "논술전형": "논술전형"
+        },
+        "other": "학생부종합전형 (활동우수형)"
+      }
     },
     {
       "id": "c28-031",
@@ -1760,17 +2463,17 @@
       "year": 2028,
       "kind": "employment",
       "quota": 20,
-      "method": "1단계 교과100%(5배수),2단계 교과80%+서류20%",
-      "interviewWeight": null,
-      "minimum": "check",
-      "eligibility": "국내고 3학년 재학생·2028년2월 졸업예정·고교 전교육과정 국내 이수·학교장추천(학교당 최대10명). 특성화/마이스터 과정, 일반/종합고 직업과정, 영재학교, 검정고시 제외. 학폭 처분자 제외. 삼성전자 채용조건형 정원외 계약학과. 계약세부자격 수동확인.",
+      "method": "교과 100%로 5배수 → 교과 80% + 서류 20%",
+      "interviewWeight": 0,
+      "minimum": "required",
+      "eligibility": "삼성전자 채용조건형 계약학과. 추천형에만 학교장 추천이 필요합니다. 전형별 지원 자격과 기업의 채용 조건을 따로 확인하세요.",
       "graduateEligible": true,
       "workStudy": null,
       "attendance": "미기재 · 면접·학생부 평가에서 별도 확인",
-      "support": "2028 장학금·학생 부담금 세부조건 확인 필요",
-      "obligations": "기업별 채용 심사·의무근무·장학금 환수 조건 확인. 대학 합격만으로 무조건 채용되는 것으로 해석하지 않음.",
-      "partners": "2028 참여기업·직무별 공고 확인 필요",
-      "dormitory": "2028 기숙사 입사·기업 근무지 주거 조건 미확인",
+      "support": "현행 안내 참고 · 입학자 전원 1~2학년 등록금 전액. 3~4학년은 삼성전자 장학생 선발채용 절차에 통과한 경우 등록금 전액 지원. 2028 적용 조건 확인.",
+      "obligations": "현행 안내 참고 · 재학 중 삼성전자 장학생 선발 절차가 있음. 최종 입사 요건과 의무근무·반환 조건은 약정 확인.",
+      "partners": "삼성전자",
+      "dormitory": "현행 안내 참고 · 1학년 기숙사비 전액 지원. 입사 신청·배정 및 2028 조건 확인.",
       "schoolTypeEvidence": "unknown",
       "history": [
         {
@@ -1783,6 +2486,7 @@
         }
       ],
       "sourceIds": [
+        "review-E001",
         "elite-11"
       ],
       "track": "추천형",
@@ -1790,10 +2494,64 @@
         {
           "name": "추천형",
           "quota": 20,
-          "method": "1단계 교과100%(5배수),2단계 교과80%+서류20%",
-          "minimum": "check"
+          "method": "교과 100%로 5배수 → 교과 80% + 서류 20%",
+          "minimum": "required",
+          "minimumDetail": "국어·수학·사회탐구·과학탐구 중 수학 포함 2개 등급 합 5 이내, 영어 3·한국사 4등급 이내",
+          "eligibility": "2028년 2월 국내고 졸업예정인 3학년 재학생, 국내 고교 전 과정 이수 및 학교장 추천(학교당 10명). 학교폭력 조치, 특성화·마이스터 과정(일반·종합고 직업과정 포함), 영재학교, 검정고시 등 제외 조건 확인"
+        },
+        {
+          "name": "종합인재형",
+          "quota": 25,
+          "method": "서류 100%로 4배수 → 서류 70% + 면접 30%",
+          "minimum": "required",
+          "minimumDetail": "국어·수학·사회탐구·과학탐구 중 수학 포함 2개 등급 합 5 이내, 영어 3·한국사 4등급 이내",
+          "eligibility": "국내외 고교 졸업(예정) 또는 동등 이상 학력 인정(검정고시 포함)"
+        },
+        {
+          "name": "탐구인재형(일반)",
+          "quota": 18,
+          "method": "서류 100%로 4배수 → 서류 60% + 면접 40%",
+          "minimum": "none",
+          "minimumDetail": "없음",
+          "eligibility": "국내외 고교 졸업(예정) 또는 동등 이상 학력 인정(검정고시 포함)"
+        },
+        {
+          "name": "기회균형",
+          "quota": 5,
+          "method": "서류 100%로 3배수 → 서류 60% + 면접 40%",
+          "minimum": "none",
+          "minimumDetail": "없음",
+          "eligibility": "국내외 고교 졸업(예정) 또는 동등 이상 학력 인정(검정고시 포함). 국가보훈 교육지원대상, 기초생활·차상위, 농어촌 등 별도 자격 중 하나 필수. 농어촌은 국내 정규고 등 세부요건 확인"
+        },
+        {
+          "name": "논술전형",
+          "quota": 12,
+          "method": "논술 100%",
+          "minimum": "required",
+          "minimumDetail": "국어·수학·사회탐구·과학탐구 중 국어와 수학 포함 3개 등급 합 6 이내, 영어 3·한국사 4등급 이내",
+          "eligibility": "국내외 고교 졸업(예정) 또는 동등 이상 학력 인정(검정고시 포함)"
         }
-      ]
+      ],
+      "termSourceIds": [
+        "yonsei-system-aid"
+      ],
+      "minimumText": "국어·수학·사회탐구·과학탐구 중 수학 포함 2개 등급 합 5 이내, 영어 3·한국사 4등급 이내",
+      "regular": {
+        "group": "가군",
+        "track": "일반",
+        "quota": 20
+      },
+      "quotaNote": "정원외 채용조건형. 정시 가군 일반 20명은 수시 합계에서 제외.",
+      "campus": "서울·국제(학년·전공별)",
+      "previousTracks": {
+        "sourceId": "n029",
+        "names": {
+          "추천형": "학생부교과전형 (추천형)",
+          "기회균형": "학생부종합전형 (기회균형)",
+          "논술전형": "논술전형"
+        },
+        "other": "학생부종합전형 (활동우수형)"
+      }
     },
     {
       "id": "contract-001",
@@ -2070,10 +2828,11 @@
         }
       ],
       "sourceIds": [
-        "ssu-2028"
+        "ssu-2028",
+        "review-S051"
       ],
       "track": "SSU미래인재전형(면접형)",
-      "quotaNote": "2028 수시 면접형 8명. 정시 12명은 별도. 2028 특기자전형 폐지."
+      "quotaNote": "수시 8명. 정시 12명은 별도 모집."
     },
     {
       "id": "contract-008",
@@ -2092,8 +2851,8 @@
       "graduateEligible": true,
       "workStudy": false,
       "attendance": "미인정 결석·조퇴 환산",
-      "support": "미기재",
-      "obligations": "채용·의무·고용조건과 지원금 환수 기준은 추후 모집요강에 공고.",
+      "support": "2027 정시 참고 · 정시 계약정원 입학생 등록금 전액(최대 8학기, 계속 수혜 기준 적용). 2학년 수료 후 기업 선발에 불합격하면 지원 중단. 3학년 수료 후 1회 재응시하여 합격하면 이후 학기부터 다시 지원. 2028 적용 조건 확인.",
+      "obligations": "2027 정시 참고 · 기업 선발 합격 후 졸업 시 해당 기업에 취업해 4년간 근무. 기업의 고용 제한 사유가 있으면 취업 보장 제외. 고의 불참·본인 사유 입사 포기 등은 기업 지원 등록금 전액 환수, 의무기간 미이행 등은 지원 비용 반환 청구 가능. 2028 조건은 최종 요강·약정 확인.",
       "partners": "두산 디지털이노베이션BU 1명 · LG CNS 2명 · LG유플러스 2명 · LIG디펜스앤에어로스페이스 2명",
       "dormitory": "미확인",
       "schoolTypeEvidence": "unknown",
@@ -2108,7 +2867,10 @@
       "official": {
         "admissionsSeason": "정시 나군"
       },
-      "quotaNote": "정시 나군 계약정원 7명"
+      "quotaNote": "정시 나군 계약정원 7명",
+      "termSourceIds": [
+        "cau-2027-terms"
+      ]
     },
     {
       "id": "contract-009",
@@ -2285,8 +3047,8 @@
       "graduateEligible": null,
       "workStudy": null,
       "attendance": "2028 평가요소 미확인",
-      "support": "1학년 전액 장학금 / 2~3학년 등록금의 50%를 기업이 지원 / 1학년 매 학기 취업장려금 200만원",
-      "obligations": "3년 학사과정 / 2~3학년 기업근무 / 자료는 졸업 후 취업 보장으로 안내하나 협약기업명과 세부 채용유지 조건은 미기재",
+      "support": "2027 참고 · 1학년 희망사다리 등록금 전액 및 취업장려금 학기당 200만원, 2~3학년 매칭 기업이 등록금 50% 지원. 2028 적용 조건 확인.",
+      "obligations": "2027 참고 · 3년 학사과정, 1학년 대학 수업 60학점, 2~3학년 기업근무와 야간·주말·온라인 수업 병행. 2028 채용·의무근무·장학금 반환 조건 확인.",
       "partners": "부산 지역 협약기업",
       "dormitory": "미확인",
       "schoolTypeEvidence": "unknown",
@@ -2299,15 +3061,20 @@
         7
       ],
       "nameReview": {
-        "reviewed": "2026-12-01",
+        "reviewed": "2026-12-12",
         "status": "unresolved",
         "planName": "소프트웨어융합학과",
         "currentName": "디지털융합학과",
         "planSourceId": "deu",
         "planPage": 10,
         "currentSource": "https://ratio.uwayapply.com/Sl5KOmBWSmYlJjomSjdmVGY=",
-        "note": "2028 대학 원문도 소프트웨어융합학과 25명으로 표기하여 디지털융합과 동일성 미확정. 인원 중복 합산 제외."
-      }
+        "note": "2027 수시 모집요강 17쪽은 디지털융합학과 25명, 2028 시행계획 10쪽은 소프트웨어융합학과 25명. 동일성 미확정으로 중복 합산 제외.",
+        "additionalSourceId": "deu-2027-terms",
+        "additionalPage": 17
+      },
+      "termSourceIds": [
+        "deu-2027-terms"
+      ]
     },
     {
       "id": "contract-019",
@@ -2729,8 +3496,8 @@
       "graduateEligible": true,
       "workStudy": null,
       "attendance": "면접: 인성·태도, 전공적성·비전, 문제해결능력. 성적과 함께 평가.",
-      "support": "2028 장학금·학생 부담금 세부조건 미확인",
-      "obligations": "기업별 채용확약·의무근무·퇴직 시 학적과 장학금 반환 조건 확인 필요",
+      "support": "2027 참고 · 충남형 계약학과 RISE장학금으로 1학년 등록금 전액 지원(국가장학금 수혜 시 잔액 전액). 2~3학년은 국가장학금 수혜 후 본인부담금의 50% 지원. 2028 적용 조건 확인.",
+      "obligations": "2027 참고 · 3년 6학기, 2학년부터 기업 재직과 학업 병행. 2028 채용확약·의무기간·퇴직 시 학적 및 장학금 반환 기준 확인.",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
       "dormitory": "2028 기숙사·근무지 주거 조건 미확인",
       "schoolTypeEvidence": "unknown",
@@ -2741,6 +3508,9 @@
       "quotaNote": "계약학과 수시 총 90명. 기존 관광학부·외식산업학부와 구분한 독립 모집단위.",
       "aliases": [
         "관광학부"
+      ],
+      "termSourceIds": [
+        "bu-2027-terms"
       ]
     },
     {
@@ -2760,8 +3530,8 @@
       "graduateEligible": true,
       "workStudy": null,
       "attendance": "면접: 인성·태도, 전공적성·비전, 문제해결능력. 성적과 함께 평가.",
-      "support": "2028 장학금·학생 부담금 세부조건 미확인",
-      "obligations": "기업별 채용확약·의무근무·퇴직 시 학적과 장학금 반환 조건 확인 필요",
+      "support": "2027 참고 · 충남형 계약학과 RISE장학금으로 1학년 등록금 전액 지원(국가장학금 수혜 시 잔액 전액). 2~3학년은 국가장학금 수혜 후 본인부담금의 50% 지원. 2028 적용 조건 확인.",
+      "obligations": "2027 참고 · 3년 6학기, 2학년부터 기업 재직과 학업 병행. 2028 채용확약·의무기간·퇴직 시 학적 및 장학금 반환 기준 확인.",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
       "dormitory": "2028 기숙사·근무지 주거 조건 미확인",
       "schoolTypeEvidence": "unknown",
@@ -2772,6 +3542,9 @@
       "quotaNote": "계약학과 수시 총 90명. 기존 관광학부·외식산업학부와 구분한 독립 모집단위.",
       "aliases": [
         "외식산업학부"
+      ],
+      "termSourceIds": [
+        "bu-2027-terms"
       ]
     },
     {
@@ -2791,8 +3564,8 @@
       "graduateEligible": true,
       "workStudy": null,
       "attendance": "면접: 인성·태도, 전공적성·비전, 문제해결능력. 성적과 함께 평가.",
-      "support": "2028 장학금·학생 부담금 세부조건 미확인",
-      "obligations": "기업별 채용확약·의무근무·퇴직 시 학적과 장학금 반환 조건 확인 필요",
+      "support": "2027 참고 · 충남형 계약학과 RISE장학금으로 1학년 등록금 전액 지원(국가장학금 수혜 시 잔액 전액). 2~3학년은 국가장학금 수혜 후 본인부담금의 50% 지원. 2028 적용 조건 확인.",
+      "obligations": "2027 참고 · 3년 6학기, 2학년부터 기업 재직과 학업 병행. 2028 채용확약·의무기간·퇴직 시 학적 및 장학금 반환 기준 확인.",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
       "dormitory": "2028 기숙사·근무지 주거 조건 미확인",
       "schoolTypeEvidence": "unknown",
@@ -2800,7 +3573,10 @@
       "sourceIds": [
         "bu"
       ],
-      "quotaNote": "계약학과 수시 총 90명. 기존 관광학부·외식산업학부와 구분한 독립 모집단위."
+      "quotaNote": "계약학과 수시 총 90명. 기존 관광학부·외식산업학부와 구분한 독립 모집단위.",
+      "termSourceIds": [
+        "bu-2027-terms"
+      ]
     },
     {
       "id": "c28-039",
@@ -2819,8 +3595,8 @@
       "graduateEligible": true,
       "workStudy": null,
       "attendance": "면접: 인성·태도, 전공적성·비전, 문제해결능력. 성적과 함께 평가.",
-      "support": "2028 장학금·학생 부담금 세부조건 미확인",
-      "obligations": "기업별 채용확약·의무근무·퇴직 시 학적과 장학금 반환 조건 확인 필요",
+      "support": "2027 참고 · 충남형 계약학과 RISE장학금으로 1학년 등록금 전액 지원(국가장학금 수혜 시 잔액 전액). 2~3학년은 국가장학금 수혜 후 본인부담금의 50% 지원. 2028 적용 조건 확인.",
+      "obligations": "2027 참고 · 3년 6학기, 2학년부터 기업 재직과 학업 병행. 2028 채용확약·의무기간·퇴직 시 학적 및 장학금 반환 기준 확인.",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
       "dormitory": "2028 기숙사·근무지 주거 조건 미확인",
       "schoolTypeEvidence": "unknown",
@@ -2828,7 +3604,10 @@
       "sourceIds": [
         "bu"
       ],
-      "quotaNote": "계약학과 수시 총 90명. 기존 관광학부·외식산업학부와 구분한 독립 모집단위."
+      "quotaNote": "계약학과 수시 총 90명. 기존 관광학부·외식산업학부와 구분한 독립 모집단위.",
+      "termSourceIds": [
+        "bu-2027-terms"
+      ]
     },
     {
       "id": "c28-040",
@@ -2847,8 +3626,8 @@
       "graduateEligible": true,
       "workStudy": true,
       "attendance": "학생부 600점 중 교과 540점·출결 60점, 면접 400점. 출결은 총점의 6%.",
-      "support": "2028 장학금·학생 부담금 세부조건 미확인",
-      "obligations": "기업별 채용확약·의무근무·퇴직 시 학적과 장학금 반환 조건 확인 필요",
+      "support": "2027 모집요강 참고 · 2026 기준 1학년 희망사다리Ⅰ 등록금 전액 및 취·창업지원금 400만원(2학기 직전 성적 백분위 70점 이상), 2~3학년 학생 부담 연 125만원(25%). 2027부터 지원비율 변경 가능, 2028 적용 조건 확인.",
+      "obligations": "2027 참고 · 1학년 후 고용계약을 졸업까지 유지(자진퇴직 시 제적). 희망사다리Ⅰ 수혜자는 졸업 후 2~3학년 등록금 지원 기업에서 10~12개월 의무종사. 자퇴·제적 또는 의무 미이행 시 1학년 등록금과 취·창업지원금 전액 반환. 2028 약정 확인.",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
       "dormitory": "2028 기숙사·근무지 주거 조건 미확인",
       "schoolTypeEvidence": "unknown",
@@ -2856,7 +3635,10 @@
       "sourceIds": [
         "jnu"
       ],
-      "quotaNote": "조기취업형계약학과 전체 90명. 확인한 시행계획에서 학과별 배분 미확인; 90명을 각 학과 인원으로 중복 집계하지 않음."
+      "quotaNote": "조기취업형계약학과 전체 90명. 확인한 시행계획에서 학과별 배분 미확인; 90명을 각 학과 인원으로 중복 집계하지 않음.",
+      "termSourceIds": [
+        "jnu-2027-terms"
+      ]
     },
     {
       "id": "c28-041",
@@ -2875,8 +3657,8 @@
       "graduateEligible": true,
       "workStudy": true,
       "attendance": "학생부 600점 중 교과 540점·출결 60점, 면접 400점. 출결은 총점의 6%.",
-      "support": "2028 장학금·학생 부담금 세부조건 미확인",
-      "obligations": "기업별 채용확약·의무근무·퇴직 시 학적과 장학금 반환 조건 확인 필요",
+      "support": "2027 모집요강 참고 · 2026 기준 1학년 희망사다리Ⅰ 등록금 전액 및 취·창업지원금 400만원(2학기 직전 성적 백분위 70점 이상), 2~3학년 학생 부담 연 125만원(25%). 2027부터 지원비율 변경 가능, 2028 적용 조건 확인.",
+      "obligations": "2027 참고 · 1학년 후 고용계약을 졸업까지 유지(자진퇴직 시 제적). 희망사다리Ⅰ 수혜자는 졸업 후 2~3학년 등록금 지원 기업에서 10~12개월 의무종사. 자퇴·제적 또는 의무 미이행 시 1학년 등록금과 취·창업지원금 전액 반환. 2028 약정 확인.",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
       "dormitory": "2028 기숙사·근무지 주거 조건 미확인",
       "schoolTypeEvidence": "unknown",
@@ -2884,7 +3666,10 @@
       "sourceIds": [
         "jnu"
       ],
-      "quotaNote": "조기취업형계약학과 전체 90명. 확인한 시행계획에서 학과별 배분 미확인; 90명을 각 학과 인원으로 중복 집계하지 않음."
+      "quotaNote": "조기취업형계약학과 전체 90명. 확인한 시행계획에서 학과별 배분 미확인; 90명을 각 학과 인원으로 중복 집계하지 않음.",
+      "termSourceIds": [
+        "jnu-2027-terms"
+      ]
     },
     {
       "id": "c28-042",
@@ -2903,8 +3688,8 @@
       "graduateEligible": true,
       "workStudy": true,
       "attendance": "학생부 600점 중 교과 540점·출결 60점, 면접 400점. 출결은 총점의 6%.",
-      "support": "2028 장학금·학생 부담금 세부조건 미확인",
-      "obligations": "기업별 채용확약·의무근무·퇴직 시 학적과 장학금 반환 조건 확인 필요",
+      "support": "2027 모집요강 참고 · 2026 기준 1학년 희망사다리Ⅰ 등록금 전액 및 취·창업지원금 400만원(2학기 직전 성적 백분위 70점 이상), 2~3학년 학생 부담 연 125만원(25%). 2027부터 지원비율 변경 가능, 2028 적용 조건 확인.",
+      "obligations": "2027 참고 · 1학년 후 고용계약을 졸업까지 유지(자진퇴직 시 제적). 희망사다리Ⅰ 수혜자는 졸업 후 2~3학년 등록금 지원 기업에서 10~12개월 의무종사. 자퇴·제적 또는 의무 미이행 시 1학년 등록금과 취·창업지원금 전액 반환. 2028 약정 확인.",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
       "dormitory": "2028 기숙사·근무지 주거 조건 미확인",
       "schoolTypeEvidence": "unknown",
@@ -2912,7 +3697,10 @@
       "sourceIds": [
         "jnu"
       ],
-      "quotaNote": "조기취업형계약학과 전체 90명. 확인한 시행계획에서 학과별 배분 미확인; 90명을 각 학과 인원으로 중복 집계하지 않음."
+      "quotaNote": "조기취업형계약학과 전체 90명. 확인한 시행계획에서 학과별 배분 미확인; 90명을 각 학과 인원으로 중복 집계하지 않음.",
+      "termSourceIds": [
+        "jnu-2027-terms"
+      ]
     },
     {
       "id": "c28-043",
@@ -2931,8 +3719,8 @@
       "graduateEligible": true,
       "workStudy": true,
       "attendance": "학생부 600점 중 교과 540점·출결 60점, 면접 400점. 출결은 총점의 6%.",
-      "support": "2028 장학금·학생 부담금 세부조건 미확인",
-      "obligations": "기업별 채용확약·의무근무·퇴직 시 학적과 장학금 반환 조건 확인 필요",
+      "support": "2027 모집요강 참고 · 2026 기준 1학년 희망사다리Ⅰ 등록금 전액 및 취·창업지원금 400만원(2학기 직전 성적 백분위 70점 이상), 2~3학년 학생 부담 연 125만원(25%). 2027부터 지원비율 변경 가능, 2028 적용 조건 확인.",
+      "obligations": "2027 참고 · 1학년 후 고용계약을 졸업까지 유지(자진퇴직 시 제적). 희망사다리Ⅰ 수혜자는 졸업 후 2~3학년 등록금 지원 기업에서 10~12개월 의무종사. 자퇴·제적 또는 의무 미이행 시 1학년 등록금과 취·창업지원금 전액 반환. 2028 약정 확인.",
       "partners": "2028 참여기업·직무별 공고 확인 필요",
       "dormitory": "2028 기숙사·근무지 주거 조건 미확인",
       "schoolTypeEvidence": "unknown",
@@ -2940,7 +3728,10 @@
       "sourceIds": [
         "jnu"
       ],
-      "quotaNote": "조기취업형계약학과 전체 90명. 확인한 시행계획에서 학과별 배분 미확인; 90명을 각 학과 인원으로 중복 집계하지 않음."
+      "quotaNote": "조기취업형계약학과 전체 90명. 확인한 시행계획에서 학과별 배분 미확인; 90명을 각 학과 인원으로 중복 집계하지 않음.",
+      "termSourceIds": [
+        "jnu-2027-terms"
+      ]
     },
     {
       "id": "c28-044",
@@ -3120,7 +3911,1044 @@
           ]
         }
       ]
+    },
+    {
+      "id": "c28-047",
+      "uni": "고려대학교",
+      "major": "사이버국방학과",
+      "region": "서울",
+      "field": "국방·정보통신",
+      "status": "plan2028",
+      "year": 2028,
+      "kind": "military",
+      "quota": 10,
+      "track": "학생부종합(사이버국방전형)",
+      "quotaNote": "수시 사이버국방전형 10명. 정시 가군 일반전형 20명 별도(수능 80% + 기타 20%). 정시만 수학 1등급, 과학탐구 1등급 또는 국수영탐(상위 1과목) 합 8 이내 중 하나 충족.",
+      "official": {
+        "admissionsSeason": "수시"
+      },
+      "method": "1단계 서류 100%(5배수) → 2단계 1단계 60% + 서류 기반 면접 20% + 기타 20%",
+      "interviewWeight": 20,
+      "minimum": "none",
+      "eligibility": "국내외 정규 고교 졸업(예정) 또는 동등 이상 학력. 군인사법상 소위 요건 충족.",
+      "graduateEligible": true,
+      "workStudy": false,
+      "attendance": "기타 평가에 신원조회·인성검사·신체검사·체력검정·군 면접 포함. 학교폭력 조치는 서류 정성평가 반영.",
+      "support": "2027 참고 · 수업료 지원, 수업료 장학금 이중 수혜 불가. 2028 약정 확인.",
+      "obligations": "졸업 후 사이버국방 유관기관 장교 복무. 2027 참고 · 의무복무 7년, 2028 약정 확인.",
+      "partners": "국방부",
+      "dormitory": "미확인",
+      "schoolTypeEvidence": "unknown",
+      "history": [],
+      "sourceIds": [
+        "korea-2028"
+      ],
+      "resultSourceIds": [
+        "military-applications2027-n006"
+      ],
+      "application2027": {
+        "university": "고려대학교",
+        "major": "사이버국방학과",
+        "track": "학생부종합(사이버국방전형)",
+        "campus": "서울캠퍼스",
+        "year": 2027,
+        "season": "수시",
+        "status": "final",
+        "recruitment": 10,
+        "applicants": 114,
+        "ratio": 11.4,
+        "ratioPrecision": 2,
+        "sourceId": "n006",
+        "sourceTable": 8,
+        "sourceRow": 1,
+        "source": "https://ratio.uwayapply.com/Sl5KOGB9YTlKZiUmOiZKN2ZUZg==",
+        "reviewed": "2026-12-12",
+        "sourceLocation": "웹 표 8 · 행 1"
+      },
+      "termSourceIds": [
+        "korea-2027-military"
+      ]
+    },
+    {
+      "id": "c28-048",
+      "uni": "한양대학교 ERICA",
+      "major": "국방전략기술공학과",
+      "region": "경기",
+      "field": "국방·정보통신",
+      "status": "plan2028",
+      "year": 2028,
+      "kind": "military",
+      "quota": 40,
+      "track": "학생부종합(국방전략기술공학)",
+      "quotaNote": "수시 학생부종합(국방전략기술공학) 40명. 정시 최초 모집인원 없음.",
+      "official": {
+        "admissionsSeason": "수시"
+      },
+      "method": "1단계 학생부종합 100%(3배수) → 2단계 1단계 70% + 면접 15% + 체력검정 15%",
+      "interviewWeight": 15,
+      "minimum": "none",
+      "eligibility": "국내 정규 고교 졸업(예정) 또는 동등학력. 임관일(2032.6.1.) 만 20~29세 및 군인사법상 결격사유 없음, 친권자 동의·재정보증보험 가입 가능. 검정고시·해외고는 학생부 대체서식 활용.",
+      "graduateEligible": true,
+      "workStudy": false,
+      "attendance": "신체·인성검사 합·불 판정, 신원조사 활용. 국민체력100 인증 결과 반영. 학교폭력 1~9호는 공동체 역량에서 정성평가.",
+      "support": "2027 참고 · 재학 중 4년간 군 가산복무 지원금 지급. 2028 약정 확인.",
+      "obligations": "2027 참고 · 매년 여름방학 군사실습 의무 참석. 졸업 후 군사교육을 거쳐 해군 소위 임관, 7년 복무(의무 3년 + 가산 4년). 2028 약정 확인.",
+      "partners": "해군",
+      "dormitory": "미확인",
+      "schoolTypeEvidence": "unknown",
+      "history": [],
+      "sourceIds": [
+        "erica"
+      ],
+      "resultSourceIds": [
+        "military-applications2027-n067"
+      ],
+      "application2027Options": [
+        {
+          "university": "한양대학교",
+          "major": "국방전략기술공학과(남자)",
+          "track": "학생부종합(국방전략기술공학)",
+          "campus": "",
+          "year": 2027,
+          "season": "수시",
+          "status": "final",
+          "recruitment": 32,
+          "applicants": 186,
+          "ratio": 5.81,
+          "ratioPrecision": 2,
+          "sourceId": "n067",
+          "sourceTable": 12,
+          "sourceRow": 1,
+          "source": "https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11650731.html",
+          "reviewed": "2026-12-12",
+          "sourceLocation": "웹 표 12 · 행 1",
+          "quotaGroup": "남"
+        },
+        {
+          "university": "한양대학교",
+          "major": "국방전략기술공학과(여자)",
+          "track": "학생부종합(국방전략기술공학)",
+          "campus": "",
+          "year": 2027,
+          "season": "수시",
+          "status": "final",
+          "recruitment": 5,
+          "applicants": 43,
+          "ratio": 8.6,
+          "ratioPrecision": 2,
+          "sourceId": "n067",
+          "sourceTable": 12,
+          "sourceRow": 2,
+          "source": "https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11650731.html",
+          "reviewed": "2026-12-12",
+          "sourceLocation": "웹 표 12 · 행 2",
+          "quotaGroup": "여"
+        }
+      ],
+      "termSourceIds": [
+        "erica-2027-military"
+      ]
+    },
+    {
+      "id": "c28-049",
+      "uni": "세종대학교",
+      "major": "사이버국방학과",
+      "region": "서울",
+      "field": "국방·정보통신",
+      "status": "plan2028",
+      "year": 2028,
+      "kind": "military",
+      "quota": 16,
+      "track": "학생부종합(사이버국방 특별전형)",
+      "quotaNote": "수시 학생부종합(사이버국방 특별전형) 16명. 정시 가군 4명 별도.",
+      "official": {
+        "admissionsSeason": "수시"
+      },
+      "method": "1단계 서류 100%(3배수) → 2단계 1단계 80% + 면접 10% + 체력검정 10%",
+      "interviewWeight": 10,
+      "minimum": "none",
+      "eligibility": "고교 졸업(예정) 또는 동등학력. 학교폭력 조치 1~9호 기재자 지원 불가. 첫 학기 수강 가능, 임관일(2032.6.1.) 만 20~29세 및 군인사법상 결격사유 없음, 친권자 동의·재정보증보험 가입 가능.",
+      "graduateEligible": true,
+      "workStudy": false,
+      "attendance": "육군 평가관 면접. 신체검사·인성검사·신원조회 합·불 판정. 체력검정은 국민체력100 인증 결과 반영.",
+      "support": "2028 가산복무 지원금·반환 조건은 최종 모집요강과 약정 확인.",
+      "obligations": "육군 장교 채용조건형 계약학과. 2028 의무복무 기간과 세부 조건 확인.",
+      "partners": "육군",
+      "dormitory": "미확인",
+      "schoolTypeEvidence": "unknown",
+      "history": [],
+      "sourceIds": [
+        "sejong-2028"
+      ],
+      "resultSourceIds": [
+        "military-applications2027-n026"
+      ],
+      "application2027Options": [
+        {
+          "university": "세종대학교",
+          "major": "사이버국방학과(남)",
+          "track": "학생부종합(사이버국방 특별전형)",
+          "campus": "",
+          "year": 2027,
+          "season": "수시",
+          "status": "final",
+          "recruitment": 15,
+          "applicants": 89,
+          "ratio": 5.93,
+          "ratioPrecision": 2,
+          "sourceId": "n026",
+          "sourceTable": 9,
+          "sourceRow": 1,
+          "source": "https://addon.jinhakapply.com/RatioV1/RatioH/Ratio10950721.html",
+          "reviewed": "2026-12-12",
+          "sourceLocation": "웹 표 9 · 행 1",
+          "quotaGroup": "남"
+        },
+        {
+          "university": "세종대학교",
+          "major": "사이버국방학과(여)",
+          "track": "학생부종합(사이버국방 특별전형)",
+          "campus": "",
+          "year": 2027,
+          "season": "수시",
+          "status": "final",
+          "recruitment": 1,
+          "applicants": 12,
+          "ratio": 12,
+          "ratioPrecision": 2,
+          "sourceId": "n026",
+          "sourceTable": 9,
+          "sourceRow": 2,
+          "source": "https://addon.jinhakapply.com/RatioV1/RatioH/Ratio10950721.html",
+          "reviewed": "2026-12-12",
+          "sourceLocation": "웹 표 9 · 행 2",
+          "quotaGroup": "여"
+        }
+      ]
+    },
+    {
+      "id": "c28-050",
+      "uni": "세종대학교",
+      "major": "국방AI융합시스템공학과",
+      "region": "서울",
+      "field": "국방·정보통신",
+      "status": "plan2028",
+      "year": 2028,
+      "kind": "military",
+      "quota": 32,
+      "track": "학생부종합(국방AI융합시스템공학 특별전형)",
+      "quotaNote": "수시 학생부종합(국방AI융합시스템공학 특별전형) 32명. 정시 가군 8명 별도.",
+      "official": {
+        "admissionsSeason": "수시"
+      },
+      "method": "1단계 서류 100%(3배수) → 2단계 1단계 80% + 면접 10% + 체력검정 10%",
+      "interviewWeight": 10,
+      "minimum": "none",
+      "eligibility": "고교 졸업(예정) 또는 동등학력. 학교폭력 조치 1~9호 기재자 지원 불가. 첫 학기 수강 가능, 임관일(2032.6.1.) 만 20~29세 및 군인사법상 결격사유 없음, 친권자 동의·재정보증보험 가입 가능. 색맹 지원 불가, 색약은 교정 후 적·청·황·녹 구분 가능 시 지원 가능(항공병과 제외).",
+      "graduateEligible": true,
+      "workStudy": false,
+      "attendance": "대학 면접 10%. 해군 주관 신체검사·인성검사·신원조회 합·불 판정. 체력검정은 국민체력100 인증 결과 반영.",
+      "support": "2028 가산복무 지원금·반환 조건은 최종 모집요강과 약정 확인.",
+      "obligations": "해군 장교 채용조건형 계약학과. 2028 의무복무 기간과 세부 조건 확인.",
+      "partners": "해군",
+      "dormitory": "미확인",
+      "schoolTypeEvidence": "unknown",
+      "history": [],
+      "sourceIds": [
+        "sejong-2028"
+      ],
+      "resultSourceIds": [
+        "military-applications2027-n026"
+      ],
+      "application2027Options": [
+        {
+          "university": "세종대학교",
+          "major": "국방AI융합시스템공학과(남)",
+          "track": "학생부종합(국방AI융합시스템공학 특별전형)",
+          "campus": "",
+          "year": 2027,
+          "season": "수시",
+          "status": "final",
+          "recruitment": 28,
+          "applicants": 139,
+          "ratio": 4.96,
+          "ratioPrecision": 2,
+          "sourceId": "n026",
+          "sourceTable": 10,
+          "sourceRow": 1,
+          "source": "https://addon.jinhakapply.com/RatioV1/RatioH/Ratio10950721.html",
+          "reviewed": "2026-12-12",
+          "sourceLocation": "웹 표 10 · 행 1",
+          "quotaGroup": "남"
+        },
+        {
+          "university": "세종대학교",
+          "major": "국방AI융합시스템공학과(여)",
+          "track": "학생부종합(국방AI융합시스템공학 특별전형)",
+          "campus": "",
+          "year": 2027,
+          "season": "수시",
+          "status": "final",
+          "recruitment": 4,
+          "applicants": 24,
+          "ratio": 6,
+          "ratioPrecision": 2,
+          "sourceId": "n026",
+          "sourceTable": 10,
+          "sourceRow": 2,
+          "source": "https://addon.jinhakapply.com/RatioV1/RatioH/Ratio10950721.html",
+          "reviewed": "2026-12-12",
+          "sourceLocation": "웹 표 10 · 행 2",
+          "quotaGroup": "여"
+        }
+      ]
+    },
+    {
+      "id": "c28-051",
+      "uni": "세종대학교",
+      "major": "국방AI로봇융합공학과",
+      "region": "서울",
+      "field": "국방·정보통신",
+      "status": "plan2028",
+      "year": 2028,
+      "kind": "military",
+      "quota": 24,
+      "track": "학생부종합(국방AI로봇융합공학 특별전형)",
+      "quotaNote": "수시 학생부종합(국방AI로봇융합공학 특별전형) 24명. 정시 가군 6명 별도.",
+      "official": {
+        "admissionsSeason": "수시"
+      },
+      "method": "1단계 서류 100%(3배수) → 2단계 1단계 80% + 면접 10% + 체력검정 10%",
+      "interviewWeight": 10,
+      "minimum": "none",
+      "eligibility": "고교 졸업(예정) 또는 동등학력. 학교폭력 조치 1~9호 기재자 지원 불가. 첫 학기 수강 가능, 임관일(2032.6.1.) 만 20~29세 및 군인사법상 결격사유 없음, 친권자 동의·재정보증보험 가입 가능.",
+      "graduateEligible": true,
+      "workStudy": false,
+      "attendance": "대학 면접 10%, 해병대사령부 면접은 합·불 판정. 체력검정은 국민체력100 인증 결과 반영. 신체·인성검사 및 신원조회 합·불. 신체 1~2급 원칙, 3급 심의. 색맹 불합격, 색약은 임관 후 항공병과 지원 불가.",
+      "support": "2028 가산복무 지원금·반환 조건은 최종 모집요강과 약정 확인.",
+      "obligations": "해병대 장교 채용조건형 계약학과. 2028 의무복무 기간과 세부 조건 확인.",
+      "partners": "해병대",
+      "dormitory": "미확인",
+      "schoolTypeEvidence": "unknown",
+      "history": [],
+      "sourceIds": [
+        "sejong-2028"
+      ],
+      "resultSourceIds": [
+        "military-applications2027-n026"
+      ],
+      "application2027Options": [
+        {
+          "university": "세종대학교",
+          "major": "국방AI로봇융합공학과(남)",
+          "track": "학생부종합(국방AI로봇융합공학 특별전형)",
+          "campus": "",
+          "year": 2027,
+          "season": "수시",
+          "status": "final",
+          "recruitment": 21,
+          "applicants": 93,
+          "ratio": 4.43,
+          "ratioPrecision": 2,
+          "sourceId": "n026",
+          "sourceTable": 11,
+          "sourceRow": 1,
+          "source": "https://addon.jinhakapply.com/RatioV1/RatioH/Ratio10950721.html",
+          "reviewed": "2026-12-12",
+          "sourceLocation": "웹 표 11 · 행 1",
+          "quotaGroup": "남"
+        },
+        {
+          "university": "세종대학교",
+          "major": "국방AI로봇융합공학과(여)",
+          "track": "학생부종합(국방AI로봇융합공학 특별전형)",
+          "campus": "",
+          "year": 2027,
+          "season": "수시",
+          "status": "final",
+          "recruitment": 3,
+          "applicants": 20,
+          "ratio": 6.67,
+          "ratioPrecision": 2,
+          "sourceId": "n026",
+          "sourceTable": 11,
+          "sourceRow": 2,
+          "source": "https://addon.jinhakapply.com/RatioV1/RatioH/Ratio10950721.html",
+          "reviewed": "2026-12-12",
+          "sourceLocation": "웹 표 11 · 행 2",
+          "quotaGroup": "여"
+        }
+      ]
+    },
+    {
+      "id": "c28-052",
+      "uni": "세종대학교",
+      "major": "우주항공시스템공학부-항공시스템공학전공",
+      "region": "서울",
+      "field": "국방·정보통신",
+      "status": "plan2028",
+      "year": 2028,
+      "kind": "military",
+      "quota": 23,
+      "track": "학생부교과(항공시스템공학 특별전형)",
+      "quotaNote": "수시 학생부교과(항공시스템공학 특별전형) 23명. 정시 가군 2명 별도.",
+      "official": {
+        "admissionsSeason": "수시"
+      },
+      "method": "1단계 학생부교과 100%(5배수) → 2단계 1단계 100% + 공군전형 합·불",
+      "interviewWeight": 0,
+      "minimum": "required",
+      "eligibility": "국내 정규 고교 졸업(예정) 및 반영교과 석차등급 산출 가능. 검정고시·외국고·타군 가산복무 지원금 선발자 지원 불가. 학교폭력 조치 1~9호 기재자 지원 불가. 첫 학기 수강 가능, 임관일(2032.6.1.) 만 20~29세 및 군인사법상 결격사유 없음, 친권자 동의·재정보증보험 가입 가능. 군필자 연령 상한 연장.",
+      "graduateEligible": true,
+      "workStudy": false,
+      "attendance": "국어·수학·영어·과학 전 학년 평균. 공군 주관 신체검사·체력검정·면접평가·신원조회 합·불 판정.",
+      "support": "2028 가산복무 지원금·반환 조건은 최종 모집요강과 약정 확인.",
+      "obligations": "공군 장교 채용조건형 계약학과. 2028 의무복무 기간과 세부 조건 확인.",
+      "partners": "공군",
+      "dormitory": "미확인",
+      "schoolTypeEvidence": "unknown",
+      "history": [],
+      "sourceIds": [
+        "sejong-2028"
+      ],
+      "resultSourceIds": [
+        "military-applications2027-n026"
+      ],
+      "application2027Options": [
+        {
+          "university": "세종대학교",
+          "major": "우주항공시스템공학부-항공시스템공학전공(남)",
+          "track": "학생부교과(항공시스템공학 특별전형)",
+          "campus": "",
+          "year": 2027,
+          "season": "수시",
+          "status": "final",
+          "recruitment": 22,
+          "applicants": 174,
+          "ratio": 7.91,
+          "ratioPrecision": 2,
+          "sourceId": "n026",
+          "sourceTable": 2,
+          "sourceRow": 1,
+          "source": "https://addon.jinhakapply.com/RatioV1/RatioH/Ratio10950721.html",
+          "reviewed": "2026-12-12",
+          "sourceLocation": "웹 표 2 · 행 1",
+          "quotaGroup": "남"
+        },
+        {
+          "university": "세종대학교",
+          "major": "우주항공시스템공학부-항공시스템공학전공(여)",
+          "track": "학생부교과(항공시스템공학 특별전형)",
+          "campus": "",
+          "year": 2027,
+          "season": "수시",
+          "status": "final",
+          "recruitment": 1,
+          "applicants": 14,
+          "ratio": 14,
+          "ratioPrecision": 2,
+          "sourceId": "n026",
+          "sourceTable": 2,
+          "sourceRow": 2,
+          "source": "https://addon.jinhakapply.com/RatioV1/RatioH/Ratio10950721.html",
+          "reviewed": "2026-12-12",
+          "sourceLocation": "웹 표 2 · 행 2",
+          "quotaGroup": "여"
+        }
+      ],
+      "minimumText": "국어·수학·영어·탐구(사회/과학 중 1개 영역) 중 3개 영역 등급 합 10 이내"
+    },
+    {
+      "id": "c28-053",
+      "uni": "호서대학교",
+      "major": "반도체디스플레이학과",
+      "region": "충남",
+      "field": "전기·전자·반도체",
+      "status": "plan2028",
+      "year": 2028,
+      "kind": "early",
+      "quota": 25,
+      "track": "학생부교과(조기취업형계약학과전형)",
+      "method": "교과 60% + 면접 40%",
+      "minimum": "none",
+      "interviewWeight": 40,
+      "eligibility": "국내 고교 졸업(예정), 국내 기업 취업에 결격 사유가 없어야 함",
+      "graduateEligible": true,
+      "workStudy": true,
+      "attendance": "출결 반영 여부와 결석 처리 기준은 최종 모집요강에서 확인하세요.",
+      "support": "현행 사업단 안내에서 학생 부담은 25%입니다. 나머지는 사업비 75% 또는 사업비 65%와 기업 10%로 구분합니다. 2028학년도 학년별 적용 조건을 확인하세요.",
+      "obligations": "근무 시작 시점, 의무 재직 기간, 중도 퇴사 시 학적과 지원금 반환 조건을 확인하세요.",
+      "partners": "2028학년도 협약기업별 모집인원과 채용 요건은 별도 확인이 필요합니다.",
+      "dormitory": "기숙사 선발 기준과 근무지까지의 통학 여건을 확인하세요.",
+      "schoolTypeEvidence": "unknown",
+      "history": [],
+      "sourceIds": [
+        "review-S215"
+      ],
+      "termSourceIds": [
+        "review-W03"
+      ],
+      "regular": {
+        "quota": null,
+        "note": "미충원 시 정원외 이월"
+      },
+      "quotaNote": "수시 정원외 25명. 정시 미충원 시 정원외 이월. 아산·천안 중 해당 학과의 수업 장소를 확인하세요.",
+      "official": {
+        "admissionsSeason": "수시"
+      },
+      "studySchedule": "현행 안내는 1학년 집중교육 후 2~3학년에 기업 근무와 금·토 수업을 병행하는 과정입니다."
+    },
+    {
+      "id": "c28-054",
+      "uni": "호서대학교",
+      "major": "물류유통학과",
+      "region": "충남",
+      "field": "물류·항만",
+      "status": "plan2028",
+      "year": 2028,
+      "kind": "early",
+      "quota": 20,
+      "track": "학생부교과(조기취업형계약학과전형)",
+      "method": "교과 60% + 면접 40%",
+      "minimum": "none",
+      "interviewWeight": 40,
+      "eligibility": "국내 고교 졸업(예정), 국내 기업 취업에 결격 사유가 없어야 함",
+      "graduateEligible": true,
+      "workStudy": true,
+      "attendance": "출결 반영 여부와 결석 처리 기준은 최종 모집요강에서 확인하세요.",
+      "support": "현행 사업단 안내에서 학생 부담은 25%입니다. 나머지는 사업비 75% 또는 사업비 65%와 기업 10%로 구분합니다. 2028학년도 학년별 적용 조건을 확인하세요.",
+      "obligations": "근무 시작 시점, 의무 재직 기간, 중도 퇴사 시 학적과 지원금 반환 조건을 확인하세요.",
+      "partners": "2028학년도 협약기업별 모집인원과 채용 요건은 별도 확인이 필요합니다.",
+      "dormitory": "기숙사 선발 기준과 근무지까지의 통학 여건을 확인하세요.",
+      "schoolTypeEvidence": "unknown",
+      "history": [],
+      "sourceIds": [
+        "review-S215"
+      ],
+      "termSourceIds": [
+        "review-W03"
+      ],
+      "regular": {
+        "quota": null,
+        "note": "미충원 시 정원외 이월"
+      },
+      "quotaNote": "수시 정원외 20명. 정시 미충원 시 정원외 이월. 아산·천안 중 해당 학과의 수업 장소를 확인하세요.",
+      "official": {
+        "admissionsSeason": "수시"
+      },
+      "studySchedule": "현행 안내는 1학년 집중교육 후 2~3학년에 기업 근무와 금·토 수업을 병행하는 과정입니다."
+    },
+    {
+      "id": "c28-055",
+      "uni": "호서대학교",
+      "major": "첨단산업AI공학과",
+      "region": "충남",
+      "field": "컴퓨터·소프트웨어·AI",
+      "status": "plan2028",
+      "year": 2028,
+      "kind": "early",
+      "quota": 20,
+      "track": "학생부교과(조기취업형계약학과전형)",
+      "method": "교과 60% + 면접 40%",
+      "minimum": "none",
+      "interviewWeight": 40,
+      "eligibility": "국내 고교 졸업(예정), 국내 기업 취업에 결격 사유가 없어야 함",
+      "graduateEligible": true,
+      "workStudy": true,
+      "attendance": "출결 반영 여부와 결석 처리 기준은 최종 모집요강에서 확인하세요.",
+      "support": "현행 사업단 안내에서 학생 부담은 25%입니다. 나머지는 사업비 75% 또는 사업비 65%와 기업 10%로 구분합니다. 2028학년도 학년별 적용 조건을 확인하세요.",
+      "obligations": "근무 시작 시점, 의무 재직 기간, 중도 퇴사 시 학적과 지원금 반환 조건을 확인하세요.",
+      "partners": "2028학년도 협약기업별 모집인원과 채용 요건은 별도 확인이 필요합니다.",
+      "dormitory": "기숙사 선발 기준과 근무지까지의 통학 여건을 확인하세요.",
+      "schoolTypeEvidence": "unknown",
+      "history": [],
+      "sourceIds": [
+        "review-S215"
+      ],
+      "termSourceIds": [
+        "review-W03"
+      ],
+      "regular": {
+        "quota": null,
+        "note": "미충원 시 정원외 이월"
+      },
+      "quotaNote": "수시 정원외 20명. 정시 미충원 시 정원외 이월. 아산·천안 중 해당 학과의 수업 장소를 확인하세요.",
+      "official": {
+        "admissionsSeason": "수시"
+      },
+      "studySchedule": "현행 안내는 1학년 집중교육 후 2~3학년에 기업 근무와 금·토 수업을 병행하는 과정입니다."
+    },
+    {
+      "id": "c28-056",
+      "uni": "한서대학교",
+      "major": "첨단항공학과",
+      "region": "충남",
+      "field": "항공·항공서비스",
+      "status": "plan2028",
+      "year": 2028,
+      "kind": "early",
+      "quota": 20,
+      "track": "학생부교과(충남형계약학과(조기취업형)특별전형)",
+      "method": "교과 60% + 인성면접 40%. 면접 기준 미달 시 모집인원과 무관하게 불합격",
+      "minimum": "none",
+      "interviewWeight": 40,
+      "eligibility": "고교 졸업(예정) 또는 동등 이상 학력 인정",
+      "graduateEligible": true,
+      "workStudy": true,
+      "attendance": "출결 반영 여부와 결석 처리 기준은 최종 모집요강에서 확인하세요.",
+      "support": "2028학년도 등록금 지원 비율과 본인 부담액은 기업별 공고와 약정에서 확인하세요.",
+      "obligations": "2027학년도 기준 졸업까지 고용을 유지해야 합니다. 자진 퇴직 시 제적, 도산 등은 별도 심의 대상입니다. 2028학년도 약정을 확인하세요.",
+      "partners": "2028학년도 협약기업별 모집인원과 채용 요건은 별도 확인이 필요합니다.",
+      "dormitory": "기숙사 선발 기준과 근무지까지의 통학 여건을 확인하세요.",
+      "schoolTypeEvidence": "unknown",
+      "history": [],
+      "sourceIds": [
+        "review-E002"
+      ],
+      "termSourceIds": [
+        "review-E003"
+      ],
+      "regular": {
+        "quota": null,
+        "note": "나군 수시 미충원 이월"
+      },
+      "quotaNote": "수시 정원외 20명. 정시 나군 수시 미충원 이월. 충남RISE융합학부 소속. 서산·태안 중 수업 장소를 확인하세요. 교과 산출은 대학 발표본 17쪽과 최종 요강을 확인하세요.",
+      "official": {
+        "admissionsSeason": "수시"
+      },
+      "studySchedule": "2027학년도 기준 1학년은 주간 수업, 2~3학년은 평일 근무와 토요일 수업을 병행합니다.",
+      "aliases": [
+        "충남RISE융합학부"
+      ]
+    },
+    {
+      "id": "c28-057",
+      "uni": "한서대학교",
+      "major": "항공서비스경영학과",
+      "region": "충남",
+      "field": "항공·항공서비스",
+      "status": "plan2028",
+      "year": 2028,
+      "kind": "early",
+      "quota": 20,
+      "track": "학생부교과(충남형계약학과(조기취업형)특별전형)",
+      "method": "교과 60% + 인성면접 40%. 면접 기준 미달 시 모집인원과 무관하게 불합격",
+      "minimum": "none",
+      "interviewWeight": 40,
+      "eligibility": "고교 졸업(예정) 또는 동등 이상 학력 인정",
+      "graduateEligible": true,
+      "workStudy": true,
+      "attendance": "출결 반영 여부와 결석 처리 기준은 최종 모집요강에서 확인하세요.",
+      "support": "2028학년도 등록금 지원 비율과 본인 부담액은 기업별 공고와 약정에서 확인하세요.",
+      "obligations": "2027학년도 기준 졸업까지 고용을 유지해야 합니다. 자진 퇴직 시 제적, 도산 등은 별도 심의 대상입니다. 2028학년도 약정을 확인하세요.",
+      "partners": "2028학년도 협약기업별 모집인원과 채용 요건은 별도 확인이 필요합니다.",
+      "dormitory": "기숙사 선발 기준과 근무지까지의 통학 여건을 확인하세요.",
+      "schoolTypeEvidence": "unknown",
+      "history": [],
+      "sourceIds": [
+        "review-E002"
+      ],
+      "termSourceIds": [
+        "review-E003"
+      ],
+      "regular": {
+        "quota": null,
+        "note": "나군 수시 미충원 이월"
+      },
+      "quotaNote": "수시 정원외 20명. 정시 나군 수시 미충원 이월. 충남RISE융합학부 소속. 서산·태안 중 수업 장소를 확인하세요. 교과 산출은 대학 발표본 17쪽과 최종 요강을 확인하세요.",
+      "official": {
+        "admissionsSeason": "수시"
+      },
+      "studySchedule": "2027학년도 기준 1학년은 주간 수업, 2~3학년은 평일 근무와 토요일 수업을 병행합니다.",
+      "aliases": [
+        "충남RISE융합학부"
+      ]
+    },
+    {
+      "id": "c28-058",
+      "uni": "한서대학교",
+      "major": "모빌리티융합디자인학과",
+      "region": "충남",
+      "field": "디자인·영상",
+      "status": "plan2028",
+      "year": 2028,
+      "kind": "early",
+      "quota": 20,
+      "track": "학생부교과(충남형계약학과(조기취업형)특별전형)",
+      "method": "교과 60% + 인성면접 40%. 면접 기준 미달 시 모집인원과 무관하게 불합격",
+      "minimum": "none",
+      "interviewWeight": 40,
+      "eligibility": "고교 졸업(예정) 또는 동등 이상 학력 인정",
+      "graduateEligible": true,
+      "workStudy": true,
+      "attendance": "출결 반영 여부와 결석 처리 기준은 최종 모집요강에서 확인하세요.",
+      "support": "2028학년도 등록금 지원 비율과 본인 부담액은 기업별 공고와 약정에서 확인하세요.",
+      "obligations": "2027학년도 기준 졸업까지 고용을 유지해야 합니다. 자진 퇴직 시 제적, 도산 등은 별도 심의 대상입니다. 2028학년도 약정을 확인하세요.",
+      "partners": "2028학년도 협약기업별 모집인원과 채용 요건은 별도 확인이 필요합니다.",
+      "dormitory": "기숙사 선발 기준과 근무지까지의 통학 여건을 확인하세요.",
+      "schoolTypeEvidence": "unknown",
+      "history": [],
+      "sourceIds": [
+        "review-E002"
+      ],
+      "termSourceIds": [
+        "review-E003"
+      ],
+      "regular": {
+        "quota": null,
+        "note": "나군 수시 미충원 이월"
+      },
+      "quotaNote": "수시 정원외 20명. 정시 나군 수시 미충원 이월. 충남RISE융합학부 소속. 서산·태안 중 수업 장소를 확인하세요. 교과 산출은 대학 발표본 17쪽과 최종 요강을 확인하세요.",
+      "official": {
+        "admissionsSeason": "수시"
+      },
+      "studySchedule": "2027학년도 기준 1학년은 주간 수업, 2~3학년은 평일 근무와 토요일 수업을 병행합니다.",
+      "aliases": [
+        "충남RISE융합학부"
+      ]
+    },
+    {
+      "id": "c28-059",
+      "uni": "나사렛대학교",
+      "major": "충남재활고용학과",
+      "region": "충남",
+      "field": "사회복지",
+      "status": "plan2028",
+      "year": 2028,
+      "kind": "early",
+      "quota": 20,
+      "track": "학생부종합 계약학과(조기취업형)",
+      "method": "서류 100%로 4배수 → 1단계 60% + 면접 40%. 전문교수 심층면접과 기업위원 직무역량 평가. 단계별 선발 배수는 최종 요강 확인.",
+      "minimum": "none",
+      "interviewWeight": 40,
+      "eligibility": "고교 졸업(예정) 또는 동등 이상 학력 인정. 등록 지적장애·자폐장애 요건과 채용 조건부 학자금 지원계약 관련 자격 필수(10쪽)",
+      "graduateEligible": true,
+      "workStudy": true,
+      "attendance": "출결 반영 여부와 결석 처리 기준은 최종 모집요강에서 확인하세요.",
+      "support": "학과 안내 기준 3년간 등록금 50% 장학 혜택. 2028학년도 적용 조건을 확인하세요.",
+      "obligations": "근무 시작 시점, 의무 재직 기간, 중도 퇴사 시 학적과 지원금 반환 조건을 확인하세요.",
+      "partners": "2028학년도 협약기업별 모집인원과 채용 요건은 별도 확인이 필요합니다.",
+      "dormitory": "기숙사 선발 기준과 근무지까지의 통학 여건을 확인하세요.",
+      "schoolTypeEvidence": "unknown",
+      "history": [],
+      "sourceIds": [
+        "review-S230"
+      ],
+      "termSourceIds": [
+        "review-W02"
+      ],
+      "regular": {
+        "quota": 0,
+        "note": "가군 계획 0명, 미충원 시 이월 가능"
+      },
+      "quotaNote": "수시 정원외 20명. 정시 가군 계획 0명, 미충원 시 이월 가능.",
+      "official": {
+        "admissionsSeason": "수시"
+      },
+      "campus": "천안",
+      "restricted": "등록 지적장애·자폐장애 등 별도 지원 자격 필수",
+      "studySchedule": "학과 안내 기준 3년 학사 과정으로 2~3학년에 일과 학업을 병행합니다."
+    },
+    {
+      "id": "c28-060",
+      "uni": "남서울대학교",
+      "major": "(충남형)융합기술·소프트웨어학과",
+      "region": "충남",
+      "field": "컴퓨터·소프트웨어·AI",
+      "status": "plan2028",
+      "year": 2028,
+      "kind": "employment",
+      "quota": 40,
+      "track": "학생부교과(계약학과 채용조건형)",
+      "method": "학생부 60% + 기업 관련 면접 40%",
+      "minimum": "none",
+      "interviewWeight": 40,
+      "eligibility": "고교 졸업(예정) 또는 동등 이상 학력 인정. 채용 조건부 학자금 지원계약 기반 과정",
+      "graduateEligible": true,
+      "workStudy": null,
+      "attendance": "계약 기업체의 채용 관련 면접을 실시합니다. 출결 평가는 모집요강을 확인하세요.",
+      "support": "2028학년도 등록금 지원 비율과 본인 부담액은 기업별 공고와 약정에서 확인하세요.",
+      "obligations": "근무 시작 시점, 의무 재직 기간, 중도 퇴사 시 학적과 지원금 반환 조건을 확인하세요.",
+      "partners": "2028학년도 협약기업별 모집인원과 채용 요건은 별도 확인이 필요합니다.",
+      "dormitory": "기숙사 선발 기준과 근무지까지의 통학 여건을 확인하세요.",
+      "schoolTypeEvidence": "unknown",
+      "history": [],
+      "sourceIds": [
+        "review-S421"
+      ],
+      "termSourceIds": [],
+      "regular": {
+        "quota": null,
+        "note": "수시 미충원 이월"
+      },
+      "quotaNote": "수시 정원외 40명. 정시 수시 미충원 이월. 2028학년도 신설 모집단위로 이전 학과의 경쟁률은 연결하지 않았습니다.",
+      "official": {
+        "admissionsSeason": "수시"
+      }
+    },
+    {
+      "id": "c28-061",
+      "uni": "남서울대학교",
+      "major": "(충남형)리안헤어뷰티아트학과",
+      "region": "충남",
+      "field": "뷰티",
+      "status": "plan2028",
+      "year": 2028,
+      "kind": "employment",
+      "quota": 20,
+      "track": "학생부교과(계약학과 채용조건형)",
+      "method": "학생부 60% + 기업 관련 면접 40%",
+      "minimum": "none",
+      "interviewWeight": 40,
+      "eligibility": "고교 졸업(예정) 또는 동등 이상 학력 인정. 채용 조건부 학자금 지원계약 기반 과정",
+      "graduateEligible": true,
+      "workStudy": null,
+      "attendance": "계약 기업체의 채용 관련 면접을 실시합니다. 출결 평가는 모집요강을 확인하세요.",
+      "support": "2028학년도 등록금 지원 비율과 본인 부담액은 기업별 공고와 약정에서 확인하세요.",
+      "obligations": "근무 시작 시점, 의무 재직 기간, 중도 퇴사 시 학적과 지원금 반환 조건을 확인하세요.",
+      "partners": "2028학년도 협약기업별 모집인원과 채용 요건은 별도 확인이 필요합니다.",
+      "dormitory": "기숙사 선발 기준과 근무지까지의 통학 여건을 확인하세요.",
+      "schoolTypeEvidence": "unknown",
+      "history": [],
+      "sourceIds": [
+        "review-S421"
+      ],
+      "termSourceIds": [],
+      "regular": {
+        "quota": null,
+        "note": "수시 미충원 이월"
+      },
+      "quotaNote": "수시 정원외 20명. 정시 수시 미충원 이월. 2028학년도 신설 모집단위로 이전 학과의 경쟁률은 연결하지 않았습니다.",
+      "official": {
+        "admissionsSeason": "수시"
+      }
+    },
+    {
+      "id": "c28-062",
+      "uni": "건양대학교",
+      "major": "유무인항공학과",
+      "region": "충남",
+      "field": "항공·항공서비스",
+      "status": "plan2028",
+      "year": 2028,
+      "kind": "employment",
+      "quota": 2,
+      "track": "학생부교과 채용조건형[계약]",
+      "method": "교과 80% + 면접 20%(실질 61.5% + 38.5%)",
+      "minimum": "none",
+      "interviewWeight": 20,
+      "eligibility": "고교 졸업(예정) 또는 동등 이상 학력 인정",
+      "graduateEligible": true,
+      "workStudy": null,
+      "attendance": "출결 반영 여부와 결석 처리 기준은 최종 모집요강에서 확인하세요.",
+      "support": "2028학년도 등록금 지원 비율과 본인 부담액은 기업별 공고와 약정에서 확인하세요.",
+      "obligations": "근무 시작 시점, 의무 재직 기간, 중도 퇴사 시 학적과 지원금 반환 조건을 확인하세요.",
+      "partners": "2028학년도 협약기업별 모집인원과 채용 요건은 별도 확인이 필요합니다.",
+      "dormitory": "기숙사 선발 기준과 근무지까지의 통학 여건을 확인하세요.",
+      "schoolTypeEvidence": "unknown",
+      "history": [],
+      "sourceIds": [
+        "review-S460"
+      ],
+      "termSourceIds": [],
+      "regular": {
+        "quota": null,
+        "note": "나·다군 수시 이월. 수능 80% + 면접 20%, 한국사 필수"
+      },
+      "quotaNote": "수시 정원외 2명. 정시 나·다군 수시 이월. 수능 80% + 면접 20%, 한국사 필수. 정원내 일반 모집과 구분하세요.",
+      "official": {
+        "admissionsSeason": "수시"
+      },
+      "campus": "글로컬(논산)",
+      "companySource": "n090",
+      "campusSourceIds": [
+        "ky-campus"
+      ]
+    },
+    {
+      "id": "c28-063",
+      "uni": "건양대학교",
+      "major": "방위산업공학전공",
+      "region": "충남",
+      "field": "융합공학",
+      "status": "plan2028",
+      "year": 2028,
+      "kind": "employment",
+      "quota": 13,
+      "track": "학생부교과 채용조건형[계약]",
+      "method": "교과 80% + 면접 20%(실질 61.5% + 38.5%)",
+      "minimum": "none",
+      "interviewWeight": 20,
+      "eligibility": "고교 졸업(예정) 또는 동등 이상 학력 인정",
+      "graduateEligible": true,
+      "workStudy": null,
+      "attendance": "출결 반영 여부와 결석 처리 기준은 최종 모집요강에서 확인하세요.",
+      "support": "2028학년도 등록금 지원 비율과 본인 부담액은 기업별 공고와 약정에서 확인하세요.",
+      "obligations": "근무 시작 시점, 의무 재직 기간, 중도 퇴사 시 학적과 지원금 반환 조건을 확인하세요.",
+      "partners": "2028학년도 협약기업별 모집인원과 채용 요건은 별도 확인이 필요합니다.",
+      "dormitory": "기숙사 선발 기준과 근무지까지의 통학 여건을 확인하세요.",
+      "schoolTypeEvidence": "unknown",
+      "history": [],
+      "sourceIds": [
+        "review-S460"
+      ],
+      "termSourceIds": [],
+      "regular": {
+        "quota": null,
+        "note": "나·다군 수시 이월. 수능 80% + 면접 20%, 한국사 필수"
+      },
+      "quotaNote": "수시 정원외 13명. 정시 나·다군 수시 이월. 수능 80% + 면접 20%, 한국사 필수. 정원내 일반 모집과 구분하세요.",
+      "official": {
+        "admissionsSeason": "수시"
+      },
+      "campus": "글로컬(논산)",
+      "companySource": "n090",
+      "campusSourceIds": [
+        "ky-campus"
+      ]
+    },
+    {
+      "id": "c28-064",
+      "uni": "상명대학교",
+      "major": "바이오푸드테크학과",
+      "region": "충남",
+      "field": "식품·바이오",
+      "status": "plan2028",
+      "year": 2028,
+      "kind": "early",
+      "quota": 25,
+      "track": "학생부종합(조기취업형계약학과전형)",
+      "method": "서류 100%로 5배수 → 1단계 10% + 서류 기반 개별 블라인드 면접 90%",
+      "minimum": "none",
+      "interviewWeight": 90,
+      "eligibility": "고교 졸업(예정) 또는 동등 이상 학력 인정. 외국 국적 지원 불가",
+      "graduateEligible": true,
+      "workStudy": true,
+      "attendance": "출결 반영 여부와 결석 처리 기준은 최종 모집요강에서 확인하세요.",
+      "support": "학과 안내 기준 등록금 전액 지원. 졸업 후 2년 재직 시 정착지원금 1,200만 원은 학생·학교·기업이 공동 부담합니다. 2028학년도 적용 여부와 본인 부담금을 확인하세요.",
+      "obligations": "근무 시작 시점, 의무 재직 기간, 중도 퇴사 시 학적과 지원금 반환 조건을 확인하세요.",
+      "partners": "2028학년도 협약기업별 모집인원과 채용 요건은 별도 확인이 필요합니다.",
+      "dormitory": "기숙사 선발 기준과 근무지까지의 통학 여건을 확인하세요.",
+      "schoolTypeEvidence": "unknown",
+      "history": [],
+      "sourceIds": [
+        "review-S461"
+      ],
+      "termSourceIds": [
+        "review-W01"
+      ],
+      "regular": {
+        "quota": null,
+        "note": "나군 미충원 이월"
+      },
+      "quotaNote": "수시 정원외 25명. 정시 나군 미충원 이월.",
+      "official": {
+        "admissionsSeason": "수시"
+      },
+      "campus": "천안",
+      "companySource": "n098",
+      "aliases": [
+        "상명대(천안)"
+      ],
+      "studySchedule": "학과 안내 기준 2학년부터 취업해 일과 학업을 병행합니다."
+    },
+    {
+      "id": "c28-065",
+      "uni": "상명대학교",
+      "major": "스마트IT융합공학과",
+      "region": "충남",
+      "field": "컴퓨터·소프트웨어·AI",
+      "status": "plan2028",
+      "year": 2028,
+      "kind": "early",
+      "quota": 30,
+      "track": "학생부종합(조기취업형계약학과전형)",
+      "method": "서류 100%로 5배수 → 1단계 10% + 서류 기반 개별 블라인드 면접 90%",
+      "minimum": "none",
+      "interviewWeight": 90,
+      "eligibility": "고교 졸업(예정) 또는 동등 이상 학력 인정. 외국 국적 지원 불가",
+      "graduateEligible": true,
+      "workStudy": true,
+      "attendance": "출결 반영 여부와 결석 처리 기준은 최종 모집요강에서 확인하세요.",
+      "support": "2028학년도 등록금 지원 비율과 본인 부담액은 기업별 공고와 약정에서 확인하세요.",
+      "obligations": "근무 시작 시점, 의무 재직 기간, 중도 퇴사 시 학적과 지원금 반환 조건을 확인하세요.",
+      "partners": "2028학년도 협약기업별 모집인원과 채용 요건은 별도 확인이 필요합니다.",
+      "dormitory": "기숙사 선발 기준과 근무지까지의 통학 여건을 확인하세요.",
+      "schoolTypeEvidence": "unknown",
+      "history": [],
+      "sourceIds": [
+        "review-S461"
+      ],
+      "termSourceIds": [],
+      "regular": {
+        "quota": null,
+        "note": "나군 미충원 이월"
+      },
+      "quotaNote": "수시 정원외 30명. 정시 나군 미충원 이월.",
+      "official": {
+        "admissionsSeason": "수시"
+      },
+      "campus": "천안",
+      "companySource": "n098",
+      "aliases": [
+        "상명대(천안)"
+      ]
+    },
+    {
+      "id": "c28-066",
+      "uni": "청운대학교",
+      "major": "호텔외식경영학과",
+      "region": "미확인",
+      "field": "관광·호텔·외식",
+      "status": "plan2028",
+      "year": 2028,
+      "kind": "early",
+      "quota": 15,
+      "track": "조기취업형계약학과",
+      "method": "교과 47.5% + 출결 2.5% + 면접 50%(실질 44%·12%·44%, 800점)",
+      "minimum": "check",
+      "interviewWeight": 50,
+      "eligibility": "고교 졸업(예정) 또는 동등 이상 학력 인정. 검정고시·외국고 전 과정 포함",
+      "graduateEligible": true,
+      "workStudy": true,
+      "attendance": "출결 2.5% 반영(실질 12%). 미인정 결석 처리 기준은 최종 모집요강에서 확인하세요.",
+      "support": "2028학년도 등록금 지원 비율과 본인 부담액은 기업별 공고와 약정에서 확인하세요.",
+      "obligations": "근무 시작 시점, 의무 재직 기간, 중도 퇴사 시 학적과 지원금 반환 조건을 확인하세요.",
+      "partners": "2028학년도 협약기업별 모집인원과 채용 요건은 별도 확인이 필요합니다.",
+      "dormitory": "기숙사 선발 기준과 근무지까지의 통학 여건을 확인하세요.",
+      "schoolTypeEvidence": "unknown",
+      "history": [],
+      "sourceIds": [
+        "review-S464"
+      ],
+      "termSourceIds": [],
+      "regular": {
+        "quota": null,
+        "note": "고정 인원 확인 필요"
+      },
+      "quotaNote": "수시 정원외 15명. 정시 고정 인원 확인 필요. 2028학년도 캠퍼스와 수능최저는 최종 모집요강에서 확인하세요.",
+      "official": {
+        "admissionsSeason": "수시",
+        "application2027Hold": true
+      }
     }
   ],
-  "lastIncrementalReview": "2026-12-01"
+  "lastIncrementalReview": "2026-12-12",
+  "reviewNotices": [
+    {
+      "uni": "서경대학교",
+      "sourceId": "review-E005",
+      "text": "헤어디자인학과와 코스메틱뷰티매니지먼트학과의 수시·정시 다군 공동 인원은 253명입니다. 산업체 계약에 따라 선발 여부와 배분이 달라져 학과별 인원에 포함하지 않았습니다."
+    },
+    {
+      "uni": "대구한의대학교",
+      "sourceId": "review-S358",
+      "text": "다문화복지한국어학과는 정시 다군 다문화가정전형 20명입니다. 대구 거주·추천 등 별도 자격이 있으며 채용 조건은 미확인입니다."
+    },
+    {
+      "uni": "용인대학교",
+      "sourceId": "review-S449",
+      "text": "채용조건형계약학과 특별전형 폐지 표기입니다. 학과 전체의 폐지 여부와 구분하세요."
+    }
+  ]
 }

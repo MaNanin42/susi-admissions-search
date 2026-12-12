@@ -1,6 +1,20 @@
-/* Shared presentation helpers. Only public university names and counts cross frames. */
+/* Shared presentation helpers. Only public navigation, candidate counts and layout dimensions cross frames. */
 (function () {
   'use strict';
+  if(typeof document !== 'undefined' && window.parent !== window && window.addEventListener) {
+    window.addEventListener('message', event => {
+      if(event.source !== window.parent || event.data?.type !== 'admissions:frame-width')return;
+      const width = event.data.width;
+      if(!Number.isInteger(width) || width < 240 || width > 16384)return;
+      const style = document.documentElement.style;
+      if(width + 1 < document.documentElement.clientWidth)style.setProperty('--embedded-width', width+'px');
+      else style.removeProperty('--embedded-width');
+      const height = event.data.height;
+      if(Number.isInteger(height) && height >= 120 && height <= 16384 && height < document.documentElement.clientHeight - 1)
+        style.setProperty('--embedded-height',height+'px');
+      else style.removeProperty('--embedded-height');
+    });
+  }
   const normalize = value => String(value ?? '').normalize('NFKC').toLocaleLowerCase('ko-KR').trim();
   const tokens = query => normalize(query).split(/[\s,，]+/u).filter(Boolean);
   const matchesQuery = (values, query) => {

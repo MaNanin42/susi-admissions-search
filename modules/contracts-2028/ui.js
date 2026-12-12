@@ -1,24 +1,43 @@
 const $=id=>document.getElementById(id);
 const selected=new Set();let activeRows=[],detailId=null,sortKey='uni',sortDirection=1;
-const kinds={early:'조기취업형',employment:'기업 채용조건형',military:'군 협약형',worker:'재직자 재교육형',reference:'2027 참고자료'};
+const kinds={early:'조기취업형',employment:'기업 채용조건형',military:'군 협약형',reference:'2027 참고자료'};
 const node=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
 const safeUrl=value=>{try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:null}catch{return null}};
 function sourceLink(key){const s=DB.sources[key],url=safeUrl(s.url),wrap=node('div','');if(url){const a=node('a',s.title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';wrap.append(a)}else wrap.append(node('span',s.title));wrap.append(node('small',Array.isArray(s.pages)?'PDF '+s.pages.join('·')+'쪽':s.pages));return wrap}
-function readFilters(){return Object.fromEntries(['query','field','region','kind','work','evaluation','resultSchool'].map(k=>[k,$(k).value]).concat(['graduate','noMinimum','references','dorm'].map(k=>[k,$(k).checked])))}
+function readFilters(){return Object.fromEntries(['query','field','region','kind','work','evaluation','resultSchool'].map(k=>[k,$(k).value]).concat(['noMinimum','references','dorm'].map(k=>[k,!!$(k)?.checked])))}
 function admissionTracks(r){return r.tracks?.length?r.tracks:[{name:r.track||'수록 전형',quota:r.quota,method:r.method,minimum:r.minimum,eligibility:r.eligibility}]}
 function matchingTracks(r,p){return admissionTracks(r).filter(t=>!p.noMinimum||t.minimum==='none')}
+// The stored quota is the representative track. Only the listed rolling tracks
+// contribute to the multi-track sum. Regular quotas stay in the source note.
+function trackTotal(tracks){
+ if(!tracks.length||new Set(tracks.map(t=>t.name)).size!==tracks.length||
+    !tracks.every(t=>t.name&&!/정시/.test(t.admissionsSeason||t.name)&&Number.isInteger(t.quota)&&t.quota>=0))return null;
+ return tracks.reduce((sum,t)=>sum+t.quota,0);
+}
+function trackSummary(tracks,label){
+ const total=trackTotal(tracks);
+ return total===null?'-':label+' '+total+'명';
+}
+function quotaNote(r){
+ return (r.quotaNote||'').replace(/^표의 (\d+명)은 ([^.]+)\./,'$2 $1.');
+}
 function trackPresentation(r,p){
  const matched=matchingTracks(r,p),filtered=!!p.noMinimum&&!!r.tracks?.length;
- if(!filtered)return {filtered:false,tracks:admissionTracks(r),quota:quotaLabel(r),method:r.method,minimum:r.minimumText||minimumLabel(r)};
+ if(!filtered){
+  const multi=r.status==='plan2028'&&r.tracks?.length>1;
+  return {filtered:false,tracks:admissionTracks(r),quota:quotaLabel(r),
+   representative:multi?r.track+' '+r.quota+'명':'',
+   method:r.method,minimum:r.minimumText||minimumLabel(r)};
+ }
  if(!matched.length)return {filtered:true,tracks:[],quota:'현재 조건에 맞는 전형 없음',method:'담은 후보의 전체 전형은 상세 원문 확인',minimum:'현재 검색 조건 밖'};
- return {filtered:true,tracks:matched,quota:matched.map(t=>t.name+' '+t.quota+'명').join(' · '),method:matched.map(t=>t.name+': '+t.method).join('\n'),minimum:'없음 · 일치 전형 기준'};
+ return {filtered:true,tracks:matched,quota:trackSummary(matched,'일치 합계')+' · '+matched.map(t=>t.name+' '+t.quota+'명').join(' · '),method:matched.map(t=>t.name+': '+t.method).join('\n'),minimum:'없음 · 일치 전형 기준'};
 }
 function appendSources(root,title,ids){const keys=[...new Set(ids||[])].filter(k=>DB.sources[k]);if(!keys.length)return;const box=node('section','','source-group');box.append(node('h3',title));for(const k of keys){const entry=sourceLink(k);if(DB.sources[k].year)entry.prepend(node('small',DB.sources[k].year+'학년도 자료'));box.append(entry)}root.append(box)}
 function consultationContext(){const raw=$('grade5').value,grade=Number(raw),school=$('school').value;return '상담 참고 입력 · 5등급제 내신 평균: '+(raw!==''&&Number.isFinite(grade)&&grade>=1&&grade<=5?grade.toFixed(2)+'등급':'미입력')+' · 학생 고교 유형: '+(school||'미입력')+'. 과거 9등급제 입결과 직접 비교하거나 지원 자격을 자동 판정한 값이 아닙니다.'}
 function matches(r,p){
- return AdmissionsUI.matchesQuery([r.uni,r.major,r.partners,r.field,...(r.aliases||[])],p.query)
+ return AdmissionsUI.matchesQuery([r.uni,r.major,r.campus||"",r.partners,r.field,r.careerExamples||"",...(r.tracks?.length?matchingTracks(r,p).map(t=>t.name):[r.track||""]),...(r.official?.admissionsSeason?[r.official.admissionsSeason]:[]),...(r.aliases||[])],p.query)
   &&(!p.field||r.field===p.field)&&(!p.region||r.region===p.region)&&(!p.kind||r.kind===p.kind)
-  &&(p.references||r.status==='plan2028')&&(!p.graduate||r.graduateEligible===true)
+  &&(p.references||r.status==='plan2028')
   &&(p.work!=='no'||r.workStudy!==true)
   &&(p.evaluation!=='interview'||r.interviewWeight>=50)
   &&(p.evaluation!=='sincerity'||r.attendance.includes('성실성'))
@@ -35,10 +54,20 @@ function competitionText(h){return Number.isFinite(h.competitionRatio)?h.competi
 function currentApplications(r){return (r.application2027Options||(r.application2027?[r.application2027]:[])).filter(h=>h.year===2027&&h.status==='final')}
 function applicationReferences(r){return (r.applicationReferences||[]).filter(h=>h.year===2027&&h.status==='final')}
 function applicationReferenceText(h){return h.year+' '+h.track+' (다른 전형 참고) · 모집 '+h.recruitment+'명 · 지원 '+h.applicants+'명 · '+h.ratio.toFixed(h.ratioPrecision??2)+':1 · '+h.referenceReason}
-function applicationCell(r,key){const cell=node('td','','competition-cell'),items=currentApplications(r);if(!items.length){cell.textContent='-';cell.title='2027 전형 자료 미확인';return cell}for(const h of items){const item=node('div','','history-item'),a=node('a',key==='ratio'?h.ratio.toFixed(h.ratioPrecision??2)+':1':h.recruitment+'명');a.href=h.source;a.target='_blank';a.rel='noopener noreferrer';a.title=h.track+' · 모집 '+h.recruitment+'명 / 지원 '+h.applicants+'명';item.append(a);if(items.length>1)item.prepend(node('small',h.quotaGroup||h.track));if(h.aggregation)item.append(node('small','기업별 합산'));cell.append(item)}return cell}
+function applicationCell(r,key){const cell=node('td','','competition-cell'),items=currentApplications(r);if(!items.length){if(r.companyResults2027?.length){cell.textContent=key==='ratio'?'기업별 자료':'학과 합계 미확인';cell.title='상세에서 전년도 기업별 수치를 확인하세요.';return cell}cell.textContent='-';cell.title='2027 전형 자료 미확인';return cell}for(const h of items){const item=node('div','','history-item'),a=node('a',key==='ratio'?h.ratio.toFixed(h.ratioPrecision??2)+':1':h.recruitment+'명');a.href=h.source;a.target='_blank';a.rel='noopener noreferrer';a.title=h.track+' · 모집 '+h.recruitment+'명 / 지원 '+h.applicants+'명';item.append(a);if(items.length>1||r.previousTracks)item.prepend(node('small',h.quotaGroup||h.track));if(h.aggregation)item.append(node('small','기업별 합산'));cell.append(item)}return cell}
 function competitionCell(r){return applicationCell(r,'ratio')}
-function planQuota(r){return r.status==='plan2028'&&Number.isInteger(r.quota)?r.quota:null}
-function quotaLabel(r){const n=planQuota(r);return n===null?'-':n+'명'+(r.quotaApprox?' 내외':'')}
+function planQuota(r){
+ if(r.status!=='plan2028')return null;
+ if(r.tracks?.length>1)return /정시/.test(r.official?.admissionsSeason||'')?null:trackTotal(r.tracks);
+ return Number.isInteger(r.quota)?r.quota:null;
+}
+function quotaLabel(r){const n=planQuota(r);return n===null?'-':(r.tracks?.length>1?'수시 합계 ':'')+n+'명'+(r.quotaApprox?' 내외':'')}
+function catalogMinimum(r){
+ return r.tracks?.some(t=>t.minimum!==r.minimum)?'전형별 상이':minimumLabel(r);
+}
+function trackInfo(t){
+ return t.method+' · 수능최저 '+(t.minimumDetail||minimumLabel(t))+(t.eligibility?' · 지원자격 '+t.eligibility:'');
+}
 function minimumLabel(r){if(r.minimum==='required')return '적용';return r.minimum==='none'?'없음':'원문 확인'}
 function methodView(text){const wrap=node('span','','method-lines');String(text).split(/\s*→\s*/).forEach((part,i)=>{const line=node('span',part.trim());if(i)line.className='next-stage';wrap.append(line)});return wrap}
 function button(label,fn){const b=node('button',label);b.type='button';b.addEventListener('click',fn);return b}
@@ -46,18 +75,29 @@ function table(rows,printing=false){
  const p=readFilters();
  const t=node('table',''),head=node('thead',''),hr=node('tr','');
  t.append(node('caption','담은 계약학과 '+rows.length+'개 비교'));['대학·모집단위','2028 전형·모집계획','2026 70% 컷','2027 수시 모집','2027 최종 경쟁률','지원·계약조건',...(printing?[]:['관리'])].forEach(v=>{const th=node('th',v);th.scope='col';hr.append(th)});head.append(hr);t.append(head);const body=node('tbody','');
- for(const r of rows){const tr=node('tr',''),name=node('th','');name.scope='row';name.append(node('div',r.uni),node('div',r.major),node('span',kinds[r.kind],'tag'),node('small',r.region));if(!printing&&!activeRows.some(row=>row.id===r.id))name.append(node('small','검색 조건 밖','candidate-condition'));
-  const view=trackPresentation(r,p),exam=node('td','');exam.append(node('span',r.status==='plan2028'?'2028 시행계획 확인':'2028 모집 미확인','tag'+(r.status==='plan2028'?'':' warn')),methodView(view.method),node('p','2028 모집계획: '+view.quota+(!view.filtered&&r.tracks?.length>1?' · 대표 전형 '+r.track:'')),node('small','수능최저 '+view.minimum),node('small',view.filtered?'검색 조건에 맞는 전형만 표시. 전형별 지원자격 확인.':r.quotaNote||''));
-  const terms=node('td','');terms.append(node('p',r.eligibility),node('small',r.attendance));if(view.filtered)view.tracks.filter(t=>t.eligibility).forEach(t=>terms.append(node('p',t.name+' 지원자격: '+t.eligibility)));if(printing){terms.append(node('p','장학·비용: '+r.support),node('p','취업·의무: '+r.obligations));appendSources(terms,r.status==='plan2028'?'2028 시행계획 원문':'모집 미확인 참고 원문',r.sourceIds);appendSources(terms,'장학·계약조건 근거',r.termSourceIds);applicationReferences(r).forEach(h=>terms.append(node('p',applicationReferenceText(h))));appendSources(terms,'과거 입결·지원현황 출처',r.resultSourceIds);if($('dorm').checked)terms.append(node('p',r.dormitory));}
+ for(const r of rows){const tr=node('tr',''),name=node('th','');name.scope='row';name.append(node('div',r.uni),node('div',r.major),node('span',kinds[r.kind],'tag'),node('small',[r.region,r.campus,r.official?.admissionsSeason].filter(Boolean).join(' · ')));if(!printing&&!activeRows.some(row=>row.id===r.id))name.append(node('small','검색 조건 밖','candidate-condition'));
+  const view=trackPresentation(r,p),exam=node('td','');exam.append(node('span',r.status==='plan2028'?'2028 시행계획 확인':'2028 모집 미확인','tag'+(r.status==='plan2028'?'':' warn')),methodView(view.method),node('p','2028 모집계획: '+view.quota+(view.representative?' · 대표 전형 '+view.representative:'')),node('small',(view.representative?'대표 전형 수능최저 ':'수능최저 ')+view.minimum),node('small',view.filtered?'검색 조건에 맞는 전형만 표시. 전형별 지원자격 확인.':quotaNote(r)));
+  const terms=node('td','');terms.append(node('p',r.eligibility),node('small',r.attendance));if(view.filtered||r.previousTracks){
+   const trackTerms=view.tracks.filter(t=>t.eligibility);
+   const target=!printing&&trackTerms.length>1?node('details',''):terms;
+   if(target!==terms){
+    target.append(node('summary','전형별 지원 자격 '+trackTerms.length+'건'));
+    terms.append(target);
+   }
+   for(const t of trackTerms)target.append(node('p',t.name+' '+t.quota+'명 · '+(view.filtered?t.eligibility:trackInfo(t))));
+  }if(printing){if(r.companyResults2027?.length)terms.append(node('p','2027 수시 기업별 자료는 상세의 입결·모집 결과에서 확인하세요.'));if(r.careerExamples)terms.append(node('p','진출 분야 예시: '+r.careerExamples));if(r.studySchedule)terms.append(node('p',r.studySchedule));terms.append(node('p','장학·비용: '+r.support),node('p','취업·의무: '+r.obligations));appendSources(terms,r.status==='plan2028'?'2028 시행계획 원문':'모집 미확인 참고 원문',r.sourceIds);appendSources(terms,'장학·계약조건 근거',r.termSourceIds);applicationReferences(r).forEach(h=>terms.append(node('p',applicationReferenceText(h))));appendSources(terms,'과거 입결·지원현황 출처',r.resultSourceIds);if($('dorm').checked)terms.append(node('p',r.dormitory));}
   else{terms.append(button('상세',()=>showDetail(r.id)));if($('dorm').checked)terms.append(node('small','주거 확인: '+r.dormitory));}
-  tr.append(name,exam,historyCell(r),applicationCell(r,'recruitment'),competitionCell(r),terms);if(!printing){const manage=node('td',''),b=button(selected.has(r.id)?'후보 제외':'후보 담기',()=>{toggle(r.id);$('pickedCount').focus()});b.dataset.pick=r.id;b.setAttribute('aria-pressed',String(selected.has(r.id)));manage.append(b);tr.append(manage)}body.append(tr);
+  tr.append(name,exam,historyCell(r),applicationCell(r,'recruitment'),competitionCell(r),terms);if(!printing){const manage=node('td',''),b=button(selected.has(r.id)?'후보 제외':'후보 담기',()=>{toggle(r.id);$('pickedCount').focus()});b.dataset.pick=r.id;b.setAttribute('aria-pressed',String(selected.has(r.id)));manage.append(b);tr.append(manage);
+   for(let i=1;i<=5;i++)tr.children[i].dataset.label=hr.children[i].textContent;
+  }body.append(tr);
  }t.append(body);return t;
 }
 // Historical sorts use the first displayed record of the latest available year.
 function latestHistory(r,predicate){return [...r.history].filter(predicate).sort((a,b)=>b.year-a.year)[0]}
 function sortValue(r,key){
+ if(key==='quota')return planQuota(r);
  if(key==='kind')return kinds[r.kind];
- if(key==='minimum')return minimumLabel(r);
+ if(key==='minimum')return catalogMinimum(r);
  if(key==='history'){const h=history2026(r)[0];return h&&!historyPoints(h)&&(!h.cutoffCurrent||h.cutoffCurrent.status==='matched')?h.cut70:null}
  if(key==='competition')return currentApplications(r)[0]?.ratio??null;
  if(key==='recruitment2027')return currentApplications(r)[0]?.recruitment??null;
@@ -73,56 +113,364 @@ function compareRows(a,b,key=sortKey,direction=sortDirection){
  }
  return order||a.uni.localeCompare(b.uni,'ko')||a.major.localeCompare(b.major,'ko')||a.id.localeCompare(b.id);
 }
-function setSort(key){
+function setSort(key,compact=false){
  const opened=detailId,scrollLeft=$('results').querySelector('.table-wrap')?.scrollLeft||0;
  sortDirection=sortKey===key?-sortDirection:(key==='picked'?-1:1);sortKey=key;render();
  if(opened&&activeRows.some(r=>r.id===opened))showDetail(opened,false);
  const wrap=$('results').querySelector('.table-wrap');if(wrap)wrap.scrollLeft=scrollLeft;
- document.querySelector('[data-sort="'+key+'"]')?.focus({preventScroll:true});
+ if(!compact)document.querySelector('[data-sort="'+key+'"]')?.focus({preventScroll:true});
+}
+function catalogColumns(p){
+ return [['대학','uni'],['학과','major'],['유형','kind'],['지역','region'],[p.noMinimum?'2028 일치 전형':'2028 모집계획','quota'],[p.noMinimum?'평가방법 (일치 전형)':'평가방법 (대표 전형)','method'],['수능최저','minimum'],['2026 70% 컷','history'],['2027 모집','recruitment2027'],['2027 경쟁률','competition'],['상세',null],['후보','picked']];
+}
+function sortable(key,p){
+ return key&&!(p.noMinimum&&['quota','method','minimum'].includes(key));
+}
+function refreshSortControls(p){
+ const choice=$('sortColumn');
+ const options=catalogColumns(p).filter(([,key])=>sortable(key,p));
+ choice.replaceChildren(...options.map(([label,key])=>new Option(label,key)));
+ choice.value=sortKey;
+ const direction=$('sortDirection');
+ direction.textContent=sortDirection===1?'↑':'↓';
+ direction.setAttribute('aria-label',sortDirection===1?'오름차순, 내림차순으로 전환':'내림차순, 오름차순으로 전환');
+ $('compactSort').hidden=!activeRows.length;
 }
 function catalog(rows){
- const p=readFilters();
- const t=node('table','','catalog'),head=node('thead',''),tr=node('tr','');[['대학','uni'],['학과','major'],['유형','kind'],['지역','region'],['2028 모집계획','quota'],[p.noMinimum?'평가방법 (일치 전형)':'평가방법 (대표 전형)','method'],['수능최저','minimum'],['2026 70% 컷','history'],['2027 모집','recruitment2027'],['2027 경쟁률','competition'],['상세',null],['후보','picked']].forEach(([label,key])=>{const th=node('th','');th.scope='col';if(key&&!(p.noMinimum&&['quota','method','minimum'].includes(key))){const active=sortKey===key,b=button('',()=>setSort(key));b.className='sort-button';b.dataset.sort=key;b.append(node('span',label));const arrow=node('span',active?(sortDirection===1?'▲':'▼'):'↕','sort-arrow');arrow.setAttribute('aria-hidden','true');b.append(arrow);const next=(active?sortDirection===1:key==='picked')?'내림차순':'오름차순';b.setAttribute('aria-label',label+' '+next+' 정렬');b.title=label+' 정렬'+(['competition','recruitment2027'].includes(key)?' · 첫 표시 전형 기준(정원내·외 병기 시 정원내)':'')+(key==='history'?' · 2026 70% 컷':key==='competition'?' · 2027 최종 경쟁률':key==='method'?' · 평가방법 문구순':'');th.setAttribute('aria-sort',active?(sortDirection===1?'ascending':'descending'):'none');th.append(b)}else th.textContent=label;tr.append(th)});head.append(tr);t.append(head);const body=node('tbody','');
- for(const r of rows){const view=trackPresentation(r,p),row=node('tr','');row.dataset.rowId=r.id;const uni=node('td',r.uni),name=node('th','');name.scope='row';name.append(node('span',r.uni,'compact-university'),node('span',r.major,'major-title'));if(r.status!=='plan2028')name.append(node('span','2028 미확인','tag warn'));const kind=node('td','');kind.append(node('span',kinds[r.kind],'tag '+r.kind));const method=node('td','');method.append(methodView(view.method));if(view.filtered)method.append(node('small','검색 일치 전형 · 전형별 지원자격 확인'));else if(r.tracks?.length>1)method.append(node('small',r.track+' 외 '+(r.tracks.length-1)+'개 전형'));const detail=node('td',''),open=button('펼치기',()=>{if(detailId===r.id&&!$('detail').hidden)closeDetail();else showDetail(r.id)});open.className='catalog-name';detail.className='detail-action-cell';open.setAttribute('aria-label',r.uni+' '+r.major+' 상세 보기');open.setAttribute('aria-controls','detail');open.setAttribute('aria-expanded','false');detail.append(open);const cell=node('td','','pick-action-cell'),pick=button(selected.has(r.id)?'후보 제외':'후보 담기',()=>toggle(r.id));pick.dataset.pick=r.id;pick.setAttribute('aria-label',r.uni+' '+r.major+' 후보 담기');pick.setAttribute('aria-pressed',String(selected.has(r.id)));cell.append(pick);row.append(uni,name,kind,node('td',r.region),node('td',view.quota),method,node('td',view.filtered?view.minimum:minimumLabel(r)),historyCell(r),applicationCell(r,'recruitment'),competitionCell(r),detail,cell);body.append(row)}t.append(body);return t;
+ const p=readFilters(),columns=catalogColumns(p);
+ const t=node('table','','catalog'),head=node('thead',''),tr=node('tr','');columns.forEach(([label,key])=>{const th=node('th','');th.scope='col';if(sortable(key,p)){const active=sortKey===key,b=button('',()=>setSort(key));b.className='sort-button';b.dataset.sort=key;b.append(node('span',label));const arrow=node('span',active?(sortDirection===1?'▲':'▼'):'↕','sort-arrow');arrow.setAttribute('aria-hidden','true');b.append(arrow);const next=(active?sortDirection===1:key==='picked')?'내림차순':'오름차순';b.setAttribute('aria-label',label+' '+next+' 정렬');b.title=label+' 정렬'+(['competition','recruitment2027'].includes(key)?' · 첫 표시 전형 기준(정원내·외 병기 시 정원내)':'')+(key==='history'?' · 2026 70% 컷':key==='competition'?' · 2027 최종 경쟁률':key==='method'?' · 평가방법 문구순':'');th.setAttribute('aria-sort',active?(sortDirection===1?'ascending':'descending'):'none');th.append(b)}else th.textContent=label;tr.append(th)});head.append(tr);t.append(head);const body=node('tbody','');
+ for(const r of rows){const view=trackPresentation(r,p),row=node('tr','');row.dataset.rowId=r.id;const uni=node('td',r.uni),name=node('th','');name.scope='row';const compactUni=node('span',r.uni,'compact-university');compactUni.dataset.region=r.region;name.append(compactUni,node('span',r.major,'major-title'));if(r.official?.admissionsSeason||r.campus)name.append(node('small',[r.campus,r.official?.admissionsSeason].filter(Boolean).join(' · '),'season-note'));if(r.status!=='plan2028')name.append(node('span','2028 미확인','tag warn'));const kind=node('td','');kind.append(node('span',kinds[r.kind],'tag '+r.kind));const method=node('td','');method.append(methodView(view.method));if(view.filtered)method.append(node('small','검색 일치 전형 · 전형별 지원자격 확인'));else if(view.representative)method.append(node('small','대표 전형 · '+view.representative));
+ const quota=node('td',view.quota,'plan-quota');
+ if(view.representative)quota.append(node('small',view.tracks.length+'개 전형'));
+ const minimum=node('td',view.filtered?view.minimum:catalogMinimum(r));
+ if(view.representative&&catalogMinimum(r)!==minimumLabel(r))minimum.append(node('small','대표 전형 '+minimumLabel(r)));
+ const detail=node('td',''),open=button('펼치기',()=>{if(detailId===r.id&&!$('detail').hidden)closeDetail();else showDetail(r.id)});open.className='catalog-name';detail.className='detail-action-cell';open.setAttribute('aria-label',r.uni+' '+r.major+' 상세 보기');open.setAttribute('aria-controls','detail');open.setAttribute('aria-expanded','false');detail.append(open);const cell=node('td','','pick-action-cell'),pick=button(selected.has(r.id)?'후보 제외':'후보 담기',()=>toggle(r.id));pick.dataset.pick=r.id;pick.setAttribute('aria-label',r.uni+' '+r.major+' 후보 담기');pick.setAttribute('aria-pressed',String(selected.has(r.id)));cell.append(pick);row.append(uni,name,kind,node('td',r.region),quota,method,minimum,historyCell(r),applicationCell(r,'recruitment'),competitionCell(r),detail,cell);
+ for(let i=4;i<=9;i++)row.children[i].dataset.label=columns[i][0];
+ body.append(row)}t.append(body);return t;
 }
 function closeDetail(focus=true){
- const root=$('detail'),opener=document.querySelector('.catalog tr.is-selected .catalog-name');root.hidden=true;document.querySelector('.directory').append(root);document.querySelectorAll('.detail-row').forEach(row=>row.remove());document.querySelectorAll('[data-row-id]').forEach(row=>{row.classList.remove('is-selected');const b=row.querySelector('.catalog-name');b.textContent='펼치기';b.setAttribute('aria-expanded','false')});detailId=null;if(focus&&opener)opener.focus({preventScroll:true});
+ const root=$('detail'),opener=document.querySelector('.catalog tr.is-selected .catalog-name');root.hidden=true;document.querySelector('.directory').append(root);document.querySelectorAll('.detail-row').forEach(row=>row.remove());document.querySelectorAll('[data-row-id]').forEach(row=>{row.classList.remove('is-selected');const b=row.querySelector('.catalog-name');b.textContent='펼치기';b.setAttribute('aria-expanded','false')});detailId=null;if(focus&&opener){opener.scrollIntoView({block:'nearest'});opener.focus({preventScroll:true})}
+}
+// Only group known reminder sentences. Keep unrecognized wording, numbers and exceptions visible.
+const detailReminders={
+ eligibility:[['참여기업·직무별 채용 요건','기업별 채용 요건 별도 확인.','기업별 채용요건 별도 확인.'],['참여기업·직무별 채용·협약 요건','기업별 채용·협약 요건은 별도 확인.']],
+ attendance:[
+  ['출결 반영·결석 기준','미기재 · 면접·학생부 평가에서 별도 확인','출결 반영 여부와 결석 처리 기준은 최종 모집요강에서 확인하세요.','출결 세부 평가기준은 최종 모집요강 확인.','출결 세부 평가내용은 최종 모집요강 확인.','출결 평가는 모집요강을 확인하세요.'],
+  ['출결 별도 배점 미기재','별도 출결 배점 미기재'],
+  ['미인정 결석 처리 기준','미인정 결석 처리 기준은 최종 모집요강에서 확인하세요.']
+ ],
+ partners:[['참여기업·직무별 채용 요건','2028 참여기업·직무별 공고 확인 필요'],['협약기업별 인원·채용 요건','2028학년도 협약기업별 모집인원과 채용 요건은 별도 확인이 필요합니다.']],
+ support:[
+  ['등록금 지원 비율·본인 부담액','2028 장학금·학생 부담금 세부조건 확인 필요','2028 장학금·학생 부담금 세부조건 미확인','2028학년도 등록금 지원 비율과 본인 부담액은 기업별 공고와 약정에서 확인하세요.','2028 부담 비율은 최종 약정 확인.'],
+  ['학년별 장학 적용 기준','2028학년도 학년별 적용 조건을 확인하세요.'],
+  ['장학 약정·지원 대상','2028 약정 확인.','2028 적용 조건 확인.','2028 적용 조건은 최종 약정 확인.','2028 적용 조건은 최종 확인.','2028학년도 적용 조건을 확인하세요.']
+ ],
+ obligations:[
+  ['근무 시작·의무기간과 퇴직 시 학적·지원금 반환','근무 시작 시점, 의무 재직 기간, 중도 퇴사 시 학적과 지원금 반환 조건을 확인하세요.'],
+  ['채용확약·의무근무와 퇴직 시 학적·장학금 반환','기업별 채용확약·의무근무·퇴직 시 학적과 장학금 반환 조건 확인 필요','2028 기업별 채용확약·고용유지·퇴직 시 학적·장학금 반환 조건 확인 필요','2028 채용확약·의무기간·퇴직 시 학적 및 장학금 반환 기준 확인.'],
+  ['의무근무 기간·지원금 반환 기준','2028 의무기간·반환 기준은 약정 확인.','근무기간·반환 기준은 약정 확인.','의무근무·반환 조건은 최종 약정 확인.'],
+  ['최종 입사 요건·의무근무·반환 기준','최종 입사 요건과 의무근무·반환 조건은 약정 확인.'],
+  ['근무 기간·중도 포기 시 반환 범위','근무기간과 중도 포기 시 반환 범위는 약정 확인.'],
+  ['입학생 약정 조건','2028 약정 확인.','2028 약정 별도 확인.','2028 입학생은 최종 약정 확인.','2028학년도 약정을 다시 확인하세요.','2028학년도 약정을 확인하세요.','2028 적용 조건은 최종 약정 확인.']
+ ],
+ dormitory:[['기숙사 선발·근무지 주거 여건','미확인','2028 기숙사·근무지 주거 조건 미확인','2028 기숙사 입사·기업 근무지 주거 조건 미확인','기숙사 선발 기준과 근무지까지의 통학 여건을 확인하세요.'],['기숙사 신청·배정 조건','입사 신청·배정 및 2028 조건 확인.'],['기숙사 적용 조건','2028 적용 확인 필요.','2028 합격자 공지 확인.']]
+};
+function detailFact(r,key,checks){
+ const value=r[key];
+ if(!value||!detailReminders[key])return value;
+ if(key==='eligibility'&&r.partners!=='2028 참여기업·직무별 공고 확인 필요')return value;
+ let text=value;
+ if(['support','obligations'].includes(key)&&text.endsWith(' / 2028 계약조건 별도 확인')){
+  text=text.slice(0,-' / 2028 계약조건 별도 확인'.length);
+  checks.add('계약 조건');
+ }
+ return text.split(/(?<=\.)\s+/).filter(sentence=>{
+  const match=detailReminders[key].find(([, ...phrases])=>phrases.includes(sentence));
+  if(match&&!(key==='partners'&&checks.has('참여기업·직무별 채용·협약 요건')))checks.add(match[0]);
+  return !match;
+ }).join(' ');
+}
+function detailTable(title,rows){
+ const table=node('table','','detail-table'),body=node('tbody','');
+ table.append(node('caption',title));
+ for(const [label,value] of rows){
+  const tr=node('tr',''),th=node('th',label);th.scope='row';
+  tr.append(th,node('td',value));body.append(tr);
+ }
+ table.append(body);return table;
+}
+function detailTrackInfo(t){
+ if(!t.minimumDetail&&t.method.includes('수능최저 '))return t.method+(t.eligibility?' · 지원자격 '+t.eligibility:'');
+ return trackInfo(t);
+}
+function detailResults(r){
+ const box=node('section','','detail-results');
+ const companies=r.companyResults2027||[],applications=currentApplications(r);
+ for(const [rows,isCompany] of [[companies,true],[applications,false]]){
+  if(!rows.length)continue;
+  const table=node('table','','result-numbers'),head=node('thead',''),body=node('tbody',''),labels=node('tr','');
+  table.append(node('caption',isCompany?'2027 수시 · 기업별 지원 결과':'2027 수시 · 전형별 지원 결과'));
+  for(const label of [isCompany?'기업':'전형','모집','지원','경쟁률']){
+   const th=node('th',label);th.scope='col';labels.append(th);
+  }
+  head.append(labels);
+  for(const h of rows){
+   const label=isCompany?h.major.slice(r.major.length).trim().replace(/^\[|\]$/g,''): [h.track,h.quotaGroup,h.aggregation?'기업별 합산':''].filter(Boolean).join(' · ');
+   const tr=node('tr',''),th=node('th',label);th.scope='row';
+   tr.append(th,node('td',h.recruitment+'명'),node('td',h.applicants+'명'),node('td',h.ratio.toFixed(h.ratioPrecision??2)+':1'));body.append(tr);
+  }
+  table.append(head,body);
+  if(isCompany&&rows.length>6){
+   const list=node('details','');list.append(node('summary','2027 수시 · 기업별 지원 결과 '+rows.length+'건'),table);box.append(list);
+  }else box.append(table);
+  if(isCompany)box.append(node('p','학과명 일치 기준이며, 학과 전체 경쟁률이나 2028 협약기업 명단으로 볼 수 없습니다.','result-context'));
+ }
+ const history=[
+  ...applicationReferences(r).map(h=>['전년도 다른 전형',applicationReferenceText(h)]),
+  ...r.history.map(h=>[h.year+' '+h.track,historyMetric(h)+(historyPoints(h)?' · 환산 50% '+(h.cutoffCurrent.point50??'-')+'점':Number.isFinite(h.cutoffCurrent?.status==='matched'?h.cutoffCurrent.grade50:h.cut50)?' · 50% 컷 '+(h.cutoffCurrent?.status==='matched'?h.cutoffCurrent.grade50:h.cut50).toFixed(2)+'등급':'')]),
+  ...(r.resultNote?[['2026 등록자',r.resultNote]]:[])
+ ];
+ if(history.length)box.append(detailTable(r.history.length?'입결·모집 결과 · 등급은 9등급제':'입결·모집 결과',history));
+ return box;
+}
+function detailSources(r){
+ const bar=node('div','','detail-sources'),seen=new Set();
+ function group(label,sources){
+  const box=node('span','','source-group');
+  for(const s of sources){
+   const url=safeUrl(s.url);if(url&&seen.has(url))continue;
+   const pages=Array.isArray(s.pages)?'PDF '+s.pages.join('·')+'쪽':s.pages;
+   const edition=s.title?.match(/\((교육청 사본|기존 검수본)\)/)?.[1];
+   const name=[label,edition||(sources.length>1?String(box.children.length+1):'')].filter(Boolean).join(' ');
+   const text=[name,Array.isArray(s.pages)&&s.pages.length<=6?pages:''].filter(Boolean).join(' · ');
+   const a=node(url?'a':'span',text+(url?' ↗':''));
+   a.title=[name,s.year?s.year+'학년도':'',s.title,pages].filter(Boolean).join(' · ');a.setAttribute('aria-label',a.title);
+   if(url){seen.add(url);a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
+   box.append(a);
+  }
+  if(box.children.length)bar.append(box);
+ }
+ const sources=ids=>[...new Set(ids||[])].map(id=>DB.sources[id]).filter(Boolean);
+ group(r.status==='plan2028'?'2028 시행계획 원문':'모집 미확인 참고 원문',sources(r.sourceIds));
+ group('캠퍼스 안내',sources(r.campusSourceIds));
+ group('장학·계약조건 근거',sources(r.termSourceIds));
+ group('과거 입결·지원현황 출처',sources(r.resultSourceIds));
+ const urls=new Set([...currentApplications(r),...applicationReferences(r),...(r.companyResults2027||[])].map(h=>safeUrl(h.source)).filter(Boolean));
+ group('2027 수시 지원현황',[...urls].map(url=>({url})));
+ return bar;
 }
 function showDetail(id,focus=true){
  const r=DB.records.find(x=>x.id===id);if(!r)return;closeDetail(false);detailId=id;const root=$('detail');root.hidden=false;root.replaceChildren();const selectedRow=[...document.querySelectorAll('[data-row-id]')].find(row=>row.dataset.rowId===id);if(selectedRow){const expanded=node('tr','','detail-row'),cell=node('td','');cell.colSpan=12;cell.append(root);expanded.append(cell);selectedRow.after(expanded);}
- const header=node('div','','detail-heading');header.append(node('h2',r.uni+' · '+r.major),node('span',kinds[r.kind],'tag '+r.kind),node('span',r.status==='plan2028'?'2028 확인':'2028 미확인','tag'));const actions=node('div','','detail-actions');const pick=button(selected.has(r.id)?'후보 제외':'후보 담기',()=>toggle(r.id));pick.dataset.pick=r.id;pick.dataset.detailPick='true';pick.setAttribute('aria-pressed',String(selected.has(r.id)));actions.append(pick,button('입학처',()=>AdmissionsUI.navigate('admissions',r.uni,r.campus||'')),button('권장과목',()=>AdmissionsUI.navigate('courses',r.uni,r.campus||'')),button('상세 닫기',()=>closeDetail()));header.append(actions);root.append(header);
- const section=(title,values)=>{const box=node('section','','detail-section'),t=node('table','','detail-table'),caption=node('caption',title),body=node('tbody','');t.append(caption);for(const [label,value] of values){const tr=node('tr',''),th=node('th',label);th.scope='row';tr.append(th,node('td',value||'-'));body.append(tr)}t.append(body);box.append(t);root.append(box);return box};
- const admission=[['지원자격',r.eligibility],['평가방법 (대표 전형)',r.method],['수능최저 (대표 전형)',r.minimumText||minimumLabel(r)],['성실성·출결',r.attendance]];if(r.quotaNote)admission.push(['모집인원',r.quotaNote]);if(r.tracks?.length>1)for(const t of admissionTracks(r))admission.push([t.name+' · '+t.quota+'명',t.method+(t.eligibility?' 지원자격: '+t.eligibility:'')]);
- const admissionBox=section('지원·평가',admission);appendSources(admissionBox,r.status==='plan2028'?'2028 시행계획 원문':'모집 미확인 참고 원문',r.sourceIds);
- const termsBox=section('취업·장학·생활',[['참여기업',r.partners],['장학·비용',r.support],['취업·의무',r.obligations],['기숙사',r.dormitory]]);appendSources(termsBox,'장학·계약조건 근거',r.termSourceIds);
- const stats=section('입결·모집 결과',[
- ...currentApplications(r).map(h=>['2027 '+h.track+(h.quotaGroup?' · '+h.quotaGroup:''),'모집 '+h.recruitment+'명 · 지원 '+h.applicants+'명 · '+h.ratio.toFixed(h.ratioPrecision??2)+':1'+(h.aggregation?' (기업별 합산)':'')]),
- ...applicationReferences(r).map(h=>['전년도 다른 전형',applicationReferenceText(h)]),
- ...r.history.map(h=>[h.year+' '+h.track,historyMetric(h)+(historyPoints(h)?' · 환산 50% '+(h.cutoffCurrent.point50??'-')+'점':Number.isFinite(h.cutoffCurrent?.status==='matched'?h.cutoffCurrent.grade50:h.cut50)?' · 50% 컷 '+(h.cutoffCurrent?.status==='matched'?h.cutoffCurrent.grade50:h.cut50).toFixed(2)+'등급':'')]),
- ...(r.resultNote ? [['2026 등록자',r.resultNote]] : []),
- ['입결 고교 유형','미공개·미확인']]);stats.classList.add('detail-results');appendSources(stats,'과거 입결·지원현황 출처',r.resultSourceIds);
- document.querySelectorAll('[data-row-id]').forEach(row=>{const active=row.dataset.rowId===id;row.classList.toggle('is-selected',active);const b=row.querySelector('.catalog-name');b.setAttribute('aria-expanded',String(active));b.textContent=active?'접기':'펼치기'});root.scrollTop=0;if(focus){root.scrollIntoView({block:'nearest'});root.focus({preventScroll:true})}
+ const header=node('div','','detail-heading');header.append(node('h2',r.uni+' · '+r.major),node('span',kinds[r.kind],'tag '+r.kind),node('span',r.status==='plan2028'?'2028 시행계획':'2028 미확인','tag'));const actions=node('div','','detail-actions');const pick=button(selected.has(r.id)?'후보 제외':'후보 담기',()=>toggle(r.id));pick.dataset.pick=r.id;pick.dataset.detailPick='true';pick.setAttribute('aria-pressed',String(selected.has(r.id)));actions.append(pick,button('입학처',()=>AdmissionsUI.navigate('admissions',r.uni,r.campus||'')),button('권장과목',()=>AdmissionsUI.navigate('courses',r.uni,r.campus||'')),button('상세 닫기',()=>closeDetail()));header.append(actions);root.append(header);
+ const checks=new Set(),fact=key=>detailFact(r,key,checks),multi=r.tracks?.length>1;
+ const admission=[
+  ['캠퍼스',r.campus],
+  ...(multi?[['2028 모집계획',quotaLabel(r)+' · '+r.tracks.length+'개 전형']]:[['모집 전형',[r.official?.admissionsSeason,r.track].filter(Boolean).join(' · ')]]),
+  ['지원자격',fact('eligibility')]
+ ];
+ const repeated=multi&&r.tracks.some(t=>t.name===r.track&&t.minimum===r.minimum&&
+  (t.method===r.method||t.method.startsWith(r.method+' · 수능최저 ')||t.method.startsWith(r.method+'. '))&&
+  (!r.minimumText||t.minimumDetail===r.minimumText||t.method.includes(r.minimumText)));
+ if(!repeated){
+  if(multi)admission.push(['대표 전형',r.track+' '+r.quota+'명']);
+  admission.push(['평가방법',r.method],['수능최저',r.minimumText||minimumLabel(r)]);
+ }
+ admission.push(['성실성·출결',fact('attendance')],['모집인원',quotaNote(r)||(!multi&&r.status==='plan2028'?quotaLabel(r):'')]);
+ if(multi)for(const t of admissionTracks(r))admission.push([t.name+' · '+t.quota+'명',detailTrackInfo(t)]);
+ const terms=[['참여기업',fact('partners')],['진출 분야 예시',r.careerExamples],['일·학업 병행',r.studySchedule],['장학·비용',fact('support')],['취업·의무',fact('obligations')],['기숙사',fact('dormitory')]].filter(([,v])=>v);
+ const left=node('section','','detail-section'),right=node('section','','detail-section'),stats=detailResults(r);
+ left.append(detailTable('지원·평가',admission.filter(([,v])=>v)));
+ if(terms.length){
+  const conditions=terms.filter(([label])=>['장학·비용','취업·의무','기숙사'].includes(label));
+  const prefix=/^(현행 안내 참고|2027 참고)(?: · |: )/;
+  const basis=conditions[0]?.[1].match(prefix)?.[1];
+  const shared=basis&&conditions.length>1&&conditions.every(([,value])=>value.match(prefix)?.[1]===basis);
+  if(shared)for(const row of conditions)row[1]=row[1].replace(prefix,'');
+  right.append(detailTable('취업·장학·생활'+(shared?' · '+basis:''),terms));
+ }
+ if(stats.children.length){
+  const shorter=terms.length&&right.textContent.length>left.textContent.length?left:right;
+  shorter.append(stats);
+ }
+ root.append(left);
+ if(right.children.length)root.append(right);else left.classList.add('detail-wide');
+ const footer=node('footer','','detail-footer');
+ footer.append(detailSources(r));
+ if(checks.size){
+  const panel=node('details','','detail-checks'),list=node('ul','');
+  panel.append(node('summary','2028 추가 확인 항목 '+checks.size+'개'));
+  for(const label of checks)list.append(node('li',label));
+  panel.append(list);footer.append(panel);
+ }
+ root.append(footer);
+ document.querySelectorAll('[data-row-id]').forEach(row=>{const active=row.dataset.rowId===id;row.classList.toggle('is-selected',active);const b=row.querySelector('.catalog-name');b.setAttribute('aria-expanded',String(active));b.textContent=active?'접기':'펼치기'});root.scrollTop=0;if(focus){root.scrollIntoView({block:'start'});root.focus({preventScroll:true})}
 }
 function toggle(id){selected.has(id)?selected.delete(id):selected.add(id);renderSelection();}
 function renderSelection(){const count=selected.size;AdmissionsUI.reportCandidates('contracts',count);$('pickedCount').textContent='담은 후보 '+count+'개';['compare','print','clear'].forEach(k=>$(k).disabled=!count);document.querySelectorAll('[data-pick]').forEach(b=>{const yes=selected.has(b.dataset.pick);b.textContent=yes?'후보 제외':'후보 담기';const r=DB.records.find(r=>r.id===b.dataset.pick);if(r)b.setAttribute('aria-label',r.uni+' '+r.major+(yes?' 후보 제외':' 후보 담기'));b.setAttribute('aria-pressed',String(yes))});if(!$('comparison').hidden)renderComparison();}
-function renderComparison(){const box=$('comparison'),heading=node('div','','comparison-heading');heading.append(node('h2','담은 후보 비교'),button('비교 접기',()=>{box.hidden=true;$('compare').focus()}));box.replaceChildren(heading);if(!selected.size){box.append(node('p','담은 후보가 없습니다.','empty'));return}const wrap=node('div','','table-wrap');wrap.tabIndex=0;wrap.setAttribute('aria-label','계약학과 후보 비교표');wrap.append(table(picked()));box.append(wrap);}
-function render(){
+function renderComparison(){const box=$('comparison'),heading=node('div','','comparison-heading');heading.append(node('h2','담은 후보 비교 · '+selected.size+'개'),button('비교 접기',()=>{box.hidden=true;$('compare').focus()}));box.replaceChildren(heading);if(!selected.size){box.append(node('p','담은 후보가 없습니다.','empty'));return}const wrap=node('div','','table-wrap');wrap.tabIndex=0;wrap.setAttribute('aria-label','계약학과 후보 비교표');wrap.append(table(picked()));box.append(wrap);}
+const facetLabels={field:'전체 분야',region:'전국',kind:'전체 유형'};
+const facetKeys=Object.keys(facetLabels);
+function facetLabel(key,value){
+ return key==='kind'?kinds[value]:value;
+}
+// Count each program once. A menu offers alternatives under the OTHER two
+// selections and every search/detail constraint, including minimum scores.
+function catalogOptions(filters){
+ const p={...filters};
+ const otherFilters={...p,field:'',region:'',kind:''};
+ const base=DB.records.filter(r=>matches(r,otherFilters));
+ const selectedKeys=facetKeys.filter(key=>p[key]);
+ const removed=[];
+ // After a query or detailed filter changes, keep the largest compatible
+ // subset of the previous selections. Ties prefer field, region, then kind.
+ if(selectedKeys.length){
+  let keep=[];
+  for(const row of base){
+   const keys=selectedKeys.filter(k=>p[k]===row[k]);
+   const firstDifference=selectedKeys.find(k=>keys.includes(k)!==keep.includes(k));
+   if(keys.length>keep.length||(keys.length===keep.length&&keys.includes(firstDifference)))keep=keys;
+   if(keep.length===selectedKeys.length)break;
+  }
+  for(const key of selectedKeys)if(!keep.includes(key)){
+   removed.push(facetLabel(key,p[key]));
+   p[key]='';
+  }
+ }
+ const menus={};
+ for(const key of facetKeys){
+  const counts=new Map();
+  let total=0;
+  for(const row of base){
+   if(facetKeys.some(other=>other!==key&&p[other]&&p[other]!==row[other]))continue;
+   total++;
+   if(key==='field'&&row.status!=='plan2028')continue;
+   const value=row[key];
+   counts.set(value,(counts.get(value)||0)+1);
+  }
+  const values=key==='kind'?Object.keys(kinds).filter(v=>counts.has(v)):
+    [...counts.keys()].sort((a,b)=>a.localeCompare(b,'ko'));
+  menus[key]={total,choices:values.map(value=>({value,count:counts.get(value)}))};
+ }
+ return {p,menus,removed};
+}
+function refreshCatalogOptions(filters){
+ const {p,menus,removed}=catalogOptions(filters);
+ for(const key of facetKeys){
+  const select=$(key),{total,choices}=menus[key];
+  const items=[new Option(facetLabels[key]+' ('+total+')','',true)];
+  for(const {value,count} of choices)items.push(new Option(facetLabel(key,value)+' ('+count+')',value));
+  select.replaceChildren(...items);
+  select.value=p[key];
+  select.disabled=!choices.length;
+ }
+ const notice=$('filterNotice');
+ notice.hidden=!removed.length;
+ notice.textContent=removed.length?'현재 조건에 맞는 학과가 없어 다음 선택을 해제했습니다. '+removed.join(' · '):'';
+ return p;
+}
+function render({guideKind}={}){
  if(!$('grade5').checkValidity()){$('moreFilters').open=true;$('grade5').closest('details').open=true;$('error').textContent='5등급제 내신은 1~5 사이 숫자로 입력하세요.';$('grade5').focus();return}
- $('error').textContent='';const p=readFilters();if(p.noMinimum&&['quota','method','minimum'].includes(sortKey)){sortKey='uni';sortDirection=1}activeRows=DB.records.filter(r=>matches(r,p)).sort(compareRows);
+ $('error').textContent='';const filters=readFilters();if(guideKind)filters.kind=guideKind;const p=refreshCatalogOptions(filters);if(p.noMinimum&&['quota','method','minimum'].includes(sortKey)){sortKey='uni';sortDirection=1}activeRows=DB.records.filter(r=>matches(r,p)).sort(compareRows);
+ refreshSortControls(p);
  $('count').textContent=activeRows.length+'개 모집단위';
- const applied=[p.query.trim()?'검색: '+p.query.trim():'',p.field,p.region,p.kind?kinds[p.kind]:'',p.graduate?'졸업예정자 지원대상':'',p.references?'이전 참고 포함':'',p.work==='no'?'일·학업 병행 필수 제외':'',p.evaluation==='interview'?'면접 50% 이상':p.evaluation==='sincerity'?'성실성 명시':'',p.noMinimum?'수능최저 없음':'',p.resultSchool?'고교 유형 조건 적용':'',p.dorm?'주거 조건 확인':''].filter(Boolean);$('applied').textContent=applied.join(' · ');$('applied').hidden=!applied.length;
+ const applied=[p.query.trim()?'검색: '+p.query.trim():'',p.field,p.region,p.kind?kinds[p.kind]:'',p.references?'2027 참고 포함':'',p.work==='no'?'일·학업 병행 필수 제외':'',p.evaluation==='interview'?'면접 50% 이상':p.evaluation==='sincerity'?'성실성 명시':'',p.noMinimum?'수능최저 없음':'',p.resultSchool?'고교 유형 조건 적용':'',p.dorm?'주거 조건 확인':''].filter(Boolean);$('applied').textContent=applied.join(' · ');$('applied').hidden=!applied.length;
  closeDetail(false);$('results').replaceChildren();if(!activeRows.length){const empty=node('div','','empty');empty.append(node('h3','검색 결과가 없습니다'),...(p.resultSchool&&p.resultSchool!=='unknown'?[node('p','선택한 고교 유형의 입결 미확인')]:[]),button('검색 조건 초기화',()=>resetFilters()));$('results').append(empty);}else{const wrap=node('div','','table-wrap');wrap.tabIndex=0;wrap.setAttribute('aria-label','계약학과 결과표');wrap.append(catalog(activeRows));$('results').append(wrap)}
  renderSelection();
 }
 function preparePrint(){const root=$('printArea');root.replaceChildren();if(!selected.size){root.append(node('p','담은 후보가 없습니다.'));return}root.append(node('h1','2028 계약학과 상담 후보'),node('p','2028 시행계획 · 입결: 과거 9등급제 · 최종 모집요강 확인'),node('p',consultationContext(),'consultation-context'),table(picked(),true));}
-function resetFilters(){sortKey='uni';sortDirection=1;HTMLFormElement.prototype.reset.call($('filters'));$('moreFilters').open=false;$('printArea').replaceChildren();render();}
-function startNewConsultation(){selected.clear();$('comparison').hidden=true;$('comparison').replaceChildren();resetFilters();$('query').focus();}
-function openComparison(){if(!selected.size)return;$('comparison').hidden=false;renderComparison();$('comparison').scrollIntoView({block:'start'});$('comparison').focus({preventScroll:true});}
+function resetFilters(){sortKey='uni';sortDirection=1;HTMLFormElement.prototype.reset.call($('filters'));$('moreFilters').open=false;const notices=document.querySelector?.('.review-notices');if(notices)notices.open=false;$('printArea').replaceChildren();render();}
+function startNewConsultation(){if($('guideList')){refreshGuideChecks(true);switchContractView(false,false)}selected.clear();$('comparison').hidden=true;$('comparison').replaceChildren();resetFilters();$('query').focus();}
+function openComparison(){if(!selected.size)return;switchContractView(false,false);$('comparison').hidden=false;renderComparison();$('comparison').scrollIntoView({block:'start'});$('comparison').focus({preventScroll:true});}
+function switchContractView(guide,focus=true){
+ $('studentGuide').hidden=!guide;
+ if(guide) $('studentGuide').querySelector('[data-topic][aria-current]')?.removeAttribute('aria-current');
+ $('catalogPanel').hidden=guide;
+ $('showGuide').setAttribute('aria-pressed',String(guide));
+ $('showCatalog').setAttribute('aria-pressed',String(!guide));
+ if(focus){
+   const target=guide?$('guideTitle'):$('query');
+   target.focus({preventScroll:true});
+   window.scrollTo(0,0);
+ }
+}
+function browseGuideChoice(kind,record){
+ switchContractView(false,false);
+ if(!$('grade5').checkValidity()){render();return;}
+ // Only replace search criteria. Keep the consultation inputs, candidates and checklist.
+ for(const key of ['field','region','work','evaluation','resultSchool'])$(key).value='';
+ for(const key of ['references','noMinimum'])$(key).checked=false;
+ $('kind').value='';
+ $('query').value=record?record.uni+' '+record.major:'';
+ $('moreFilters').open=false;
+ $('comparison').hidden=true;
+ sortKey='uni';sortDirection=1;
+ render({guideKind:kind});
+ if(record)showDetail(record.id);
+ else{$('kind').focus({preventScroll:true});window.scrollTo(0,0);}
+}
+function refreshGuideChecks(clear=false){
+ const boxes=[...$('guideList').querySelectorAll('input')];
+ if(clear)boxes.forEach(b=>{b.checked=false});
+ $('checkCount').textContent=boxes.filter(b=>b.checked).length+' / '+boxes.length+' 확인';
+}
+function initGuide(verified){
+ $('showCatalog').addEventListener('click',()=>switchContractView(false));
+ $('showGuide').addEventListener('click',()=>switchContractView(true));
+ const guide=$('studentGuide');
+ guide.querySelector('[data-back-catalog]').addEventListener('click',()=>switchContractView(false));
+ for(const a of guide.querySelectorAll('a[data-source]')){
+   const url=safeUrl(DB.sources[a.dataset.source]?.url);
+   if(url){a.href=url;a.target='_blank';a.rel='noopener noreferrer';}
+   else a.hidden=true;
+ }
+ const observer=new IntersectionObserver(entries=>{
+   for(const entry of entries){
+     if(!entry.isIntersecting) guide.querySelector('[data-topic="'+entry.target.id+'"]')?.removeAttribute('aria-current');
+   }
+ },{rootMargin:'-80px 0px 0px'});
+ for(const b of guide.querySelectorAll('button[data-topic]'))b.addEventListener('click',()=>{
+   for(const item of guide.querySelectorAll('button[data-topic]'))item.removeAttribute('aria-current');
+   b.setAttribute('aria-current','location');
+   const target=$(b.dataset.topic);
+   observer.disconnect();observer.observe(target);
+   target.focus({preventScroll:true});target.scrollIntoView({block:'start'});
+ });
+ for(const b of guide.querySelectorAll('button[data-kind]')){
+   const kind=b.dataset.kind;
+   const count=verified.filter(r=>r.kind===kind).length;
+   b.textContent=count+'개 보기 →';
+   b.setAttribute('aria-label',kinds[kind]+' 모집단위 '+count+'개 보기');
+   b.addEventListener('click',()=>browseGuideChoice(kind));
+ }
+ for(const r of verified.filter(r=>r.careerExamples)){
+   const line=node('div','');
+   const link=button(r.major+' →',()=>browseGuideChoice('',r));
+   link.setAttribute('aria-label',r.uni+' '+r.major+' 상세 열기');
+   line.append(link,node('span',r.careerExamples));$('guideCareers').append(line);
+ }
+ $('guideList').addEventListener('change',()=>refreshGuideChecks());
+ $('clearChecks').addEventListener('click',()=>refreshGuideChecks(true));
+ refreshGuideChecks();
+}
 function init(){
- for(const key of ['field','region'])[...new Set(DB.records.filter(r=>r.status==='plan2028').map(r=>r[key]))].sort((a,b)=>a.localeCompare(b,'ko')).forEach(v=>$(key).add(new Option(v,v)));
  DB.records.sort((a,b)=>a.uni.localeCompare(b.uni,'ko')||a.major.localeCompare(b.major,'ko'));
  const verified=DB.records.filter(r=>r.status==='plan2028');$('coverage').append(node('strong',new Set(verified.map(r=>r.uni)).size+'개 대학'),document.createTextNode(' · '),node('strong',verified.length+'개 모집단위'),document.createTextNode(' 수록'));
- $('filters').addEventListener('submit',e=>{e.preventDefault();render()});$('filters').addEventListener('change',e=>{if(e.target.id!=='query')render()});$('query').addEventListener('input',render);$('reset').addEventListener('click',resetFilters);$('newConsultation').addEventListener('click',startNewConsultation);
+ for(const note of DB.reviewNotices){
+  const item=node('div','');item.append(node('strong',note.uni+' '),document.createTextNode(note.text),sourceLink(note.sourceId));
+  $('reviewNotes').append(item);
+ }
+ initGuide(verified);
+ $('sortColumn').addEventListener('change',e=>setSort(e.target.value,true));
+ $('sortDirection').addEventListener('click',()=>setSort(sortKey,true));
+ $('contractSearch').addEventListener('click',render);
+ $('filters').addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||e.isComposing||e.keyCode===229||!['query','grade5'].includes(e.target.id))return;
+  e.preventDefault();render();
+ });
+ $('filters').addEventListener('submit',e=>e.preventDefault());
+ $('filters').addEventListener('change',e=>{
+   if(e.target.id!=='query')render();
+ });$('query').addEventListener('input',e=>{if(!e.isComposing)render()});$('query').addEventListener('compositionend',()=>render());$('reset').addEventListener('click',resetFilters);$('newConsultation').addEventListener('click',startNewConsultation);
  $('compare').addEventListener('click',openComparison);$('clear').addEventListener('click',()=>{selected.clear();renderSelection()});$('print').addEventListener('click',()=>{preparePrint();window.print()});window.addEventListener('beforeprint',preparePrint);window.addEventListener('afterprint',()=>$('printArea').replaceChildren());window.addEventListener('pageshow',e=>{if(e.persisted)startNewConsultation()});window.addEventListener('message',e=>{if(e.source===parent&&e.data?.type==='admissions:show-candidates')openComparison()});resetFilters();
 }
 init();

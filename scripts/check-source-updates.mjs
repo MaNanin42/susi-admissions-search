@@ -302,6 +302,24 @@ export async function runChecks(sources, previousEntries = [], options = {}) {
 function inside(parent, child) { const rel = path.relative(parent, child); return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel)); }
 async function readJson(file) { return JSON.parse(await fs.readFile(file, 'utf8')); }
 
+// Historical audit filenames remain provenance; shared originals are immutable.
+async function readAuditEvidence(localFile) {
+  try { return await fs.readFile(localFile); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
+  const workspace = path.resolve(PROJECT, '../../..');
+  const store = path.join(workspace, 'artifacts', '수시 입결 검색기', '공통 검증원문');
+  if (!inside(path.join(workspace, 'scratch', '수시 입결 검색기'), localFile)) throw new Error('Evidence outside project workspace');
+  const key = path.relative(workspace, localFile).split(path.sep).join('/');
+  const manifest = await readJson(path.join(store, 'manifest.json'));
+  const digest = manifest.aliases?.[key]?.sha256;
+  if (typeof digest !== 'string' || !HASH.test(digest)) throw new Error('No archived evidence');
+  const canonical = await fs.realpath(path.join(store, 'pdf', `${digest}.pdf`));
+  if (!inside(await fs.realpath(store), canonical)) throw new Error('Evidence outside store');
+  const body = await fs.readFile(canonical);
+  if (createHash('sha256').update(body).digest('hex') !== digest) throw new Error('Archived evidence hash mismatch');
+  return body;
+}
+
 export async function importAudit(auditFile, sources) {
   const audit = await readJson(auditFile);
   const sourceMap = new Map(sources.map(x => [x.url, x]));
@@ -315,7 +333,7 @@ export async function importAudit(auditFile, sources) {
     // Audit titles/snippets/links/errors are intentionally not copied to the metadata snapshot.
     if (inside(pages, localFile) && row.status === 200 && !row.truncated) {
       try {
-        const body = await fs.readFile(localFile);
+        const body = await readAuditEvidence(localFile);
         Object.assign(entry, inspectBody(body, entry.contentType, entry.finalUrl || source.url));
         entry.reachable = !entry.problem;
       } catch { /* no complete cached body, no trusted comparison */ }

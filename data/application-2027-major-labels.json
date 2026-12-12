@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-10-10",
+  "reviewed": "2026-12-12",
   "rules": [
     {
       "university": "가톨릭관동대학교",
@@ -5646,6 +5646,86 @@
       ],
       "evidence": [
         "https://www.cku.ac.kr/bbs/iphak/1059/151303/download.do"
+      ]
+    },
+    {
+      "university": "강서대학교",
+      "source": "간호학과(기회균등)",
+      "target": "간호학과",
+      "kind": "reviewed-major-correspondence",
+      "note": "기회균등할당제 전형의 간호학과 모집 행. 괄호는 같은 전형을 표시한다.",
+      "sourceIds": [
+        "n003"
+      ],
+      "evidence": [
+        "https://addon.jinhakapply.com/RatioV1/RatioH/Ratio10360791.html"
+      ]
+    },
+    {
+      "university": "광주여자대학교",
+      "source": "반려동물보건학과 ● [교직] [동물보건사 양성기관 평가인증 3년]",
+      "target": "반려동물보건학과",
+      "kind": "reviewed-major-correspondence",
+      "note": "원문의 교직 및 동물보건사 양성기관 평가인증 표기만 분리했다.",
+      "sourceIds": [
+        "n131"
+      ],
+      "evidence": [
+        "https://ratio.uwayapply.com/Sl5KOk45SmYlJjomSjdmVGY="
+      ]
+    },
+    {
+      "university": "국립목포대학교",
+      "source": "외식조리제빵과 (담양) (2년제)",
+      "target": "외식조리제빵과(담양)",
+      "kind": "reviewed-major-correspondence",
+      "note": "담양 모집단위에서 수업연한 2년제 표기만 분리했다.",
+      "sourceIds": [
+        "n125"
+      ],
+      "evidence": [
+        "https://addon.jinhakapply.com/RatioV1/RatioH/Ratio10690271.html"
+      ]
+    },
+    {
+      "university": "국립목포대학교",
+      "source": "토목환경과(야) (담양) (2년제)",
+      "target": "토목환경과(야)(담양)",
+      "kind": "reviewed-major-correspondence",
+      "note": "담양 야간 모집단위에서 수업연한 2년제 표기만 분리했다.",
+      "sourceIds": [
+        "n125"
+      ],
+      "evidence": [
+        "https://addon.jinhakapply.com/RatioV1/RatioH/Ratio10690271.html"
+      ]
+    },
+    {
+      "university": "을지대학교",
+      "source": "자유전공학부(의정부)",
+      "target": "자유전공학부",
+      "kind": "reviewed-major-correspondence",
+      "note": "2027 수시 원문에 명시된 의정부캠퍼스의 자유전공학부만 연결했다.",
+      "sourceIds": [
+        "n058"
+      ],
+      "evidence": [
+        "https://addon.jinhakapply.com/RatioV1/RatioH/Ratio11190711.html"
+      ]
+    },
+    {
+      "university": "동아대학교",
+      "source": "석당인재학부 공공정책학전공",
+      "target": "석당인재학부",
+      "kind": "reviewed-major-correspondence",
+      "note": "동아대 2027 수시 모집요강의 석당인재학부 모집단위와 공공정책학전공 표기를 대조했다.",
+      "sourceIds": [
+        "n162"
+      ],
+      "evidence": [
+        "https://addon.jinhakapply.com/RatioV1/RatioH/Ratio10591481.html",
+        "https://ent.donga.ac.kr/upload/BBS0004/2026052711072529WUNW.PDF#page=8",
+        "https://seokdanghonors.donga.ac.kr/seokdanghonors/CMS/Contents/Contents.do?mCode=MN026"
       ]
     }
   ]

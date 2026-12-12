@@ -29,6 +29,24 @@ function sharedContext(embedded) {
   return { api: window.AdmissionsUI, messages, events };
 }
 
+test('embedded layout only accepts bounded widths sent by its own parent', () => {
+  const widths = new Map();
+  const style = {setProperty:(k,v)=>widths.set(k,v),removeProperty:k=>widths.delete(k)};
+  let listener;
+  const window = { parent:{}, addEventListener(type,fn){ if(type==='message')listener=fn; } };
+  vm.runInNewContext(read('src/shared-ui.js'), {window, document:{documentElement:{style,clientWidth:473,clientHeight:888}}});
+  const send = (width,source=window.parent)=>listener({source,data:{type:'admissions:frame-width',width}});
+  send(390,{});
+  for(const invalid of [0,239,300.5,'390',99999])send(invalid);
+  assert.equal(widths.size,0);
+  send(390);
+  assert.equal(widths.get('--embedded-width'),'390px');
+  listener({source:window.parent,data:{type:'admissions:frame-width',width:390,height:710}});
+  assert.equal(widths.get('--embedded-height'),'710px');
+  send(480);
+  assert.equal(widths.size,0);
+});
+
 test('shared search normalizes width, case, separators and combined keywords', () => {
   const { api } = sharedContext(true);
   const values = ['한국과학기술원 KAIST', 'AI공학과', '일반전형', '대전'];
@@ -137,7 +155,7 @@ function liveRootSearchContext() {
     return match[0];
   };
   vm.runInContext(template.match(/^const ENTRANCE_SLOTS = \[[^]*?^\];/m)[0], c);
-  vm.runInContext(['cutoffHasPoints', 'cutoffEntrance', 'parseGrade', 'parseRange', 'updateRangeDesc', 'refreshRootSearchFromFilters', 'selectedEntranceTypes', 'buildJtypes', 'getSearchOptions', 'rowMatchesSearch', 'entranceInGradeRange', 'hasAdmissionScore', 'entranceMatchesScoreDataFilter', 'doSearch'].map(functionSource).join('\n'), c);
+  vm.runInContext(['cutoffHasPoints', 'cutoffEntrance', 'parseGrade', 'parseRange', 'updateRangeDesc', 'refreshRootSearchFromFilters', 'selectedEntranceTypes', 'buildJtypes', 'getSearchOptions', 'rowMatchesSearch', 'entranceInGradeRange', 'hasAdmissionScore', 'entranceMatchesScoreDataFilter', 'matchingProgram', 'doSearch'].map(functionSource).join('\n'), c);
   const gradeEvents = template.slice(template.indexOf("DOM.slider.addEventListener('input'"), template.indexOf('// ── 칩 ──'));
   vm.runInContext(gradeEvents, c);
   for (const id of ['chkScoreType', 'scoreDataFilter']) {
@@ -147,6 +165,33 @@ function liveRootSearchContext() {
   }
   return { c, element, fire: (id, event) => handlers.get(`${id}:${event}`)(), result: () => JSON.stringify(c.currentResults) };
 }
+
+test('interest fields cover the whole catalog without changing the original admission category', () => {
+  const { context } = rootContext();
+  const { c, element } = liveRootSearchContext();
+  const fields = vm.runInContext('interestFields', context);
+  assert.equal(fields.length, 9);
+  for (const [m, name] of [['컴퓨터공학과','자연·공학계열'],['창의공학부','자연·공학계열'],['진리자유학부(인문)','자유·자율전공계열'],['의예과','의치한약수계열'],['간호학과','보건·간호계열'],['사회복지학과','인문·사회계열'],['경영학과','상경·사회계열'],['자유전공학부','자유·자율전공계열'],['체육교육과','교육계열'],['시각디자인학과','예체능계열'],['융합학부','미분류']]) {
+    assert.equal(context.interestField({m,c:'공통'}), name, m);
+  }
+  for (const row of c.RAW) {
+    const source = row.c;
+    row.interestField = context.interestField(row);
+    assert.ok(fields.includes(row.interestField));
+    assert.equal(row.c, source);
+  }
+  c.doSearch();
+  const count = c.currentResults.length;
+  let matched = 0;
+  for (const field of fields) {
+    element('interestField').value = field;
+    c.doSearch();
+    matched += c.currentResults.length;
+    if (field === '보건·간호계열') assert.ok(c.currentResults.some(row=>row.m==='간호학과'));
+    for (const row of c.currentResults) assert.equal(context.interestField(row),field);
+  }
+  assert.equal(matched,count);
+});
 
 test('real search events keep the initial state and automatically apply valid grade/range edits', () => {
   const { c, element, fire, result } = liveRootSearchContext();
@@ -231,7 +276,9 @@ test('picked candidates recalculate current minimum status for comparison and pr
 test('root condition reset preserves candidates; new counseling clears them', () => {
   const { context: c, elements } = rootContext();
   c.pickedItems = [{ id: 'fixture', univ: '예시대학', dept: '예시학과', name: '일반전형' }];
+  c.byId('interestField').value='교육계열';
   c.doReset();
+  assert.equal(c.byId('interestField').value,'');
   assert.equal(c.pickedItems.length, 1);
   assert.equal(c.persisted, 0);
   assert.equal(c.getPickedStatus(c.pickedItems[0]).state, 'check');

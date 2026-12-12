@@ -65,22 +65,39 @@ test('current 2028 denominator and research boundary', () => {
   const active = data.records.filter(record => !record.legacyDisposition2028);
   const verified = active.filter(record => record.official);
   const research = active.filter(record => !record.official);
-  assert.equal(data.records.length, 22752);
-  assert.equal(active.length, 21721);
-  assert.equal(verified.length, 20154);
-  assert.equal(research.length, 1567);
+  assert.equal(data.records.length, 22766);
+  assert.equal(active.length, 21735);
+  assert.equal(verified.length, 20169);
+  assert.equal(research.length, 1566);
   assert.equal(data.records.length - active.length, 1031);
   assert.ok(research.every(record => record.researchStatus === 'needs-research'));
   assert.ok(research.every(record => record.researchLabel === '추가조사 필요'));
 });
 
 test('coverage figures and historical source rows remain intact', () => {
-  assert.equal(data.meta.current2028Candidates, 21721);
-  assert.equal(data.meta.current2028Verified, 20154);
-  assert.equal(data.meta.current2028Percent, 92.78578334330831);
+  assert.equal(data.meta.current2028Candidates, 21735);
+  assert.equal(data.meta.current2028Verified, 20169);
+  assert.equal(data.meta.current2028Percent, 92.79503105590062);
   assert.equal(data.meta.sourceRecords, 16412);
   assert.equal(data.meta.source, 'local source CSV excluded; integrity retained in sourceSHA256');
   assert.match(data.meta.sourceSHA256, /^[a-f0-9]{64}$/);
+});
+
+test('December 12 verified plans preserve admissions season, categories and historical boundaries',()=>{
+ const updated=data.records.filter(r=>r.official?.audit==='2028-plan-review-20261212');
+ assert.equal(updated.length,15);
+ assert.equal(updated.reduce((sum,r)=>sum+r.official.recruitment2028,0),196);
+ assert.equal(updated.filter(r=>r.planOnly&&r.year===null&&r.cut70===null&&r.history.length===0).length,14);
+ assert.equal(updated.find(r=>r.id==='RES-022565').cut70,4.42);
+ assert.equal(updated.filter(r=>r.application2027).length,4);
+ assert.ok(updated.every(r=>r.official.sourceSHA256.length===64));
+ assert.ok(updated.filter(r=>r.uni==='강원대학교').every(r=>!r.application2027&&r.type==='manual'));
+ for(const id of ['RES-022562','RES-022564','RES-022572']){
+  const old=data.records.find(r=>r.id===id);
+  assert.ok(!old.official&&!old.application2027);
+  const plan=updated.find(r=>r.id===old.researchReview.relatedPlanIds[0]);
+  assert.equal(plan.category,'실기/실적');assert.equal(plan.application2027.major,plan.major);
+ }
 });
 
 test('December official refresh adds Changshin nursing regional quota without historical cuts', () => {
@@ -255,6 +272,10 @@ test('minimum filters partition actual candidates without promoting unknown rule
 
 test('minimum needs only the rule input areas while retaining inquiry and Korean history requirements',()=>{
  const {context:c}=candidateContext();
+ const kw=data.records.find(r=>r.uni==='강원대학교'&&r.major==='치의예과'&&r.track==='강원인재-정성평가전형');
+ assert.equal(c.evaluateMinimum(kw,{exam:[2,3,5,1,5,null]}).state,'pass');
+ assert.equal(c.evaluateMinimum(kw,{exam:[1,5,1,1,1,null]}).state,'fail');
+ assert.equal(c.evaluateMinimum(kw,{exam:[2,3,5,5,1,null]}).state,'pass');
  const row=data.records.find(r=>r.id==='RES-001762');
  assert.deepEqual(row.minimum.areas,[0,1,2,4]);
  assert.equal(c.evaluateMinimum(row,{exam:[1,1,1,null,1,null]}).state,'pass');
@@ -328,7 +349,13 @@ test('full browse keeps manual eligibility visible but excludes explicit regular
 
 test('course data preserves public fields and does not invent a missing-subject verdict',()=>{
  const courses=JSON.parse(fs.readFileSync(path.join(root,'data','recommended-courses.json'),'utf8'));
- assert.equal(courses.rows.length,961);assert.equal(new Set(courses.rows.map(r=>r.university)).size,45);assert.equal(courses.policies.length,46);
+ assert.equal(courses.rows.length,1030);assert.equal(new Set(courses.rows.map(r=>r.university)).size,45);assert.equal(courses.policies.length,46);
+ assert.equal(courses.rows.filter(r=>r.sourceId).length,526);
+ for(const [university,total] of [['강원대',108],['경북대',90],['전남대',98]]){
+  const updated=courses.rows.filter(r=>r.university===university);
+  assert.equal(updated.length,total);assert.ok(updated.every(r=>courses.sources[r.sourceId]&&r.sourcePage));
+  assert.equal(new Set(updated.map(r=>r.campus+'|'+r.major_group)).size,total);
+ }
  const allowed=new Set(['university','campus','major_group','core_subjects','recommended_subjects','quantitative_criteria','evaluation_method','sourceId','sourcePage','subjectClassification','year','aliases']);
  assert.ok(courses.rows.every(r=>Object.keys(r).every(k=>allowed.has(k))&&r.university&&r.major_group));
  assert.ok(!html.includes('<summary>자료·조건 안내</summary>'));
@@ -516,8 +543,8 @@ test('education university final summaries agree with single-unit guide quotas a
 });
 test('current application coverage includes newly verified Changshin regional nursing',()=>{
  const active=data.records.filter(r=>!r.legacyDisposition2028);
- assert.equal(active.length,21721);
- assert.equal(active.filter(r=>r.application2027).length,18538);
+ assert.equal(active.length,21735);
+ assert.equal(active.filter(r=>r.application2027).length,18549);
  assert.ok(active.filter(r=>r.application2027).length/active.length>=.85);
  assert.ok(active.filter(r=>r.application2027).length/active.length<.90);
 });
@@ -639,6 +666,13 @@ test('contract exclusions require a verified matching track and preserve other s
 test('new contract links exclude verified PNU tracks without promoting unresolved KNU history',()=>{
  const {context:c}=candidateContext();const built=fs.readFileSync(path.join(root,'index.html'),'utf8');
  c.CONTRACT_IDENTITIES=JSON.parse(built.match(/const CONTRACT_IDENTITIES=(.*);\r?\n/)[1]);
+ const contracts=data.records.filter(r=>r.official&&(
+   (r.uni==='연세대학교'&&['디스플레이융합공학과','시스템반도체공학과'].includes(r.major))||
+   (r.uni==='성균관대학교'&&['반도체시스템공학과','지능형소프트웨어학과'].includes(r.major))));
+ assert.equal(contracts.length,6);
+ assert.ok(contracts.every(r=>c.isSeparateContract(r)));
+ const ordinary=data.records.filter(r=>r.uni==='건양대학교'&&r.major==='유무인항공학과'&&r.official);
+ assert.equal(ordinary.length,2);assert.ok(ordinary.every(r=>!c.isSeparateContract(r)));
  const pnu=data.records.filter(r=>r.uni==='부산대학교'&&r.major==='스마트가전공학과'&&r.official);
  const knu=data.records.filter(r=>r.uni==='경북대학교'&&r.major==='전자공학부모바일공학전공');
  assert.equal(pnu.length,2);assert.equal(knu.length,1);
@@ -664,6 +698,8 @@ test('condition reset retains candidates while new consultation clears them',()=
  const template=fs.readFileSync(path.join(root,'src/index.template.html'),'utf8');
  assert.ok(template.includes("$('resetFilters').addEventListener('click',()=>clearAll(false))"));
  assert.ok(template.includes("$('restart').addEventListener('click',()=>clearAll(true))"));
+ assert.ok(template.includes('if(focusQuery)show(0)'));
+ assert.ok(template.includes('if(e.persisted)clearAll(false,false)});clearAll(false,false);'));
 });
 test('course navigation preserves ambiguous campuses and normalized AND search',()=>{
  const source=fs.readFileSync(path.join(root,'scripts/course-ui.js'),'utf8');
@@ -688,12 +724,14 @@ test('campus navigation rejects unavailable campuses and restricts matching univ
  const elements={courseUniversity:{value:'',focus(){}},courseMajor:{value:''},coursePolicyPanel:{open:true},courseNavigationStatus:{textContent:''}};
  const c={COURSE_DATA:courses,courseUniversities:available,$:id=>elements[id],renderCourseGuide:()=>{}};
  vm.createContext(c);vm.runInContext(source.slice(0,source.indexOf('function renderCourseGuide')),c);
- for(const campus of ['원주','강릉','삼척']){
+ for(const campus of ['원주','강릉']){
   c.navigateCourseUniversity('강원대학교',campus);
   assert.equal(elements.courseUniversity.value,'');assert.ok(elements.courseNavigationStatus.textContent.includes(campus+' · 해당 캠퍼스 권장과목 자료 미연결'));
  }
- c.navigateCourseUniversity('강원대학교','춘천');
- assert.equal(elements.courseUniversity.value,'강원대');assert.equal(vm.runInContext('courseNavigationCampus',c),'춘천');
+ for(const campus of ['춘천','삼척','도계']){
+  c.navigateCourseUniversity('강원대학교',campus);
+  assert.equal(elements.courseUniversity.value,'강원대');assert.equal(vm.runInContext('courseNavigationCampus',c),campus);
+ }
  assert.equal(c.courseNavigationScope('강원대학교','본교',available,courses.rows).selected,'');
  assert.equal(c.courseNavigationScope('연세대학교','미래',available,courses.rows).selected,'');
  assert.equal(c.courseNavigationScope('연세대학교','서울',available,courses.rows).selected,'연세대(서울)');
@@ -772,6 +810,6 @@ if(!process.argv.includes('--read-only'))fs.writeFileSync(path.join(root, 'data'
   records: data.records.length,
   current2028Candidates: data.meta.current2028Candidates,
   current2028Verified: data.meta.current2028Verified,
-  needsResearch: 1567,
+  needsResearch: 1566,
   type: 'integrated module data, build, privacy and candidate-group checks'
 }, null, 2)}\n`, 'utf8');

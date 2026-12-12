@@ -126,6 +126,29 @@ function programTotals(data){
   return total;
  });
 }
+// Contract programs may publish several tracks or separate employer rows.
+// Match only reviewed labels and never use an employer row as the program total.
+function contractHistory(r,rows,sources){
+ const id=r.previousTracks?.sourceId||r.companySource,source=sources[id];
+ if(!source||source.university!==r.uni)return r;
+ const available=rows.filter(h=>h.sourceId===id&&h.university===r.uni&&!h.aggregation&&campusMatches(r,h,source));
+ const cited=h=>({...h,source:source.url,sourceTitle:source.title,reviewed:source.reviewed});
+ if(r.companySource){
+  const track=id==='n090'?'채용조건형[계약]':'정원외 학생부종합(조기취업형계약학과전형)';
+  const prefix=r.major+(id==='n090'?'[':' ');
+  const matches=available.filter(h=>h.track===track&&h.major.startsWith(prefix));
+  if(!matches.length||new Set(matches.map(h=>h.major)).size!==matches.length)return r;
+  return {...r,companyResults2027:matches.map(cited)};
+ }
+ const single=name=>{
+  const hits=available.filter(h=>h.major===r.major&&h.track===name);
+  return hits.length===1?cited(hits[0]):null;
+ };
+ const options=r.tracks.map(t=>single(r.previousTracks.names[t.name])).filter(Boolean);
+ if(new Set(options.map(h=>h.track)).size!==options.length)return r;
+ const other=r.previousTracks.other&&single(r.previousTracks.other);
+ return {...r,application2027Options:options,...(other?{applicationReferences:[{...other,referenceReason:'2028 종합인재형·탐구인재형과 직접 비교하지 않습니다.'}]}:{})};
+}
 function linkApplications(records,data){
  if(data.year!==2027||data.season!=='수시'||data.status!=='final')throw Error('Expected final 2027 rolling applications');
  const index=new Map(),validRows=[];
@@ -142,7 +165,9 @@ function linkApplications(records,data){
  }
  return records.map(original=>{
   const r=original.uni==='한양대학교 ERICA'?{...original,uni:'한양대학교',campus:'ERICA캠퍼스'}:original;
+  if(r.official?.application2027Hold||r.researchReview?.application2027Hold)return original;
   if(r.legacyDisposition2028||/정시/.test(r.official?.admissionsSeason||''))return original;
+  if(r.previousTracks||r.companySource)return contractHistory(r,validRows,data.sources);
   const candidates=!r.track&&['early','employment','worker'].includes(r.kind)?validRows.filter(row=>row.university===r.uni&&sourceMajor(row)===majorKey(r.major)&&(r.kind==='early'?/조기취업/.test(clean(row.track)):r.kind==='worker'?/계약.*재교육/.test(row.track):row.aggregation==='company-total'&&/계약학과/.test(row.track))):targetTracks(r).flatMap(track=>index.get([r.uni,majorKey(r.major),track].join('|'))||[]);
   const hits=candidates.filter(row=>{
    const sourceCategory=category(row.track),targetCategory=category(r.category||r.track);

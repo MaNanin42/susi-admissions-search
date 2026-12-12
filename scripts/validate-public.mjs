@@ -20,14 +20,18 @@ const forbidden = [
 ];
 for (const token of forbidden) check(!html.includes(token), `private token: ${token}`);
 
-check(html.includes('2028학년도 V12.0.0'), 'version missing');
-check(html.includes('<title>대입 상담 탐색 | 2028학년도 V12.0.0 공개용</title>'), 'public-only title missing');
+check(JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version === '15.0.0', 'package version mismatch');
+check(html.includes('<span class="header-version">2028학년도 V15.0.0</span>'), 'header version missing');
+for (const frame of ['frame', 'contractFrame']) {
+  check(html.includes(frame + '.src=' + frame + ".dataset.src+'?v=15.0.0'"), 'module cache version missing: ' + frame);
+}
+check(html.includes('<title>대입 상담 탐색 | 2028학년도 V15.0.0 공개용</title>'), 'public-only title missing');
 check(html.includes('id="workspace-tab-search"') && html.includes('id="workspace-tab-admissions"') && html.includes('id="workspace-tab-contracts"') && html.includes('id="workspace-tab-admission2028"'), 'top workspace tabs missing');
 check(html.includes('id="workspace-search"') && html.includes('id="workspace-admissions"') && html.includes('id="workspace-contracts"') && html.includes('id="workspace-admission2028"'), 'top workspace panels missing');
 check(html.includes('function switchWorkspace(workspace)'), 'top workspace switching logic missing');
 check(html.includes('data-src="modules/admission-2028/index.html"'), '2028 module relative path missing');
 check(
-  html.includes('data-version="12.0.0-data-split-20261201"')
+  html.includes('data-version="15.0.0"')
     && html.includes("if (!frame.getAttribute('src'))")
     && html.includes('frame.setAttribute(\'src\', `${frame.dataset.src}?v=${version}`)'),
   '2028 module versioned lazy-load state preservation missing',
@@ -55,10 +59,10 @@ check(!html.includes('id="resultInsight"') && !html.includes('id="counselBoard"'
 const admission2028Active = admission2028Data.records.filter(record => !record.legacyDisposition2028);
 const admission2028Verified = admission2028Active.filter(record => record.official);
 const admission2028Research = admission2028Active.filter(record => !record.official);
-check(admission2028Data.records.length === 22752, `2028 record count: ${admission2028Data.records.length}`);
-check(admission2028Active.length === 21721, `2028 active denominator: ${admission2028Active.length}`);
-check(admission2028Verified.length === 20154, `2028 verified count: ${admission2028Verified.length}`);
-check(admission2028Research.length === 1567, `2028 needs-research count: ${admission2028Research.length}`);
+check(admission2028Data.records.length === 22766, `2028 record count: ${admission2028Data.records.length}`);
+check(admission2028Active.length === 21735, `2028 active denominator: ${admission2028Active.length}`);
+check(admission2028Verified.length === 20169, `2028 verified count: ${admission2028Verified.length}`);
+check(admission2028Research.length === 1566, `2028 needs-research count: ${admission2028Research.length}`);
 check(admission2028Research.every(record => record.researchStatus === 'needs-research' && record.researchLabel === '추가조사 필요'), '2028 research status boundary changed');
 check(admission2028Data.records.length - admission2028Active.length === 1031, '2028 archived count changed');
 check(admission2028Data.meta.sourceRecords === 16412, '2028 historical source-row count changed');
@@ -251,6 +255,15 @@ for (const [key, link] of Object.entries(admissionsOfficeLinks.links)) {
     check(typeof link.linkLabel === 'string' && link.linkLabel.length > 0, `admissions-office link label: ${key}`);
   }
 }
+const officePlans = Object.entries(admissionsOfficeLinks.links).filter(([, link]) => link.plan2028);
+check(officePlans.length === 102 && new Set(officePlans.map(([, link]) => link.plan2028.url)).size === 90, '2028 office plan coverage');
+for (const [key, { plan2028: plan }] of officePlans) {
+  check(new URL(plan.url).protocol === 'https:' && plan.title.includes('2028'), 'invalid plan link ' + key);
+  check(plan.linkCheck?.academicYear === 2028 && plan.linkCheck.status === 'confirmed' && plan.linkCheck.checkedAt === plan.verifiedAt, 'unverified plan ' + key);
+}
+for (const [key, host] of [['서울|고려대','oku.korea.ac.kr'],['경인권|한양대(ERICA)','goerica.hanyang.ac.kr'],['서울|한양대','go.hanyang.ac.kr'],['충청권|건국대(글로컬)','enter.kku.ac.kr']]) {
+  check(new URL(admissionsOfficeLinks.links[key].plan2028.url).hostname === host, 'wrong campus plan ' + key);
+}
 const limitedOfficeLinks = Object.entries(admissionsOfficeLinks.links).filter(([, link]) => link.linkCheck.status === 'partial').map(([key]) => key).sort();
 check(limitedOfficeLinks.length === 0, 'December browser and portal follow-up resolves the three limited targets');
 check(admissionsOfficeLinks.links['경인권|칼빈대'].linkLabel === '대입정보포털 원문 ↗', 'Calvin fallback source must be labeled');
@@ -372,7 +385,7 @@ for (const expected of admission2028Allowed) {
 }
 
 const contractsRoot=path.join(root,'modules','contracts-2028');
-const contractsAllowed=new Set(['data.json','template.html','ui.js','styles.css','build.mjs','verify.cjs','index.html']);
+const contractsAllowed=new Set(['data.json','template.html','ui.js','styles.css','build.mjs','student-catalog.cjs','verify.cjs','index.html']);
 for(const file of listFiles(contractsRoot))check(contractsAllowed.has(path.relative(contractsRoot,file).replaceAll('\\','/')),`unexpected contract module file: ${path.relative(contractsRoot,file)}`);
 for(const file of contractsAllowed)check(fs.existsSync(path.join(contractsRoot,file)),`missing contract module file: ${file}`);
 const contractsHtml=fs.readFileSync(path.join(contractsRoot,'index.html'),'utf8');
@@ -383,13 +396,13 @@ const courses=JSON.parse(fs.readFileSync(path.join(admission2028Root,'data','rec
 const courseHtml=fs.readFileSync(path.join(admission2028Root,'courses.html'),'utf8');
 check(html.includes('id="workspace-tab-courses"')&&html.includes('id="coursesFrame"'),'separate recommended-courses tab missing');
 check(courseHtml.includes("connect-src 'none'")&&!/localStorage|sessionStorage|indexedDB|sendBeacon|fetch\(|XMLHttpRequest|WebSocket/.test(courseHtml),'course document network/storage boundary failed');
-check(courses.rows.length===961&&new Set(courses.rows.map(r=>r.university)).size===45&&courses.policies.length===46,'public recommended-course dataset coverage changed');
+check(courses.rows.length===1030&&new Set(courses.rows.map(r=>r.university)).size===45&&courses.policies.length===46,'public recommended-course dataset coverage changed');
 
 if (errors.length) {
   console.error(errors.map(error => `[FAIL] ${error}`).join('\n'));
   process.exit(1);
 }
-console.log('[PASS] V12.0.0 public label, top workspace tabs, core UI, and inline JavaScript');
+console.log('[PASS] V15.0.0 public label, top workspace tabs, core UI, and inline JavaScript');
 console.log('[PASS] student mock-exam data and loader remain excluded');
 console.log('[PASS] baseline counts, 223 university-campus directory entries, and SHA-256 fingerprints');
 console.log(`[PASS] all ${seoulDirectoryPairs.size} Seoul and all ${gyeonginDirectoryPairs.size} Gyeongin university-campus entries have configured rolling-admissions guideline links (structure only)`);
@@ -405,6 +418,6 @@ console.log('[PASS] 35 contract-program detail records and badge-to-detail navig
 console.log('[PASS] contract detail admissions results: 23 programs, 35 published rows, 18 unpublished rows');
 console.log('[PASS] synchronized contract grade-range controls and light-red match-card rules');
 console.log('[PASS] official-web enrichment: 12 programs, 17 source links, 4 unique official URLs');
-console.log('[PASS] integrated 2028 explorer: 21,721 active, 20,154 verified, 1,567 needs research');
+console.log('[PASS] integrated 2028 explorer: 21,735 active, 20,169 verified, 1,566 needs research');
 console.log('[PASS] 260813 and program-tag source audits plus public source-binary boundary');
 console.log('[PASS] recovery project file allowlist');

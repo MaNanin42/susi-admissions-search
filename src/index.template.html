@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>대입 상담 탐색 | 2028학년도 V12.0.0 공개용</title>
+<title>대입 상담 탐색 | 2028학년도 V15.0.0 공개용</title>
 
 <style>
 /* ── Professional Calm 테마 변수 ── */
@@ -933,40 +933,71 @@ __WORKSPACE_STYLES__</style>
 </head>
 <body>
 
+<template id="campusDrawing">
+  <svg class="campus-drawing" viewBox="0 0 500 180" fill="none" aria-hidden="true">
+    <circle cx="352" cy="84" r="72" fill="#fdf8db"/>
+    <path d="M16 163Q72 113 139 123T253 137Q350 84 422 100T512 70V180H0Z" fill="#d2eae6"/>
+    <path d="M0 177Q88 147 149 151T306 146Q393 125 504 134V180H0Z" fill="#b6dcd6"/>
+    <g stroke="#669f9c" stroke-linecap="round" stroke-width="1.7">
+      <path d="M61 83h60m-30 7h45m254-34h47m-18-7h30M171 44q6-5 12 1 3-7 10-6m-48 21q4-4 9 0 2-6 8-4"/>
+    </g>
+    <g fill="#fcfdfb" stroke="#386d78" stroke-width="2" stroke-linejoin="round">
+      <path d="M127 106h277v64H127z"/><path d="M118 110l13-16h267l14 16z" fill="#397985"/>
+      <path d="M212 66h106v104H212z"/><path d="M265 62V14m0 1h31l-7 7 7 7h-31z" fill="#0f897d"/>
+      <path d="m193 91 72-49 72 49z" fill="#468b91"/><path d="m191 93 74-43 74 43z"/>
+      <path d="M196 93h138v8H196zm7 8h124v6H203zM211 107h108v58H211z" fill="#d1e7e3"/>
+      <circle cx="265" cy="75" r="9"/><path d="M265 69v6l4 2"/>
+      <path d="M252 165v-30a13 13 0 0 1 26 0v30zm-31 0v-42h14v42zm74 0v-42h14v42z" fill="#326774"/>
+      <path d="M208 107h10v57h-10zm-2 0h14v5h-14zm0 52h14v5h-14z"/><path d="M239 107h10v57h-10zm-2 0h14v5h-14zm0 52h14v5h-14z"/><path d="M282 107h10v57h-10zm-2 0h14v5h-14zm0 52h14v5h-14z"/><path d="M313 107h10v57h-10zm-2 0h14v5h-14zm0 52h14v5h-14z"/>
+      <path d="M199 164h132v6H199zm-6 6h144v6H193z"/>
+    </g>
+    <g fill="#6298a0"><path d="M137 119h10v16h-10zm0 24h10v16h-10z"/><path d="M155 119h10v16h-10zm0 24h10v16h-10z"/><path d="M173 119h10v16h-10zm0 24h10v16h-10z"/><path d="M191 119h10v16h-10zm0 24h10v16h-10z"/><path d="M330 119h10v16h-10zm0 24h10v16h-10z"/><path d="M348 119h10v16h-10zm0 24h10v16h-10z"/><path d="M366 119h10v16h-10zm0 24h10v16h-10z"/><path d="M384 119h10v16h-10zm0 24h10v16h-10z"/></g>
+    <g stroke="#2e6e70" stroke-linecap="round" stroke-width="2">
+      <g transform="translate(91 170) scale(1.05)"><path d="M0-15C-46-11-19-90 0-90S46-11 0-15" fill="#70b4a3"/><path d="M0 0v-60m0 23 12-15M0-27l-13-17"/></g><g transform="translate(125 173) scale(0.7)"><path d="M0-15C-46-11-19-90 0-90S46-11 0-15" fill="#9dd1bb"/><path d="M0 0v-60m0 23 12-15M0-27l-13-17"/></g><g transform="translate(419 170) scale(0.95)"><path d="M0-15C-46-11-19-90 0-90S46-11 0-15" fill="#5ca597"/><path d="M0 0v-60m0 23 12-15M0-27l-13-17"/></g><g transform="translate(450 173) scale(0.65)"><path d="M0-15C-46-11-19-90 0-90S46-11 0-15" fill="#a2d0b5"/><path d="M0 0v-60m0 23 12-15M0-27l-13-17"/></g>
+      <path d="M59 176h421M110 170h82m147 0h93"/>
+    </g>
+  </svg>
+</template>
 <div class="header">
-  <div class="logo-mark">시</div>
+  <div class="site-brand"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><path d="m2 10 14-7 14 7-14 7Z" fill="#75e2cd"/><path d="M6 15v8l10 5 10-5v-8l-10 5Z" fill="#fff"/><path d="M29 11v10" stroke="#75e2cd" stroke-width="2"/></svg>수시 입결 검색기</div>
   <div class="workspace-tabs" role="tablist" aria-label="서비스 전환">
-    <button type="button" class="workspace-tab active" id="workspace-tab-search" data-workspace="search" role="tab" aria-selected="true" aria-controls="workspace-search">2026 입결 현황</button>
-    <button type="button" class="workspace-tab" id="workspace-tab-admission2028" data-workspace="admission2028" role="tab" aria-selected="false" aria-controls="workspace-admission2028" tabindex="-1">2028 대입 탐색</button>
-    <button type="button" class="workspace-tab" id="workspace-tab-contracts" data-workspace="contracts" role="tab" aria-selected="false" aria-controls="workspace-contracts" tabindex="-1">계약학과 탐색</button>
-    <button type="button" class="workspace-tab" id="workspace-tab-admissions" data-workspace="admissions" role="tab" aria-selected="false" aria-controls="workspace-admissions" tabindex="-1">입학처</button>
-    <button type="button" class="workspace-tab" id="workspace-tab-courses" data-workspace="courses" role="tab" aria-selected="false" aria-controls="workspace-courses" tabindex="-1">대학별 권장과목</button>
+    <button type="button" class="workspace-tab active" id="workspace-tab-search" data-workspace="search" role="tab" aria-selected="true" aria-controls="workspace-search" aria-label="2026 입결 현황"><span class="wide-name">2026 입결 현황</span><span class="short-name">2026 입결</span></button>
+    <button type="button" class="workspace-tab" id="workspace-tab-admission2028" data-workspace="admission2028" role="tab" aria-selected="false" aria-controls="workspace-admission2028" tabindex="-1" aria-label="2028 대입 탐색"><span class="wide-name">2028 대입 탐색</span><span class="short-name">2028 대입</span></button>
+    <button type="button" class="workspace-tab" id="workspace-tab-contracts" data-workspace="contracts" role="tab" aria-selected="false" aria-controls="workspace-contracts" tabindex="-1" aria-label="계약학과 탐색"><span class="wide-name">계약학과 탐색</span><span class="short-name">계약학과</span></button>
+    <button type="button" class="workspace-tab" id="workspace-tab-admissions" data-workspace="admissions" role="tab" aria-selected="false" aria-controls="workspace-admissions" tabindex="-1" aria-label="입학처"><span class="wide-name">입학처</span><span class="short-name">입학처</span></button>
+    <button type="button" class="workspace-tab" id="workspace-tab-courses" data-workspace="courses" role="tab" aria-selected="false" aria-controls="workspace-courses" tabindex="-1" aria-label="대학별 권장과목"><span class="wide-name">대학별 권장과목</span><span class="short-name">권장과목</span></button>
   </div>
   <div class="header-right">
-    <details class="candidate-switcher" id="candidateSwitcher"><summary>후보 <span id="allCandidateCount" aria-live="polite">0</span></summary><div class="candidate-menu"><button type="button" data-show-candidates="search">2026 입결 <strong id="candidateCount-search">0개</strong></button><button type="button" data-show-candidates="admission2028">2028 전형 <strong id="candidateCount-admission2028">0개</strong></button><button type="button" data-show-candidates="contracts">계약학과 <strong id="candidateCount-contracts">0개</strong></button><p>자료별 후보를 구분해 비교합니다.</p></div></details>
-    <span class="header-version">2028학년도 V12.0.0</span>
+    <details class="candidate-switcher" id="candidateSwitcher"><summary><svg width="15" height="17" viewBox="0 0 16 18" aria-hidden="true"><path d="M2.5 2h11v14L8 12l-5.5 4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>상담 후보 <span id="allCandidateCount" aria-live="polite">0</span></summary><div class="candidate-menu"><button type="button" data-show-candidates="search">2026 입결 <strong id="candidateCount-search">0개</strong></button><button type="button" data-show-candidates="admission2028">2028 전형 <strong id="candidateCount-admission2028">0개</strong></button><button type="button" data-show-candidates="contracts">계약학과 <strong id="candidateCount-contracts">0개</strong></button></div></details>
+    <span class="header-version">2028학년도 V15.0.0</span>
     <span class="change-notice" id="headerChangeCount" style="display:none"></span>
   </div>
 </div>
 
 <section class="workspace-panel" id="workspace-search" role="tabpanel" aria-labelledby="workspace-tab-search">
 <div class="main" id="searchLayout">
-  <div class="sidebar">
+  <div class="lookup-strip" role="search" aria-label="2026 입결 검색">
+    <button class="sidebar-toggle" id="searchSidebarToggle" type="button" aria-expanded="true" aria-controls="searchSidebarBody" aria-label="검색 조건 접기">
+      <svg class="sliders-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
+      <span>검색 조건</span><b id="conditionCount" hidden></b><span id="toggleAction">접기</span><svg class="fold-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+    </button>
+    <div class="lookup-fields">
+      <label class="lookup-input"><span>대학명</span><input type="search" id="univSearch" aria-label="대학명" placeholder="대학명 입력" list="universityNames" autocomplete="off" enterkeyhint="search"></label>
+      <label class="lookup-input"><span>학과·모집단위</span><input type="search" id="deptSearch" aria-label="학과·모집단위" placeholder="학과명 입력" list="majorNames" autocomplete="off" enterkeyhint="search"></label>
+      <datalist id="universityNames"></datalist><datalist id="majorNames"></datalist>
+      <button class="btn-search" id="searchBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>검색</button>
+      <button class="btn-reset" id="resetBtn" type="button" title="검색 조건 초기화" aria-label="검색 조건 초기화"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 .5 6"/></svg><span>초기화</span></button>
+    </div>
+  </div>
+  <aside class="sidebar" aria-label="상세 검색 조건">
     <div class="sidebar-body" id="searchSidebarBody"><div class="sidebar-content">
     <div class="sidebar-scroll">
       <div class="filter-section">
-        <div class="filter-label">대학 / 모집단위 검색</div>
-        <input type="text" class="search-input" id="univSearch" placeholder="대학명  (예: 고려대)">
-        <input type="text" class="search-input" id="deptSearch" placeholder="모집단위  (예: 간호, 컴퓨터)">
-      </div>
-
-
-      <div class="filter-section">
-        <div class="filter-label">과거 입결 기준 · 9등급제</div>
+        <div class="filter-label">내신 등급 <small>9등급제</small></div>
         <div class="grade-wrap">
           <div class="grade-row">
             <label for="gradeInput">비교 등급</label>
-            <input type="number" class="grade-input" id="gradeInput" min="1" max="9" step="0.01" placeholder="2.50">
+            <input type="number" class="grade-input" id="gradeInput" min="1" max="9" step="0.01" placeholder="예: 2.50">
             <span class="grade-status" id="gradeDisplay">미입력</span>
           </div>
           <div class="range-row">
@@ -975,24 +1006,29 @@ __WORKSPACE_STYLES__</style>
               <span class="range-val" id="rangeVal">±0.30</span>
             </div>
             <input type="range" class="range-slider" id="rangeSlider" aria-label="입결 비교 허용 범위" min="0.1" max="1.5" step="0.05" value="0.3">
-            <div class="range-desc">대표 수치 기준 &nbsp;<span id="rangeDesc">—</span></div>
+            <div class="range-desc">비교 범위 &nbsp;<span id="rangeDesc">—</span></div>
           </div>
         </div>
       </div>
 
       <div class="filter-section">
-        <div class="filter-label">계열</div>
+        <label class="filter-label" for="interestField">관심 계열</label>
+        <select class="select-input" id="interestField"><option value="">전체 관심 계열</option></select>
+      </div>
+      <div class="filter-section">
+        <div class="filter-label">모집 계열 <small>원자료 기준</small></div>
         <div class="chip-group" id="gyeolGroup">
           <button type="button" class="chip active" data-val="" aria-pressed="true">전체</button>
           <button type="button" class="chip" data-val="인문" aria-pressed="false">인문</button>
           <button type="button" class="chip" data-val="자연" aria-pressed="false">자연</button>
+          <button type="button" class="chip" data-val="의약학" aria-pressed="false">의약학</button>
           <button type="button" class="chip" data-val="예체능" aria-pressed="false">예체능</button>
           <button type="button" class="chip" data-val="공통" aria-pressed="false">공통</button>
         </div>
       </div>
 
       <div class="filter-section">
-        <div class="filter-label">권역</div>
+        <div class="filter-label">대학 소재지 <small>복수 선택</small></div>
         <div class="chip-group" id="regionGroup">
           <button type="button" class="chip active" data-val="" aria-pressed="true">전체</button>
           <button type="button" class="chip" data-val="서울" aria-pressed="false">서울</button>
@@ -1029,8 +1065,8 @@ __WORKSPACE_STYLES__</style>
       </div>
 
 
-      <div class="filter-section">
-        <div class="filter-label">수능 등급<span style="font-weight:400;color:var(--text3)"> &nbsp;·&nbsp; 자동 참고 판정</span></div>
+      <details class="exam-options" id="examOptions">
+        <summary>수능최저 <span id="examSummary">등급 입력</span></summary>
         <div class="snt-grid">
           <div class="snt-row">
             <div class="snt-cell"><span class="snt-cell-label">국어</span><input type="number" class="snt-cell-input" id="sntK" aria-label="국어 수능 등급" min="1" max="9" step="1" placeholder="—"></div>
@@ -1060,37 +1096,30 @@ __WORKSPACE_STYLES__</style>
           <option value="missing">전형명 확인만</option>
           <option value="fail">입력 기준 미충족만</option>
         </select>
-      </div>
-
+      </details>
     </div>
     <div class="sidebar-footer">
-      <button class="btn-search" id="searchBtn">검색</button>
-      <button class="btn-reset" id="resetBtn">검색 조건 초기화</button><button type="button" class="new-counsel" id="newCounselingBtn">새 상담 시작</button>
+      <button class="btn-search" id="filterSearch" type="button">결과 보기</button>
+      <button type="button" class="new-counsel" id="newCounselingBtn" title="검색 조건과 2026 상담 후보 모두 초기화">새 상담 시작</button>
     </div>
     </div></div>
-  </div>
+  </aside>
 
   <div class="result-area">
     <div class="result-toolbar">
     <div class="tabs" role="tablist" aria-label="입결 보기 방식">
-      <button type="button" class="tab active" id="tab-list" data-tab="list" role="tab" aria-controls="view-list" aria-selected="true" tabindex="0">목록</button>
-      <button type="button" class="tab" id="tab-compare" data-tab="compare" role="tab" aria-controls="view-compare" aria-selected="false" tabindex="-1">교과 vs 종합 비교</button>
-      <button type="button" class="tab" id="tab-picked" data-tab="picked" role="tab" aria-controls="view-picked" aria-selected="false" tabindex="-1">상담 후보 비교</button>
+      <button type="button" class="tab active" id="tab-list" data-tab="list" role="tab" aria-controls="view-list" aria-selected="true" tabindex="0">검색 결과</button>
+      <button type="button" class="tab" id="tab-compare" data-tab="compare" role="tab" aria-controls="view-compare" aria-selected="false" tabindex="-1">교과·종합 비교</button>
+      <button type="button" class="tab" id="tab-picked" data-tab="picked" role="tab" aria-controls="view-picked" aria-selected="false" tabindex="-1">후보 비교 <span id="pickedBadge">0</span></button>
     </div>
-    <button class="sidebar-toggle" id="searchSidebarToggle" type="button" aria-expanded="true" aria-controls="searchSidebarBody" aria-label="검색 조건 접기" title="검색 조건 접기">검색 조건 접기</button>
+    <button type="button" id="browseFields" class="browse-fields" hidden>계열 목록</button>
     </div>
     <div class="table-wrap">
       <div id="view-list" role="tabpanel" aria-labelledby="tab-list">
-        <div class="empty-state">
-          <div class="empty-icon">🔍</div>
-          <div class="empty-title">대학·학과로 입결을 찾아보세요</div>
-        </div>
       </div>
       <div id="view-compare" role="tabpanel" aria-labelledby="tab-compare" style="display:none">
-        <div class="empty-state"><div class="empty-icon">⚖️</div><div class="empty-title">검색 후 비교 탭을 확인하세요</div></div>
       </div>
       <div id="view-picked" role="tabpanel" aria-labelledby="tab-picked" style="display:none">
-        <div class="empty-state"><div class="empty-icon">★</div><div class="empty-title">상담 후보를 담으면 이곳에서 비교합니다</div></div>
       </div>
     </div>
   </div>
@@ -1107,14 +1136,15 @@ __WORKSPACE_STYLES__</style>
       <span id="admissionsLinkStatus" hidden></span>
     </div>
   </div>
-  <div class="admissions-search-tools"><label for="admissionsSearch">대학 검색</label><input type="search" id="admissionsSearch" placeholder="대학명·캠퍼스 검색"><button type="button" class="ui-button" id="admissionsSearchReset">검색 지우기</button></div>
+  <div class="admissions-search-tools"><label for="admissionsSearch">대학 검색</label><input type="search" id="admissionsSearch" placeholder="대학명·캠퍼스 검색"><button type="button" class="ui-button" id="admissionsSearchReset">검색 지우기</button><label class="plan-only"><input id="officePlanOnly" type="checkbox">2028 자료 있는 대학만</label></div>
   <div class="admissions-region-filters" id="admissionsRegionFilters" role="group" aria-label="입학처 권역 필터"></div>
   <div class="admissions-directory" id="admissionsDirectory" aria-live="polite"></div>
 </section>
 
 <section class="workspace-panel contract-program-panel" id="workspace-contracts" role="tabpanel" aria-labelledby="workspace-tab-contracts" hidden>
-  <iframe id="contracts2028Frame" title="2028 계약학과 조건별 탐색" class="admission-2028-frame" data-src="modules/contracts-2028/index.html" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals" style="height:calc(100vh - 85px);flex-shrink:0"></iframe>
-  <details id="legacyContracts" style="padding:12px"><summary>2027 계약학과 · 9등급제 입결</summary>
+  <iframe id="contracts2028Frame" title="2028 계약학과 조건별 탐색" class="admission-2028-frame" data-src="modules/contracts-2028/index.html" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals"></iframe>
+  <details id="legacyContracts"><summary>2027 계약학과 · 9등급제 입결 <span>2028로 돌아가기</span></summary>
+  <div class="legacy-content">
   <div class="contract-program-head">
     <div class="contract-program-heading">계약학과 모아보기</div>
     <div class="contract-program-summary"><strong id="contractProgramTotal">—</strong>개 모집단위</div>
@@ -1141,6 +1171,7 @@ __WORKSPACE_STYLES__</style>
     <nav class="contract-program-list" id="contractProgramList" aria-label="계약학과 목록"></nav>
     <article class="contract-program-detail" id="contractProgramDetail" aria-live="polite"></article>
   </div>
+  </div>
 </details>
 </section>
 
@@ -1150,7 +1181,7 @@ __WORKSPACE_STYLES__</style>
     id="admission2028Frame"
     title="2028 대입 조건별 대학·학과·전형 탐색"
     data-src="modules/admission-2028/index.html"
-    data-version="12.0.0-data-split-20261201"
+    data-version="15.0.0"
     sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals"
   ></iframe>
 </section>
@@ -1433,8 +1464,8 @@ byId('sntStatusFilter').addEventListener('change', () => {
 });
 byId('chkScoreType').addEventListener('change', refreshRootSearchFromFilters);
 byId('scoreDataFilter').addEventListener('change', refreshRootSearchFromFilters);
-byId('programTypeFilter').addEventListener('change', doSearch);
-DOM.searchBtn.addEventListener('click', doSearch);
+byId('programTypeFilter').addEventListener('change', refreshRootSearchFromFilters);
+DOM.searchBtn.addEventListener('click', submitLookup);
 DOM.resetBtn.addEventListener('click', doReset);
 
 // ── 상위 작업 탭 ──
@@ -1472,7 +1503,7 @@ function renderAdmissionsDirectory(region = 'all') {
   directoryRegion = region;
   const regions = region === 'all' ? ADMISSIONS_REGION_ORDER : [region];
   const sections = regions.map(regionName => {
-    const universities = ADMISSIONS_DIRECTORY.filter(item => item.region === regionName && AdmissionsUI.matchesQuery([item.sourceName,item.displayName].map(n=>n.replace(/대학교/g,'대')), byId('admissionsSearch').value.replace(/대학교/g,'대')));
+    const universities = ADMISSIONS_DIRECTORY.filter(item => item.region === regionName && (!byId('officePlanOnly').checked || ADMISSIONS_OFFICE_LINKS.links[item.key]?.plan2028) && AdmissionsUI.matchesQuery([item.sourceName,item.displayName].map(n=>n.replace(/대학교/g,'대')), byId('admissionsSearch').value.replace(/대학교/g,'대')));
     if (!universities.length) return '';
     return '<section class="university-region-section" data-region="' + esc(regionName) + '" aria-labelledby="region-' + esc(regionName) + '">' +
       '<div class="university-region-head"><h2 class="university-region-title" id="region-' + esc(regionName) + '">' + esc(regionName) + '</h2>' +
@@ -1481,20 +1512,23 @@ function renderAdmissionsDirectory(region = 'all') {
         const link = ADMISSIONS_OFFICE_LINKS.links[item.key];
         const nameHtml = '<span class="university-name">' + formatUniversityDisplayName(item.displayName) + '</span>';
         if (!link) return '<div class="university-entry" data-university="' + esc(item.sourceName) + '">' + nameHtml + '</div>';
-        const linkLabel = link.linkLabel || '모집요강 ↗';
+        const linkLabel = link.linkLabel || '2027 수시요강 ↗';
         const plan=link.plan2028;
         const planHtml=plan?'<a class="university-plan-link" href="'+esc(plan.url)+'" target="_blank" rel="noopener noreferrer" title="'+esc(plan.verifiedAt+' 원문 확인')+'">'+esc(plan.title)+' ↗</a>':'';
         return '<div class="university-entry university-with-plan"><a class="university-link"  data-university="' + esc(item.sourceName) + '" href="' + esc(link.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(item.displayName + ' ' + link.target + ' 새 창 열기') + '">' +
           nameHtml + '<span class="university-link-label">' + esc(linkLabel) + '</span></a>'+planHtml+'</div>';
       }).join('') + '</div></section>';
   }).join('');
-  setHTML(byId('admissionsDirectory'), sections || '<div class="admissions-directory-empty">표시할 대학이 없습니다.</div>');
+  byId('admissionsUniversityTotal').textContent = String((sections.match(/class="university-entry/g)||[]).length);
+  setHTML(byId('admissionsDirectory'), sections || '<div class="admissions-directory-empty">표시할 대학이 없습니다. <button type="button" class="ui-button" data-office-reset>전체 대학 보기</button></div>');
 }
 
 function setupAdmissionsDirectory() {
   if (admissionsDirectoryReady) return;
   byId('admissionsUniversityTotal').textContent = ADMISSIONS_DIRECTORY.length.toLocaleString();
-  byId('admissionsLinkStatus').textContent = '검증 링크 ' + Object.keys(ADMISSIONS_OFFICE_LINKS.links).length.toLocaleString() + '개 · 2028 시행계획 '+Object.values(ADMISSIONS_OFFICE_LINKS.links).filter(link=>link.plan2028).length+'개 원문 연결';
+  const offices = Object.values(ADMISSIONS_OFFICE_LINKS.links);
+  const withPlan = offices.filter(link => link.plan2028);
+  byId('admissionsLinkStatus').textContent = '입학처 ' + offices.length.toLocaleString() + '곳 · 2028 전형자료 ' + withPlan.length.toLocaleString() + '곳';
   const regionButtons = [
     { value: 'all', label: '전체', count: ADMISSIONS_DIRECTORY.length },
     ...ADMISSIONS_REGION_ORDER.map(region => ({
@@ -1760,17 +1794,6 @@ function openContractProgram(id) {
   selectContractProgram(id, true);
 }
 
-byId('searchSidebarToggle').addEventListener('click', () => {
-  const collapsed = byId('searchLayout').classList.toggle('sidebar-collapsed');
-  const toggle = byId('searchSidebarToggle');
-  toggle.setAttribute('aria-expanded', String(!collapsed));
-  const label = collapsed ? '검색 조건 열기' : '검색 조건 접기';
-  toggle.textContent = label;
-  toggle.setAttribute('aria-label', label);
-  toggle.title = label;
-  byId('searchSidebarBody').inert = collapsed;
-});
-
 function switchWorkspace(workspace) {
   const target = ['search', 'admissions', 'contracts', 'admission2028', 'courses'].includes(workspace) ? workspace : 'search';
   $$('.workspace-tab[data-workspace]').forEach(tab => {
@@ -1784,12 +1807,12 @@ function switchWorkspace(workspace) {
   byId('workspace-contracts').hidden = target !== 'contracts';
   byId('workspace-admission2028').hidden = target !== 'admission2028';
   byId('workspace-courses').hidden = target !== 'courses';
-  if(target==='courses'){const frame=byId('coursesFrame');if(!frame.getAttribute('src'))frame.src=frame.dataset.src+'?v=12.0.0-dense2-20261018';}
+  if(target==='courses'){const frame=byId('coursesFrame');if(!frame.getAttribute('src'))frame.src=frame.dataset.src+'?v=15.0.0';}
   if (target === 'admissions') setupAdmissionsDirectory();
   if (target === 'contracts') {
     setupContractDirectory();
     const contractFrame=byId('contracts2028Frame');
-    if(!contractFrame.getAttribute('src'))contractFrame.src=contractFrame.dataset.src+'?v=12.0.0-dense2-20261018';
+    if(!contractFrame.getAttribute('src'))contractFrame.src=contractFrame.dataset.src+'?v=15.0.0';
   }
   if (target === 'admission2028') {
     const frame = byId('admission2028Frame');
@@ -1832,7 +1855,11 @@ function switchTab(tab) {
     byId('tab-' + t).setAttribute('aria-selected', String(t === tab));
     byId('tab-' + t).tabIndex = t === tab ? 0 : -1;
   });
-  if (tab === 'compare' && currentResults.length) renderCompare();
+  if (tab === 'compare') {
+    if (rootHasSearched) renderCompare();
+    else setHTML(DOM.viewCompare,'<div class="empty-state"><h2 class="empty-title">교과와 종합 입결을 함께 비교하세요</h2><button class="ui-button primary" type="button" data-compare-all>현재 조건으로 비교</button></div>');
+  }
+  if (tab === 'list' && rootHasSearched) renderList();
   if (tab === 'picked') renderPickedCompare();
 }
 
@@ -1890,6 +1917,7 @@ function getSearchOptions() {
     grade,
     cutLo: isNaN(grade) ? -Infinity : grade - range,
     cutHi: isNaN(grade) ? Infinity : grade + range,
+    interestField: val('interestField'),
     gyeolVals: activeChipValues('gyeolGroup'),
     regionVals: activeChipValues('regionGroup'),
     showK: checked('chkKwagwa'),
@@ -1904,6 +1932,7 @@ function getSearchOptions() {
 
 function rowMatchesSearch(row, opt) {
   if (row.su && !opt.showScoreType) return false;
+  if (opt.interestField && row.interestField !== opt.interestField) return false;
   if (opt.gyeolVals.length && !opt.gyeolVals.includes(row.c)) return false;
   if (opt.regionVals.length && !opt.regionVals.includes(row.r)) return false;
   if (!AdmissionsUI.matchesQuery(row.u, opt.univQ)) return false;
@@ -1946,6 +1975,29 @@ function resetVisibleLimit() {
   visibleLimit = PAGE_SIZE;
 }
 
+function matchingProgram(d, opt) {
+  if (!rowMatchesSearch(d, opt)) return null;
+
+  const program = getProgramInfo(d.u, d.m || '');
+  if (opt.programTypeFilter && !program?.tags.some(tag => tag.type === opt.programTypeFilter)) return null;
+
+  const jtypes = buildJtypes(d, opt.showK, opt.showJ);
+  if (!jtypes.length) return null;
+
+  const filtered = jtypes.filter(t =>
+    entranceInGradeRange(t, d, opt) &&
+    entranceMatchesScoreDataFilter(t, opt.scoreDataFilter)
+  );
+  if (!filtered.length) return null;
+
+  return {
+    r: d.r, u: d.u, c: d.c, m: d.m || '',
+    tc: d.tc, mc: d.mc, su: !!d.su,
+    program,
+    jtypes: filtered
+  };
+}
+
 function doSearch() {
   if (!validateRootInputs()) return;
   rootHasSearched = true;
@@ -1953,26 +2005,8 @@ function doSearch() {
 
   const results = [];
   for (const d of RAW) {
-    if (!rowMatchesSearch(d, opt)) continue;
-
-    const program = getProgramInfo(d.u, d.m || '');
-    if (opt.programTypeFilter && !program?.tags.some(tag => tag.type === opt.programTypeFilter)) continue;
-
-    const jtypes = buildJtypes(d, opt.showK, opt.showJ);
-    if (!jtypes.length) continue;
-
-    const filtered = jtypes.filter(t =>
-      entranceInGradeRange(t, d, opt) &&
-      entranceMatchesScoreDataFilter(t, opt.scoreDataFilter)
-    );
-    if (!filtered.length) continue;
-
-    results.push({
-      r: d.r, u: d.u, c: d.c, m: d.m || '',
-      tc: d.tc, mc: d.mc, su: !!d.su,
-      program,
-      jtypes: filtered
-    });
+    const match = matchingProgram(d, opt);
+    if (match) results.push(match);
   }
 
   currentResults = results;
@@ -1989,7 +2023,7 @@ function doSearch() {
 // ── 재렌더 ──
 function rerender() {
   updateRootCandidates();
-  if (currentTab === 'list')    renderList();
+  if (currentTab === 'list' && rootHasSearched) renderList();
   if (currentTab === 'compare') renderCompare();
   if (currentTab === 'picked')  renderPickedCompare();
 }
@@ -2478,7 +2512,8 @@ function getActiveFilterItems({ includeScoreType = false, includeSort = false, i
   const items = [];
   const g = parseGrade();
   if (!isNaN(g)) items.push({ text: '내신 ' + g.toFixed(2) + '±' + parseRange().toFixed(2) });
-  items.push({ text: '계열 ' + selectedChipLabels('gyeolGroup') });
+  if (val('interestField')) items.push({ text: val('interestField') });
+  items.push({ text: '모집 계열 ' + selectedChipLabels('gyeolGroup') });
   items.push({ text: '권역 ' + selectedChipLabels('regionGroup') });
   items.push({ text: '전형 ' + getSelectedEntranceTypeLabel() });
 
@@ -2626,7 +2661,7 @@ function renderPickedCompare() {
   const grades = getSntGrades();
   const rows = currentResults.length ? getVisibleRows(grades) : [];
   if (!pickedItems.length) {
-    setHTML(DOM.viewPicked, '<div class="empty-state"><div class="empty-icon">★</div><div class="empty-title">상담 후보가 아직 없습니다</div><div class="empty-desc">목록의 결과 카드에서 상담 후보 담기를 누르면 이 탭에서 직접 고른 전형만 비교합니다.</div></div>');
+    setHTML(DOM.viewPicked, '<div class="empty-state"><div class="empty-icon">★</div><div class="empty-title">상담 후보가 아직 없습니다</div><div class="empty-desc">검색 결과에서 비교할 전형의 ‘담기’를 누르세요.</div><button class="ui-button" type="button" data-back-list>검색 결과로</button></div>');
     return;
   }
   setHTML(DOM.viewPicked, '<div class="compare-wrap">' + selectedCompareSection() + '</div>');
@@ -2721,6 +2756,7 @@ function renderCompare() {
 function doReset() {
   DOM.grade.value = ''; DOM.gradeDisplay.textContent = '미입력';
   DOM.slider.value = 0.3; DOM.rangeVal.textContent = '±0.30'; DOM.rangeDesc.textContent = '—';
+  byId('interestField').value = '';
   byId('univSearch').value = '';
   byId('deptSearch').value = '';
   $$('#gyeolGroup .chip').forEach((c, i) => c.classList.toggle('active', i === 0));
@@ -2728,7 +2764,7 @@ function doReset() {
   $$('#gyeolGroup .chip, #regionGroup .chip').forEach(c => c.setAttribute('aria-pressed', String(c.classList.contains('active'))));
   setChecked('chkKwagwa', true);
   setChecked('chkJonghap', true);
-  setChecked('chkScoreType', false);
+  setChecked('chkScoreType', !byId('chkScoreType').disabled);
   setChecked('chkHideFail', false);
   byId('scoreDataFilter').value = '';
   byId('programTypeFilter').value = '';
@@ -2744,11 +2780,7 @@ function doReset() {
   sortState      = { col: null, dir: null };
   // switchTab으로 상태 일관성 보장
   switchTab('list');
-  const emptyHtml = icon =>
-    `<div class="empty-state"><div class="empty-icon">${icon}</div>` +
-    `<div class="empty-title">검색 조건을 설정하고 검색하세요</div></div>`;
-  setHTML(DOM.viewList, emptyHtml('🔍'));
-  setHTML(DOM.viewCompare, emptyHtml('⚖️'));
+  showLookupStart();
   renderPickedCompare();
   syncContractGradeControls();
   if (contractDirectoryReady) renderContractProgramList();
@@ -2763,9 +2795,8 @@ resetVisibleLimit();
 pickedItems = loadPickedItems();
 updateRootCandidates();
 
-$$('input').forEach(inp => {
-  inp.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
-});
+setupLookup();
+showLookupStart();
 
 switchWorkspace('search');
 </script>

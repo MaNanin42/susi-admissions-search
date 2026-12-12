@@ -6,10 +6,10 @@
     "universitiesCollected": 167,
     "recordsCollected": 28362,
     "validatedTrackTotals": 1899,
-    "admissionRowsLinked": 18538,
+    "admissionRowsLinked": 18549,
     "admissionUniversitiesLinked": 160,
-    "contractRowsLinked": 43,
-    "contractUniversitiesLinked": 18
+    "contractRowsLinked": 49,
+    "contractUniversitiesLinked": 19
   },
   "universities": [
     {
@@ -71,7 +71,7 @@
     {
       "university": "강서대학교",
       "collectedRows": 27,
-      "linkedRows": 9,
+      "linkedRows": 10,
       "targetRows": 12,
       "sourcePages": 1
     },
@@ -79,7 +79,7 @@
       "university": "강원대학교",
       "collectedRows": 939,
       "linkedRows": 717,
-      "targetRows": 746,
+      "targetRows": 750,
       "sourcePages": 1
     },
     {
@@ -107,7 +107,7 @@
       "university": "경남대학교",
       "collectedRows": 200,
       "linkedRows": 118,
-      "targetRows": 150,
+      "targetRows": 152,
       "sourcePages": 1
     },
     {
@@ -205,7 +205,7 @@
       "university": "광주가톨릭대학교",
       "collectedRows": 0,
       "linkedRows": 0,
-      "targetRows": 1,
+      "targetRows": 2,
       "sourcePages": 0
     },
     {
@@ -225,7 +225,7 @@
     {
       "university": "광주여자대학교",
       "collectedRows": 38,
-      "linkedRows": 27,
+      "linkedRows": 28,
       "targetRows": 36,
       "sourcePages": 1
     },
@@ -233,7 +233,7 @@
       "university": "국립경국대학교",
       "collectedRows": 165,
       "linkedRows": 115,
-      "targetRows": 133,
+      "targetRows": 134,
       "sourcePages": 1
     },
     {
@@ -260,7 +260,7 @@
     {
       "university": "국립목포대학교",
       "collectedRows": 140,
-      "linkedRows": 112,
+      "linkedRows": 114,
       "targetRows": 132,
       "sourcePages": 1
     },
@@ -296,7 +296,7 @@
       "university": "국립한국교통대학교",
       "collectedRows": 313,
       "linkedRows": 210,
-      "targetRows": 224,
+      "targetRows": 227,
       "sourcePages": 1
     },
     {
@@ -477,7 +477,7 @@
     {
       "university": "동아대학교",
       "collectedRows": 412,
-      "linkedRows": 258,
+      "linkedRows": 261,
       "targetRows": 288,
       "sourcePages": 1
     },
@@ -653,7 +653,7 @@
       "university": "서울장신대학교",
       "collectedRows": 6,
       "linkedRows": 0,
-      "targetRows": 3,
+      "targetRows": 6,
       "sourcePages": 1
     },
     {
@@ -883,7 +883,7 @@
     {
       "university": "을지대학교",
       "collectedRows": 125,
-      "linkedRows": 89,
+      "linkedRows": 93,
       "targetRows": 107,
       "sourcePages": 1
     },
@@ -3154,34 +3154,35 @@
     },
     "followupAdded": 19
   },
-  "refreshReviewed": "2026-12-01",
+  "refreshReviewed": "2026-12-12",
   "refresh": {
-    "checked": "2026-12-01",
+    "checked": "2026-12-12",
     "year": 2027,
     "season": "수시",
     "sourcePagesAttempted": 174,
     "sourcePagesRevalidated": 173,
-    "byteIdenticalSources": 169,
+    "byteIdenticalSources": 172,
     "textIdenticalSources": 1,
-    "correctedSources": 3,
-    "correctedRows": 9,
+    "correctedSources": 0,
+    "correctedRows": 0,
     "addedRecords": 0,
     "notRevalidatedSourceIds": [
       "n180"
     ],
-    "newLinks": 0,
+    "newLinks": 11,
     "contractLinkReviewed": "2026-12-01",
     "contractRowsLinked": 43,
-    "contractUniversitiesLinked": 18
+    "contractUniversitiesLinked": 18,
+    "campusLabelsExtracted": 7
   },
   "currentCoverage": {
-    "reviewed": "2026-12-01",
-    "denominator": 21721,
-    "linked": 18538,
-    "rate": 85.34597854610746,
-    "unlinked": 3183,
-    "target90Rows": 19549,
-    "shortfall": 1011,
-    "note": "창신대 2028 간호학과 지역인재 계획 전용 1행 추가 및 동일 2027 전형 연결 반영. linkTarget90은 2026-10-10 당시 집계로 보존."
+    "reviewed": "2026-12-12",
+    "denominator": 21735,
+    "linked": 18549,
+    "rate": 85.34161490683229,
+    "unlinked": 3186,
+    "target90Rows": 19562,
+    "shortfall": 1013,
+    "note": "강서대·광주여대·국립목포대·동아대·을지대 모집단위 표기 대조로 11행 추가 연결. linkTarget90은 2026-10-10 당시 집계로 보존."
   }
 }
