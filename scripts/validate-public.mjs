@@ -241,8 +241,14 @@ check(extraOutsideCompletedRegions.length === 0, `unexpected links outside compl
 const officeEntries = Object.entries(admissionsOfficeLinks.links);
 const officeDocs = officeEntries.filter(([, item]) => item.guide2028 || item.plan2028);
 const offices = officeEntries.filter(([, item]) => item.url);
-check(officeDocs.length === 164 && offices.length === 59, '2028 document and fallback coverage');
-check(new Set(officeDocs.map(([, item]) => (item.guide2028 || item.plan2028).url)).size === 148, '2028 distinct documents');
+check(officeDocs.length === 218 && offices.length === 5, '2028 document and fallback coverage');
+check(new Set(officeDocs.map(([, item]) => (item.guide2028 || item.plan2028).url)).size === 199, '2028 distinct documents');
+const pendingPlans = new Set(['전라권|조선대', '충청권|경찰대', '충청권|공군사관', '충청권|국군간호사관', '경상권|해군사관']);
+check(offices.every(([key]) => pendingPlans.has(key)), 'unexpected office without a 2028 document');
+const portalPlans = new Map([
+  ['경인권|칼빈대', '0000184'], ['충청권|대전신학대', '0000238'],
+  ['충청권|세한대', '0000092'], ['전라권|세한대', '0000092']
+]);
 check(!/2027/.test(admissionsOfficeLinksText) && !/2027(?:학년도)? 수시요강/.test(html), 'retired office links must stay out of the directory');
 for (const [key, item] of officeEntries) {
   check(universityDirectoryPairs.has(key) && !!item.displayName, 'unknown or unnamed office ' + key);
@@ -258,17 +264,27 @@ for (const [key, item] of officeEntries) {
       } else {
         check(target.linkCheck.status === 'confirmed', 'unchecked fallback ' + key);
       }
-      if (url.hostname === 'www.adiga.kr') {
-        check(item.target.includes('어디가') && url.searchParams.get('searchSyr') === '2028' && url.searchParams.get('unvCd') === ({'경인권|루터대':'0000108','경인권|칼빈대':'0000184'})[key], 'portal campus mismatch ' + key);
-      }
     } else {
       check(target.linkCheck?.academicYear === 2028 && target.linkCheck.status === 'confirmed' && target.title.startsWith('2028 '), 'incorrect document ' + key);
       check((target === item.guide2028) === /수시.*요강/.test(target.title), 'plan and final guidelines must remain distinct ' + key);
+      if (url.hostname === 'www.adiga.kr' || (target === item.plan2028 && portalPlans.has(key))) {
+        check(url.hostname === 'www.adiga.kr' && url.pathname === '/cmm/com/file/fileDown.do' &&
+          target.title.includes('어디가') && url.searchParams.get('searchSyr') === '2028' &&
+          url.searchParams.get('unvCd') === portalPlans.get(key) && /^\d+$/.test(url.searchParams.get('fileId')) &&
+          /^\d+$/.test(url.searchParams.get('fileSn')), 'portal document mismatch ' + key);
+      }
       if (/(^|\.)use\.go\.kr$/.test(url.hostname)) check(target.title.includes('교육청 사본'), 'missing education office label ' + key);
     }
   }
 }
 check(admissionsOfficeLinks.links['서울|상명대'].plan2028.url !== admissionsOfficeLinks.links['충청권|상명대(천안)'].plan2028.url, 'Sangmyung campuses need separate plans');
+for (const [first, second, campus] of [
+  ['서울|한국외대', '경인권|한국외대', '글로벌'], ['충청권|세한대', '전라권|세한대', '영암'],
+  ['서울|연세대', '경인권|연세대', '언더우드국제대학']
+]) {
+  const shared = admissionsOfficeLinks.links[second].plan2028;
+  check(shared.url === admissionsOfficeLinks.links[first].plan2028.url && shared.linkCheck.scope.includes(campus), 'shared plan campus mismatch ' + second);
+}
 for (const [key, host] of [['서울|고려대','oku.korea.ac.kr'],['경인권|한양대(ERICA)','goerica.hanyang.ac.kr'],['서울|한양대','go.hanyang.ac.kr'],['충청권|건국대(글로컬)','enter.kku.ac.kr'],['서울|건국대','admission.konkuk.ac.kr']]) {
   check(new URL(admissionsOfficeLinks.links[key].plan2028.url).hostname === host, 'wrong campus plan ' + key);
 }

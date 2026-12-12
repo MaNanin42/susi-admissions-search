@@ -1538,11 +1538,14 @@ function renderAdmissionsDirectory(region = 'all') {
             '<span class="university-link-label">' + esc(label) + ' · ' + esc(new URL(target.url).hostname) + '</span></div>';
         }
         const kind = doc ? 'university-plan-link' : 'university-office-link';
+        const hint = doc?.url.startsWith('https://www.adiga.kr/cmm/com/file/fileDown.do?')
+          ? '.do로 저장되면 확장자를 .pdf로 변경' : '';
         return '<a class="university-entry university-link ' + kind + '" data-university="' + esc(item.sourceName) +
           '" href="' + esc(target.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
-          esc(item.displayName + ' ' + label + ' 새 창 열기') + '">' +
+          esc(item.displayName + ' ' + label + (hint ? ' PDF 다운로드. ' + hint : ' 새 창 열기')) + '">' +
           '<span class="university-name">' + formatUniversityDisplayName(item.displayName) + '</span>' +
-          '<span class="university-link-label">' + esc(label) + ' <span aria-hidden="true">↗</span></span></a>';
+          '<span class="university-link-label">' + esc(label) + ' <span aria-hidden="true">' + (hint ? '↓' : '↗') + '</span></span>' +
+          (hint ? '<small class="university-download-hint">' + esc(hint) + '</small>' : '') + '</a>';
       }).join('') + '</div></section>';
   }).join('');
   byId('admissionsUniversityTotal').textContent = String(region === 'all' ? matches.length : grouped.get(region).length);
