@@ -185,10 +185,11 @@ input:invalid { border-color:#ab342e; }
   .admissions-search-tools .plan-only { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:550; }
   .admissions-search-tools .plan-only input { padding:0; flex:none; }
   .university-grid { grid-template-columns:repeat(auto-fill,minmax(232px,1fr)); gap:9px; }
-  .university-entry.university-with-plan { justify-content:flex-start; padding:13px; border-radius:8px; }
+  .university-entry.university-link, .university-entry.university-unavailable { flex-direction:column; align-items:flex-start; justify-content:center; gap:5px; padding:11px 13px; border-radius:8px; }
   .university-entry .university-name { font-size:15px; word-break:keep-all; overflow-wrap:anywhere; }
-  .university-entry .university-link-label { font-size:12px; color:#096960; }
-  .university-entry .university-plan-link { width:fit-content; font-weight:550; font-size:13px; }
+  .university-entry .university-link-label { font-size:13px; font-weight:550; color:#096960; white-space:normal; word-break:keep-all; overflow-wrap:anywhere; }
+  .university-office-link .university-link-label { color:#506480; }
+  .university-unavailable .university-link-label { color:#884610; }
 }
 @media screen and (max-width:1150px) {
   .header-version { display:none; }
@@ -274,7 +275,6 @@ input:invalid { border-color:#ab342e; }
   .root-results-tools select { max-width:124px; font-size:13px; }
   .admissions-search-tools .plan-only { width:100%; }
   .university-grid { grid-template-columns:1fr; }
-  .university-entry.university-with-plan { gap:10px; padding:12px; }
 }
 @media screen and (max-width:1120px) {
   .entrance-table,.entrance-table tbody { display:block; min-width:0; width:100%; background:transparent; }

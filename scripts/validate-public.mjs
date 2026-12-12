@@ -22,9 +22,8 @@ for (const token of forbidden) check(!html.includes(token), `private token: ${to
 
 check(JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version === '15.0.0', 'package version mismatch');
 check(html.includes('<span class="header-version">2028학년도 V15.0.0</span>'), 'header version missing');
-for (const frame of ['frame', 'contractFrame']) {
-  check(html.includes(frame + '.src=' + frame + ".dataset.src+'?v=15.0.0'"), 'module cache version missing: ' + frame);
-}
+check(html.includes("frame.src=frame.dataset.src+'?v=15.0.0&courses=20261213'"), 'course cache version missing');
+check(html.includes("contractFrame.src=contractFrame.dataset.src+'?v=15.0.0'"), 'contracts cache version missing');
 check(html.includes('<title>대입 상담 탐색 | 2028학년도 V15.0.0 공개용</title>'), 'public-only title missing');
 check(html.includes('id="workspace-tab-search"') && html.includes('id="workspace-tab-admissions"') && html.includes('id="workspace-tab-contracts"') && html.includes('id="workspace-tab-admission2028"'), 'top workspace tabs missing');
 check(html.includes('id="workspace-search"') && html.includes('id="workspace-admissions"') && html.includes('id="workspace-contracts"') && html.includes('id="workspace-admission2028"'), 'top workspace panels missing');
@@ -239,64 +238,40 @@ check(missingChungcheongLinks.length === 0, `missing Chungcheong admissions-offi
 check(missingJeollaLinks.length === 0, `missing Jeolla admissions-office links: ${missingJeollaLinks.join(', ')}`);
 check(missingGyeongsangLinks.length === 0, `missing Gyeongsang admissions-office links: ${missingGyeongsangLinks.join(', ')}`);
 check(extraOutsideCompletedRegions.length === 0, `unexpected links outside completed regions: ${extraOutsideCompletedRegions.join(', ')}`);
-for (const [key, link] of Object.entries(admissionsOfficeLinks.links)) {
-  check(universityDirectoryPairs.has(key), `admissions-office link key not in baseline: ${key}`);
-  check(typeof link.displayName === 'string' && link.displayName.length > 0, `admissions-office display name missing: ${key}`);
-  check(link.official === true, `admissions-office link not official: ${key}`);
-  const usesOfficialProtocol = /^https:\/\//.test(link.url)
-    || (key === '경인권|칼빈대' && /^http:\/\/www\.calvin\.ac\.kr\//.test(link.url))
-    || (key === '충청권|중원대' && /^http:\/\/ipsi\.jwu\.ac\.kr\//.test(link.url));
-  check(usesOfficialProtocol, `admissions-office link must use HTTPS, except verified official HTTP pages: ${key}`);
-  check(link.target === '수시 모집요강', `admissions-office link target mismatch: ${key}`);
-  check(/^\d{4}-\d{2}-\d{2}$/.test(link.verifiedAt), `admissions-office link verification date: ${key}`);
-  check(['confirmed', 'partial'].includes(link.linkCheck?.status), `admissions-office audit status missing: ${key}`);
-  check(link.linkCheck?.checkedAt === '2026-12-01', `admissions-office audit date: ${key}`);
-  if (link.linkLabel !== undefined) {
-    check(typeof link.linkLabel === 'string' && link.linkLabel.length > 0, `admissions-office link label: ${key}`);
+const officeEntries = Object.entries(admissionsOfficeLinks.links);
+const officeDocs = officeEntries.filter(([, item]) => item.guide2028 || item.plan2028);
+const offices = officeEntries.filter(([, item]) => item.url);
+check(officeDocs.length === 164 && offices.length === 59, '2028 document and fallback coverage');
+check(new Set(officeDocs.map(([, item]) => (item.guide2028 || item.plan2028).url)).size === 148, '2028 distinct documents');
+check(!/2027/.test(admissionsOfficeLinksText) && !/2027(?:학년도)? 수시요강/.test(html), 'retired office links must stay out of the directory');
+for (const [key, item] of officeEntries) {
+  check(universityDirectoryPairs.has(key) && !!item.displayName, 'unknown or unnamed office ' + key);
+  check(!!item.url !== !!(item.guide2028 || item.plan2028), 'expected a document or a fallback ' + key);
+  for (const target of [item.guide2028, item.plan2028, item.url && item].filter(Boolean)) {
+    const url = new URL(target.url);
+    check(url.protocol === 'https:' && !url.username && !url.password, 'unsafe admissions link ' + key);
+    check(/^\d{4}-\d{2}-\d{2}$/.test(target.verifiedAt) && target.linkCheck?.checkedAt === target.verifiedAt, 'office link audit date ' + key);
+    if (target === item) {
+      check(item.target && !/수시요강|모집요강/.test(item.target) && !/\.(pdf|hwp|hwpx)$/i.test(url.pathname), 'fallback must be an office page ' + key);
+      if (target.linkCheck.status === 'partial') {
+        check(key === '경상권|해군사관' && url.hostname === 'www.navy.ac.kr' && item.target.includes('접속 지연'), 'unexpected unavailable office ' + key);
+      } else {
+        check(target.linkCheck.status === 'confirmed', 'unchecked fallback ' + key);
+      }
+      if (url.hostname === 'www.adiga.kr') {
+        check(item.target.includes('어디가') && url.searchParams.get('searchSyr') === '2028' && url.searchParams.get('unvCd') === ({'경인권|루터대':'0000108','경인권|칼빈대':'0000184'})[key], 'portal campus mismatch ' + key);
+      }
+    } else {
+      check(target.linkCheck?.academicYear === 2028 && target.linkCheck.status === 'confirmed' && target.title.startsWith('2028 '), 'incorrect document ' + key);
+      check((target === item.guide2028) === /수시.*요강/.test(target.title), 'plan and final guidelines must remain distinct ' + key);
+      if (/(^|\.)use\.go\.kr$/.test(url.hostname)) check(target.title.includes('교육청 사본'), 'missing education office label ' + key);
+    }
   }
 }
-const officePlans = Object.entries(admissionsOfficeLinks.links).filter(([, link]) => link.plan2028);
-check(officePlans.length === 164 && new Set(officePlans.map(([, link]) => link.plan2028.url)).size === 148, '2028 office plan coverage');
 check(admissionsOfficeLinks.links['서울|상명대'].plan2028.url !== admissionsOfficeLinks.links['충청권|상명대(천안)'].plan2028.url, 'Sangmyung campuses need separate plans');
-for (const [key, { plan2028: plan }] of officePlans) {
-  if (/(^|\.)use\.go\.kr$/.test(new URL(plan.url).hostname)) check(plan.title.includes('교육청 사본'), 'missing education office label ' + key);
-  check(new URL(plan.url).protocol === 'https:' && plan.title.includes('2028'), 'invalid plan link ' + key);
-  check(plan.linkCheck?.academicYear === 2028 && plan.linkCheck.status === 'confirmed' && plan.linkCheck.checkedAt === plan.verifiedAt, 'unverified plan ' + key);
-}
-for (const [key, host] of [['서울|고려대','oku.korea.ac.kr'],['경인권|한양대(ERICA)','goerica.hanyang.ac.kr'],['서울|한양대','go.hanyang.ac.kr'],['충청권|건국대(글로컬)','enter.kku.ac.kr']]) {
+for (const [key, host] of [['서울|고려대','oku.korea.ac.kr'],['경인권|한양대(ERICA)','goerica.hanyang.ac.kr'],['서울|한양대','go.hanyang.ac.kr'],['충청권|건국대(글로컬)','enter.kku.ac.kr'],['서울|건국대','admission.konkuk.ac.kr']]) {
   check(new URL(admissionsOfficeLinks.links[key].plan2028.url).hostname === host, 'wrong campus plan ' + key);
 }
-const limitedOfficeLinks = Object.entries(admissionsOfficeLinks.links).filter(([, link]) => link.linkCheck.status === 'partial').map(([key]) => key).sort();
-check(limitedOfficeLinks.length === 0, 'December browser and portal follow-up resolves the three limited targets');
-check(admissionsOfficeLinks.links['경인권|칼빈대'].linkLabel === '대입정보포털 원문 ↗', 'Calvin fallback source must be labeled');
-check(admissionsOfficeLinks.links['경상권|영남신학대'].linkLabel === '대입정보포털 원문 ↗', 'Youngnam theological fallback source must be labeled');
-check(admissionsOfficeLinks.links['서울|고려대']?.url === 'https://oku.korea.ac.kr/oku/cms/FR_CON/index.do?MENU_ID=680', 'Korea University Seoul guideline URL');
-check(admissionsOfficeLinks.links['서울|건국대']?.url === 'https://admission.konkuk.ac.kr/admission/37859/subview.do', 'Konkuk University Seoul guideline URL');
-for (const key of ['서울|경기대', '경인권|경기대']) {
-  check(admissionsOfficeLinks.links[key]?.url === 'https://enter.kyonggi.ac.kr/cms/FR_CON/index.do?MENU_ID=120', `Kyonggi University rolling guideline URL: ${key}`);
-}
-check(admissionsOfficeLinks.links['경인권|한경국립대']?.url === 'https://ipsi.hknu.ac.kr/mojib/mojib.php?m_type=SUSI', 'Hankyong University current guideline URL without old year');
-check(admissionsOfficeLinks.links['충청권|고려대(세종)']?.url === 'https://oku.korea.ac.kr/sejong/cms/FR_CON/index.do?MENU_ID=420', 'Korea University Sejong current guideline URL');
-check(admissionsOfficeLinks.links['서울|세종대']?.url === 'https://ipsi.sejong.ac.kr/ipsi/early/recruitment-guidelines.do', 'Sejong University guideline URL');
-check(admissionsOfficeLinks.links['경상권|고신대']?.url === 'https://www.kosin.ac.kr/dream/index.php?CgCode=002&idx=2752&mode=view&pCode=MN7000055', 'Kosin University guideline URL');
-check(admissionsOfficeLinks.links['경상권|영남대']?.url === 'https://enter.yu.ac.kr/10000006', 'Yeungnam University guideline URL');
-check(admissionsOfficeLinks.links['강원권|가톨릭관동대']?.url === 'https://ipsi.cku.ac.kr/bbs/iphak/1059/365245/artclView.do', 'Catholic Kwandong University guideline URL');
-check(admissionsOfficeLinks.links['충청권|금강대']?.url === 'https://www.ggu.ac.kr/matriculation/sub0401/view/id/56385', 'Geumgang University guideline URL');
-check(admissionsOfficeLinks.links['경상권|경남대']?.url === 'https://ipsi.kyungnam.ac.kr/bbs/ipsi/1213/25547/artclView.do?layout=unknown', 'Kyungnam University guideline URL');
-check(admissionsOfficeLinks.links['경상권|계명대']?.url === 'https://www.gokmu.ac.kr/guide/paper.htm?ctg_cd=susi', 'Keimyung University guideline URL');
-check(admissionsOfficeLinks.links['경상권|부산교대']?.url === 'https://enter.bnue.ac.kr/content/susi01', 'Busan National University of Education guideline URL');
-check(admissionsOfficeLinks.links['경인권|루터대']?.url === 'https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000251956&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000108&searchSyr=2027', 'Luther University public portal guideline URL');
-check(admissionsOfficeLinks.links['경인권|루터대']?.linkLabel === '대입정보포털 원문 ↗', 'Luther University public portal source label');
-check(admissionsOfficeLinks.links['경인권|한세대']?.url === 'https://ipsi.hansei.ac.kr/view.do?no=1071', 'Hansei University guideline URL');
-check(admissionsOfficeLinks.links['충청권|가톨릭꽃동네대']?.url === 'https://www.kkot.ac.kr/ipsi/board/read?boardManagementNo=1143&boardNo=26171&menuLevel=2&menuNo=120', 'Catholic Kkottongnae University guideline URL');
-check(admissionsOfficeLinks.links['충청권|공군사관']?.url === 'https://www.goesn.kr/upload/sunae-h/na/bbs_14330/2026/05/10A2157C-604E-E695-74C8-23418E723695.pdf', 'Republic of Korea Air Force Academy education-office copy URL');
-check(admissionsOfficeLinks.links['충청권|공군사관']?.linkLabel === '교육청 원문 사본 ↗', 'Republic of Korea Air Force Academy education-office source label');
-check(admissionsOfficeLinks.links['충청권|대전신학대']?.url === 'https://ipsi.daejeon.ac.kr/guide.php?id=1', 'Daejeon Theological University guideline URL');
-check(admissionsOfficeLinks.links['충청권|중원대']?.url === 'https://ipsi.jwu.ac.kr/boards/admission-guidelines/73', 'Jungwon University guideline URL');
-check(admissionsOfficeLinks.links['경상권|대신대']?.url === 'https://www.daeshin.ac.kr/html/02_admission/01_1.php', 'Daeshin University guideline URL');
-check(admissionsOfficeLinks.links['경상권|영남신학대']?.url === 'https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000257933&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000153&searchSyr=2027', 'Youngnam Theological University guideline URL');
-check(admissionsOfficeLinks.links['경상권|해군사관']?.url === 'https://sunae-h.goesn.kr/upload/sunae-h/na/bbs_14330/2026/05/BA38F09C-2E7C-FE4A-DD23-E9A11F160C10.pdf', 'Republic of Korea Naval Academy education-office copy URL');
-check(admissionsOfficeLinks.links['경상권|해군사관']?.linkLabel === '교육청 원문 사본 ↗', 'Republic of Korea Naval Academy education-office source label');
 check(Object.keys(minimums).length === 3576, `CSAT minimum count: ${Object.keys(minimums).length}`);
 check(sha256(admissionsText) === manifest.admissions.sha256, 'admissions hash mismatch');
 check(sha256(minimumText) === manifest.suneungMinimum.sha256, 'CSAT minimum hash mismatch');
@@ -398,7 +373,7 @@ const courses=JSON.parse(fs.readFileSync(path.join(admission2028Root,'data','rec
 const courseHtml=fs.readFileSync(path.join(admission2028Root,'courses.html'),'utf8');
 check(html.includes('id="workspace-tab-courses"')&&html.includes('id="coursesFrame"'),'separate recommended-courses tab missing');
 check(courseHtml.includes("connect-src 'none'")&&!/localStorage|sessionStorage|indexedDB|sendBeacon|fetch\(|XMLHttpRequest|WebSocket/.test(courseHtml),'course document network/storage boundary failed');
-check(courses.rows.length===1292&&courses.rows.every(row=>courses.sources[row.sourceId]&&row.sourcePage>0)&&new Set(courses.rows.map(r=>r.university)).size===47&&courses.policies.length===48,'public recommended-course dataset coverage changed');
+check(courses.rows.length===1293&&courses.rows.every(row=>courses.sources[row.sourceId]&&row.sourcePage>0)&&new Set(courses.rows.map(r=>r.university)).size===47&&courses.policies.length===48,'public recommended-course dataset coverage changed');
 
 if (errors.length) {
   console.error(errors.map(error => `[FAIL] ${error}`).join('\n'));

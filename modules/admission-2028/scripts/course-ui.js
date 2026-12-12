@@ -51,6 +51,42 @@ function courseEvidenceLink(source,page){
  if(label==='대학 공지')return link('입학처 공지 · 그림 '+page,source.url);
  return link(label+' '+page+'쪽',source.url+'#page='+page);
 }
+function courseResults(university,query,campus=''){
+ const matches=COURSE_DATA.unitReviews.filter(item=>{
+  if(item.university!==university||(campus&&normalizedCourseCampus(item.campus)!==campus))return false;
+  const base={university,campus:item.campus};
+  return query&&!courseQueryMatches(base,query)&&courseQueryMatches({...base,major_group:item.name,aliases:[item.name.replaceAll('·','')]},query);
+ });
+ // An exact 행정학과 query must not also attach the 경찰행정학과 recommendation.
+ const exact=matches.filter(item=>query.includes(item.name));
+ const reviews=exact.length?exact:matches;
+ const rows=COURSE_DATA.rows.filter(r=>r.university===university&&(!campus||courseRowCampus(r)===campus)&&
+  (!query||courseQueryMatches(r,query)||reviews.some(item=>item.group===r.major_group&&item.campus===r.campus)));
+ return {rows,reviews};
+}
+function renderUnitReview(item){
+ const box=node('div','','unit-review');
+ const source=COURSE_DATA.unitSources[item.university];
+ box.append(node('strong',item.name+' · '+item.status),node('p',item.note));
+ const tools=node('div','','unit-actions');
+ for(const name of item.choices||[]){
+  const choose=node('button',name+' 보기');
+  choose.type='button';
+  choose.addEventListener('click',()=>{
+   $('courseMajor').value=name;
+   renderCourseGuide();
+   $('courseMajor').focus({preventScroll:true});
+  });
+  tools.append(choose);
+ }
+ tools.append(link('2028 시행계획 '+item.page+'쪽',source.url+'#page='+item.page));
+ for(const i of item.refs||[]){
+  const ref=source.additional[i];
+  tools.append(link(ref.label,ref.url));
+ }
+ box.append(tools);
+ return box;
+}
 function renderCourseGuide(){
  const university=$('courseUniversity').value,q=$('courseMajor').value.trim(),out=$('courseGuideResults'),policy=$('coursePolicy');out.replaceChildren();policy.replaceChildren();
  $('coursePolicyPanel').hidden=!university;$('resetCourseSearch').disabled=!university&&!q;
@@ -73,11 +109,11 @@ function renderCourseGuide(){
   }
   policy.append(block);
  }
- const rows=COURSE_DATA.rows.filter(r=>r.university===university&&(!courseNavigationCampus||courseRowCampus(r)===courseNavigationCampus)&&(!q||courseQueryMatches(r,q)));
- const title=node('div','','panel-heading');title.append(node('h2',university+' · '+rows.length+'개 학과·계열 항목'),node('p',[...new Set(rows.map(r=>{const source=COURSE_DATA.sources?.[r.sourceId];return source?source.year+' · '+courseSourceLabel(source)+' · '+(source.revised||source.basisDate||source.archived||source.published):'원문 미대조'}))].join(' / ')));out.append(title);
+ const {rows,reviews}=courseResults(university,q,courseNavigationCampus);
+ const title=node('div','','panel-heading');title.append(node('h2',university+' · '+(rows.length?rows.length+'개 학과·계열 항목':'모집단위 안내')),node('p',[...new Set(rows.map(r=>{const source=COURSE_DATA.sources?.[r.sourceId];return source?source.year+' · '+courseSourceLabel(source)+' · '+(source.revised||source.basisDate||source.archived||source.published):'원문 미대조'}))].join(' / ')));out.append(title);
+ for(const review of reviews)out.append(renderUnitReview(review));
  if(!rows.length){
-  const pending=(COURSE_DATA.unconfirmedNames?.[university]||[]).filter(major_group=>courseQueryMatches({university,major_group},q));
-  out.append(node('p',pending.length?'기존 명칭과 자료의 모집단위를 연결할 수 없어 과목 추천을 보류했습니다. 대학별 반영 기준에서 자료를 확인하세요.':'검색 결과가 없습니다. 검색어를 변경하세요.','empty'));
+  if(!reviews.length)out.append(node('p','검색 결과가 없습니다. 검색어를 변경하세요.','empty'));
   return;
  }
  const wrap=node('div','','compare'),table=node('table',''),head=node('thead',''),tr=node('tr','');['모집단위·캠퍼스','핵심과목','권장·반영과목','기준·평가방법'].forEach(t=>{const th=node('th',t);th.scope='col';tr.append(th)});const caption=node('caption',university+' 모집단위별 권장과목');caption.className='sr-only';table.append(caption);head.append(tr);table.append(head);const body=node('tbody','');
@@ -87,7 +123,7 @@ function renderCourseGuide(){
 function renderUniversityList(query,out){
  const heading=node('div','','panel-heading');heading.append(node('h2',query?'검색 결과':'수록 대학'));out.append(heading);
  const list=node('div','','university-list');let count=0;
- for(const university of courseUniversities){const rows=COURSE_DATA.rows.filter(r=>r.university===university&&(!query||courseQueryMatches(r,query)));if(query&&!rows.length&&!COURSE_DATA.unconfirmedNames?.[university]?.some(major_group=>courseQueryMatches({university,major_group},query)))continue;count++;const button=node('button','','university-choice');button.type='button';button.dataset.university=university;button.append(node('strong',university),node('span',rows.length?rows.length+'개 항목 · '+[...new Set(rows.map(r=>r.campus||'캠퍼스 미기재'))].join('·'):'기존 명칭 · 추천 보류'));button.addEventListener('click',()=>{courseNavigationCampus='';$('courseNavigationStatus').textContent='';$('courseUniversity').value=university;$('coursePolicyPanel').open=false;renderCourseGuide();$('courseUniversity').focus({preventScroll:true})});list.append(button)}
+ for(const university of courseUniversities){const {rows,reviews}=courseResults(university,query);if(!rows.length&&!reviews.length)continue;count++;const button=node('button','','university-choice');button.type='button';button.dataset.university=university;button.append(node('strong',university),node('span',rows.length?rows.length+'개 항목 · '+[...new Set(rows.map(r=>r.campus||'캠퍼스 미기재'))].join('·'):'2028 모집단위 안내'));button.addEventListener('click',()=>{courseNavigationCampus='';$('courseNavigationStatus').textContent='';$('courseUniversity').value=university;$('coursePolicyPanel').open=false;renderCourseGuide();$('courseUniversity').focus({preventScroll:true})});list.append(button)}
  if(count)out.append(list);else out.append(node('p','검색 결과가 없습니다. 검색어를 변경하세요.','empty'));
 }
 const courseUniversities=[...new Set([...COURSE_DATA.rows.map(r=>r.university),...COURSE_DATA.policies.map(p=>p['대학명'])])].sort((a,b)=>a.localeCompare(b,'ko'));

@@ -8,11 +8,11 @@ const pdf = Buffer.from('%PDF-1.7\npublic fixture');
 const good = () => new Response(pdf, { headers: { 'content-type': 'application/pdf' } });
 
 test('only explicit public source fields are collected and fragments deduplicated', () => {
-  const { sources } = collectSources({ links: { A: { url: source.url, plan2028: { url: `${source.url}#page=3` }, studentNote: 'ignored' } } },
+  const { sources } = collectSources({ links: { A: { url: source.url, plan2028: { url: `${source.url}#page=3` }, guide2028: { url: source.url }, studentNote: 'ignored' } } },
     { meta: { officialSources: [source.url] }, records: [{ uni: '테스트대학', source: 'https://private.example.org/ignored', official: { url: source.url } }] },
     { sources: { a: { url: source.url, noticeUrl: 'https://admissions.example.edu/notice' } } });
   assert.equal(sources.length, 2);
-  assert.equal(sources.find(x => x.url === source.url).refs.length, 5);
+  assert.equal(sources.find(x => x.url === source.url).refs.length, 6);
   assert.equal(JSON.stringify(sources).includes('studentNote'), false);
   assert.equal(JSON.stringify(sources).includes('private.example'), false);
   for (const url of ['https://u:p@a.example.org', 'https://a.example.org/?access_token=secret', 'https://127.0.0.1/', 'https://localhost/', 'file:///tmp/a']) assert.equal(publicUrl(url), null);

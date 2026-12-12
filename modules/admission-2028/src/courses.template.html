@@ -7,6 +7,12 @@
 @media(max-width:650px){main{padding:18px 14px}.page-heading{display:block;margin-bottom:16px}h1{font-size:22px}#courseCoverage{text-align:left;max-width:none;margin-top:8px}.filters{grid-template-columns:1fr;gap:10px}.search-panel{padding:14px}.secondary{width:100%}.university-list{grid-template-columns:repeat(2,minmax(0,1fr))}.university-choice{padding:12px 10px;gap:5px;align-items:start;flex-direction:column}.panel-heading{align-items:start;flex-direction:column;gap:3px}.compare{max-height:65vh}}
 @media screen{body{background:var(--ui-bg,#f5f7fa);color:var(--ui-ink,#17324d);font-size:14px}main{max-width:1680px;padding:16px}.page-heading{margin-bottom:12px}.search-panel{border:1px solid var(--ui-line,#d5dee8);border-radius:6px;box-shadow:none;padding:12px}.university-choice{box-shadow:none;border-radius:6px}.compare th,.compare td{font-size:14px;padding:9px 10px}#courseNavigationStatus:empty{display:none}}
 __SHARED_STYLES__
+.unit-review{border-left:3px solid #147779;padding:9px 12px;background:#fff;margin:0 0 10px;line-height:1.55;overflow-wrap:anywhere}
+.unit-review p{margin:3px 0}
+.unit-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:13px}
+.unit-actions a{color:#096467;padding:5px 0;text-decoration:underline}
+.unit-actions button{border:1px solid #a7bfcb;background:#f6fbff;border-radius:5px;padding:6px 9px}
+
 </style></head><body><main>
 <header class="page-heading"><div><h1>대학별 권장과목</h1></div><p id="courseCoverage"></p></header>
 <section class="search-panel" aria-label="권장과목 검색"><div class="filters"><div><label for="courseUniversity">대학 선택</label><select id="courseUniversity"><option value="">전체 대학 목록</option></select></div><div><label for="courseMajor">대학·학과·계열 검색</label><input id="courseMajor" type="search" maxlength="80" placeholder="예: 서울대학교 화학, 간호, 컴퓨터"></div><button class="secondary" id="resetCourseSearch" type="button">대학 목록</button></div></section>

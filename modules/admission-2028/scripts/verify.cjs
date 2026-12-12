@@ -349,12 +349,38 @@ test('full browse keeps manual eligibility visible but excludes explicit regular
 
 test('course data preserves public fields and does not invent a missing-subject verdict',()=>{
  const courses=JSON.parse(fs.readFileSync(path.join(root,'data','recommended-courses.json'),'utf8'));
- assert.equal(courses.rows.length,1292);assert.equal(new Set(courses.rows.map(r=>r.university)).size,47);assert.equal(courses.policies.length,48);
+ assert.equal(courses.rows.length,1293);assert.equal(new Set(courses.rows.map(r=>r.university)).size,47);assert.equal(courses.policies.length,48);
  assert.ok(courses.rows.every(r=>courses.sources[r.sourceId]?.year===2028&&Number.isInteger(r.sourcePage)&&r.sourcePage>0));
- assert.equal(Object.values(courses.unconfirmedNames).flat().length,24);
- for(const [university,names] of Object.entries(courses.unconfirmedNames)){
-  assert.ok(!courses.rows.some(r=>r.university===university&&names.includes(r.major_group)));
+ assert.equal(courses.unitReviews.length,24);
+ assert.equal(new Set(courses.unitReviews.map(r=>r.university+'|'+r.name)).size,24);
+ assert.equal(courses.unitReviews.filter(r=>r.group).length,14);
+ assert.equal(courses.unitReviews.filter(r=>r.status==='모집단위별 확인').length,2);
+ const window={};window.parent=window;
+ const ctx={window,COURSE_DATA:courses};vm.createContext(ctx);
+ vm.runInContext(fs.readFileSync(path.join(root,'../../src/shared-ui.js'),'utf8'),ctx);
+ const ui=fs.readFileSync(path.join(root,'scripts/course-ui.js'),'utf8');
+ vm.runInContext(ui.slice(0,ui.indexOf('function renderCourseGuide')),ctx);
+ for(const item of courses.unitReviews){
+  const source=courses.unitSources[item.university];
+  assert.equal(new URL(source.url).protocol,'https:');
+  assert.ok(item.page>0&&source.sha256.length===64);
+  for(const index of item.refs||[])assert.equal(new URL(source.additional[index].url).protocol,'https:');
+  const result=ctx.courseResults(item.university,item.name);
+  assert.equal(result.reviews.length,1,item.name);
+  assert.equal(result.rows.length,item.group?1:0,item.name);
+  if(item.group)assert.ok(result.rows[0].major_group===item.group&&result.rows[0].campus===item.campus);
+  for(const choice of item.choices||[])assert.ok(ctx.courseResults(item.university,choice).rows.length>0);
  }
+ assert.equal(ctx.courseResults('한양대','인공지능대학','erica').reviews.length,0);
+ assert.equal(ctx.courseResults('건국대','수학교육과').rows.length,1);
+ assert.match(ctx.courseResults('건국대','수학교육과').rows[0].recommended_subjects,/과학 일반선택/);
+ assert.match(ctx.courseResults('건국대','동물자원과학과').rows[0].recommended_subjects,/미적분Ⅰ·Ⅱ/);
+ assert.equal(ctx.courseResults('경기대','경찰행정학과').rows[0].major_group,'공공안전학부');
+ assert.equal(ctx.courseResults('한양대','연극영화학과(영화)').rows[0].major_group,'인문계열');
+ const sw=ctx.courseResults('가톨릭대','바이오메디컬소프트웨어학과').rows[0];
+ assert.match(sw.recommended_subjects,/수학 3과목.*물리학, 생명과학/);
+ assert.match(sw.quantitative_criteria,/진로선택 2과목/);
+ assert.match(ctx.courseResults('가톨릭대','에너지환경공학과').rows[0].recommended_subjects,/물리학, 화학/);
  const entry=(u,m)=>courses.rows.find(r=>r.university===u&&r.major_group===m);
  assert.match(entry('고려대','의과대학').recommended_subjects,/미적분Ⅱ.*2과목 이상/);
  assert.match(entry('경기대','수학과').recommended_subjects,/기하, 미적분Ⅱ 중 1과목 이상/);

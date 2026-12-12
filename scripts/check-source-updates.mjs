@@ -39,6 +39,7 @@ export function collectSources(office, nationwide, contracts) {
   for (const [key, row] of Object.entries(office.links || {})) {
     add(row.url, 'office', key);
     add(row.plan2028?.url, 'office-plan2028', key);
+    add(row.guide2028?.url, 'office-guide2028', key);
   }
   for (const url of nationwide.meta?.officialSources || []) add(url, 'nationwide-official', 'meta');
   const fields = ['url', 'landingUrl', 'noticeUrl', 'sourceNotice', 'quotaSource', 'campusSource', 'assessmentSource', 'majorIdentitySource'];

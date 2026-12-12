@@ -143,7 +143,6 @@ body {
   margin-left: auto; min-width: 92px; text-align: right;
   color: var(--text3); font-size: 11px;
 }
-.admissions-link-status { display: block; margin-top: 2px; color: var(--accent2); font-weight: 600; }
 .admissions-office-total strong {
   margin-right: 3px; color: var(--accent2); font-family: 'JetBrains Mono', monospace;
   font-size: 18px; font-weight: 700;
@@ -926,7 +925,7 @@ tr:hover td { background: var(--row-hover); }
   .contract-program-detail { overflow: visible; padding: 20px 16px 34px; }
   .contract-detail-title { font-size: 21px; }
 }
-.university-with-plan{display:flex;flex-direction:column;align-items:stretch;gap:7px}.university-with-plan>.university-link{display:flex;justify-content:space-between;align-items:center;gap:8px;color:inherit;text-decoration:none}.university-plan-link{font-size:12px;color:#165c94;text-decoration:underline;text-underline-offset:3px}
+
 </style>
 <style>__SHARED_STYLES__
 __WORKSPACE_STYLES__</style>
@@ -1129,11 +1128,10 @@ __WORKSPACE_STYLES__</style>
 <section class="workspace-panel admissions-office-panel" id="workspace-admissions" role="tabpanel" aria-labelledby="workspace-tab-admissions" hidden>
   <div class="admissions-office-head">
     <div>
-      <div class="admissions-office-heading">입학처 모아보기</div>
+      <div class="admissions-office-heading">2028 입학처</div>
     </div>
-    <div class="admissions-office-total">
+    <div class="admissions-office-total" role="status">
       <strong id="admissionsUniversityTotal">—</strong>개 대학·캠퍼스
-      <span id="admissionsLinkStatus" hidden></span>
     </div>
   </div>
   <div class="admissions-search-tools"><label for="admissionsSearch">대학 검색</label><input type="search" id="admissionsSearch" placeholder="대학명·캠퍼스 검색"><button type="button" class="ui-button" id="admissionsSearchReset">검색 지우기</button><label class="plan-only"><input id="officePlanOnly" type="checkbox">2028 자료 있는 대학만</label></div>
@@ -1504,47 +1502,59 @@ function formatUniversityDisplayName(name) {
     : '<span>' + esc(name) + '</span>';
 }
 
+function currentAdmissionsDocument(entry) {
+  return entry?.guide2028 || entry?.plan2028;
+}
+
 function renderAdmissionsDirectory(region = 'all') {
   directoryRegion = region;
+  const query = byId('admissionsSearch').value.replace(/대학교/g,'대');
+  const onlyDocs = byId('officePlanOnly').checked;
+  const matches = ADMISSIONS_DIRECTORY.filter(item =>
+    (!onlyDocs || currentAdmissionsDocument(ADMISSIONS_OFFICE_LINKS.links[item.key])) &&
+    AdmissionsUI.matchesQuery([item.sourceName, item.displayName].map(n => n.replace(/대학교/g,'대')), query)
+  );
+  const grouped = new Map(ADMISSIONS_REGION_ORDER.map(name => [name, []]));
+  matches.forEach(item => grouped.get(item.region).push(item));
+  $$('.admissions-region-button[data-admissions-region]').forEach(button => {
+    const key = button.dataset.admissionsRegion;
+    button.querySelector('.count').textContent = key === 'all' ? matches.length : grouped.get(key).length;
+  });
   const regions = region === 'all' ? ADMISSIONS_REGION_ORDER : [region];
   const sections = regions.map(regionName => {
-    const universities = ADMISSIONS_DIRECTORY.filter(item => item.region === regionName && (!byId('officePlanOnly').checked || ADMISSIONS_OFFICE_LINKS.links[item.key]?.plan2028) && AdmissionsUI.matchesQuery([item.sourceName,item.displayName].map(n=>n.replace(/대학교/g,'대')), byId('admissionsSearch').value.replace(/대학교/g,'대')));
+    const universities = grouped.get(regionName);
     if (!universities.length) return '';
     return '<section class="university-region-section" data-region="' + esc(regionName) + '" aria-labelledby="region-' + esc(regionName) + '">' +
       '<div class="university-region-head"><h2 class="university-region-title" id="region-' + esc(regionName) + '">' + esc(regionName) + '</h2>' +
       '<span class="university-region-count">' + universities.length.toLocaleString() + '개</span></div>' +
       '<div class="university-grid">' + universities.map(item => {
-        const link = ADMISSIONS_OFFICE_LINKS.links[item.key];
-        const nameHtml = '<span class="university-name">' + formatUniversityDisplayName(item.displayName) + '</span>';
-        if (!link) return '<div class="university-entry" data-university="' + esc(item.sourceName) + '">' + nameHtml + '</div>';
-        const linkLabel = link.linkLabel || '2027 수시요강 ↗';
-        const plan=link.plan2028;
-        const planHtml=plan?'<a class="university-plan-link" href="'+esc(plan.url)+'" target="_blank" rel="noopener noreferrer" title="'+esc(plan.verifiedAt+' 원문 확인')+'">'+esc(plan.title)+' ↗</a>':'';
-        return '<div class="university-entry university-with-plan"><a class="university-link"  data-university="' + esc(item.sourceName) + '" href="' + esc(link.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(item.displayName + ' ' + link.target + ' 새 창 열기') + '">' +
-          nameHtml + '<span class="university-link-label">' + esc(linkLabel) + '</span></a>'+planHtml+'</div>';
+        const entry = ADMISSIONS_OFFICE_LINKS.links[item.key];
+        const doc = currentAdmissionsDocument(entry);
+        const target = doc || entry;
+        const label = doc ? doc.title : entry.target;
+        if (target.linkCheck.status !== 'confirmed') {
+          return '<div class="university-entry university-unavailable" data-university="' + esc(item.sourceName) + '">' +
+            '<span class="university-name">' + formatUniversityDisplayName(item.displayName) + '</span>' +
+            '<span class="university-link-label">' + esc(label) + ' · ' + esc(new URL(target.url).hostname) + '</span></div>';
+        }
+        const kind = doc ? 'university-plan-link' : 'university-office-link';
+        return '<a class="university-entry university-link ' + kind + '" data-university="' + esc(item.sourceName) +
+          '" href="' + esc(target.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
+          esc(item.displayName + ' ' + label + ' 새 창 열기') + '">' +
+          '<span class="university-name">' + formatUniversityDisplayName(item.displayName) + '</span>' +
+          '<span class="university-link-label">' + esc(label) + ' <span aria-hidden="true">↗</span></span></a>';
       }).join('') + '</div></section>';
   }).join('');
-  byId('admissionsUniversityTotal').textContent = String((sections.match(/class="university-entry/g)||[]).length);
+  byId('admissionsUniversityTotal').textContent = String(region === 'all' ? matches.length : grouped.get(region).length);
   setHTML(byId('admissionsDirectory'), sections || '<div class="admissions-directory-empty">표시할 대학이 없습니다. <button type="button" class="ui-button" data-office-reset>전체 대학 보기</button></div>');
 }
 
 function setupAdmissionsDirectory() {
   if (admissionsDirectoryReady) return;
-  byId('admissionsUniversityTotal').textContent = ADMISSIONS_DIRECTORY.length.toLocaleString();
-  const offices = Object.values(ADMISSIONS_OFFICE_LINKS.links);
-  const withPlan = offices.filter(link => link.plan2028);
-  byId('admissionsLinkStatus').textContent = '입학처 ' + offices.length.toLocaleString() + '곳 · 2028 전형자료 ' + withPlan.length.toLocaleString() + '곳';
-  const regionButtons = [
-    { value: 'all', label: '전체', count: ADMISSIONS_DIRECTORY.length },
-    ...ADMISSIONS_REGION_ORDER.map(region => ({
-      value: region,
-      label: region,
-      count: ADMISSIONS_DIRECTORY.filter(item => item.region === region).length
-    }))
-  ];
-  setHTML(byId('admissionsRegionFilters'), regionButtons.map((item, index) =>
-    '<button type="button" class="admissions-region-button' + (index === 0 ? ' active' : '') + '" data-admissions-region="' + esc(item.value) + '" aria-pressed="' + (index === 0 ? 'true' : 'false') + '">' +
-    esc(item.label) + '<span class="count">' + item.count.toLocaleString() + '</span></button>'
+  const regionButtons = ['all', ...ADMISSIONS_REGION_ORDER];
+  setHTML(byId('admissionsRegionFilters'), regionButtons.map((key, index) =>
+    '<button type="button" class="admissions-region-button' + (index === 0 ? ' active' : '') + '" data-admissions-region="' + esc(key) + '" aria-pressed="' + (index === 0 ? 'true' : 'false') + '">' +
+    esc(key === 'all' ? '전체' : key) + '<span class="count"></span></button>'
   ).join(''));
   $$('.admissions-region-button[data-admissions-region]').forEach(button => {
     button.addEventListener('click', () => {
@@ -1812,7 +1822,7 @@ function switchWorkspace(workspace) {
   byId('workspace-contracts').hidden = target !== 'contracts';
   byId('workspace-admission2028').hidden = target !== 'admission2028';
   byId('workspace-courses').hidden = target !== 'courses';
-  if(target==='courses'){const frame=byId('coursesFrame');if(!frame.getAttribute('src'))frame.src=frame.dataset.src+'?v=15.0.0';}
+  if(target==='courses'){const frame=byId('coursesFrame');if(!frame.getAttribute('src'))frame.src=frame.dataset.src+'?v=15.0.0&courses=20261213';}
   if (target === 'admissions') setupAdmissionsDirectory();
   if (target === 'contracts') {
     setupContractDirectory();

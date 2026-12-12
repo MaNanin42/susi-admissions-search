@@ -161,7 +161,7 @@ window.addEventListener('message',e=>{
 });
 byId('admissionsSearch').addEventListener('input',()=>{renderAdmissionsDirectory(directoryRegion);byId('admissionsDirectory').scrollTop=0;});
 byId('officePlanOnly').addEventListener('change',()=>{renderAdmissionsDirectory(directoryRegion);byId('admissionsDirectory').scrollTop=0;});
-byId('admissionsSearchReset').addEventListener('click',()=>{byId('admissionsSearch').value='';renderAdmissionsDirectory(directoryRegion);});
+byId('admissionsSearchReset').addEventListener('click',()=>{byId('admissionsSearch').value='';renderAdmissionsDirectory(directoryRegion);byId('admissionsDirectory').scrollTop=0;});
 document.addEventListener('click',e=>{
   const detail=e.target.closest('[data-root-detail]');
   if(detail){const id=detail.dataset.rootDetail;rootOpenDetails.has(id)?rootOpenDetails.delete(id):rootOpenDetails.add(id);renderList();[...document.querySelectorAll('[data-root-detail]')].find(b=>b.dataset.rootDetail===id)?.focus();}

@@ -2,7 +2,7 @@
   "retrieved": "2026-10-04",
   "latestReviewed": "2026-12-13",
   "sourceProject": "권장이수과목-GAS 공개 대학·과목 표",
-  "scope": "2028학년도 47개 대학·캠퍼스 1,292행. 기존 미대조 447행을 대학 발행 자료와 대교협 자료집 기준으로 재구성. 원문에 없는 기존 명칭과 불확실한 대응은 확정하지 않음. 전남대 4행은 종전의 적용 미확정 상태 유지. retrieved는 최초 수집일.",
+  "scope": "2028학년도 47개 대학·캠퍼스 1,293행. 기존 미대조 447행을 대학 발행 자료와 대교협 자료집 기준으로 재구성. 기존 보류 24건은 시행계획과 과목표를 재대조해 모집단위·단과대학 기준과 미확인 사유를 구분함. 전남대 4행은 종전의 적용 미확정 상태 유지. retrieved는 최초 수집일.",
   "rows": [
     {
       "university": "가톨릭대",
@@ -12,8 +12,8 @@
       "recommended_subjects": "계열 구분 없이 자신의 진로 및 적성을 고려하여 교과목 선택 이수",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 28,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -25,8 +25,8 @@
       "recommended_subjects": "인문사회계열 진로 및 적성을 고려하여 교과목 선택 이수",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 28,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -38,8 +38,8 @@
       "recommended_subjects": "인문사회계열 진로 및 적성을 고려하여 교과목 선택 이수",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 28,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -51,8 +51,8 @@
       "recommended_subjects": "인문사회계열 진로 및 적성을 고려하여 교과목 선택 이수",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 28,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -64,8 +64,8 @@
       "recommended_subjects": "인문사회계열 진로 및 적성을 고려하여 교과목 선택 이수",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 28,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -77,8 +77,8 @@
       "recommended_subjects": "인문사회계열 진로 및 적성을 고려하여 교과목 선택 이수",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 28,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -90,8 +90,8 @@
       "recommended_subjects": "인문사회계열 진로 및 적성을 고려하여 교과목 선택 이수",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 28,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -103,8 +103,8 @@
       "recommended_subjects": "인문사회계열 진로 및 적성을 고려하여 교과목 선택 이수",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 28,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -116,8 +116,8 @@
       "recommended_subjects": "인문사회계열 진로 및 적성을 고려하여 교과목 선택 이수",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 28,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -129,8 +129,8 @@
       "recommended_subjects": "인문사회계열 진로 및 적성을 고려하여 교과목 선택 이수",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 28,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -142,8 +142,8 @@
       "recommended_subjects": "인문사회계열 진로 및 적성을 고려하여 교과목 선택 이수",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 28,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -155,8 +155,8 @@
       "recommended_subjects": "인문사회계열 진로 및 적성을 고려하여 교과목 선택 이수",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 28,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -168,8 +168,8 @@
       "recommended_subjects": "인문사회계열 진로 및 적성을 고려하여 교과목 선택 이수 [수학(확률과 통계) 포함]",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -181,8 +181,8 @@
       "recommended_subjects": "인문사회계열 진로 및 적성을 고려하여 교과목 선택 이수 [수학(확률과 통계) 포함]",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -194,8 +194,8 @@
       "recommended_subjects": "인문사회계열 진로 및 적성을 고려하여 교과목 선택 이수 [수학(확률과 통계) 포함]",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -207,8 +207,8 @@
       "recommended_subjects": "인문사회계열 진로 및 적성을 고려하여 교과목 선택 이수 [수학(확률과 통계) 포함]",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -220,8 +220,8 @@
       "recommended_subjects": "인문사회계열 진로 및 적성을 고려하여 교과목 선택 이수 [수학(확률과 통계) 포함]",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -233,8 +233,8 @@
       "recommended_subjects": "인문사회계열 진로 및 적성을 고려하여 교과목 선택 이수 [수학(확률과 통계) 포함]",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -246,8 +246,8 @@
       "recommended_subjects": "인문사회계열 진로 및 적성을 고려하여 교과목 선택 이수 [수학(확률과 통계) 포함]",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -256,11 +256,11 @@
       "campus": "캠퍼스 미기재",
       "major_group": "물리학과",
       "core_subjects": "-",
-      "recommended_subjects": "물리학, 수학(과목 위계를 고려하여 3과목 이상)",
-      "quantitative_criteria": "물리학 과목 1과목 이상",
+      "recommended_subjects": "수학 3과목 이상(위계 고려) / 과학 일반선택 물리학",
+      "quantitative_criteria": "과학 진로선택 1과목 이상",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -269,11 +269,11 @@
       "campus": "캠퍼스 미기재",
       "major_group": "컴퓨터정보공학부",
       "core_subjects": "-",
-      "recommended_subjects": "물리학, 수학(과목 위계를 고려하여 3과목 이상)",
-      "quantitative_criteria": "물리학 과목 1과목 이상",
+      "recommended_subjects": "수학 3과목 이상(위계 고려) / 과학 일반선택 물리학",
+      "quantitative_criteria": "과학 진로선택 1과목 이상",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -282,11 +282,11 @@
       "campus": "캠퍼스 미기재",
       "major_group": "인공지능학과",
       "core_subjects": "-",
-      "recommended_subjects": "물리학, 수학(과목 위계를 고려하여 3과목 이상)",
-      "quantitative_criteria": "물리학 과목 1과목 이상",
+      "recommended_subjects": "수학 3과목 이상(위계 고려) / 과학 일반선택 물리학",
+      "quantitative_criteria": "과학 진로선택 1과목 이상",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -295,11 +295,11 @@
       "campus": "캠퍼스 미기재",
       "major_group": "화학과",
       "core_subjects": "-",
-      "recommended_subjects": "화학, 수학(과목 위계를 고려하여 3과목 이상)",
-      "quantitative_criteria": "화학 과목 1과목 이상",
+      "recommended_subjects": "수학 3과목 이상(위계 고려) / 과학 일반선택 화학",
+      "quantitative_criteria": "과학 진로선택 1과목 이상",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -308,11 +308,11 @@
       "campus": "캠퍼스 미기재",
       "major_group": "정보통신전자공학부",
       "core_subjects": "-",
-      "recommended_subjects": "물리학, 생명과학, 수학(과목 위계를 고려하여 3과목 이상)",
-      "quantitative_criteria": "과학 교과와 비고의 과목명이 달라 세부 이수 조건 미확정",
+      "recommended_subjects": "수학 3과목 이상(위계 고려) / 과학 일반선택 물리학, 화학",
+      "quantitative_criteria": "과학 진로선택 2과목 이상",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -321,11 +321,11 @@
       "campus": "캠퍼스 미기재",
       "major_group": "에너지환경공학과",
       "core_subjects": "-",
-      "recommended_subjects": "물리학, 생명과학, 수학(과목 위계를 고려하여 3과목 이상)",
-      "quantitative_criteria": "과학 교과와 비고의 과목명이 달라 세부 이수 조건 미확정",
+      "recommended_subjects": "수학 3과목 이상(위계 고려) / 과학 일반선택 물리학, 화학",
+      "quantitative_criteria": "과학 진로선택 2과목 이상",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -334,11 +334,11 @@
       "campus": "캠퍼스 미기재",
       "major_group": "식품영양학과",
       "core_subjects": "-",
-      "recommended_subjects": "화학, 생명과학, 수학(과목 위계를 고려하여 3과목 이상)",
-      "quantitative_criteria": "과학 교과와 비고의 과목명이 달라 세부 이수 조건 미확정",
+      "recommended_subjects": "수학 3과목 이상(위계 고려) / 과학 일반선택 화학, 생명과학",
+      "quantitative_criteria": "과학 진로선택 2과목 이상",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -347,11 +347,11 @@
       "campus": "캠퍼스 미기재",
       "major_group": "생명공학과",
       "core_subjects": "-",
-      "recommended_subjects": "화학, 생명과학, 수학(과목 위계를 고려하여 3과목 이상)",
-      "quantitative_criteria": "과학 교과와 비고의 과목명이 달라 세부 이수 조건 미확정",
+      "recommended_subjects": "수학 3과목 이상(위계 고려) / 과학 일반선택 화학, 생명과학",
+      "quantitative_criteria": "과학 진로선택 2과목 이상",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -360,11 +360,11 @@
       "campus": "캠퍼스 미기재",
       "major_group": "바이오메디컬화학공학과",
       "core_subjects": "-",
-      "recommended_subjects": "화학, 생명과학, 수학(과목 위계를 고려하여 3과목 이상)",
-      "quantitative_criteria": "과학 교과와 비고의 과목명이 달라 세부 이수 조건 미확정",
+      "recommended_subjects": "수학 3과목 이상(위계 고려) / 과학 일반선택 화학, 생명과학",
+      "quantitative_criteria": "과학 진로선택 2과목 이상",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -373,11 +373,24 @@
       "campus": "캠퍼스 미기재",
       "major_group": "의생명과학과",
       "core_subjects": "-",
-      "recommended_subjects": "화학, 생명과학, 수학(과목 위계를 고려하여 3과목 이상)",
-      "quantitative_criteria": "과학 교과와 비고의 과목명이 달라 세부 이수 조건 미확정",
+      "recommended_subjects": "수학 3과목 이상(위계 고려) / 과학 일반선택 화학, 생명과학",
+      "quantitative_criteria": "과학 진로선택 2과목 이상",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
+      "year": 2028,
+      "subjectClassification": "common"
+    },
+    {
+      "university": "가톨릭대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "바이오메디컬소프트웨어학과",
+      "core_subjects": "-",
+      "recommended_subjects": "수학 3과목 이상(위계 고려) / 과학 일반선택 물리학, 생명과학",
+      "quantitative_criteria": "과학 진로선택 2과목 이상",
+      "evaluation_method": "",
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -386,11 +399,11 @@
       "campus": "캠퍼스 미기재",
       "major_group": "바이오로직스공학부",
       "core_subjects": "-",
-      "recommended_subjects": "화학, 생명과학, 수학(과목 위계를 고려하여 3과목 이상)",
-      "quantitative_criteria": "과학 교과와 비고의 과목명이 달라 세부 이수 조건 미확정",
+      "recommended_subjects": "수학 3과목 이상(위계 고려) / 과학 일반선택 화학, 생명과학",
+      "quantitative_criteria": "과학 진로선택 2과목 이상",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -399,11 +412,11 @@
       "campus": "캠퍼스 미기재",
       "major_group": "AI의공학과",
       "core_subjects": "-",
-      "recommended_subjects": "화학, 생명과학, 수학(과목 위계를 고려하여 3과목 이상)",
-      "quantitative_criteria": "과학 교과와 비고의 과목명이 달라 세부 이수 조건 미확정",
+      "recommended_subjects": "수학 3과목 이상(위계 고려) / 과학 일반선택 화학, 생명과학",
+      "quantitative_criteria": "과학 진로선택 2과목 이상",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -412,11 +425,11 @@
       "campus": "캠퍼스 미기재",
       "major_group": "약학과",
       "core_subjects": "-",
-      "recommended_subjects": "화학, 생명과학, 수학(과목 위계를 고려하여 3과목 이상)",
-      "quantitative_criteria": "과학 교과와 비고의 과목명이 달라 세부 이수 조건 미확정",
+      "recommended_subjects": "수학 3과목 이상(위계 고려) / 과학 일반선택 화학, 생명과학",
+      "quantitative_criteria": "과학 진로선택 2과목 이상",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -425,11 +438,11 @@
       "campus": "캠퍼스 미기재",
       "major_group": "간호학과",
       "core_subjects": "-",
-      "recommended_subjects": "화학, 생명과학, 수학(과목 위계를 고려하여 3과목 이상)",
-      "quantitative_criteria": "과학 교과와 비고의 과목명이 달라 세부 이수 조건 미확정",
+      "recommended_subjects": "수학 3과목 이상(위계 고려) / 과학 일반선택 화학, 생명과학",
+      "quantitative_criteria": "과학 진로선택 2과목 이상",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -441,8 +454,8 @@
       "recommended_subjects": "수학(과목 위계를 고려하여 3과목 이상)",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -454,8 +467,8 @@
       "recommended_subjects": "수학(과목 위계를 고려하여 3과목 이상)",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -467,8 +480,8 @@
       "recommended_subjects": "수학(과목 위계를 고려하여 3과목 이상)",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -480,8 +493,8 @@
       "recommended_subjects": "수학(과목 위계를 고려하여 3과목 이상)",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -493,8 +506,8 @@
       "recommended_subjects": "수학(과목 위계를 고려하여 3과목 이상)",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 29,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -503,11 +516,11 @@
       "campus": "캠퍼스 미기재",
       "major_group": "의예과",
       "core_subjects": "-",
-      "recommended_subjects": "화학, 생명과학, 수학(과목 위계를 고려하여 3과목 이상)",
-      "quantitative_criteria": "과학 3과목 이상 관련 비고에 과목명 표기 차이 있음 · 세부 조합 미확정",
+      "recommended_subjects": "수학 3과목 이상(위계 고려) / 과학 일반선택 화학, 생명과학",
+      "quantitative_criteria": "과학 진로선택 3과목 이상 · 원문 표기 ‘세포와 물질대사’, ‘생물과 유전’ 포함. 두 번째 과목명은 대학 확인 필요",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 30,
+      "sourceId": "catholic-2028-adiga",
+      "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -2135,10 +2148,10 @@
       "major_group": "문과대학",
       "core_subjects": "-",
       "recommended_subjects": "국어, 영어, 사회",
-      "quantitative_criteria": "KU:PICK · 단과대학 기준, 특정 과목 필수 이수 요건 없음",
+      "quantitative_criteria": "학생부위주전형 KU:PICK · 특정 과목 필수 이수 요건 없음",
       "evaluation_method": "",
-      "sourceId": "gj1-2028-courses",
-      "sourcePage": 3,
+      "sourceId": "ku-pick-202608",
+      "sourcePage": 2,
       "year": 2028,
       "subjectClassification": "common",
       "aliases": [
@@ -2158,15 +2171,14 @@
       "major_group": "사범대학",
       "core_subjects": "-",
       "recommended_subjects": "국어, 영어, 사회",
-      "quantitative_criteria": "KU:PICK · 단과대학 기준, 특정 과목 필수 이수 요건 없음",
+      "quantitative_criteria": "수학교육과는 별도 기준 · 특정 과목 필수 이수 요건 없음",
       "evaluation_method": "",
-      "sourceId": "gj1-2028-courses",
-      "sourcePage": 3,
+      "sourceId": "ku-pick-202608",
+      "sourcePage": 2,
       "year": 2028,
       "subjectClassification": "common",
       "aliases": [
         "일어교육과",
-        "수학교육과",
         "체육교육과",
         "음악교육과",
         "교육공학과",
@@ -2179,10 +2191,10 @@
       "major_group": "사회과학대학",
       "core_subjects": "-",
       "recommended_subjects": "국어, 사회, 수학(대수, 미적분Ⅰ, 확률과 통계)",
-      "quantitative_criteria": "KU:PICK · 단과대학 기준, 특정 과목 필수 이수 요건 없음",
+      "quantitative_criteria": "학생부위주전형 KU:PICK · 특정 과목 필수 이수 요건 없음",
       "evaluation_method": "",
-      "sourceId": "gj1-2028-courses",
-      "sourcePage": 3,
+      "sourceId": "ku-pick-202608",
+      "sourcePage": 2,
       "year": 2028,
       "subjectClassification": "common",
       "aliases": [
@@ -2199,10 +2211,10 @@
       "major_group": "경영대학",
       "core_subjects": "-",
       "recommended_subjects": "국어, 사회, 수학(대수, 미적분Ⅰ, 확률과 통계)",
-      "quantitative_criteria": "KU:PICK · 단과대학 기준, 특정 과목 필수 이수 요건 없음",
+      "quantitative_criteria": "학생부위주전형 KU:PICK · 특정 과목 필수 이수 요건 없음",
       "evaluation_method": "",
-      "sourceId": "gj1-2028-courses",
-      "sourcePage": 3,
+      "sourceId": "ku-pick-202608",
+      "sourcePage": 2,
       "year": 2028,
       "subjectClassification": "common",
       "aliases": [
@@ -2216,10 +2228,10 @@
       "major_group": "부동산과학원",
       "core_subjects": "-",
       "recommended_subjects": "국어, 사회, 수학(대수, 미적분Ⅰ, 확률과 통계)",
-      "quantitative_criteria": "KU:PICK · 단과대학 기준, 특정 과목 필수 이수 요건 없음",
+      "quantitative_criteria": "학생부위주전형 KU:PICK · 특정 과목 필수 이수 요건 없음",
       "evaluation_method": "",
-      "sourceId": "gj1-2028-courses",
-      "sourcePage": 3,
+      "sourceId": "ku-pick-202608",
+      "sourcePage": 2,
       "year": 2028,
       "subjectClassification": "common",
       "aliases": [
@@ -2231,11 +2243,11 @@
       "campus": "서울",
       "major_group": "이과대학",
       "core_subjects": "-",
-      "recommended_subjects": "수학(대수, 미적분Ⅰ·Ⅱ, 확률과 통계), 과학 일반선택 후 진로선택",
-      "quantitative_criteria": "KU:PICK · 단과대학 기준, 특정 과목 필수 이수 요건 없음",
+      "recommended_subjects": "수학(대수, 미적분Ⅰ·Ⅱ, 확률과 통계), 과학 일반선택 우선 이수",
+      "quantitative_criteria": "학생부위주전형 KU:PICK · 특정 과목 필수 이수 요건 없음",
       "evaluation_method": "",
-      "sourceId": "gj1-2028-courses",
-      "sourcePage": 3,
+      "sourceId": "ku-pick-202608",
+      "sourcePage": 2,
       "year": 2028,
       "subjectClassification": "common",
       "aliases": [
@@ -2249,11 +2261,11 @@
       "campus": "서울",
       "major_group": "건축대학",
       "core_subjects": "-",
-      "recommended_subjects": "수학(대수, 미적분Ⅰ·Ⅱ, 확률과 통계), 과학 일반선택 후 진로선택",
-      "quantitative_criteria": "KU:PICK · 단과대학 기준, 특정 과목 필수 이수 요건 없음",
+      "recommended_subjects": "수학(대수, 미적분Ⅰ·Ⅱ, 확률과 통계), 과학 일반선택 우선 이수",
+      "quantitative_criteria": "학생부위주전형 KU:PICK · 특정 과목 필수 이수 요건 없음",
       "evaluation_method": "",
-      "sourceId": "gj1-2028-courses",
-      "sourcePage": 3,
+      "sourceId": "ku-pick-202608",
+      "sourcePage": 2,
       "year": 2028,
       "subjectClassification": "common",
       "aliases": [
@@ -2265,39 +2277,58 @@
     {
       "university": "건국대",
       "campus": "서울",
-      "major_group": "융합과학기술원",
+      "major_group": "사범대학 수학교육과",
       "core_subjects": "-",
-      "recommended_subjects": "수학(대수, 미적분Ⅰ·Ⅱ, 확률과 통계), 과학 일반선택 후 진로선택",
-      "quantitative_criteria": "과목 가이드 명칭 · 2028 시행계획과 단과대학명이 달라 적용 미확정",
+      "recommended_subjects": "수학(대수, 미적분Ⅰ·Ⅱ, 확률과 통계), 과학 일반선택 우선 이수",
+      "quantitative_criteria": "학생부위주전형 KU:PICK · 특정 과목 필수 이수 요건 없음",
       "evaluation_method": "",
-      "sourceId": "gj1-2028-courses",
-      "sourcePage": 3,
+      "sourceId": "ku-pick-202608",
+      "sourcePage": 2,
       "year": 2028,
       "subjectClassification": "common"
     },
     {
       "university": "건국대",
       "campus": "서울",
-      "major_group": "생명과학대학",
+      "major_group": "융합생명과학대학",
       "core_subjects": "-",
-      "recommended_subjects": "수학(대수, 미적분Ⅰ·Ⅱ, 확률과 통계), 과학 일반선택 후 진로선택",
-      "quantitative_criteria": "과목 가이드 명칭 · 2028 시행계획과 단과대학명이 달라 적용 미확정",
+      "recommended_subjects": "수학(대수, 미적분Ⅰ·Ⅱ, 확률과 통계), 과학 일반선택 우선 이수",
+      "quantitative_criteria": "학생부위주전형 KU:PICK · 특정 과목 필수 이수 요건 없음",
       "evaluation_method": "",
-      "sourceId": "gj1-2028-courses",
-      "sourcePage": 3,
+      "sourceId": "ku-pick-202608",
+      "sourcePage": 2,
       "year": 2028,
-      "subjectClassification": "common"
+      "subjectClassification": "common",
+      "aliases": [
+        "첨단바이오공학부",
+        "줄기세포재생공학전공",
+        "의생명공학전공",
+        "첨단동물생명공학전공",
+        "생명공학부",
+        "시스템생명공학과",
+        "융합생명공학과",
+        "식품융합학부",
+        "식품공학전공",
+        "식품유통경제전공",
+        "환경생태과학부",
+        "환경보건전공",
+        "산림조경전공",
+        "동물자원과학과",
+        "생명과학과",
+        "식량자원과학과",
+        "융합생명과학대학자유전공학부"
+      ]
     },
     {
       "university": "건국대",
       "campus": "서울",
       "major_group": "수의과대학",
       "core_subjects": "-",
-      "recommended_subjects": "수학(대수, 미적분Ⅰ·Ⅱ, 확률과 통계), 과학 일반선택 후 진로선택",
-      "quantitative_criteria": "KU:PICK · 단과대학 기준, 특정 과목 필수 이수 요건 없음",
+      "recommended_subjects": "수학(대수, 미적분Ⅰ·Ⅱ, 확률과 통계), 과학 일반선택 우선 이수",
+      "quantitative_criteria": "학생부위주전형 KU:PICK · 특정 과목 필수 이수 요건 없음",
       "evaluation_method": "",
-      "sourceId": "gj1-2028-courses",
-      "sourcePage": 3,
+      "sourceId": "ku-pick-202608",
+      "sourcePage": 2,
       "year": 2028,
       "subjectClassification": "common",
       "aliases": [
@@ -2310,11 +2341,11 @@
       "campus": "서울",
       "major_group": "공과대학",
       "core_subjects": "-",
-      "recommended_subjects": "수학(대수, 미적분Ⅰ·Ⅱ, 확률과 통계), 과학 일반선택 후 진로선택 / 미적분Ⅰ·Ⅱ, 기하, 물리학 이수 추천",
-      "quantitative_criteria": "KU:PICK · 단과대학 기준, 특정 과목 필수 이수 요건 없음",
+      "recommended_subjects": "수학(대수, 미적분Ⅰ·Ⅱ, 확률과 통계), 과학 일반선택 우선 이수 / 미적분Ⅰ·Ⅱ, 기하, 물리학 추천",
+      "quantitative_criteria": "학생부위주전형 KU:PICK · 특정 과목 필수 이수 요건 없음",
       "evaluation_method": "",
-      "sourceId": "gj1-2028-courses",
-      "sourcePage": 3,
+      "sourceId": "ku-pick-202608",
+      "sourcePage": 2,
       "year": 2028,
       "subjectClassification": "common",
       "aliases": [
@@ -2322,10 +2353,15 @@
         "기계·로봇·자동차공학부",
         "전기전자공학부",
         "화공·생명·에너지공학부",
-        "컴퓨터공학부",
         "재료공학과",
         "생물공학과",
-        "산업공학과"
+        "산업공학과",
+        "인공지능컴퓨터공학부",
+        "인공지능학과",
+        "컴퓨터공학과",
+        "항공우주·모빌리티공학과",
+        "첨단융합공학부",
+        "공과대학자유전공학부"
       ]
     },
     {
@@ -2334,10 +2370,10 @@
       "major_group": "KU자유전공학부",
       "core_subjects": "-",
       "recommended_subjects": "계열과 관계없이 진로와 적성에 따라 선택",
-      "quantitative_criteria": "KU:PICK · 단과대학 기준, 특정 과목 필수 이수 요건 없음",
+      "quantitative_criteria": "학생부위주전형 KU:PICK · 특정 과목 필수 이수 요건 없음",
       "evaluation_method": "",
-      "sourceId": "gj1-2028-courses",
-      "sourcePage": 3,
+      "sourceId": "ku-pick-202608",
+      "sourcePage": 2,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -2349,7 +2385,7 @@
       "recommended_subjects": "사회 2과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2362,7 +2398,7 @@
       "recommended_subjects": "사회 2과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2375,7 +2411,7 @@
       "recommended_subjects": "사회 2과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2388,7 +2424,7 @@
       "recommended_subjects": "사회 2과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2401,7 +2437,7 @@
       "recommended_subjects": "사회 2과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2414,7 +2450,7 @@
       "recommended_subjects": "사회 2과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2427,7 +2463,7 @@
       "recommended_subjects": "사회 2과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2440,7 +2476,7 @@
       "recommended_subjects": "사회 2과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2453,7 +2489,7 @@
       "recommended_subjects": "사회 2과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2466,7 +2502,7 @@
       "recommended_subjects": "사회 2과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2479,10 +2515,13 @@
       "recommended_subjects": "사회 2과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
-      "subjectClassification": "common"
+      "subjectClassification": "common",
+      "aliases": [
+        "경찰행정학전공"
+      ]
     },
     {
       "university": "경기대",
@@ -2492,7 +2531,7 @@
       "recommended_subjects": "사회 2과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2505,10 +2544,13 @@
       "recommended_subjects": "사회 2과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
-      "subjectClassification": "common"
+      "subjectClassification": "common",
+      "aliases": [
+        "행정학전공"
+      ]
     },
     {
       "university": "경기대",
@@ -2518,7 +2560,7 @@
       "recommended_subjects": "사회 2과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2531,7 +2573,7 @@
       "recommended_subjects": "사회 2과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2544,7 +2586,7 @@
       "recommended_subjects": "과학 3과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2557,7 +2599,7 @@
       "recommended_subjects": "과학 3과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2570,7 +2612,7 @@
       "recommended_subjects": "과학 3과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2583,7 +2625,7 @@
       "recommended_subjects": "과학 3과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2596,7 +2638,7 @@
       "recommended_subjects": "과학 3과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2609,7 +2651,7 @@
       "recommended_subjects": "과학 3과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2622,7 +2664,7 @@
       "recommended_subjects": "과학 3과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2635,7 +2677,7 @@
       "recommended_subjects": "과학 3과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2648,10 +2690,13 @@
       "recommended_subjects": "과학 3과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
-      "subjectClassification": "common"
+      "subjectClassification": "common",
+      "aliases": [
+        "신소재공학전공"
+      ]
     },
     {
       "university": "경기대",
@@ -2661,7 +2706,7 @@
       "recommended_subjects": "과학 3과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2674,7 +2719,7 @@
       "recommended_subjects": "기하, 미적분Ⅱ 중 1과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2687,7 +2732,7 @@
       "recommended_subjects": "사회 2과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2700,7 +2745,7 @@
       "recommended_subjects": "사회 2과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2713,7 +2758,7 @@
       "recommended_subjects": "사회 2과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -2726,7 +2771,7 @@
       "recommended_subjects": "사회 2과목 이상",
       "quantitative_criteria": "관심 분야 일반선택 우선 이수 권장",
       "evaluation_method": "",
-      "sourceId": "gj2-2028-courses",
+      "sourceId": "kyonggi-2028-guide",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13233,7 +13278,7 @@
       "recommended_subjects": "수학, 영어",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13246,7 +13291,7 @@
       "recommended_subjects": "수학, 영어",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common",
@@ -13265,7 +13310,7 @@
       "recommended_subjects": "수학, 영어",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13278,7 +13323,7 @@
       "recommended_subjects": "수학, 과학",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13291,7 +13336,7 @@
       "recommended_subjects": "수학, 과학",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13304,7 +13349,7 @@
       "recommended_subjects": "수학, 과학",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common",
@@ -13337,7 +13382,7 @@
       "recommended_subjects": "수학, 과학",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common",
@@ -13357,7 +13402,7 @@
       "recommended_subjects": "수학, 과학",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13370,7 +13415,7 @@
       "recommended_subjects": "수학, 과학",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common",
@@ -13391,7 +13436,7 @@
       "recommended_subjects": "수학, 과학",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common",
@@ -13409,7 +13454,7 @@
       "recommended_subjects": "수학, 과학",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13422,7 +13467,7 @@
       "recommended_subjects": "영어, 과학",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13435,7 +13480,7 @@
       "recommended_subjects": "영어, 과학",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common",
@@ -13463,7 +13508,7 @@
       "recommended_subjects": "영어, 과학",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13476,7 +13521,7 @@
       "recommended_subjects": "영어, 과학",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13489,7 +13534,7 @@
       "recommended_subjects": "국어, 영어",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13502,7 +13547,7 @@
       "recommended_subjects": "국어, 영어",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13515,7 +13560,7 @@
       "recommended_subjects": "국어, 영어",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13528,7 +13573,7 @@
       "recommended_subjects": "국어, 영어",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13541,7 +13586,7 @@
       "recommended_subjects": "국어",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13554,7 +13599,7 @@
       "recommended_subjects": "영어, 독일어",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13567,7 +13612,7 @@
       "recommended_subjects": "영어, 독일어",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13580,7 +13625,7 @@
       "recommended_subjects": "사회",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13593,7 +13638,7 @@
       "recommended_subjects": "사회",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13606,7 +13651,7 @@
       "recommended_subjects": "사회",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13619,7 +13664,7 @@
       "recommended_subjects": "과학",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13632,7 +13677,7 @@
       "recommended_subjects": "과학",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13645,7 +13690,7 @@
       "recommended_subjects": "수학",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13658,7 +13703,7 @@
       "recommended_subjects": "체육",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13671,7 +13716,7 @@
       "recommended_subjects": "영어, 사회",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13684,7 +13729,7 @@
       "recommended_subjects": "영어, 사회",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13697,7 +13742,7 @@
       "recommended_subjects": "영어",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13710,7 +13755,7 @@
       "recommended_subjects": "영어",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13723,7 +13768,7 @@
       "recommended_subjects": "영어, 스페인어",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13736,7 +13781,7 @@
       "recommended_subjects": "영어, 일본어",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13749,7 +13794,7 @@
       "recommended_subjects": "영어, 중국어",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13762,7 +13807,7 @@
       "recommended_subjects": "국어, 사회",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13775,7 +13820,7 @@
       "recommended_subjects": "영어, 프랑스어",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -13788,7 +13833,7 @@
       "recommended_subjects": "사회, 과학",
       "quantitative_criteria": "학생부종합전형 전공참고교과(안)",
       "evaluation_method": "",
-      "sourceId": "gj19-2028-courses",
+      "sourceId": "jbnu-2028-reference",
       "sourcePage": 1,
       "year": 2028,
       "subjectClassification": "common"
@@ -14683,7 +14728,8 @@
         "교육공학과",
         "국어교육과",
         "영어교육과",
-        "국제학부"
+        "국제학부",
+        "연극영화학과(영화)"
       ]
     },
     {
@@ -17948,18 +17994,18 @@
       "대학명": "가톨릭대",
       "캠퍼스": "",
       "학과·모집단위": "",
-      "권장 이유": "과학 과목명과 비고가 일치하지 않는 행은 공통으로 확인되는 내용만 사용하고 세부 조건을 미확정으로 표시했습니다.",
+      "권장 이유": "과목 간 위계를 고려해 선택합니다. 학생부종합전형에서는 학교의 개설 현황과 전체 이수 내역, 학습 경험을 함께 평가합니다.",
       "평가 성격": "수시 교과 정량·성취도 / 정시 수능 중심",
       "정시 학생부 반영": "정시 일반1·2·3: 수능100",
       "융합선택과목 반영": "수시 지역균형: 진로선택·융합선택은 성취도로 반영(국·수·영·사·과)",
-      "자료 기준일": "2025-09-30",
-      "근거·출처": "대교협 2028 모집단위별 반영과목 및 대학별 권장과목 자료집",
-      "확인 상태": "대교협 자료집 대조",
-      "안내·주의": "대교협이 2025년 9월까지 취합한 자료로 이후 대학별 수정 사항이 있을 수 있습니다.",
-      "공식 원문 URL": "https://www.hscredit.kr/dataDetail?post_seq=318",
-      "원문 유형": "대교협 자료집 열기",
+      "자료 기준일": "2025-08-29",
+      "근거·출처": "가톨릭대학교 2028학년도 대학입학전형 모집단위별 반영과목 안내",
+      "확인 상태": "대학 원문 대조",
+      "안내·주의": "대입정보포털에 게시된 대학 작성 자료입니다. 기준일은 PDF 작성일이며 권장과목을 이수하지 않아도 지원할 수 있습니다.",
+      "공식 원문 URL": "https://www.adiga.kr/cmm/com/file/fileDown.do?downLogYn=N&fileId=00000000000000240732&fileSn=1&menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000046",
+      "원문 유형": "대학 원문 열기",
       "URL 확인일": "2026-12-13",
-      "과목 자료 구분": "대교협 자료집",
+      "과목 자료 구분": "대학 원문",
       "정시 기준일": "2026-06-08",
       "정시 근거": "쎈(SEN)진학 2026학년도 고1·2학년 진학지도 자료집 395쪽"
     },
@@ -17981,20 +18027,20 @@
     },
     {
       "대학명": "건국대",
-      "캠퍼스": "",
+      "캠퍼스": "서울",
       "학과·모집단위": "",
-      "권장 이유": "서울캠퍼스 KU:PICK은 단과대학별 과목 선택 가이드입니다. 일반선택을 먼저 이수하고 진로·융합선택은 적성에 맞게 선택합니다.",
+      "권장 이유": "학생부위주전형 KU:PICK의 2022 개정 교육과정 표를 적용합니다. 수학교육과는 이학·공학·건축·생명 기준에 따릅니다.",
       "평가 성격": "수시 교과 정량+교과정성 / 정시 일부 교과정성",
       "정시 학생부 반영": "정시 가·나군 수능100, 다군 수능90+교과정성10",
       "융합선택과목 반영": "수시 KU지역균형·기회균형: 융합선택 미반영",
-      "자료 기준일": "2025-10-23",
-      "근거·출처": "건국대 2028학년도 입학전형 변경사항 및 KU:PICK",
-      "확인 상태": "교육청 사본 대조",
-      "안내·주의": "기준일은 교육청 게시일입니다. 대학의 이후 변경 공지가 우선합니다.",
-      "공식 원문 URL": "https://jinhak.jge.go.kr/index.php?sid=16&wbb=md%3Aview%3Bpage%3A367%3Bq%3A367%3Bsearch%3A%3Buid%3A360%3B",
-      "원문 유형": "교육청 사본 열기",
+      "자료 기준일": "2026-08-25",
+      "근거·출처": "건국대 학생부위주전형 계열별 이수추천과목 · 2022 개정 교육과정",
+      "확인 상태": "대학 원문 대조",
+      "안내·주의": "학생부위주전형에서 전체 이수 이력과 수업 내용을 함께 평가합니다. 특정 과목 이수는 필수가 아닙니다.",
+      "공식 원문 URL": "https://admission.konkuk.ac.kr/bbs/admission/6282/1204355/artclView.do",
+      "원문 유형": "입학처 공지 열기",
       "URL 확인일": "2026-12-13",
-      "과목 자료 구분": "교육청 사본",
+      "과목 자료 구분": "대학 원문",
       "정시 기준일": "2026-06-08",
       "정시 근거": "쎈(SEN)진학 2026학년도 고1·2학년 진학지도 자료집 395쪽"
     },
@@ -18006,14 +18052,14 @@
       "평가 성격": "수시 교과 정량 / 정시 일부 학생부교과",
       "정시 학생부 반영": "정시 일반1 수능100, 일반2 수능95+학생부교과5",
       "융합선택과목 반영": "수시 학교장추천은 융합선택 최대 2과목 반영, 교과성적우수자·논술은 미반영; 정시 일반2는 최대 4과목 반영",
-      "자료 기준일": "2025-10-23",
+      "자료 기준일": "2026-12-13",
       "근거·출처": "경기대 2028학년도 모집단위별 과목선택 가이드",
-      "확인 상태": "교육청 사본 대조",
-      "안내·주의": "기준일은 교육청 게시일입니다. 대학의 이후 변경 공지가 우선합니다.",
-      "공식 원문 URL": "https://jinhak.jge.go.kr/index.php?sid=16&wbb=md%3Aview%3Bpage%3A367%3Bq%3A367%3Bsearch%3A%3Buid%3A360%3B",
-      "원문 유형": "교육청 사본 열기",
+      "확인 상태": "대학 원문 대조",
+      "안내·주의": "시행계획 예고 전 작성된 가이드입니다. 자료 기준일은 입학처 원문 대조일입니다.",
+      "공식 원문 URL": "https://enter.kyonggi.ac.kr/cms/FR_BBS_CON/BoardView.do?BBS_SEQ=4321&BOARD_SEQ=1&CONTENTS_NO=3&MENU_ID=210&SITE_NO=2",
+      "원문 유형": "입학처 공지 열기",
       "URL 확인일": "2026-12-13",
-      "과목 자료 구분": "교육청 사본",
+      "과목 자료 구분": "대학 원문",
       "정시 기준일": "2026-06-08",
       "정시 근거": "쎈(SEN)진학 2026학년도 고1·2학년 진학지도 자료집 396쪽"
     },
@@ -18393,14 +18439,14 @@
       "평가 성격": "수시 학생부종합 서류·면접, 학생부교과 정량 / 정시 수능 중심",
       "정시 학생부 반영": "정시 일반: 수능 100%; 예체능 일부는 학생부교과·실기 반영",
       "융합선택과목 반영": "학생부교과: 공통·일반·진로·융합선택 모두 반영(성취도만 있는 과목도 반영)",
-      "자료 기준일": "2025-10-23",
+      "자료 기준일": "2025-08-23",
       "근거·출처": "전북대 2028학년도 학생부종합전형 모집단위별 전공참고교과(안)",
-      "확인 상태": "교육청 사본 대조",
-      "안내·주의": "기준일은 교육청 게시일입니다. 대학의 이후 변경 공지가 우선합니다.",
-      "공식 원문 URL": "https://jinhak.jge.go.kr/index.php?sid=16&wbb=md%3Aview%3Bpage%3A368%3Bq%3A368%3Bsearch%3A%3Buid%3A359%3B",
-      "원문 유형": "교육청 사본 열기",
+      "확인 상태": "대학 원문 대조",
+      "안내·주의": "입학처의 학생부종합전형 전공참고교과 안내입니다. 이후 변경 공지가 우선합니다.",
+      "공식 원문 URL": "https://enter.jbnu.ac.kr/detail.do?board_seq=39362&categoryid=0&menuurl=n5%2FP1yX8Zyh%2Fvtvla1KeyA%3D%3D&pageNo=1",
+      "원문 유형": "대학 원문 열기",
       "URL 확인일": "2026-12-13",
-      "과목 자료 구분": "교육청 사본",
+      "과목 자료 구분": "대학 원문",
       "정시 기준일": "2026-06-08",
       "정시 근거": "전북대 2028학년도 대학입학전형 시행계획 46~53쪽(울산교육청 게시본 대조)"
     },
@@ -18968,28 +19014,6 @@
       "kind": "대학 원문",
       "published": "2026-07-07"
     },
-    "gj1-2028-courses": {
-      "title": "건국대 2028학년도 입학전형 변경사항 및 KU:PICK",
-      "url": "https://jinhak.jge.go.kr/decoboard/download.php?uid=2860",
-      "pageUrl": "https://jinhak.jge.go.kr/index.php?sid=16&wbb=md%3Aview%3Bpage%3A367%3Bq%3A367%3Bsearch%3A%3Buid%3A360%3B",
-      "year": 2028,
-      "reviewed": "2026-12-13",
-      "sha256": "cfbdef4161ec8dab93da44bf36c84c4d4637dd3d46c4c74a66c25ef894b1f9e5",
-      "scope": "광주광역시교육청 진로진학지원센터 게시 대학 발행 문서. 게시일 기준.",
-      "kind": "교육청 사본",
-      "archived": "2025-10-23"
-    },
-    "gj2-2028-courses": {
-      "title": "경기대 2028학년도 모집단위별 과목선택 가이드",
-      "url": "https://jinhak.jge.go.kr/decoboard/download.php?uid=2861",
-      "pageUrl": "https://jinhak.jge.go.kr/index.php?sid=16&wbb=md%3Aview%3Bpage%3A367%3Bq%3A367%3Bsearch%3A%3Buid%3A360%3B",
-      "year": 2028,
-      "reviewed": "2026-12-13",
-      "sha256": "0fa8f00c739568426ad34c5fed16210d25fd5f5a4c812630ffc2e23cd93e3af1",
-      "scope": "광주광역시교육청 진로진학지원센터 게시 대학 발행 문서. 게시일 기준.",
-      "kind": "교육청 사본",
-      "archived": "2025-10-23"
-    },
     "gj10-2028-courses": {
       "title": "부산대 2028학년도 입학생 대상 고교 과목 선택 가이드",
       "url": "https://jinhak.jge.go.kr/decoboard/download.php?uid=2866",
@@ -19008,17 +19032,6 @@
       "year": 2028,
       "reviewed": "2026-12-13",
       "sha256": "a208177b8893ae0fe9196896c968688704fa859f9c6468cf5852f8a467b4b9c5",
-      "scope": "광주광역시교육청 진로진학지원센터 게시 대학 발행 문서. 게시일 기준.",
-      "kind": "교육청 사본",
-      "archived": "2025-10-23"
-    },
-    "gj19-2028-courses": {
-      "title": "전북대 2028학년도 학생부종합전형 모집단위별 전공참고교과(안)",
-      "url": "https://jinhak.jge.go.kr/decoboard/download.php?uid=2854",
-      "pageUrl": "https://jinhak.jge.go.kr/index.php?sid=16&wbb=md%3Aview%3Bpage%3A368%3Bq%3A368%3Bsearch%3A%3Buid%3A359%3B",
-      "year": 2028,
-      "reviewed": "2026-12-13",
-      "sha256": "01492f4170b0ce759113fef04a27770bf46be240a012e80f47bb1510caf2948b",
       "scope": "광주광역시교육청 진로진학지원센터 게시 대학 발행 문서. 게시일 기준.",
       "kind": "교육청 사본",
       "archived": "2025-10-23"
@@ -19053,43 +19066,345 @@
       "reviewed": "2026-12-13",
       "sha256": "0f63baca87187cf5a7493b28e656fcdc64d8c2f40a8f0096e9816d040fbe0323",
       "scope": "2~3쪽 단일계열 학생부종합 일반전형Ⅰ 학업능력 평가 범위."
+    },
+    "ku-pick-202608": {
+      "title": "건국대 학생부위주전형 계열별 이수추천과목 · 2022 개정 교육과정",
+      "url": "https://admission.konkuk.ac.kr/bbs/admission/6282/1224313/download.do",
+      "pageUrl": "https://admission.konkuk.ac.kr/bbs/admission/6282/1204355/artclView.do",
+      "year": 2028,
+      "reviewed": "2026-12-13",
+      "sha256": "723e1e094cee531d7082ee90c4f04de7e07c20cda777c01640c3154f7c4491c1",
+      "scope": "학생부위주전형에서 전체 이수 이력과 수업 내용을 함께 평가합니다. 특정 과목 이수는 필수가 아닙니다.",
+      "kind": "대학 원문",
+      "revised": "2026-08-25"
+    },
+    "kyonggi-2028-guide": {
+      "title": "경기대 2028학년도 모집단위별 과목선택 가이드",
+      "url": "https://enter.kyonggi.ac.kr/ajaxfile/FR_SVC/FileDown.do?GBN=X01&BOARD_SEQ=1&SITE_NO=2&BBS_SEQ=4321&FILE_SEQ=1",
+      "pageUrl": "https://enter.kyonggi.ac.kr/cms/FR_BBS_CON/BoardView.do?BBS_SEQ=4321&BOARD_SEQ=1&CONTENTS_NO=3&MENU_ID=210&SITE_NO=2",
+      "year": 2028,
+      "reviewed": "2026-12-13",
+      "sha256": "0fa8f00c739568426ad34c5fed16210d25fd5f5a4c812630ffc2e23cd93e3af1",
+      "scope": "시행계획 예고 전 작성된 가이드입니다. 자료 기준일은 입학처 원문 대조일입니다.",
+      "kind": "대학 원문",
+      "basisDate": "2026-12-13"
+    },
+    "catholic-2028-adiga": {
+      "title": "가톨릭대학교 2028학년도 대학입학전형 모집단위별 반영과목 안내",
+      "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?downLogYn=N&fileId=00000000000000240732&fileSn=1&menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000046",
+      "pageUrl": "https://www.adiga.kr/cmm/com/file/fileDown.do?downLogYn=N&fileId=00000000000000240732&fileSn=1&menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000046",
+      "year": 2028,
+      "basisDate": "2025-08-29",
+      "reviewed": "2026-12-13",
+      "sha256": "91b959bfe9d38dfc22682528213424557999f255205fd765e8078abf59261085",
+      "scope": "대입정보포털에 게시된 대학 작성 자료입니다. 기준일은 PDF 작성일이며 권장과목을 이수하지 않아도 지원할 수 있습니다.",
+      "kind": "대학 원문"
+    },
+    "jbnu-2028-reference": {
+      "title": "전북대 2028학년도 학생부종합전형 모집단위별 전공참고교과(안)",
+      "url": "https://enter.jbnu.ac.kr/file/download.do?sfn=20250823125652416_2028%ed%95%99%eb%85%84%eb%8f%84+%ed%95%99%ec%83%9d%eb%b6%80%ec%a2%85%ed%95%a9%ec%a0%84%ed%98%95+%eb%aa%a8%ec%a7%91%eb%8b%a8%ec%9c%84%eb%b3%84+%ec%a0%84%ea%b3%b5%ec%b0%b8%ea%b3%a0%ea%b5%90%ea%b3%bc(%ec%95%88)_%ec%96%b4%ec%8b%9c%ec%8a%a4%ed%8a%b8+%ec%a0%9c%ec%b6%9c%ec%9a%a9.pdf&ofn=2028%ed%95%99%eb%85%84%eb%8f%84+%ed%95%99%ec%83%9d%eb%b6%80%ec%a2%85%ed%95%a9%ec%a0%84%ed%98%95+%eb%aa%a8%ec%a7%91%eb%8b%a8%ec%9c%84%eb%b3%84+%ec%a0%84%ea%b3%b5%ec%b0%b8%ea%b3%a0%ea%b5%90%ea%b3%bc(%ec%95%88)_%ec%96%b4%ec%8b%9c%ec%8a%a4%ed%8a%b8+%ec%a0%9c%ec%b6%9c%ec%9a%a9.pdf",
+      "pageUrl": "https://enter.jbnu.ac.kr/detail.do?board_seq=39362&categoryid=0&menuurl=n5%2FP1yX8Zyh%2Fvtvla1KeyA%3D%3D&pageNo=1",
+      "year": 2028,
+      "basisDate": "2025-08-23",
+      "reviewed": "2026-12-13",
+      "sha256": "01492f4170b0ce759113fef04a27770bf46be240a012e80f47bb1510caf2948b",
+      "scope": "입학처의 학생부종합전형 전공참고교과 안내입니다. 이후 변경 공지가 우선합니다.",
+      "kind": "대학 원문"
     }
   },
   "targetYear": 2028,
-  "unconfirmedNames": {
-    "가톨릭대": [
-      "바이오메디컬화학과",
-      "바이오로직스학과",
-      "바이오메디컬소프트웨어학과",
-      "AI의공학계열"
-    ],
-    "건국대": [
-      "독어독문학과",
-      "사회복지학과",
-      "기계항공공학부",
-      "화학공학부",
-      "신소재공학과",
-      "생명과학특성학과",
-      "동물자원과학과",
-      "식량자원과학과",
-      "축산식품생명공학과",
-      "식품유통공학과",
-      "환경보건과학과",
-      "산림조경학과"
-    ],
-    "경기대": [
-      "행정학과",
-      "경찰행정학과",
-      "신소재공학전공",
-      "산업경영공학전공",
-      "스포츠과학부"
-    ],
-    "전북대": [
-      "스마트광학과"
-    ],
-    "한양대": [
-      "소프트웨어대학 / 인공지능대학",
-      "예술·체육대학 (전 학과)"
-    ]
-  }
+  "unitSources": {
+    "가톨릭대": {
+      "title": "가톨릭대 2028학년도 대학입학전형계획",
+      "url": "https://ipsi.catholic.ac.kr/file/download.do?sfn=20260528043239511_2028%ed%95%99%eb%85%84%eb%8f%84+%ea%b0%80%ed%86%a8%eb%a6%ad%eb%8c%80%ed%95%99%ea%b5%90+%eb%8c%80%ed%95%99%ec%9e%85%ed%95%99%ec%a0%84%ed%98%95+%ec%8b%9c%ed%96%89%ea%b3%84%ed%9a%8d_%ec%b5%9c%ec%a2%85(0528).pdf&ofn=2028%ed%95%99%eb%85%84%eb%8f%84+%ea%b0%80%ed%86%a8%eb%a6%ad%eb%8c%80%ed%95%99%ea%b5%90+%eb%8c%80%ed%95%99%ec%9e%85%ed%95%99%ec%a0%84%ed%98%95+%ec%8b%9c%ed%96%89%ea%b3%84%ed%9a%8d_%ec%b5%9c%ec%a2%85(0528).pdf",
+      "sha256": "0165da37be523c0fc906ec3266bab6a7eeb15b5a2ece6433e26aca3f0a0afef0",
+      "reviewed": "2026-12-13"
+    },
+    "건국대": {
+      "title": "건국대 2028학년도 대학입학전형계획",
+      "url": "https://admission.konkuk.ac.kr/enterTbc/admission/5/67/pdf/fileDownload.do",
+      "sha256": "4b7cf960ac6406dd1d0eb1f09fa4448c64fc7ddba42bb75eb17a01e83771970b",
+      "reviewed": "2026-12-13",
+      "additional": [
+        {
+          "label": "학사구조개편표 1쪽",
+          "url": "https://cee.konkuk.ac.kr/bbs/cse/775/1203449/download.do#page=1"
+        },
+        {
+          "label": "대학 학보 개편 안내",
+          "url": "https://popkon.konkuk.ac.kr/news/articleView.html?idxno=23018"
+        }
+      ]
+    },
+    "경기대": {
+      "title": "경기대 2028학년도 대학입학전형계획",
+      "url": "https://enter.kyonggi.ac.kr/ajaxfile/FR_SVC/FileDown.do?GBN=X01&BOARD_SEQ=1&SITE_NO=2&BBS_SEQ=4364&FILE_SEQ=14",
+      "sha256": "86633a092209c6206e5a24f210a2cde9c410668d24eb427d8517f2f14c3087e3",
+      "reviewed": "2026-12-13"
+    },
+    "전북대": {
+      "title": "전북대 2028학년도 대학입학전형계획",
+      "url": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876929&q_fileId=740ae2d8-a30d-4180-857b-22402636dc6e",
+      "sha256": "853c2505ae858d196b727bfc092b9ebc01db4eb07baeec539907724f534fe0f7",
+      "reviewed": "2026-12-13"
+    },
+    "한양대": {
+      "title": "한양대 2028학년도 대학입학전형계획",
+      "url": "https://go.hanyang.ac.kr/file/download.do?menu=boardfile&file_no=3471",
+      "sha256": "39610c1170c208271cea559496e124b220bf589eb57d916cb7538c60c1f51030",
+      "reviewed": "2026-12-13"
+    }
+  },
+  "unitReviews": [
+    {
+      "university": "가톨릭대",
+      "campus": "",
+      "name": "바이오메디컬화학과",
+      "status": "명칭 확인 필요",
+      "page": 7,
+      "note": "시행계획에는 바이오메디컬화학공학과로 기재돼 있습니다. 같은 모집단위인지 확인되지 않아 과목을 자동으로 연결하지 않았습니다.",
+      "choices": [
+        "바이오메디컬화학공학과"
+      ]
+    },
+    {
+      "university": "가톨릭대",
+      "campus": "",
+      "name": "바이오로직스학과",
+      "status": "명칭 확인 필요",
+      "page": 7,
+      "note": "시행계획에는 바이오로직스공학부로 기재돼 있습니다. 같은 모집단위인지 확인되지 않아 과목을 자동으로 연결하지 않았습니다.",
+      "choices": [
+        "바이오로직스공학부"
+      ]
+    },
+    {
+      "university": "가톨릭대",
+      "campus": "",
+      "name": "AI의공학계열",
+      "status": "명칭 확인 필요",
+      "page": 7,
+      "note": "시행계획에는 AI의공학과로 기재돼 있습니다. 같은 모집단위인지 확인되지 않아 과목을 자동으로 연결하지 않았습니다.",
+      "choices": [
+        "AI의공학과"
+      ]
+    },
+    {
+      "university": "가톨릭대",
+      "campus": "캠퍼스 미기재",
+      "name": "바이오메디컬소프트웨어학과",
+      "status": "과목 확인",
+      "page": 7,
+      "note": "가톨릭대가 대입정보포털에 게시한 2028 반영과목 표에서 과학 B유형으로 안내합니다.",
+      "group": "바이오메디컬소프트웨어학과"
+    },
+    {
+      "university": "건국대",
+      "campus": "서울",
+      "name": "독어독문학과",
+      "status": "모집단위 미확인",
+      "page": 13,
+      "note": "서울캠퍼스 2028 모집단위 목록에 이 학과명이 없습니다. 다른 캠퍼스나 유사 학과의 과목은 적용하지 않습니다."
+    },
+    {
+      "university": "건국대",
+      "campus": "서울",
+      "name": "사회복지학과",
+      "status": "모집단위 미확인",
+      "page": 13,
+      "note": "서울캠퍼스 2028 모집단위 목록에 이 학과명이 없습니다. 다른 캠퍼스나 유사 학과의 과목은 적용하지 않습니다."
+    },
+    {
+      "university": "건국대",
+      "campus": "서울",
+      "name": "신소재공학과",
+      "status": "명칭 확인 필요",
+      "page": 13,
+      "note": "서울캠퍼스 모집단위에는 재료공학과가 있습니다. 신소재공학과와 같은 학과로 확인되지는 않았습니다.",
+      "choices": [
+        "재료공학과"
+      ]
+    },
+    {
+      "university": "건국대",
+      "campus": "서울",
+      "name": "기계항공공학부",
+      "status": "단과대학 공통",
+      "page": 13,
+      "note": "개편표의 기계·로봇·자동차공학부와 항공우주·모빌리티공학과는 모두 2028 공과대학 소속입니다. 공통 추천만 표시합니다.",
+      "group": "공과대학",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "university": "건국대",
+      "campus": "서울",
+      "name": "화학공학부",
+      "status": "단과대학 공통",
+      "page": 13,
+      "note": "개편표의 화공·생명·에너지공학부와 재료공학과는 모두 2028 공과대학 소속입니다. 공통 추천만 표시합니다.",
+      "group": "공과대학",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "university": "건국대",
+      "campus": "서울",
+      "name": "동물자원과학과",
+      "status": "소속 확인",
+      "page": 14,
+      "note": "동물자원과학과는 2028 융합생명과학대학 소속입니다.",
+      "group": "융합생명과학대학"
+    },
+    {
+      "university": "건국대",
+      "campus": "서울",
+      "name": "식량자원과학과",
+      "status": "소속 확인",
+      "page": 14,
+      "note": "식량자원과학과는 2028 융합생명과학대학 소속입니다.",
+      "group": "융합생명과학대학"
+    },
+    {
+      "university": "건국대",
+      "campus": "서울",
+      "name": "생명과학특성학과",
+      "status": "단과대학 공통",
+      "page": 14,
+      "note": "개편 후 생명과학과 기준입니다. 융합생명과학대학 공통 추천만 표시합니다.",
+      "group": "융합생명과학대학",
+      "refs": [
+        1
+      ]
+    },
+    {
+      "university": "건국대",
+      "campus": "서울",
+      "name": "축산식품생명공학과",
+      "status": "단과대학 공통",
+      "page": 14,
+      "note": "개편 후 식품융합학부 기준입니다. 융합생명과학대학 공통 추천만 표시합니다.",
+      "group": "융합생명과학대학",
+      "refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "university": "건국대",
+      "campus": "서울",
+      "name": "식품유통공학과",
+      "status": "단과대학 공통",
+      "page": 14,
+      "note": "개편 후 식품융합학부 기준입니다. 융합생명과학대학 공통 추천만 표시합니다.",
+      "group": "융합생명과학대학",
+      "refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "university": "건국대",
+      "campus": "서울",
+      "name": "환경보건과학과",
+      "status": "단과대학 공통",
+      "page": 14,
+      "note": "개편 후 환경생태과학부 환경보건전공 기준입니다. 융합생명과학대학 공통 추천만 표시합니다.",
+      "group": "융합생명과학대학",
+      "refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "university": "건국대",
+      "campus": "서울",
+      "name": "산림조경학과",
+      "status": "단과대학 공통",
+      "page": 14,
+      "note": "개편 후 환경생태과학부 산림조경전공 기준입니다. 융합생명과학대학 공통 추천만 표시합니다.",
+      "group": "융합생명과학대학",
+      "refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "university": "경기대",
+      "campus": "수원",
+      "name": "행정학과",
+      "status": "모집단위 기준",
+      "page": 7,
+      "note": "수원캠퍼스 2028 공공인재학부 행정학전공 기준입니다.",
+      "group": "공공인재학부"
+    },
+    {
+      "university": "경기대",
+      "campus": "수원",
+      "name": "경찰행정학과",
+      "status": "모집단위 기준",
+      "page": 7,
+      "note": "수원캠퍼스 2028 공공안전학부 경찰행정학전공 기준입니다.",
+      "group": "공공안전학부"
+    },
+    {
+      "university": "경기대",
+      "campus": "수원",
+      "name": "신소재공학전공",
+      "status": "모집단위 기준",
+      "page": 8,
+      "note": "수원캠퍼스 2028 신소재화학공학부 신소재공학전공 기준입니다.",
+      "group": "신소재화학공학부"
+    },
+    {
+      "university": "경기대",
+      "campus": "수원",
+      "name": "산업경영공학전공",
+      "status": "모집단위 기준",
+      "page": 7,
+      "note": "수원캠퍼스 2028 산업경영공학과 기준입니다.",
+      "group": "산업경영공학과"
+    },
+    {
+      "university": "경기대",
+      "campus": "수원",
+      "name": "스포츠과학부",
+      "status": "과목 미확인",
+      "page": 7,
+      "note": "수원캠퍼스 실기 전형에 포함됩니다. 대학의 과목선택 가이드에는 스포츠과학부가 실려 있지 않습니다."
+    },
+    {
+      "university": "전북대",
+      "campus": "",
+      "name": "스마트광학과",
+      "status": "모집단위 미확인",
+      "page": 10,
+      "note": "시행계획의 모집단위·학부(과) 목록과 학생부종합전형 전공참고교과 표에 이 명칭이 없습니다."
+    },
+    {
+      "university": "한양대",
+      "campus": "서울",
+      "name": "소프트웨어대학 / 인공지능대학",
+      "status": "모집단위별 확인",
+      "page": 5,
+      "note": "서울은 컴퓨터소프트웨어학부와 데이터사이언스학부가 자연계열입니다. ERICA 인공지능학과는 별도 항목입니다.",
+      "choices": [
+        "컴퓨터소프트웨어학부",
+        "데이터사이언스학부"
+      ]
+    },
+    {
+      "university": "한양대",
+      "campus": "서울",
+      "name": "예술·체육대학 (전 학과)",
+      "status": "모집단위별 확인",
+      "page": 6,
+      "note": "서울 연극영화학과(영화)는 인문계열로 권장이수과목이 없습니다. 연출및스탭·연기, 스포츠산업과학부, 무용학과는 예체능계열로 권장과목 표에 별도 안내가 없습니다.",
+      "choices": [
+        "연극영화학과(영화)"
+      ]
+    }
+  ]
 }
