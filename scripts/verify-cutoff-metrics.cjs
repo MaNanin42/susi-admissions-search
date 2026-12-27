@@ -6,14 +6,16 @@ const html=read('modules/admission-2028/index.html');
 const built=unpack(JSON.parse(read('modules/admission-2028/explorer-data.json')));
 const c={};vm.createContext(c);vm.runInContext(read('modules/admission-2028/scripts/real-ui.js'),c);
 const points=s=>s?.status==='matched'&&(s.perfectScore>0||(!Number.isFinite(s.grade50)&&!Number.isFinite(s.grade70)&&[s.point50,s.point70].some(Number.isFinite)));
-assert.equal(built.length,raw.length);
+const visible=raw.filter(r=>!r.legacyDisposition2028);
+assert.deepEqual(built.map(r=>r.id),visible.map(r=>r.id));
+const originals=new Map(raw.map(r=>[r.id,r]));
 let count=0,unmatched=0;
 for(const r of built){
  assert.deepEqual(r.cutoffCurrent,db.national[r.id]);
- assert.deepEqual(r.cut70,raw.find(x=>x.id===r.id).cut70,'raw source preserved');
+ assert.deepEqual(r.cut70,originals.get(r.id).cut70,'raw source preserved');
  if(r.cutoffCurrent?.status==='matched'&&r.cutoffCurrent.year===2026&&points(r.cutoffCurrent)){
   count++;assert.equal(c.historicalCut70(r),null);assert.equal(c.cutRangeMatch(r,{cutMin:1,cutMax:9}),false);
-  assert.equal(c.dataModeMatch(r,{dataMode:'grades'}),false);assert.equal(c.dataModeMatch(r,{dataMode:'points'}),Number.isFinite(r.cutoffCurrent.point70)||(r.cutoffCurrent.grade70>=1&&r.cutoffCurrent.grade70<=9));
+  assert.equal(c.dataModeMatch(r,{dataMode:'grades'}),false);assert.equal(c.dataModeMatch(r,{dataMode:'points'}),Number.isFinite(r.cutoffCurrent.point70));
   assert.match(c.cutDisplay2026(r),/환산 70%.*만점/);
  }else if(r.cutoffCurrent?.status!=='matched'){unmatched++;assert.equal(c.historicalCut70(r),null)}
 }
@@ -33,14 +35,36 @@ assert.equal(c.historicalCut70(pointOnly),null,'converted points must never ente
 const template=read('src/index.template.html'),rc={};vm.createContext(rc);
 vm.runInContext(template.slice(template.indexOf('function cutoffHasPoints'),template.indexOf('const SN  =')),rc);
 function fn(name){const start=template.indexOf('function '+name+'(');assert.ok(start>=0);return template.slice(start,template.indexOf('\n}',start)+2)}
-vm.runInContext(['entranceInGradeRange','scoreValuesByType','getMin50'].map(fn).join('\n'),rc);
-let baselinePoints=0;
-for(const [row,slots] of Object.entries(db.baseline))for(const [slot,s] of Object.entries(slots)){
+vm.runInContext(['entranceInGradeRange','scoreValuesByType','getMinGrade'].map(fn).join('\n'),rc);
+let baselinePoints=0, referenceOnly=0, overMaximum=0;
+for(const slots of Object.values(db.baseline))for(const [slot,s] of Object.entries(slots)){
  const source=rc.cutoffEntrance({cutoffCurrent:{[slot]:s}},slot);
- if(points(s)){baselinePoints++;assert.equal(source.isScore,true);assert.equal(source.s70,s.point70===null?'':String(s.point70));assert.equal(rc.entranceInGradeRange(source,{}, {grade:1,showScoreType:true}),false);assert.equal(rc.getMin50({jtypes:[source]}),Infinity);assert.equal(rc.scoreValuesByType({jtypes:[{...source,type:'교과'}]},'교과').length,0)}
+ if(!points(s))continue;
+ baselinePoints++;
+ assert.equal(source.isScore,true);
+ for(const key of ['s50','s70']){
+   const raw=s['point'+key.slice(1)], grade=s['grade'+key.slice(1)];
+   assert.equal(source[key],Number.isFinite(raw)?String(raw):'');
+   assert.equal(rc.entranceInGradeRange(source,{}, {grade:1,gradeBasis:key,cutLo:1,cutHi:9,showScoreType:true}),false);
+   assert.equal(rc.getMinGrade({jtypes:[source]},undefined,key),Infinity);
+   assert.equal(rc.scoreValuesByType({jtypes:[{...source,type:'교과'}]},'교과',key).length,0);
+   if(source.reference&&Number.isFinite(grade))assert.equal(rc.scoreDisplay(source,key),grade+'등급');
+ }
+ if(![s.point50,s.point70].some(Number.isFinite)&&[s.grade50,s.grade70].some(Number.isFinite)){
+   referenceOnly++;
+   assert.equal(rc.metricGroup(source),'separate');
+   assert.match(rc.metricContext(source),/점수 미공개/);
+ }
+ if(s.perfectScore>0&&[s.point50,s.point70].some(n=>n>s.perfectScore)){
+   overMaximum++;
+   assert.equal(rc.metricGroup(source),'over');
+   assert.match(rc.metricContext(source),/만점.*초과/);
+ }
 }
+assert.equal(referenceOnly,42);
+assert.equal(overMaximum,128);
 const cc={DB:{records:[]},URL,document:{},Set};vm.createContext(cc);vm.runInContext(read('modules/contracts-2028/ui.js').replace(/init\(\);\s*$/,''),cc);
 assert.match(cc.historyMetric({year:2026,cut70:1,cutoffCurrent:de.cutoffCurrent}),/910점.*1000/);
 assert.equal(cc.historyMetric({gradeMean:4}),'평균 4.00등급');
-assert.ok(html.includes("cutDisplay2026(d)"));assert.ok(read('src/index.template.html').includes('t.isScore ?'));
-console.log(JSON.stringify({passed:true,actualBuilt2026PointRows:count,baselinePointSlots:baselinePoints,unknownNationalRows:unmatched,checks:'all source-backed point rows excluded from grade filters and numeric sorting; Keimyung category separation; Dong-eui 910/1000; unknown boundaries; mean preservation'},null,2));
+assert.ok(html.includes("cutDisplay2026(d)"));assert.equal(rc.scoreDisplay({isScore:true,s70:'910'},'s70'),'910점');
+console.log(JSON.stringify({passed:true,actualBuilt2026PointRows:count,baselinePointSlots:baselinePoints,referenceOnly,overMaximum,unknownNationalRows:unmatched,checks:'all source-backed point rows excluded from grade filters and numeric sorting; Keimyung category separation; Dong-eui 910/1000; unknown boundaries; mean preservation'},null,2));

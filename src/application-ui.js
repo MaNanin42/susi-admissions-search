@@ -4,11 +4,24 @@ let applicationData, sourceRequest = 0;
 const applicationFields = ['ratioSchool','ratioMajor','ratioTrack'];
 let applicationView = false, applicationRows, applicationTimer;
 
+const comparisonNotes={
+ N:'이 2027 결과에 연결된 2028 전형이 없습니다.',
+ M:'하나의 2027 결과가 여러 전형에 연결됩니다.',
+ D:'같은 이름의 전형이나 모집단위를 하나로 구분하기 어렵습니다.',
+ P:'동일한 수시 전형의 2028 모집인원이 확정되지 않았거나 비교 대상이 아닙니다.',
+ S:'발표 단위 또는 원문 행의 기준이 다릅니다.',
+ H:'전형 변경, 합산 모집 또는 캠퍼스 확인이 필요한 자료입니다.',
+ C:'두 학년도의 캠퍼스 표기가 다릅니다.',
+ T:'두 학년도의 학과명 또는 전형명이 다릅니다.',
+ K:'전형 유형을 같은 기준으로 비교하기 어렵습니다.',
+ Q:'정원 내·외 구분이 일치하지 않습니다.',
+ G:'여러 학과나 전형의 합산 인원입니다.'
+};
 function applicationResults() {
  if (applicationRows) return applicationRows;
  const {labels, schools, rows, plans} = applicationData;
  const byId = resultRecordIndex();
- const collator = new Intl.Collator('ko', {numeric:true});
+ const compare = AdmissionsUI.compareText;
  applicationRows = rows.map(([source,campus,major,track,seats,demand,ratio,precision,unit],i)=>{
   const [uni,short,previous] = schools[source];
   const match = byId.get(plans[i]);
@@ -19,10 +32,11 @@ function applicationResults() {
   const schoolText = AdmissionsUI.normalize([uni,short,branch,location,AdmissionsUI.aliases(uni)].join(' '));
   return {id:'app-'+i, uni, short, major:name, campus:location, track:admission, plan,
    schoolText, terms:schoolText+' '+AdmissionsUI.normalize(name+' '+admission),
+   holdReason:plan?'':match?'계약학과 탐색에서 별도로 다루는 전형입니다.':comparisonNotes[applicationData.reasons[i]],
    application2027:{year:2027,season:'수시',status:'final',track:admission,recruitment:seats,applicants:demand,
      ratio,ratioPrecision:precision,unitBasis:labels[unit],previouslyVerified:!!previous,reviewed:previous}};
- }).sort((a,b)=>collator.compare(a.uni,b.uni)||collator.compare(a.campus,b.campus)||
-    collator.compare(a.major,b.major)||collator.compare(a.track,b.track));
+ }).sort((a,b)=>compare(a.uni,b.uni)||compare(a.campus,b.campus)||
+    compare(a.major,b.major)||compare(a.track,b.track));
  return applicationRows;
 }
 
@@ -114,6 +128,7 @@ function setSourceView(view) {
  cancelSourceRequest();
  clearTimeout(applicationTimer);
  applicationView=view==='applications';
+ if(applicationView)$('error').textContent='';
  $('explorerApp').classList.toggle('applications-view',applicationView);
  $('showApplications').setAttribute('aria-pressed',String(applicationView));
  $('showPlans').setAttribute('aria-pressed',String(!applicationView));
@@ -167,7 +182,7 @@ function showApplicationDetail(target,d){
  target.append(node('p','모집 '+a.recruitment+'명 · 지원 '+a.applicants+'명 · 경쟁률 '+showRatio(d)));
  if(a.previouslyVerified)target.append(node('p',a.reviewed+' 최종표 · 현재 원문 재확인 보류','footnote'));
  if(a.unitBasis==='published-program-subtotal')target.append(node('p','대학이 발표한 모집단위 소계입니다.'));
- target.append(node('p','2028 모집계획과 일대일로 확인되지 않아 증감 계산을 보류했습니다.','footnote'));
+ target.append(node('p',(d.holdReason||'2028 모집계획과 일대일로 확인되지 않았습니다.')+' 증감 계산 보류','footnote'));
 }
 function searchRelatedPlan(d){
  findPlan(planLookup({type:'admissions:find-plan',university:d.uni,campus:d.campus,major:d.major}));

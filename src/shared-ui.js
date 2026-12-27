@@ -1,4 +1,4 @@
-/* Shared presentation helpers. Only public navigation, candidate counts and layout dimensions cross frames. */
+/* Shared presentation helpers. Only public navigation, program summaries, counts and layout dimensions cross frames. */
 (function () {
   'use strict';
   if(typeof document !== 'undefined' && window.parent !== window && window.addEventListener) {
@@ -46,9 +46,30 @@
     if (window.parent !== window) window.parent.postMessage(detail, '*');
     else window.dispatchEvent(new CustomEvent('admissions:navigate', { detail }));
   }
-  function reportCandidates(scope, count) {
-    if (!['admission2028', 'contracts'].includes(scope) || !Number.isInteger(count) || count < 0) return;
-    if (window.parent !== window) window.parent.postMessage({ type: 'admissions:candidates', scope, count }, '*');
+  const collator = new Intl.Collator('ko', {numeric:true});
+  const compareText = collator.compare;
+  function gradeBounds(grade, radius) {
+    const centre=Math.round(Number(grade)*100), width=Math.round(Number(radius)*100);
+    return [Math.max(100, centre-width)/100, Math.min(900, centre+width)/100];
   }
-  window.AdmissionsUI = Object.freeze({ normalize, tokens, matchesQuery, universityMatches, aliases, navigate, reportCandidates });
+  function bonusBasis(s) {
+    if (s?.year!==2026) return '';
+    const school=String(s.university||'').split('[')[0];
+    if(school==='명지대학교' && /^(학교장추천|교과면접)전형$/.test(s.track))return '이수학점 가산 가능';
+    if(school==='강서대학교' && /^교과우수자전형$/.test(s.track))return '진로선택 가산 가능';
+    return '';
+  }
+  function publicProgram(row) {
+    const text = key => typeof row?.[key] === 'string' ? row[key].trim().slice(0,160) : '';
+    return {uni:text('uni'),major:text('major'),campus:text('campus'),track:text('track'),
+      quota:Number.isSafeInteger(row?.quota) && row.quota>=0 ? row.quota : null};
+  }
+  function reportCandidates(scope, count, rows) {
+    if (!['admission2028', 'contracts'].includes(scope) || !Number.isInteger(count) || count < 0) return;
+    if (window.parent === window) return;
+    const message={type:'admissions:candidates',scope,count};
+    if (Array.isArray(rows) && rows.length===count) message.rows=rows.map(publicProgram);
+    window.parent.postMessage(message, '*');
+  }
+  window.AdmissionsUI = Object.freeze({ normalize, tokens, matchesQuery, universityMatches, aliases, navigate, compareText, gradeBounds, bonusBasis, publicProgram, reportCandidates });
 })();

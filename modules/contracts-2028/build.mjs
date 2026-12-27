@@ -7,7 +7,7 @@ const root=path.dirname(fileURLToPath(import.meta.url));
 const read=f=>fs.readFileSync(path.join(root,f),'utf8').replace(/\r\n/g,'\n');
 const data=catalog.studentCatalog(JSON.parse(read('data.json')));
 const cutoff=JSON.parse(fs.readFileSync(path.join(root,'..','..','data','cutoff-current.json'),'utf8'));
-data.records=data.records.map(r=>({...r,history:r.history.map((h,i)=>({...h,cutoffCurrent:cutoff.contracts[r.id]?.[i]}))}));
+data.records=data.records.map(r=>({...r,history:r.history.map((h,i)=>({...h,cutoffCurrent:h.sourceType==='adiga'?undefined:cutoff.contracts[r.id]?.[i]}))}));
 const applications=JSON.parse(fs.readFileSync(path.join(root,'..','..','data','application-2027.json'),'utf8'));
 data.records=applicationLinker.linkApplications(data.records,applications);
 data.application2027Scope=applications.scope;

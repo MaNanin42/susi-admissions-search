@@ -68,8 +68,8 @@ test('current 2028 denominator and research boundary', () => {
   const research = active.filter(record => !record.official);
   assert.equal(data.records.length, 22782);
   assert.equal(active.length, 21751);
-  assert.equal(verified.length, 20185);
-  assert.equal(research.length, 1566);
+  assert.equal(verified.length, 20194);
+  assert.equal(research.length, 1557);
   assert.equal(data.records.length - active.length, 1031);
   assert.ok(research.every(record => record.researchStatus === 'needs-research'));
   assert.ok(research.every(record => record.researchLabel === '추가조사 필요'));
@@ -77,8 +77,8 @@ test('current 2028 denominator and research boundary', () => {
 
 test('coverage figures and historical source rows remain intact', () => {
   assert.equal(data.meta.current2028Candidates, 21751);
-  assert.equal(data.meta.current2028Verified, 20185);
-  assert.equal(data.meta.current2028Percent, 92.80033101926348);
+  assert.equal(data.meta.current2028Verified, 20194);
+  assert.equal(data.meta.current2028Percent, 92.84170842719875);
   assert.equal(data.meta.sourceRecords, 16412);
   assert.equal(data.meta.source, 'local source CSV excluded; integrity retained in sourceSHA256');
   assert.match(data.meta.sourceSHA256, /^[a-f0-9]{64}$/);
@@ -482,6 +482,13 @@ test('course data preserves public fields and does not invent a missing-subject 
   assert.equal(result.reviews.length,1,item.name);
   assert.equal(result.rows.length,item.group?1:0,item.name);
   if(item.group)assert.ok(result.rows[0].major_group===item.group&&result.rows[0].campus===item.campus);
+  if(item.group){
+    const row=result.rows[0], term=[row.core_subjects,row.recommended_subjects,row.quantitative_criteria].filter(Boolean).join(',').split(',').map(x=>x.trim()).find(Boolean);
+    assert.ok(term);
+    assert.ok(ctx.courseResults(item.university,item.name,'',term).rows.includes(row),item.name);
+    const empty=ctx.courseResults(item.university,item.name,'','없는과목');
+    assert.equal(empty.reviews.length+empty.rows.length,0);
+  }
   for(const choice of item.choices||[])assert.ok(ctx.courseResults(item.university,choice).rows.length>0);
  }
  for(const term of ['미적분Ⅱ 인공지능수학','미적분Ⅱ, 인공지능 수학','미적분 II,인공지능수학']){
@@ -1016,6 +1023,6 @@ if(!process.argv.includes('--read-only'))fs.writeFileSync(path.join(root, 'data'
   records: data.records.length,
   current2028Candidates: data.meta.current2028Candidates,
   current2028Verified: data.meta.current2028Verified,
-  needsResearch: 1566,
+  needsResearch: 1557,
   type: 'integrated module data, build, privacy and candidate-group checks'
 }, null, 2)}\n`, 'utf8');

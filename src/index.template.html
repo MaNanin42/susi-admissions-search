@@ -654,74 +654,6 @@ tr:hover td { background: var(--row-hover); }
 }
 
 /* ── 전형 카드 ── */
-.jtype-cell { display: flex; flex-direction: column; gap: 5px; width: 100%; min-width: 0; }
-.jtype-item {
-  display: grid; grid-template-columns: minmax(86px, .9fr) minmax(0, 1.1fr);
-  grid-template-areas: "head head" "score snt";
-  background: var(--glass-strong); border: 1px solid var(--border2);
-  border-radius: 8px; overflow: hidden; position: relative;
-  transition: border-color .12s, box-shadow .12s, transform .12s;
-  box-shadow: 0 3px 10px rgba(30,41,59,0.06);
-}
-.jtype-item:hover { border-color: var(--border3); box-shadow: var(--shadow-soft); transform: translateY(-1px); }
-.jtype-item.교과 { border-top: 2px solid var(--accent); }
-.jtype-item.종합 { border-top: 2px solid var(--accent2); }
-.jtype-item.snt-check { border-color: var(--c-amber); }
-.jtype-item.snt-fail { position: relative; }
-.jtype-item.snt-fail .jtype-head,
-.jtype-item.snt-fail .jtype-body,
-.jtype-item.snt-fail .sn-block { opacity: .22; }
-.jtype-item.snt-fail::after {
-  content: '';
-  position: absolute; inset: 0;
-  background: rgba(255,255,255,0.76);
-  border-radius: 8px;
-  border: 2px solid rgba(220,38,38,0.42);
-  z-index: 1;
-}
-.jtype-item.snt-fail::before {
-  content: '✕';
-  position: absolute; inset: 0;
-  display: flex; align-items: center; justify-content: center;
-  font-family: 'JetBrains Mono', monospace; font-weight: 900;
-  font-size: 62px; line-height: 1;
-  color: #dc2626;
-  text-shadow: 0 2px 8px rgba(220,38,38,0.18);
-  z-index: 2;
-  letter-spacing: 0;
-}
-.jtype-head {
-  grid-area: head;
-  display: flex; align-items: center; gap: 6px;
-  padding: 6px 9px 5px; border-bottom: 1px solid var(--border);
-  min-width: 0;
-}
-.jtype-type-tag {
-  font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
-  letter-spacing: .08em; text-transform: uppercase; padding: 1px 6px; border-radius: 3px;
-}
-.교과 .jtype-type-tag { background: var(--accent-bg);  color: var(--accent); }
-.종합 .jtype-type-tag { background: var(--accent2-bg); color: var(--accent2); }
-.jtype-name {
-  flex: 1; min-width: 0;
-  font-size: 13px; font-weight: 500; color: var(--text);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.jtype-body { grid-area: score; padding: 7px 9px 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; }
-.score-row { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-.score-label {
-  font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700;
-  letter-spacing: .06em; text-transform: uppercase;
-  display: inline-block; padding: 1px 5px; border-radius: 3px; margin-right: 5px;
-  vertical-align: middle;
-}
-.score-label-50 {
-  color: #fff; background: var(--accent); border: 1px solid var(--accent);
-}
-.score-label-70 {
-  color: #fff; background: var(--score-score); border: 1px solid var(--score-score);
-  opacity: .85;
-}
 .score-num {
   font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -731,20 +663,6 @@ tr:hover td { background: var(--row-hover); }
 .score-num.g-near { color: var(--score-near); background: var(--c-amber-bg); text-shadow: var(--score-near-glow); }
 .score-num.g-hard { color: var(--score-hard); background: var(--c-red-bg);   text-shadow: var(--score-hard-glow); }
 .score-num.g-none  { color: var(--text); background: transparent; }
-.score-num.g-score { color: var(--score-score); background: var(--score-score-bg); font-size: 16px; }
-.score-num-70 {
-  font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  display: inline-block; min-width: 54px; padding: 2px 8px; border-radius: 5px;
-}
-.score-num-70.g-safe  { color: var(--score-safe); background: var(--c-green-bg); text-shadow: var(--score-safe-glow); }
-.score-num-70.g-near  { color: var(--score-near); background: var(--c-amber-bg); text-shadow: var(--score-near-glow); }
-.score-num-70.g-hard  { color: var(--score-hard); background: var(--c-red-bg);   text-shadow: var(--score-hard-glow); }
-.score-num-70.g-none  { color: var(--text2); background: transparent; }
-.score-num-70.g-score { color: var(--score-score); background: var(--score-score-bg); }
-.score-empty { font-size: 12px; font-family: 'JetBrains Mono', monospace; color: var(--text3); padding: 3px 0; }
-.score-empty strong { color: var(--c-amber); font-weight: 700; }
-.score-help { display: block; margin-top: 2px; color: var(--text3); font-size: 10px; line-height: 1.5; }
 .sn-status {
   font-size: 10px; font-weight: 700; letter-spacing: .04em;
   font-family: 'JetBrains Mono', monospace;
@@ -756,24 +674,6 @@ tr:hover td { background: var(--row-hover); }
 .sn-status-check { color: var(--c-amber); background: var(--c-amber-bg); border: 1px solid var(--c-amber-ring); }
 .sn-status-missing { color: var(--c-amber); background: var(--c-amber-bg); border: 1px dashed var(--c-amber-ring); }
 .sn-status-none { color: var(--text3); background: rgba(255,255,255,0.58); border: 1px solid var(--border2); }
-.sn-reliability {
-  display: block; margin-bottom: 4px;
-  font-size: 10px; color: var(--text3); font-family: 'JetBrains Mono', monospace;
-}
-
-/* ── 수능최저 ── */
-.sn-block { grid-area: snt; min-width: 0; padding: 6px 9px 7px; border-top: none; border-left: 1px solid var(--border); background: #f1f5f9; }
-.sn-header {
-  font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
-  letter-spacing: .1em; text-transform: uppercase; color: var(--text3); margin-bottom: 3px;
-}
-.sn-grade-text { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 1px; }
-.sn-area-text  { font-size: 12px; color: var(--text2); }
-.sn-note-text  {
-  font-size: 12px; color: var(--text3); margin-top: 3px;
-  padding-left: 6px; border-left: 2px solid var(--border2); line-height: 1.6;
-}
-
 /* ── 비교 탭 ── */
 .compare-wrap { padding: 16px; overflow-y: auto; flex: 1; }
 .compare-section {
@@ -798,13 +698,7 @@ tr:hover td { background: var(--row-hover); }
 .cmp-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 14px; }
 .cmp-table tr:last-child td { border-bottom: none; }
 .cmp-table tr:hover td { background: var(--row-hover); }
-.vs-label {
-  font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
-  padding: 2px 7px; border-radius: 4px; letter-spacing: .04em;
-}
-.vs-교과 { background: var(--accent-bg);  color: var(--accent); }
-.vs-종합 { background: var(--accent2-bg); color: var(--accent2); }
-.vs-same { background: var(--border); color: var(--text3); }
+
 
 /* ── 빈 상태 ── */
 .empty-state {
@@ -829,19 +723,6 @@ tr:hover td { background: var(--row-hover); }
 
 /* ── V11.0.0 상담 운영 패널 ── */
 .result-area { min-width: 920px; }
-.jtype-item.snt-manual { border-color: var(--c-amber); background: rgba(255,251,235,0.70); }
-.jtype-item.snt-manual::before {
-  content: '확인'; position: absolute; top: 6px; right: 7px;
-  font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 800;
-  color: var(--c-amber); background: rgba(255,255,255,0.78);
-  border: 1px solid var(--c-amber-ring); border-radius: 4px; padding: 1px 5px;
-}
-.jtype-item.snt-ok { border-color: rgba(22,128,61,0.24); }
-.sn-risk-text {
-  margin-top: 5px; padding: 5px 6px; border-radius: 6px;
-  background: rgba(255,255,255,0.72); border: 1px solid var(--c-amber-ring);
-  color: var(--c-amber); font-size: 11px; line-height: 1.45;
-}
 .sn-status-check, .sn-status-missing { font-weight: 800; }
 .pick-btn {
   grid-column: 1 / -1; margin: 0 8px 8px; border: 1px solid var(--border2);
@@ -851,34 +732,6 @@ tr:hover td { background: var(--row-hover); }
 }
 .pick-btn:hover { border-color: var(--accent-ring); color: var(--accent); background: #fff; }
 .pick-btn.is-picked { color: #fff; background: var(--accent); border-color: var(--accent); }
-.counsel-board {
-  border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.76);
-  padding: 9px 18px; display: grid; grid-template-columns: 190px 1fr auto; gap: 10px;
-  align-items: start; flex-shrink: 0; backdrop-filter: blur(14px) saturate(135%);
-}
-.counsel-title { font-size: 13px; font-weight: 800; color: var(--text); }
-.counsel-sub { margin-top: 2px; font-size: 11px; color: var(--text3); line-height: 1.45; }
-.counsel-list { display: flex; flex-wrap: wrap; gap: 6px; min-height: 31px; align-items: center; }
-.counsel-empty { color: var(--text3); font-size: 12px; padding: 6px 0; }
-.counsel-chip {
-  display: inline-flex; align-items: center; gap: 6px; max-width: 360px;
-  border: 1px solid var(--border2); border-radius: 999px; background: rgba(248,250,252,0.92);
-  padding: 5px 8px 5px 10px; font-size: 12px; color: var(--text2);
-}
-.counsel-chip strong { color: var(--text); font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.counsel-chip small { color: var(--text3); font-family: 'JetBrains Mono', monospace; }
-.counsel-remove { border: none; background: transparent; color: var(--text3); cursor: pointer; font-weight: 900; }
-.counsel-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-.counsel-actions button {
-  border: 1px solid var(--border2); background: #fff; color: var(--text2); border-radius: 8px;
-  padding: 7px 10px; font-size: 12px; font-weight: 800; cursor: pointer;
-}
-.counsel-actions button.primary { color: #fff; background: var(--accent); border-color: var(--accent); }
-.counsel-actions button:disabled { opacity: .45; cursor: not-allowed; }
-.selected-compare-note { padding: 8px 12px; color: var(--text3); font-size: 12px; border-bottom: 1px solid var(--border); background: rgba(248,250,252,.78); }
-.metric-help { display:block; margin-top:4px; color:var(--text3); font-size:10px; line-height:1.45; }
-.score-quality-warning { display:block; margin-top:2px; padding:4px 6px; border:1px solid var(--c-amber-ring); border-radius:5px; background:rgba(255,251,235,.88); color:var(--c-amber); font-size:10px; font-weight:800; line-height:1.4; }
-.score-source-official { display:block; margin-top:3px; padding:4px 6px; border:1px solid var(--accent-ring); border-radius:5px; background:rgba(239,246,255,.82); color:var(--accent); font-size:10px; font-weight:800; line-height:1.4; }
 .compare-metric-note { margin:10px 0; padding:9px 12px; border:1px solid var(--c-amber-ring); border-radius:8px; background:rgba(255,251,235,.78); color:var(--text2); font-size:12px; line-height:1.5; }
 .print-sheet { font-family: 'Pretendard', 'Noto Sans KR', sans-serif; color: #172033; padding: 24px; }
 .print-sheet h1 { font-size: 20px; margin-bottom: 6px; }
@@ -929,7 +782,9 @@ tr:hover td { background: var(--row-hover); }
 </style>
 <style>__SHARED_STYLES__
 __WORKSPACE_STYLES__
-__APPLICATION_STYLES__</style>
+__APPLICATION_STYLES__
+__COUNSEL_STYLES__
+</style>
 </head>
 <body>
 
@@ -968,7 +823,7 @@ __APPLICATION_STYLES__</style>
     <button type="button" class="workspace-tab" id="workspace-tab-courses" data-workspace="courses" role="tab" aria-selected="false" aria-controls="workspace-courses" tabindex="-1" aria-label="대학별 권장과목"><span class="wide-name">대학별 권장과목</span><span class="short-name">권장과목</span></button>
   </div>
   <div class="header-right">
-    <details class="candidate-switcher" id="candidateSwitcher"><summary><svg width="15" height="17" viewBox="0 0 16 18" aria-hidden="true"><path d="M2.5 2h11v14L8 12l-5.5 4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>상담 후보 <span id="allCandidateCount" aria-live="polite">0</span></summary><div class="candidate-menu"><button type="button" data-show-candidates="search">2026 입결 <strong id="candidateCount-search">0개</strong></button><button type="button" data-show-candidates="admission2028">2028 전형 <strong id="candidateCount-admission2028">0개</strong></button><button type="button" data-show-candidates="contracts">계약학과 <strong id="candidateCount-contracts">0개</strong></button><button type="button" id="resetWholeSession">모든 탭 새 상담 시작</button></div></details>
+    <details class="candidate-switcher" id="candidateSwitcher"><summary><svg width="15" height="17" viewBox="0 0 16 18" aria-hidden="true"><path d="M2.5 2h11v14L8 12l-5.5 4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>상담 후보 <span id="allCandidateCount" aria-live="polite">0</span></summary><div class="candidate-menu"><button type="button" id="wholeOpen">전체 비교·인쇄</button><button type="button" data-show-candidates="search">2026 입결 <strong id="candidateCount-search">0개</strong></button><button type="button" data-show-candidates="admission2028">2028 전형 <strong id="candidateCount-admission2028">0개</strong></button><button type="button" data-show-candidates="contracts">계약학과 <strong id="candidateCount-contracts">0개</strong></button><button type="button" id="resetWholeSession">모든 탭 새 상담 시작</button></div></details>
     <span class="header-version">2028학년도 V__APP_VERSION__</span>
     <span class="change-notice" id="headerChangeCount" style="display:none"></span>
   </div>
@@ -1001,6 +856,11 @@ __APPLICATION_STYLES__</style>
             <span class="grade-status" id="gradeDisplay">미입력</span>
           </div>
           <div class="range-row">
+            <label class="basis-choice">등급 기준
+              <select class="select-input" id="gradeBasis">
+                <option value="s50">50% 컷</option><option value="s70">70% 컷</option>
+              </select>
+            </label>
             <div class="range-header">
               <span class="range-label">범위 (±)</span>
               <span class="range-val" id="rangeVal">±0.30</span>
@@ -1047,6 +907,16 @@ __APPLICATION_STYLES__</style>
           <label class="check-item"><input type="checkbox" id="chkKwagwa" checked><span>교과전형</span></label>
           <label class="check-item"><input type="checkbox" id="chkJonghap" checked><span>종합전형</span></label>
           <label class="check-item"><input type="checkbox" id="chkScoreType"><span>점수형 포함 <span style="color:var(--text3)">· 등급 비교 제외</span></span></label>
+          <select class="select-input" id="metricFilter" aria-label="입결 지표">
+            <option value="">입결 지표 전체</option>
+            <option value="grades">비교 가능한 등급 컷</option>
+            <option value="points">환산점수 공개</option>
+            <option value="separate">별도 기준·참고등급</option>
+            <option value="over">만점 초과 확인 필요</option>
+            <option value="pending">모집단위 확인 중</option>
+            <option value="unverified">산출 기준 미확인</option>
+            <option value="missing">입결 미공개</option>
+          </select>
           <select class="select-input" id="scoreDataFilter" aria-label="입결 공개 여부 필터">
             <option value="">입결 공개/미공개 전체</option>
             <option value="known">입결 공개 전형만</option>
@@ -1091,9 +961,9 @@ __APPLICATION_STYLES__</style>
         <select class="select-input" id="sntStatusFilter" aria-label="수능최저 판정 필터">
           <option value="">전체 보기</option>
           <option value="ok">입력 기준 충족만</option>
-          <option value="check">모집요강 확인만</option>
-          <option value="none">최저자료 없음만</option>
-          <option value="missing">전형명 확인만</option>
+          <option value="check">입력 대기·판정 보류</option>
+          <option value="none">최저 자료 미연결만</option>
+          <option value="missing">전형 연결 미확정만</option>
           <option value="fail">입력 기준 미충족만</option>
         </select>
       </details>
@@ -1185,25 +1055,98 @@ __APPLICATION_STYLES__</style>
   ></iframe>
 </section>
 
+<dialog id="wholeCompare" aria-labelledby="wholeTitle">
+  <div class="topline"><h2 id="wholeTitle">전체 상담 후보 <span id="wholeCount"></span></h2>
+    <button type="button" id="wholePrint" class="ui-button primary">전체 인쇄</button>
+    <button type="button" id="wholeClose" class="ui-button" autofocus>닫기</button></div>
+  <p id="wholeHint">2026 입결과 2028 모집계획을 구분해 보세요. 같은 학과도 전형별로 모집하며 공동 모집인원은 중복될 수 있습니다.</p>
+  <p id="wholeEmpty">관심 있는 대학과 학과를 각 탭에서 담으면 여기에서 함께 볼 수 있습니다.</p>
+  <table id="wholeTable"><thead><tr><th>구분</th><th>대학·캠퍼스</th><th>학과</th><th>전형</th><th>입결 또는 계획</th><th>이동</th></tr></thead><tbody id="wholeRows"></tbody></table>
+</dialog>
 <section class="workspace-panel admission-2028-panel" id="workspace-courses" role="tabpanel" aria-labelledby="workspace-tab-courses" hidden><iframe class="admission-2028-frame" id="coursesFrame" title="대학별 권장과목 자료 조회" data-src="modules/admission-2028/courses.html" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe></section>
 
 <script>
 __SHARED_UI__
 const RAW = __RAW_DATA__;
 const CUTOFF_CURRENT = __CUTOFF_CURRENT__;
-RAW.forEach((row,i)=>{row.cutoffCurrent=CUTOFF_CURRENT[i+1]||{}});
+RAW.forEach((row,i)=>{row.sourceRow=i+1;row.cutoffCurrent=CUTOFF_CURRENT[i+1]||{}});
+prepareReviewedRows(RAW);
 function cutoffHasPoints(s){return s?.status==='matched'&&(s.perfectScore>0||(!Number.isFinite(s.grade50)&&!Number.isFinite(s.grade70)&&[s.point50,s.point70].some(Number.isFinite)))}
+// 세종대 2026학년도 수시 입시결과 PDF 28~30쪽. 지역균형은 진로선택 포함,
+// 세종창의인재 서류형·면접형은 진로선택 제외. 행 번호는 원자료의 1-based 키다.
+// https://ipsi.sejong.ac.kr/ipsi/assistant/admissions-resources.do?articleNo=2730&attachNo=2838&mode=download#page=28
+// Compare the whole track set by name, since the order of the two holistic slots varies.
+function prepareReviewedRows(rows){
+ const pairs=[
+   [617,616,'자연생명계열','물리천문학과'],[752,751,'공과계열','건축학과'],
+   [766,765,'IT계열','AI융합전자공학과'],[768,767,'자연생명계열','생명시스템학부'],
+   [804,805,'공과계열','나노신소재공학과'],[886,885,'인문사회계열','미디어커뮤니케이션학과'],
+   [994,995,'경상호텔관광계열','경제학과']
+ ];
+ const signature=row=>JSON.stringify(['k1','j1','j2'].map(prefix=>
+   [prefix[0],row[prefix+'n'],row[prefix+'a'],row[prefix+'b']]).sort());
+ for(const [copyId,actualId,aggregate,major] of pairs){
+   const copy=rows[copyId-1],actual=rows[actualId-1];
+   if(copy?.u!=='세종대'||actual?.u!=='세종대'||copy.m!==aggregate||actual.m!==major||
+     !actual.k1n||!actual.j1n||!actual.j2n||copy.k2n||copy.k3n||signature(copy)!==signature(actual))continue;
+   copy.excluded2026=true;
+   actual.sejong2026=true;
+ }
+}
 function cutoffEntrance(row,prefix){
  const s=row.cutoffCurrent?.[prefix];
+ if(row.review2026?.[prefix]?.pendingMajor)return {cutoff:s,pendingMajor:true,metricUnverified:true,s50:'',s70:''};
+ if(row.sejong2026 && ['j1','j2'].includes(prefix)){
+   return {cutoff:s,metricKind:'sejongGrades',sejongBasis:'진로선택 제외',s50:row[prefix+'a'],s70:row[prefix+'b']};
+ }
  if(s?.status!=='matched')return {cutoff:s||{status:'unmatched'},metricUnverified:true};
  // Existing mean/minimum correction remains explicitly a different statistic.
  if(row[prefix+'metric']==='donggukOfficial')return {cutoff:s};
  const points=cutoffHasPoints(s),text=v=>Number.isFinite(v)?String(v):'';
- return {cutoff:s,isScore:points,metricKind:points?'cutoffPoints':'cutoffGrades',s50:text(points?s.point50:s.grade50),s70:text(points?s.point70:s.grade70)};
+ const reference=points&&![s.point50,s.point70].some(Number.isFinite)&&[s.grade50,s.grade70].some(Number.isFinite);
+ const over=points&&s.perfectScore>0&&[s.point50,s.point70].some(v=>Number.isFinite(v)&&v>s.perfectScore);
+ const sejongBasis=row.sejong2026&&prefix==='k1'?'진로선택 포함':'';
+ return {cutoff:s,isScore:points,reference,over,sejongBasis,metricKind:points?'cutoffPoints':'cutoffGrades',s50:text(points?s.point50:s.grade50),s70:text(points?s.point70:s.grade70)};
+}
+function metricGroup(t){
+ if(t.pendingMajor)return 'pending';
+ if(t.reference||t.metricKind==='sejongGrades')return 'separate';
+ if(!t.s50&&!t.s70)return 'missing';
+ if(t.metricUnverified)return 'unverified';
+ if(t.over)return 'over';
+ if(t.isScore)return 'points';
+ if(t.metricKind==='donggukOfficial')return 'separate';
+ return 'grades';
+}
+function comparisonGrade(t,key){
+ if(metricGroup(t)!=='grades')return null;
+ const value=Number(t[key]);
+ return value>=1&&value<=9?value:null;
+}
+function scoreDisplay(t,key){
+ if(t.pendingMajor)return '표시 보류';
+ if(t.sejongBasis&&t.isScore){
+   const grade=t.cutoff[key==='s50'?'grade50':'grade70'];
+   const point=t[key]!==''?t[key]+'점':'환산점수 미공개';
+   return point+(Number.isFinite(grade)?' · '+grade+'등급':'');
+ }
+ if(t.reference){
+   const grade=t.cutoff[key==='s50'?'grade50':'grade70'];
+   return Number.isFinite(grade)?grade+'등급':'미공개';
+ }
+ return t[key]!==''&&t[key]!=null?t[key]+(t.isScore ?'점':t.metricUnverified?'':'등급'):'미공개';
 }
 function metricContext(t){
- if(t.metricKind==='donggukOfficial')return '전 교과 평균등급';
- if(t.cutoff?.status!=='matched')return '산출 기준 미확인';
+ if(t.pendingMajor)return '모집단위 확인 중 · 수치 비교 보류';
+ if(t.sejongBasis)return (t.isScore?t.cutoff.perfectScore+'점 만점 · ':'')+t.sejongBasis+' · 별도 기준';
+ if(t.reference)return '환산점수 미공개 · 참고등급만 표시 · 등급 비교 제외';
+ if(t.over){
+   const bonus=typeof AdmissionsUI!=='undefined'&&AdmissionsUI.bonusBasis?.(t.cutoff);
+   return '표기 만점 '+t.cutoff.perfectScore+'점 초과 · '+(bonus||'산식 확인 필요');
+ }
+
+ if(t.metricKind==='donggukOfficial')return '등록자 전 교과 평균·최저 · 비교 제외';
+ if(t.cutoff?.status!=='matched')return '산출 기준 미확인 · 등급 비교 제외';
  if(cutoffHasPoints(t.cutoff))return (t.cutoff.perfectScore!=null?t.cutoff.perfectScore+'점 만점':'만점 미공개')+' · 내신 등급 비교 제외';
  return '9등급제';
 }
@@ -1329,7 +1272,6 @@ const trimVal = id => val(id).trim();
 const checked = id => byId(id).checked;
 const setChecked = (id, value) => { byId(id).checked = value; };
 const setHTML = (el, htmlText) => { el.innerHTML = htmlText; };
-const classToken = value => String(value || 'none').replace(/[^\w\u3131-\uD79D-]/g, '-');
 
 const DOM = {
   grade: byId('gradeInput'),
@@ -1347,15 +1289,10 @@ const DOM = {
 const SNT_INPUT_IDS = ['sntK', 'sntM', 'sntE', 'sntS1', 'sntS2', 'sntH'];
 const PAGE_SIZE = 100;
 const HAS_SCORE_TYPE_ROWS = RAW.some(row => row.su||Object.values(row.cutoffCurrent||{}).some(cutoffHasPoints));
-const SORT_LABELS = { region: '권역', univ: '대학명', gyeol: '계열', dept: '모집단위', k50: '교과 50%', j50: '종합 50%' };
-const SNT_STATE_LABELS = { ok: '입력 기준 충족', fail: '입력 기준 미충족', check: '요강확인 필요', none: '최저자료 없음', missing: '전형명확인 필요' };
-const SNT_FILTER_LABELS = { ok: '입력 기준 충족만', check: '모집요강 확인만', none: '최저자료 없음만', missing: '전형명 확인만', fail: '입력 기준 미충족만' };
+const SNT_STATE_LABELS = { ok: '입력 기준 충족', fail: '입력 기준 미충족', check: '요강확인 필요', none: '최저 자료 미연결', missing: '전형 연결 미확정' };
 
-const SCORE_DATA_FILTER_LABELS = { known: '입결 공개만', missing: '입결 미공개만' };
-const PROGRAM_TYPE_LABELS = { contract: '계약학과', advanced: '첨단학과' };
 const PROGRAM_BY_KEY = new Map(PROGRAM_TAGS.links.map(item => [item.u + '\u241f' + item.m, item]));
 const CONTRACT_BY_KEY = new Map(CONTRACT_PROGRAM_DETAILS.programs.map(item => [item.u + '\u241f' + item.m, item]));
-const CONTRACT_BY_ID = new Map(CONTRACT_PROGRAM_DETAILS.programs.map(item => [item.id, item]));
 const ENTRANCE_SLOTS = [
   { type: '교과', nameKey: 'k1n', score50Key: 'k1a', score70Key: 'k1b' },
   { type: '교과', nameKey: 'k2n', score50Key: 'k2a', score70Key: 'k2b' },
@@ -1365,6 +1302,7 @@ const ENTRANCE_SLOTS = [
 ];
 const CONTRACT_ADMISSION_ROWS_BY_KEY = new Map();
 RAW.forEach(row => {
+  if(row.excluded2026)return;
   const key = row.u + '\u241f' + row.m;
   if (!CONTRACT_BY_KEY.has(key)) return;
   if (!CONTRACT_ADMISSION_ROWS_BY_KEY.has(key)) CONTRACT_ADMISSION_ROWS_BY_KEY.set(key, []);
@@ -1415,7 +1353,7 @@ function renderProgramBadges(program) {
 function updateRangeDesc() {
   const g = parseGrade(), r = parseRange();
   DOM.rangeDesc.textContent = isNaN(g) ? '—'
-    : Math.max(1, g - r).toFixed(2) + ' ~ ' + Math.min(9, g + r).toFixed(2);
+    : AdmissionsUI.gradeBounds(g,r).map(n=>n.toFixed(2)).join(' ~ ');
 }
 function refreshRootSearchFromFilters() {
   if (!rootHasSearched) return;
@@ -1466,8 +1404,22 @@ byId('sntStatusFilter').addEventListener('change', () => {
 
   if (currentResults.length) rerender();
 });
-byId('chkScoreType').addEventListener('change', refreshRootSearchFromFilters);
-byId('scoreDataFilter').addEventListener('change', refreshRootSearchFromFilters);
+function updateMetricControls(changed){
+  const group=byId('metricFilter'), available=byId('scoreDataFilter'), points=byId('chkScoreType');
+  if(group.value&&available.value&&(group.value==='missing')!==(available.value==='missing')){
+    if(changed==='scoreDataFilter')group.value='';
+    else available.value='';
+  }
+  if(['over','points'].includes(group.value)&&!points.checked){
+    if(changed==='chkScoreType')group.value='';
+    else points.checked=true;
+  }
+  refreshRootSearchFromFilters();
+}
+byId('chkScoreType').addEventListener('change',()=>updateMetricControls('chkScoreType'));
+byId('scoreDataFilter').addEventListener('change',()=>updateMetricControls('scoreDataFilter'));
+byId('gradeBasis').addEventListener('change', refreshRootSearchFromFilters);
+byId('metricFilter').addEventListener('change',()=>updateMetricControls('metricFilter'));
 byId('programTypeFilter').addEventListener('change', refreshRootSearchFromFilters);
 DOM.searchBtn.addEventListener('click', submitLookup);
 DOM.resetBtn.addEventListener('click', doReset);
@@ -1608,16 +1560,16 @@ function getContractAdmissionResults(program) {
         slotIndex,
         ...cutoffEntrance(row,prefix)
       };
-      const exactKey = [entry.type, entry.name, entry.s50, entry.s70, entry.metricKind, entry.isScore].join('\u241f');
+      const exactKey = [entry.type, entry.name, scoreDisplay(entry,'s50'), scoreDisplay(entry,'s70'), metricContext(entry)].join('\u241f');
       if (!exactEntries.has(exactKey)) exactEntries.set(exactKey, entry);
     });
   });
   const entries = [...exactEntries.values()];
   const namesWithPublishedScore = new Set(entries
-    .filter(entry => entry.s50 || entry.s70)
+    .filter(hasAdmissionScore)
     .map(entry => entry.type + '\u241f' + entry.name));
   const filtered = entries
-    .filter(entry => entry.s50 || entry.s70 || !namesWithPublishedScore.has(entry.type + '\u241f' + entry.name))
+    .filter(entry => hasAdmissionScore(entry) || !namesWithPublishedScore.has(entry.type + '\u241f' + entry.name))
     .sort((a, b) => a.sourceRowIndex - b.sourceRowIndex || a.slotIndex - b.slotIndex);
   const repeatedNames = new Set();
   const nameCounts = new Map();
@@ -1631,7 +1583,7 @@ function getContractAdmissionResults(program) {
 
 function renderContractAdmissionResults(program) {
   const result = getContractAdmissionResults(program);
-  const publishedCount = result.entries.filter(entry => entry.s50 || entry.s70).length;
+  const publishedCount = result.entries.filter(hasAdmissionScore).length;
   const sourceRowNote = result.sourceRowCount > 1
     ? ' 원본 ' + result.sourceRowCount.toLocaleString() + '개 행 통합'
     : '';
@@ -1641,14 +1593,14 @@ function renderContractAdmissionResults(program) {
       '<p class="contract-admission-note">전형 자료 미연결</p></section>';
   }
   const rows = result.entries.map(entry => {
-    const hasScore = Boolean(entry.s50 || entry.s70);
+    const hasScore = hasAdmissionScore(entry);
     const repeated = result.repeatedNames.has(entry.type + '\u241f' + entry.name);
     return '<tr>' +
       '<td><span class="contract-admission-type ' + esc(entry.type) + '">' + esc(entry.type) + '</span></td>' +
       '<td>' + esc(entry.name) + (repeated ? '<span class="contract-admission-duplicate">복수 원본</span>' : '') + '</td>' +
-      '<td><span class="contract-admission-score' + (entry.s50 ? '' : ' missing') + '">' + esc(entry.s50 ? entry.s50+(entry.isScore?'점':'등급') : '미공개') + '</span></td>' +
-      '<td><span class="contract-admission-score' + (entry.s70 ? '' : ' missing') + '">' + esc(entry.s70 ? entry.s70+(entry.isScore?'점':'등급') : '미공개') + '</span></td>' +
-      '<td><span class="contract-admission-status' + (hasScore ? '' : ' missing') + '">' + esc(entry.metricUnverified?'기준 미확인':hasScore ? (entry.isScore ? '점수형 · 만점 '+(entry.cutoff?.perfectScore??'미공개') : '등급 공개') : '입결 미공개') + '</span></td>' +
+      '<td><span class="contract-admission-score' + (entry.s50 ? '' : ' missing') + '">' + esc(scoreDisplay(entry,'s50')) + '</span></td>' +
+      '<td><span class="contract-admission-score' + (entry.s70 ? '' : ' missing') + '">' + esc(scoreDisplay(entry,'s70')) + '</span></td>' +
+      '<td><span class="contract-admission-status' + (hasScore ? '' : ' missing') + '">' + esc(entry.pendingMajor||hasScore ? metricContext(entry) : '입결 미공개') + '</span></td>' +
     '</tr>';
   }).join('');
   return '<section class="contract-admission-section" aria-labelledby="contractAdmissionHeading">' +
@@ -1710,11 +1662,9 @@ function syncContractGradeControls() {
 function contractProgramMatchesGrade(program) {
   const grade = parseGrade();
   if (isNaN(grade)) return false;
-  const range = parseRange();
-  const cutLo = grade - range;
-  const cutHi = grade + range;
+  const [cutLo,cutHi] = AdmissionsUI.gradeBounds(grade,parseRange());
   return getContractAdmissionResults(program).entries.some(entry => {
-    if (entry.isScore || entry.metricUnverified || (entry.metricKind&&entry.metricKind!=='cutoffGrades')) return false;
+    if (entry.pendingMajor || entry.isScore || entry.metricUnverified || (entry.metricKind&&entry.metricKind!=='cutoffGrades')) return false;
     return [entry.s50, entry.s70].some(value => {
       const score = parseFloat(value);
       return isFinite(score) && score >= cutLo && score <= cutHi;
@@ -1789,7 +1739,7 @@ function setupContractDirectory() {
     DOM.gradeDisplay.textContent = isNaN(grade) ? '미입력' : grade.toFixed(2) + '등급';
     updateRangeDesc();
     renderContractProgramList();
-    if (currentResults.length) rerender();
+    refreshRootSearchFromFilters();
   });
   byId('contractRangeInput').addEventListener('input', event => {
     DOM.slider.value = event.target.value;
@@ -1797,7 +1747,7 @@ function setupContractDirectory() {
     byId('contractRangeValue').textContent = '±' + parseRange().toFixed(2);
     updateRangeDesc();
     renderContractProgramList();
-    if (currentResults.length) rerender();
+    refreshRootSearchFromFilters();
   });
   selectedContractProgramId = CONTRACT_PROGRAMS[0]?.id || null;
   renderContractProgramList();
@@ -1888,6 +1838,7 @@ function selectedEntranceTypes(showK, showJ) {
 }
 
 function buildJtypes(d, showK, showJ) {
+  if(d.excluded2026)return [];
   const selectedTypes = selectedEntranceTypes(showK, showJ);
   return ENTRANCE_SLOTS
     .filter(slot => selectedTypes.has(slot.type) && d[slot.nameKey])
@@ -1896,6 +1847,7 @@ function buildJtypes(d, showK, showJ) {
       return {
         type: slot.type,
         name: d[slot.nameKey],
+        slot:prefix,sourceRow:d.sourceRow,primaryId:d.review2026?.[prefix]?.primaryId,
         s50: d[slot.score50Key] || '',
         s70: d[slot.score70Key] || '',
         metricKind: d[prefix + 'metric'] || '',
@@ -1907,18 +1859,8 @@ function buildJtypes(d, showK, showJ) {
     });
 }
 
-function splitJtypesByType(jtypes) {
-  return {
-    k: jtypes.filter(t => t.type === '교과'),
-    j: jtypes.filter(t => t.type === '종합')
-  };
-}
-
 function scoreValuesByType(row, type, scoreKey = 's50') {
-  return row.jtypes
-    .filter(t => t.type === type && t[scoreKey] !== '' && !t.isScore && !t.metricUnverified && (!t.metricKind||t.metricKind==='cutoffGrades'))
-    .map(t => parseFloat(t[scoreKey]))
-    .filter(v => !isNaN(v));
+  return row.jtypes.filter(t=>t.type===type).map(t=>comparisonGrade(t,scoreKey)).filter(Number.isFinite);
 }
 
 function activeChipValues(groupId) {
@@ -1928,11 +1870,11 @@ function activeChipValues(groupId) {
 
 function getSearchOptions() {
   const grade = parseGrade();
-  const range = parseRange();
+  const [cutLo,cutHi] = isNaN(grade)?[1,9]:AdmissionsUI.gradeBounds(grade,parseRange());
   return {
-    grade,
-    cutLo: isNaN(grade) ? -Infinity : grade - range,
-    cutHi: isNaN(grade) ? Infinity : grade + range,
+    grade,cutLo,cutHi,
+    gradeBasis: val('gradeBasis') || 's50',
+    metricFilter: val('metricFilter'),
     interestField: val('interestField'),
     gyeolVals: activeChipValues('gyeolGroup'),
     regionVals: activeChipValues('regionGroup'),
@@ -1957,19 +1899,21 @@ function rowMatchesSearch(row, opt) {
 }
 
 function entranceInGradeRange(t, row, opt) {
-  if(t.metricUnverified&&!isNaN(opt.grade))return false;
-  if(t.isScore)return opt.showScoreType&&isNaN(opt.grade);
-  if (isNaN(opt.grade) || row.su) return true;
-  const s = parseFloat(t.s50);
-  return isNaN(s) || (s >= opt.cutLo && s <= opt.cutHi);
+  const group=metricGroup(t);
+  if(opt.metricFilter && group!==opt.metricFilter && !(opt.metricFilter==='points'&&group==='over'))return false;
+  if(!opt.showScoreType&&t.isScore&&!t.reference)return false;
+  if(isNaN(opt.grade))return true;
+  const value=comparisonGrade(t,opt.gradeBasis||'s50');
+  return value!==null&&value>=opt.cutLo&&value<=opt.cutHi;
 }
 
 function hasAdmissionScore(t) {
-  return t.s50 !== '' || t.s70 !== '';
+  return !t.pendingMajor&&metricGroup(t)!=='missing';
 }
 
 function entranceMatchesScoreDataFilter(t, filter) {
   if (!filter) return true;
+  if (t.pendingMajor) return false;
   const hasScore = hasAdmissionScore(t);
   return filter === 'known' ? hasScore : !hasScore;
 }
@@ -1984,7 +1928,7 @@ function setupScoreTypeAvailability() {
   } else {
     scoreType.checked = true;
   }
-  scoreFilter.title = '입결 공개 여부는 전형별 50%/70% 값 존재 여부 기준입니다.';
+  scoreFilter.title = '입결 공개 여부는 전형별 입결 수치와 참고등급의 공개 여부 기준입니다.';
 }
 
 function resetVisibleLimit() {
@@ -1992,7 +1936,7 @@ function resetVisibleLimit() {
 }
 
 function matchingProgram(d, opt) {
-  if (!rowMatchesSearch(d, opt)) return null;
+  if (d.excluded2026 || !rowMatchesSearch(d, opt)) return null;
 
   const program = getProgramInfo(d.u, d.m || '');
   if (opt.programTypeFilter && !program?.tags.some(tag => tag.type === opt.programTypeFilter)) return null;
@@ -2019,10 +1963,19 @@ function doSearch() {
   rootHasSearched = true;
   const opt = getSearchOptions();
 
-  const results = [];
+  const results = [],seen=new Set();
   for (const d of RAW) {
     const match = matchingProgram(d, opt);
-    if (match) results.push(match);
+    if (!match)continue;
+    // Collapse only after applying category filters. A single official result can be
+    // indexed under more than one category, and both search routes must still work.
+    match.jtypes=match.jtypes.filter(t=>{
+      if(!t.primaryId)return true;
+      if(seen.has(t.primaryId))return false;
+      seen.add(t.primaryId);
+      return true;
+    });
+    if(match.jtypes.length)results.push(match);
   }
 
   currentResults = results;
@@ -2045,19 +1998,17 @@ function rerender() {
 }
 
 // ── 등급 색상 판정 ──
-function gradeColor(v, isSc, margin) {
-  if (isSc) return 'g-score';
+function scoreClass(v) {
+  const margin=0.1;
   const g = parseGrade();
   if (isNaN(g) || v === '') return 'g-none';
   const s = parseFloat(v);
   if (isNaN(s)) return 'g-none';
-  const diff = s - g;
+  const diff = (Math.round(s*100)-Math.round(g*100))/100;
   if (diff >=  margin) return 'g-safe';
   if (diff >= -margin) return 'g-near';
   return 'g-hard';
 }
-const scoreClass   = (v, isSc) => gradeColor(v, isSc, 0.1);
-const score70Class = (v, isSc) => gradeColor(v, isSc, 0.2);
 function formatScore(v, isScore) {
   if (v === '' || v == null) return '';
   const n = parseFloat(v);
@@ -2116,7 +2067,7 @@ function buildSNIndex() {
     const univ = parts[0], jname = parts[1], dept = parts.slice(2).join('|');
     const nkey = normSNKey(univ, jname, dept);
     const dkey = normSNDeptKey(univ, dept);
-    if (!SN_INDEX[nkey]) SN_INDEX[nkey] = { sn: SN[key], name: jname };
+    (SN_INDEX[nkey] ||= []).push({ sn: SN[key], name: jname });
     (SN_DEPT_INDEX[dkey] ||= []).push({ name: jname, nname: normSNName(jname), sn: SN[key] });
   }
   return { byKey: SN_INDEX, byDept: SN_DEPT_INDEX };
@@ -2144,65 +2095,58 @@ function namesLikelySame(a, b) {
 }
 function getSNInfo(univ, jname, dept) {
   const exact = SN[univ + '|' + jname + '|' + dept];
-  if (exact) return { sn: cloneSN(exact, 'exact', jname), state: 'exact', candidates: 0 };
+  if(['교과','종합'].some(type=>rootChoiceIndex.byName.get(pickIdFor(univ,dept,type,jname))?.[0]?.review?.pendingMajor)){
+    return {sn:null,state:'ambiguous',candidates:0};
+  }
+  if(exact)return {sn:cloneSN(exact,'exact',jname),state:'exact',candidates:0};
   const index = buildSNIndex();
   const nkey = normSNKey(univ, jname, dept);
-  if (index.byKey[nkey]) return { sn: cloneSN(index.byKey[nkey].sn, 'normalized', index.byKey[nkey].name), state: 'normalized', candidates: 1 };
+  const normalized=index.byKey[nkey]||[];
+  if(normalized.length>1)return {sn:null,state:'missing',candidates:normalized.length};
+  if(normalized.length===1)return {sn:cloneSN(normalized[0].sn,'normalized',normalized[0].name),state:'normalized',candidates:1};
   const candidates = index.byDept[normSNDeptKey(univ, dept)] || [];
   const wanted = normSNName(jname);
-  const fuzzy = candidates.find(item => namesLikelySame(wanted, item.nname));
-  if (fuzzy) return { sn: cloneSN(fuzzy.sn, 'alias', fuzzy.name), state: 'alias', candidates: candidates.length };
+  const matches=candidates.filter(item=>namesLikelySame(wanted,item.nname));
+  if(matches.length===1)return {sn:cloneSN(matches[0].sn,'alias',matches[0].name),state:'alias',candidates:1};
   if (candidates.length) return { sn: null, state: 'missing', candidates: candidates.length };
   return { sn: null, state: 'none', candidates: 0 };
 }
-function getSN(univ, jname, dept) {
-  return getSNInfo(univ, jname, dept).sn;
-}
-
 // ── 수능최저 충족 판정 ──
 function checkSntStatus(sn, g, meta = null) {
   if (meta && meta.state === 'missing') {
     return { ok: true, decided: false, state: 'missing', label: '최저 확인 필요', caution: true };
   }
+  if(meta?.state==='ambiguous')return {ok:true,decided:false,state:'check',label:'판정 보류',caution:true};
   if (!sn || !sn.grade || !sn.area) {
     return { ok: true, decided: false, state: 'none', label: '최저 정보 없음', caution: true };
   }
+  if (meta && ['normalized','alias'].includes(meta.state)) {
+    return { ok: true, decided: false, state: 'check', label: '전형명 대조 필요', caution: true };
+  }
   if (!hasSntInput(g)) {
-    return { ok: true, decided: false, state: 'check', label: '최저 입력 대기', caution: true };
+    return { ok: true, decided: false, state: 'check', label: '등급 입력 대기', caution: true };
   }
 
   const area = sn.area.replace(/\s/g, '');
   const gstr = sn.grade.replace(/[\r\n]+/g, ' ').trim();
   const note = (sn.note || '').replace(/\s/g, '');
   const basis = area + ' ' + gstr + ' ' + note;
+  const hold=label=>({ok:true,decided:false,state:'check',label,caution:true});
+  // A partial arithmetic rule cannot certify compound alternatives or subject adjustments.
+  if(/[①-⑨]|또는|상향|하향|대체|가산|감산|인문.*자연|미\/기|제2외|한문|직탐/.test(basis))return hold('세부 반영 조건 확인');
 
   const needK = area.includes('국');
   const needM = area.includes('수');
   const needE = area.includes('영');
   const needT = area.includes('과탐') || area.includes('과(') || area.includes('탐(') || area.includes('탐구') || area.includes('탐1') || area.includes('탐2');
-  const tCnt  = (() => {
-    const m = area.match(/[과탐]\((\d+)\)/);
-    if (m) return parseInt(m[1]);
-    return area.includes('탐1') && area.includes('탐2') ? 2 : 1;
-  })();
-
   const av = [];
   if (needK && g.K) av.push({ key: 'K', v: g.K });
   if (needM && g.M) av.push({ key: 'M', v: g.M });
   if (needE && g.E) av.push({ key: 'E', v: g.E });
   if (needT) {
-    const usesTwoScience = tCnt >= 2 || /2과목|탐구2|과탐2/.test(basis);
-    const scienceAverage = usesTwoScience && (/평균|과\(2\)|탐\(2\)|탐1,?탐2|탐구\(2\)/.test(basis));
-    if (usesTwoScience) {
-      if (!g.S1 || !g.S2) return { ok: true, decided: false, state: 'check', label: '탐구 입력 부족', caution: true };
-      let tVal = scienceAverage ? (g.S1 + g.S2) / 2 : Math.min(g.S1, g.S2);
-      if (scienceAverage && /절사|소수점이하절사|소수점절사/.test(basis)) tVal = Math.floor(tVal);
-      av.push({ key: 'T', v: tVal, raw: [g.S1, g.S2], avg: scienceAverage });
-    } else {
-      const scores = [g.S1, g.S2].filter(Boolean);
-      if (!scores.length) return { ok: true, decided: false, state: 'check', label: '탐구 입력 부족', caution: true };
-      av.push({ key: 'T', v: Math.min(...scores), raw: scores, avg: false });
-    }
+    const scores=[g.S1,g.S2].filter(Boolean);
+    if(!scores.length)return hold('탐구 입력 부족');
+    av.push({key:'T',v:Math.min(...scores)});
   }
 
   const need = (needK ? 1 : 0) + (needM ? 1 : 0) + (needE ? 1 : 0) + (needT ? 1 : 0);
@@ -2211,15 +2155,25 @@ function checkSntStatus(sn, g, meta = null) {
   }
 
   const sorted = [...av].sort((a, b) => a.v - b.v);
-  const forceMath = note.includes('수포함') || note.includes('수학필수') || note.includes('수학포함') || note.includes('수(미/기)필수');
-  const forceKorOrMath = note.includes('국/수포함');
-  const mustCheck = /평균|절사|모두|필수|제2외|한문|직탐|탐구영역/.test(basis) || sn._matchState === 'alias' || sn._matchState === 'normalized';
-  if (forceMath && !g.M) return { ok: true, decided: false, state: 'check', label: '수학 확인 필요', caution: true };
+  const forceKorOrMath=note.includes('국/수포함');
+  const remainingNote=note.replaceAll('국/수포함','');
+  const required=[];
+  if(/국(?:어)?(?:필수|포함)/.test(remainingNote))required.push('K');
+  if(/수(?:학)?(?:필수|포함)/.test(remainingNote))required.push('M');
+  if(/영(?:어)?(?:필수|포함)/.test(remainingNote))required.push('E');
+  if(forceKorOrMath&&!required.some(key=>key==='K'||key==='M')){
+    if(!g.K||!g.M)return hold('국어·수학 입력 필요');
+    required.push(g.K<=g.M?'K':'M');
+  }
+  // Leave unknown restrictions for manual review, including unsupported inquiry substitutions.
+  const extra=remainingNote.replace(/※|[-,·]|(?:한국사|영어?)\d등급|(?:국어?|수학?|영어?)(?:포함|필수)/g,'');
+  if(extra||/과\(|탐\(2\)|직|탐1|탐2/.test(area))return hold('세부 반영 조건 확인');
 
   const englishCap = (() => {
     const m = basis.match(/(?:영|영어)(\d)등?급?/);
     return m ? parseInt(m[1]) : null;
   })();
+  if(englishCap&&!g.E)return hold('영어 입력 필요');
   if (englishCap && g.E && g.E > englishCap) {
     return { ok: false, decided: true, state: 'fail', label: '영어 기준 미충족', caution: false };
   }
@@ -2233,94 +2187,43 @@ function checkSntStatus(sn, g, meta = null) {
     if (g.H > historyCap) return { ok: false, decided: true, state: 'fail', label: '한국사 기준 미충족', caution: false };
   }
 
-  const selectBest = (cnt, eachLimit) => {
-    let picked = sorted.slice(0, cnt);
-    if (forceMath && g.M) {
-      const math = av.find(x => x.key === 'M');
-      const others = av.filter(x => x.key !== 'M').sort((a, b) => a.v - b.v).slice(0, cnt - 1);
-      picked = [math, ...others].filter(Boolean);
-    }
-    if (forceKorOrMath && g.K && g.M && !picked.some(x => x.key === 'K' || x.key === 'M')) {
-      const required = [av.find(x => x.key === 'K'), av.find(x => x.key === 'M')].filter(Boolean).sort((a, b) => a.v - b.v)[0];
-      const others = av.filter(x => x !== required).sort((a, b) => a.v - b.v).slice(0, cnt - 1);
-      picked = [required, ...others];
-    }
-    if (picked.length < cnt) return null;
-    if (eachLimit) return picked.every(x => x.v <= eachLimit);
-    return picked.reduce((a, b) => a + b.v, 0);
-  };
-
-  const scienceAllPass = lim => {
-    const t = av.find(x => x.key === 'T');
-    if (!t || !t.raw || t.raw.length < 2 || !/모두/.test(basis)) return true;
-    return t.raw.every(v => v <= lim);
-  };
-
-  const sumM = gstr.match(/(\d+)개\s*합\s*(\d+)등급/);
-  if (sumM) {
-    const cnt = parseInt(sumM[1]), lim = parseInt(sumM[2]);
-    const sum = selectBest(cnt, null);
-    if (sum === null) return { ok: true, decided: false, state: 'check', label: '등급 입력 부족', caution: true };
-    return { ok: sum <= lim, decided: sum > lim || !mustCheck, state: sum <= lim ? (mustCheck ? 'check' : 'ok') : 'fail', label: sum <= lim ? (mustCheck ? '조건부 충족·비고확인' : '자동판정 충족') : '자동판정 미충족', caution: sum <= lim && mustCheck };
-  }
-
-  const eachM = gstr.match(/(\d+)개\s*(\d+)등급/);
-  if (eachM) {
-    const cnt = parseInt(eachM[1]), lim = parseInt(eachM[2]);
-    const pass = selectBest(cnt, lim) && scienceAllPass(lim);
-    if (pass === null) return { ok: true, decided: false, state: 'check', label: '등급 입력 부족', caution: true };
-    return { ok: pass, decided: !pass || !mustCheck, state: pass ? (mustCheck ? 'check' : 'ok') : 'fail', label: pass ? (mustCheck ? '조건부 충족·비고확인' : '자동판정 충족') : '자동판정 미충족', caution: pass && mustCheck };
-  }
-
-  const sumAlt = gstr.match(/등급\s*합\s*(\d+)\s*이내/);
-  if (sumAlt) {
-    const lim = parseInt(sumAlt[1]);
-    const sum = selectBest(av.length, null);
-    if (sum === null) return { ok: true, decided: false, state: 'check', label: '등급 입력 부족', caution: true };
-    return { ok: sum <= lim, decided: sum > lim || !mustCheck, state: sum <= lim ? (mustCheck ? 'check' : 'ok') : 'fail', label: sum <= lim ? (mustCheck ? '조건부 충족·비고확인' : '자동판정 충족') : '자동판정 미충족', caution: sum <= lim && mustCheck };
-  }
-
-  return { ok: true, decided: false, state: 'check', label: '판정식 확인 필요', caution: true };
+  const sumM=gstr.match(/^(\d+)개\s*합\s*(\d+)등급$/);
+  const eachM=gstr.match(/^(\d+)개\s*(\d+)등급$/);
+  const totalM=gstr.match(/^등급\s*합\s*(\d+)\s*이내$/);
+  if(!sumM&&!eachM&&!totalM)return hold('판정식 확인 필요');
+  const cnt=totalM?av.length:Number((sumM||eachM)[1]);
+  const limit=Number(totalM?totalM[1]:(sumM||eachM)[2]);
+  const chosen=sorted.filter(x=>required.includes(x.key));
+  if(!cnt||cnt>sorted.length||chosen.length!==required.length||chosen.length>cnt)return hold('필수 영역 확인 필요');
+  chosen.push(...sorted.filter(x=>!required.includes(x.key)).slice(0,cnt-chosen.length));
+  const pass=eachM?chosen.every(x=>x.v<=limit):chosen.reduce((sum,x)=>sum+x.v,0)<=limit;
+  return {ok:pass,decided:true,state:pass?'ok':'fail',label:pass?'입력 기준 충족':'입력 기준 미충족',caution:false};
 }
-function checkSnt(sn, g) { return checkSntStatus(sn, g).ok; }
-
 function friendlySntLabel(snt) {
-  return SNT_STATE_LABELS[snt.state] || snt.label || '모집요강 확인';
+  return snt.state==='check'&&snt.label?snt.label:SNT_STATE_LABELS[snt.state] || '판정 보류';
 }
 
-function sntReliabilityText(snt, sn = null) {
-  if (snt.state === 'ok') return '자동 확정 참고';
-  if (snt.state === 'fail') return '자동 미충족 참고';
-  if (snt.state === 'missing') return '전형명 대조 필요';
-  if (snt.state === 'none') return '연결 자료 없음';
-  if (sn && sn._matchState === 'normalized') return '정규화 연결 · 원문 확인';
-  if (sn && sn._matchState === 'alias') return '유사 연결 · 원문 확인';
-  return '모집요강 원문 확인';
-}
 function sntRiskText(snt, sn = null) {
   if (snt.state === 'ok') return '';
   if (snt.state === 'fail') return '모집요강의 반영 과목 확인 필요';
-  if (snt.state === 'missing') return '전형명 불일치 · 판정 보류';
-  if (snt.state === 'none') return '수능최저 자료 미연결';
-  if (snt.label && snt.label.includes('입력')) return '수능 등급 미입력 · 판정 보류';
-  if (sn && (sn._matchState === 'normalized' || sn._matchState === 'alias')) return '전형명 유사 연결 · 원문 확인 필요';
+  if (snt.state === 'missing') return '동일 전형의 기준을 확인할 수 없습니다.';
+  if (snt.state === 'none') return '최저 적용 여부 미확인';
+  if (snt.label && snt.label.includes('입력')) return '필요한 과목의 등급을 입력하세요.';
+  if (sn && (sn._matchState === 'normalized' || sn._matchState === 'alias')) return '유사 전형의 참고 기준 · 자동 판정 제외';
   return '필수 과목·탐구 반영·추가 조건 확인 필요';
 }
-function sntCardClass(snt) {
-  if (snt.state === 'fail') return 'snt-fail';
-  if (snt.state === 'ok' && snt.decided) return 'snt-ok';
-  return 'snt-manual';
-}
 function admissionScoreLabels(t) {
+  if(t.reference)return ['50% 참고등급','70% 참고등급'];
   if(t.metricKind==='cutoffPoints')return ['50% 환산점수','70% 환산점수'];
   return t.metricKind === 'donggukOfficial' ? ['\uB4F1\uB85D\uD3C9\uADE0', '\uB4F1\uB85D\uCD5C\uC800'] : ['50%', '70%'];
 }
 function admissionMetricHelp(t) {
+  if(t.sejongBasis)return metricContext(t);
   if(t.metricKind==='donggukOfficial')return '전 교과 평균등급'+(t.applicantAverage?' · 지원자 평균 '+formatScore(t.applicantAverage,false)+'등급':'');
   return t.metricUnverified?'산출 기준 미확인':'대학별 반영 과목과 산출 방식이 다릅니다.';
 }
 function admissionScoreWarning(t) {
-  if (t.metricKind === 'donggukOfficial') return '';
+  if (t.metricKind === 'donggukOfficial'||t.metricUnverified) return '';
   const s50 = parseFloat(t.s50);
   const s70 = parseFloat(t.s70);
   if (!isFinite(s50) || !isFinite(s70)) return '';
@@ -2329,36 +2232,88 @@ function admissionScoreWarning(t) {
   return '';
 }
 const PICK_STORAGE_KEY = 'susi-v10.6-picked-items';
-function loadPickedItems() {
-  try {
-    const saved = JSON.parse(sessionStorage.getItem(PICK_STORAGE_KEY) || '[]');
-    return Array.isArray(saved) ? saved.filter(item => item && item.id && item.univ && item.dept) : [];
-  } catch (error) {
-    return [];
-  }
-}
-function persistPickedItems() {
-  try { sessionStorage.setItem(PICK_STORAGE_KEY, JSON.stringify(pickedItems.map(({id,region,category,univ,dept,type,name})=>({id,region,category,univ,dept,type,name})))); } catch (error) {}
-}
+// A university, major and track may occur on several distinct source rows.
+// Keep legacy keys only as a lookup aid. An ambiguous saved choice needs re-selection.
 function pickIdFor(univ, dept, type, name) {
   return [univ, dept, type, name].join('|');
+}
+function buildChoiceIndex(){
+  const byName=new Map(), byId=new Map();
+  for(const row of RAW){
+    for(const slot of ENTRANCE_SLOTS){
+      const name=row[slot.nameKey];
+      if(!name)continue;
+      const groupKey=pickIdFor(row.u,row.m,slot.type,name);
+      const prefix=slot.nameKey.slice(0,-1);
+      const group=byName.get(groupKey)||[];
+      const id=groupKey+'|2026.'+row.sourceRow+'.'+prefix;
+      const entry={id,row,prefix,group,position:group.length+1};
+      group.push(entry);
+      byName.set(groupKey,group);
+      byId.set(id,entry);
+    }
+  }
+  // The same score alone is never a match. Coalesce only identical year, source
+  // IDs, university/campus, program, track and metrics. Otherwise withhold scores.
+  for(const group of byName.values()){
+    if(group.length<2||group.every(e=>e.row.excluded2026))continue;
+    const official=group.map(e=>e.row.cutoffCurrent[e.prefix]);
+    const shared=official.every(s=>s?.status==='matched'&&s.year===2026&&s.sourceIds?.length&&
+      s.major&&s.track&&s.university&&JSON.stringify(s)===JSON.stringify(official[0]));
+    for(const entry of group){
+      const review={primaryId:group[0].id,pendingMajor:!shared};
+      (entry.row.review2026??={})[entry.prefix]=review;
+      entry.review=review;
+    }
+  }
+  return {byName,byId};
+}
+const rootChoiceIndex=buildChoiceIndex();
+function resolveSavedChoice(item){
+  if(!item||typeof item.id!=='string'||typeof item.univ!=='string'||typeof item.dept!=='string')return null;
+  const key=pickIdFor(item.univ,item.dept,item.type,item.name);
+  const byId=rootChoiceIndex.byId.get(item.id);
+  const savedGroup=rootChoiceIndex.byName.get(key);
+  if(byId?.row.excluded2026||savedGroup?.every(e=>e.row.excluded2026))return null;
+  if(byId?.review?.pendingMajor||savedGroup?.some(e=>e.review?.pendingMajor)){
+    return {...item,id:savedGroup?.[0]?.id||item.id,pendingMajor:true,unresolved:true};
+  }
+  let match=byId&&item.id===key+'|2026.'+byId.row.sourceRow+'.'+byId.prefix?byId:null;
+  if(!match&&item.id===key){
+    const group=(rootChoiceIndex.byName.get(key)||[]).filter(e=>
+      (!item.region||e.row.r===item.region)&&(!item.category||e.row.c===item.category));
+    if(group.length===1||group[0]?.review?.primaryId)match=group[0];
+  }
+  if(!match)return {...item,unresolved:true};
+  if(match.review)match=rootChoiceIndex.byId.get(match.review.primaryId);
+  return {id:match.id,univ:item.univ,dept:item.dept,type:item.type,name:item.name,region:match.row.r,category:match.row.c};
+}
+function pickedChoiceLabel(item){
+  if(item.unresolved)return '이전 후보 · 다시 선택 필요';
+  const entry=rootChoiceIndex.byId.get(item.id);
+  return entry?.review?.pendingMajor?'모집단위 확인 중':'';
+}
+function loadPickedItems() {
+  try {
+    const saved=JSON.parse(sessionStorage.getItem(PICK_STORAGE_KEY)||'[]');
+    if(!Array.isArray(saved))return [];
+    const choices=saved.map(resolveSavedChoice).filter(Boolean);
+    return [...new Map(choices.map(c=>[c.id,c])).values()];
+  } catch { return []; }
+}
+function persistPickedItems() {
+  try { sessionStorage.setItem(PICK_STORAGE_KEY, JSON.stringify(pickedItems.map(({id,region,category,univ,dept,type,name})=>({id,region,category,univ,dept,type,name})))); } catch {}
 }
 function isPicked(id) {
   return pickedItems.some(item => item.id === id);
 }
-function buildPickPayload(region, category, univ, dept, t, snt) {
-  return {
-    id: pickIdFor(univ, dept, t.type, t.name),
-    region, category, univ, dept,
-    type: t.type, name: t.name,
-    s50: t.s50 || '', s70: t.s70 || '',
-    sntState: snt.state, sntLabel: friendlySntLabel(snt), sntRisk: sntRiskText(snt),
-    scoreText: t.isScore ? '환산점수 50% '+(t.s50||'-')+' / 70% '+(t.s70||'-')+' · '+metricContext(t) : t.metricKind === 'donggukOfficial'
-      ? '\uB4F1\uB85D\uD3C9\uADE0 ' + (t.s50 || '\uBBF8\uACF5\uAC1C') + ' / \uB4F1\uB85D\uCD5C\uC800 ' + (t.s70 || '\uBBF8\uACF5\uAC1C')
-      : '50% ' + (t.s50 || '\uBBF8\uACF5\uAC1C') + ' / 70% ' + (t.s70 || '\uBBF8\uACF5\uAC1C')
-  };
+function buildPickPayload(region, category, univ, dept, t) {
+  const id=t.primaryId||pickIdFor(univ,dept,t.type,t.name)+'|2026.'+t.sourceRow+'.'+t.slot;
+  return {id,region,category,univ,dept,type:t.type,name:t.name};
 }
 function togglePick(payload) {
+  const entry=rootChoiceIndex.byId.get(payload.id);
+  if(!entry||entry.row.excluded2026||entry.review?.pendingMajor)return;
   const idx = pickedItems.findIndex(item => item.id === payload.id);
   if (idx >= 0) pickedItems.splice(idx, 1);
   else pickedItems.push(payload);
@@ -2381,90 +2336,19 @@ function bindPickButtons() {
     btn.addEventListener('click', () => togglePick(payload));
   });
 }
-function selectedCompareSection() { return renderCandidateSection(); }
 function pickedScoreText(item){
- const matches=RAW.filter(r=>r.u===item.univ&&r.m===item.dept).flatMap(r=>buildJtypes(r,true,true)).filter(t=>t.type===item.type&&t.name===item.name);
- const values=[...new Set(matches.map(t=>{const labels=admissionScoreLabels(t);return labels[0]+' '+(t.s50||'-')+' / '+labels[1]+' '+(t.s70||'-')+' · '+metricContext(t)}))];
- return values.length===1?values[0]:(item.scoreText||'-').split(' · cutoff ')[0]+' · 저장 당시 기준';
+ const entry=rootChoiceIndex.byId.get(item.id);
+ if(item.pendingMajor||entry?.review?.pendingMajor)return '모집단위 확인 중 · 입결 표시 보류';
+ if(entry?.row.excluded2026)return '중복 계열 자료 제외';
+ if(!entry||item.unresolved)return '이전 후보 · 해당 전형을 다시 선택하세요.';
+ const t=buildJtypes(entry.row,true,true).find(t=>t.slot===entry.prefix);
+ if(!t)return '현재 자료와 연결되지 않음';
+ const labels=admissionScoreLabels(t);
+ const text=labels[0]+' '+scoreDisplay(t,'s50')+' / '+labels[1]+' '+scoreDisplay(t,'s70');
+ return [pickedChoiceLabel(item),text,metricContext(t)].filter(Boolean).join(' · ');
 }
 function printPicked() { printCandidateSheet(); }
-// ── 카드 렌더 ──
-function renderCard(t, univ, dept, grades, isScore, region = '', category = '') {
-  isScore=Boolean(isScore||t.isScore);
-  const snInfo = getSNInfo(univ, t.name, dept);
-  const sn    = snInfo.sn;
-  const snt   = checkSntStatus(sn, grades, snInfo);
-  const sntOk = snt.ok;
-  const has50 = t.s50 !== '';
-  const has70 = t.s70 !== '';
-  const cardClass = sntCardClass(snt);
-  const pickPayload = buildPickPayload(region, category, univ, dept, t, snt);
-  const picked = isPicked(pickPayload.id);
-  const pickIndex = renderPickPayloads.push(pickPayload) - 1;
-  const riskText = sntRiskText(snt, sn);
 
-  let scoreHtml = '';
-  if (!has50 && !has70) {
-    scoreHtml = '<div class="score-empty"><strong>입결 미공개</strong><span class="score-help">50%/70% 기준값 없음</span></div>';
-  } else {
-    scoreHtml = '<div class="score-row">';
-    const scoreLabels = admissionScoreLabels(t);
-    if (has50) scoreHtml += `<span class="score-label score-label-50">${esc(scoreLabels[0])}</span><span class="score-num ${scoreClass(t.s50, isScore)}">${formatScore(t.s50, isScore)}</span>`;
-    if (has70) scoreHtml += `<span class="score-label score-label-70">${esc(scoreLabels[1])}</span><span class="score-num-70 ${score70Class(t.s70, isScore)}">${formatScore(t.s70, isScore)}</span>`;
-    scoreHtml += '</div>';
-    if (!isScore) {
-      scoreHtml += '<span class="score-help metric-help">' + esc(admissionMetricHelp(t, univ)) + '</span>';
-      const scoreWarning = admissionScoreWarning(t, univ);
-      if (scoreWarning) scoreHtml += '<span class="score-quality-warning">' + esc(scoreWarning) + '</span>';
-    }
-  }
-
-  if(isScore)scoreHtml += '<span class="score-help">'+esc(metricContext(t))+'</span>';
-  // note: 줄바꿈 처리 후 esc 적용 (순서 수정)
-  let snHtml = '';
-  if (sn) {
-    const noteRaw  = sn.note ? sn.note.replace(/[\r\n]+/g, '\n') : '';
-    const noteLines = noteRaw ? noteRaw.split('\n').map(esc).join('<br>') : '';
-    const longNote = noteRaw.length > 70 || /\n/.test(noteRaw);
-    const noteHtml  = noteLines ? (longNote
-      ? `<details class="sn-note-details"><summary>비고 보기</summary><div class="sn-note-text">${noteLines}</div></details>`
-      : `<div class="sn-note-text">${noteLines}</div>`) : '';
-    const matchHtml = sn._matchState && sn._matchState !== 'exact' && sn._matchedName ? `<div class="sn-note-text">연결 전형명: ${esc(sn._matchedName)}</div>` : '';
-    snHtml = `<div class="sn-block">
-      <span class="sn-status sn-status-${snt.state}">${esc(friendlySntLabel(snt))}</span>
-      <span class="sn-reliability">${esc(sntReliabilityText(snt, sn))}</span>
-      <div class="sn-header">수능최저</div>
-      <div class="sn-grade-text">${esc(sn.grade)}</div>
-      <div class="sn-area-text">${esc(sn.area)}</div>
-      ${noteHtml}
-      ${riskText ? `<div class="sn-risk-text">${esc(riskText)}</div>` : ''}
-    </div>`;
-  } else {
-    snHtml = `<div class="sn-block">
-      <span class="sn-status sn-status-${snt.state}">${esc(snt.label)}</span>
-      <span class="sn-reliability">${esc(sntReliabilityText(snt, sn))}</span>
-      ${riskText ? `<div class="sn-risk-text">${esc(riskText)}</div>` : ''}
-    </div>`;
-  }
-
-  return `<div class="jtype-item ${t.type} ${cardClass}">
-    <div class="jtype-head">
-      <span class="jtype-type-tag">${t.type}</span>
-      <span class="jtype-name" title="${esc(t.name)}">${esc(t.name)}</span>
-    </div>
-    <div class="jtype-body">${scoreHtml}</div>
-    ${snHtml}
-    <button class="pick-btn ${picked ? 'is-picked' : ''}" type="button" data-pick-index="${pickIndex}">${picked ? '후보함에서 빼기' : '상담 후보 담기'}</button>
-  </div>`;
-}
-
-// ── 컬럼 렌더 ──
-function renderCol(list, univ, dept, grades, isScore) {
-  if (!list.length) return '<span style="color:var(--text3);font-size:11px;font-family:JetBrains Mono,monospace">—</span>';
-  return '<div class="jtype-cell">' + list.map(t => renderCard(t, univ, dept, grades, !!isScore, arguments[5] || '', arguments[6] || '')).join('') + '</div>';
-}
-
-// ── 정렬 ──
 function handleSort(col) {
   if (sortState.col === col) {
     sortState.dir = sortState.dir === 'asc' ? 'desc' : (sortState.dir === 'desc' ? null : 'asc');
@@ -2475,30 +2359,23 @@ function handleSort(col) {
   }
   renderList();
 }
-function thClass(col) {
-  if (sortState.col !== col) return '';
-  return sortState.dir === 'asc' ? 'sort-asc' : 'sort-desc';
+function getMinGrade(row,type,key='s50') {
+  if(row.su)return Infinity;
+  return Math.min(...scoreValuesByType(row,type,key));
 }
-function getMin50(row, type) {
-  if (row.su) return Infinity;
-  const vals = row.jtypes
-    .filter(t => !t.isScore&&!t.metricUnverified&&t.metricKind!=='donggukOfficial'&&(!type || t.type === type))
-    .map(t => parseFloat(t.s50))
-    .filter(v => !isNaN(v));
-  return vals.length ? Math.min(...vals) : Infinity;
-}
-function sortedResults() {
-  if (!sortState.col || !sortState.dir) return [...currentResults];
+function sortedResults(rows) {
+  if (!sortState.col || !sortState.dir) return rows;
   const { col, dir } = sortState;
+  const key=val('gradeBasis')||'s50';
   const m = dir === 'asc' ? 1 : -1;
-  return [...currentResults].sort((a, b) => {
-    if (col === 'region') return m * a.r.localeCompare(b.r);
-    if (col === 'univ')   return m * a.u.localeCompare(b.u);
-    if (col === 'gyeol')  return m * a.c.localeCompare(b.c);
-    if (col === 'dept')   return m * a.m.localeCompare(b.m);
-    if (col === 'k50' || col === 'j50') {
-      const type = col === 'k50' ? '교과' : '종합';
-      const va = getMin50(a, type), vb = getMin50(b, type);
+  return [...rows].sort((a, b) => {
+    if (col === 'region') return m * AdmissionsUI.compareText(a.r,b.r);
+    if (col === 'univ')   return m * AdmissionsUI.compareText(a.u,b.u);
+    if (col === 'gyeol')  return m * AdmissionsUI.compareText(a.c,b.c);
+    if (col === 'dept')   return m * AdmissionsUI.compareText(a.m,b.m);
+    if (col === 'kGrade' || col === 'jGrade') {
+      const type = col === 'kGrade' ? '교과' : '종합';
+      const va=getMinGrade(a,type,key), vb=getMinGrade(b,type,key);
       if (va === Infinity && vb === Infinity) return 0;
       if (va === Infinity) return 1;
       if (vb === Infinity) return -1;
@@ -2516,67 +2393,11 @@ function getSelectedEntranceTypeLabel() {
   return types.length ? types.join('+') : '없음';
 }
 
-function getActiveFilterItems({ includeScoreType = false, includeSort = false, includeResultCount = null } = {}) {
-  const items = [];
-  const g = parseGrade();
-  if (!isNaN(g)) items.push({ text: '내신 ' + g.toFixed(2) + '±' + parseRange().toFixed(2) });
-  if (val('interestField')) items.push({ text: val('interestField') });
-  items.push({ text: '모집 계열 ' + selectedChipLabels('gyeolGroup') });
-  items.push({ text: '권역 ' + selectedChipLabels('regionGroup') });
-  items.push({ text: '전형 ' + getSelectedEntranceTypeLabel() });
-
-  if (includeScoreType) {
-    const scoreOn = checked('chkScoreType');
-    items.push({ text: scoreOn ? '점수제 포함' : '점수제 제외', warn: scoreOn });
-  }
-
-  const scoreData = val('scoreDataFilter');
-  if (scoreData) items.push({ text: SCORE_DATA_FILTER_LABELS[scoreData], warn: scoreData === 'missing' });
-
-  const programType = val('programTypeFilter');
-  if (programType) items.push({ text: PROGRAM_TYPE_LABELS[programType] + '만' });
-
-  const sntVal = getSntStatusFilter();
-  if (sntVal) items.push({ text: SNT_FILTER_LABELS[sntVal], warn: sntVal !== 'ok' });
-  if (checked('chkHideFail')) items.push({ text: '미충족 숨김' });
-
-  const u = trimVal('univSearch');
-  const d = trimVal('deptSearch');
-  if (u) items.push({ text: '대학 "' + u + '"' });
-  if (d) items.push({ text: '모집 "' + d + '"' });
-
-  if (includeSort) {
-    const s = sortLabel();
-    if (s) items.push({ text: '정렬 ' + s });
-  }
-  if (includeResultCount !== null) items.push({ text: '결과 ' + includeResultCount.toLocaleString() + '건' });
-  return items;
-}
-
 function buildActiveFilterDetails() {
-  const items = getActiveFilterItems();
+  const items=[...lookupConditions(),trimVal('univSearch'),trimVal('deptSearch')].filter(Boolean);
+  if(!items.length)return '';
   return '<div class="empty-filter-detail"><div class="empty-filter-title">현재 적용 조건</div><div class="empty-filter-list">' +
-    items.map(item => '<span>' + esc(item.text) + '</span>').join('') + '</div></div>';
-}
-
-function buildEmptyHint() {
-  const hints = [];
-  if (!isNaN(parseGrade())) hints.push('내신 등급 범위를 확대해 보세요 (슬라이더 ↑)');
-  const u = trimVal('univSearch');
-  const d = trimVal('deptSearch');
-  if (u) hints.push('대학명 검색어 확인: "' + u + '"');
-  if (d) hints.push('모집단위 검색어 확인: "' + d + '"');
-  if (!$('#gyeolGroup .chip[data-val=""].active'))  hints.push('계열 필터를 "전체"로');
-  if (!$('#regionGroup .chip[data-val=""].active')) hints.push('권역 필터를 "전체"로');
-  if (!checked('chkKwagwa') && !checked('chkJonghap'))
-    hints.push('전형 유형을 하나 이상 선택하세요');
-  const scoreFilter = val('scoreDataFilter');
-  if (scoreFilter === 'known') hints.push('입결 미공개 전형도 포함해 보세요');
-  if (scoreFilter === 'missing') hints.push('입결 공개 전형까지 전체로 보세요');
-  if (!checked('chkScoreType')) hints.push('필요하면 점수형 포함을 켜 보세요');
-  if (checked('chkHideFail')) hints.push('미충족 전형 숨기기를 해제해 보세요');
-  if (getSntStatusFilter()) hints.push('수능최저 판정 필터를 "전체 보기"로 바꿔 보세요');
-  return hints.length ? '<div class="empty-hint">' + hints.join('<br>') + '</div>' : '';
+    items.map(value => '<span>' + esc(value) + '</span>').join('') + '</div></div>';
 }
 
 function getSntStatusFilter() {
@@ -2588,10 +2409,6 @@ function getSntStatusFilter() {
 function getSntStatusForEntrance(row, entrance, grades) {
   const snInfo = getSNInfo(row.u, entrance.name, row.m);
   return checkSntStatus(snInfo.sn, grades, snInfo);
-}
-
-function rowHasSntCaution(row, grades) {
-  return row.jtypes.some(t => getSntStatusForEntrance(row, t, grades).caution);
 }
 
 function filterJtypesBySnt(row, grades, hideFail, wantedState) {
@@ -2622,42 +2439,21 @@ function bindLoadMore(totalRows) {
   }
 }
 
-function formatMaybeScore(value) {
-  return Number.isFinite(value) ? value.toFixed(2).replace(/\.00$/, '') : '—';
-}
-
-function sntBriefForRow(row, grades) {
-  const states = new Set(row.jtypes.map(t => getSntStatusForEntrance(row, t, grades).state));
-  if (states.has('fail')) return '자동 미충족 포함';
-  if (states.has('check')) return '모집요강 확인';
-  if (states.has('missing')) return '전형명 확인';
-  if (states.has('none')) return '최저자료 없음';
-  return '자동 판정 가능';
-}
-
 function getVisibleRows(grades) {
   const hideFail = checked('chkHideFail');
   const sntFilter = getSntStatusFilter();
-  let rows = sortedResults();
+  let rows = currentResults;
   if (hideFail || sntFilter) {
     rows = rows
       .map(row => ({ ...row, jtypes: filterJtypesBySnt(row, grades, hideFail, sntFilter) }))
       .filter(row => row.jtypes.length);
   }
-  return rows;
+  return sortedResults(rows);
 }
 
 function selectedChipLabels(groupId) {
   const active = $$('#' + groupId + ' .chip.active').map(c => c.textContent.trim());
   return (!active.length || active.includes('전체')) ? '전체' : active.join(',');
-}
-
-function sortLabel() {
-  if (!sortState.col || !sortState.dir) return '';
-  if (sortState.col === 'k50' || sortState.col === 'j50') {
-    return (SORT_LABELS[sortState.col] || sortState.col) + (sortState.dir === 'asc' ? ' 낮은 컷 우선' : ' 높은 컷 우선');
-  }
-  return (SORT_LABELS[sortState.col] || sortState.col) + (sortState.dir === 'asc' ? ' 가나다순' : ' 역순');
 }
 
 function bindSortHeaders() {
@@ -2676,98 +2472,60 @@ function bindSortHeaders() {
 function renderList() { renderEntranceList(); }
 // ── 비교 탭 렌더 ──
 function renderPickedCompare() {
-  const grades = getSntGrades();
-  const rows = currentResults.length ? getVisibleRows(grades) : [];
   if (!pickedItems.length) {
     setHTML(DOM.viewPicked, '<div class="empty-state"><div class="empty-icon">★</div><div class="empty-title">상담 후보가 아직 없습니다</div><div class="empty-desc">검색 결과에서 비교할 전형의 ‘담기’를 누르세요.</div><button class="ui-button" type="button" data-back-list>검색 결과로</button></div>');
     return;
   }
-  setHTML(DOM.viewPicked, '<div class="compare-wrap">' + selectedCompareSection() + '</div>');
+  setHTML(DOM.viewPicked, '<div class="compare-wrap">' + renderCandidateSection() + '</div>');
 }
 
+function representativeTrack(row,type,basis){
+  const list=row.jtypes.filter(t=>t.type===type && comparisonGrade(t,basis)!==null);
+  return list.sort((a,b)=>Number(a[basis])-Number(b[basis]))[0];
+}
 function renderCompare() {
-  const grades = getSntGrades();
-  const rows = getVisibleRows(grades);
-
-  const comp = rows.filter(r =>
-    !r.su &&
-    scoreValuesByType(r, '교과').length &&
-    scoreValuesByType(r, '종합').length
-  );
-  if (!comp.length) {
-    setHTML(DOM.viewCompare,
-      '<div class="empty-state"><div class="empty-icon">⚖️</div>' +
-      '<div class="empty-title">비교 가능한 항목 없음</div>' +
-      '<div class="empty-desc">교과·종합 모두 입결이 있는 모집단위가 없습니다. 입결 미공개/최저 필터가 비교 대상을 줄였을 수 있습니다.</div>' +
-      buildActiveFilterDetails() + '</div>');
+  const grades=getSntGrades(),rows=getVisibleRows(grades);
+  const basis=val('gradeBasis')||'s50', alternate=basis==='s50'?'s70':'s50';
+  const label=basis.slice(1)+'%', other=alternate.slice(1)+'%';
+  const groups=[[],[],[]];
+  for(const row of rows){
+    const k=representativeTrack(row,'교과',basis), j=representativeTrack(row,'종합',basis);
+    if(!k||!j)continue;
+    const diff=(Math.round(Number(k[basis])*100)-Math.round(Number(j[basis])*100))/100;
+    groups[diff>0.1?0:diff< -0.1?1:2].push({row,k,j,diff});
+  }
+  if(!groups.some(g=>g.length)){
+    setHTML(DOM.viewCompare,'<div class="empty-state"><h2 class="empty-title">비교 가능한 모집단위가 없습니다</h2>'+
+      '<p class="empty-desc">같은 모집단위의 교과와 종합에 모두 '+label+' 등급 컷이 있어야 합니다. 입결 지표와 전형 조건을 확인하세요.</p>'+
+      buildActiveFilterDetails()+'</div>');
     return;
   }
-
-  const kAdv = [], jAdv = [], same = [];
-  for (const r of comp) {
-    const kArr = scoreValuesByType(r, '교과');
-    const jArr = scoreValuesByType(r, '종합');
-    const k70Arr = scoreValuesByType(r, '교과', 's70');
-    const j70Arr = scoreValuesByType(r, '종합', 's70');
-    if (!kArr.length || !jArr.length) continue;
-    const kMin = Math.min(...kArr), jMin = Math.min(...jArr), diff = kMin - jMin;
-    const k70 = k70Arr.length ? Math.min(...k70Arr) : NaN;
-    const j70 = j70Arr.length ? Math.min(...j70Arr) : NaN;
-    const sntBrief = sntBriefForRow(r, grades);
-    if      (diff >  0.1) kAdv.push({ r, kMin, jMin, k70, j70, diff, sntBrief });
-    else if (diff < -0.1) jAdv.push({ r, kMin, jMin, k70, j70, diff, sntBrief });
-    else                  same.push({ r, kMin, jMin, k70, j70, diff, sntBrief });
-  }
-  kAdv.sort((a, b) => b.diff - a.diff);
-  jAdv.sort((a, b) => a.diff - b.diff);
-
-  function vsRow(item) {
-    const kCls   = scoreClass(item.kMin.toString(), false);
-    const jCls   = scoreClass(item.jMin.toString(), false);
-    const advCls = item.diff >  0.1 ? '교과' : item.diff < -0.1 ? '종합' : 'same';
-    const adv    = item.diff >  0.1 ? '종합 수치 낮음' : item.diff < -0.1 ? '교과 수치 낮음' : '수치 유사';
-    const dc     = item.diff >  0   ? 'var(--accent)' : item.diff < 0 ? 'var(--accent2)' : 'var(--text3)';
-    return `<tr>
-      <td><span class="region-tag">${esc(item.r.r)}</span></td>
-      <td>
-        <span class="t-univ" style="font-size:14px">${esc(item.r.u)}</span><br>
-        <span style="font-size:11px;color:var(--text3)">${esc(item.r.m)}</span>${renderProgramBadges(item.r.program)}
-      </td>
-      <td><span class="score-num ${kCls}" style="font-size:17px">${item.kMin.toFixed(2)}</span></td>
-      <td><span class="score-num ${jCls}" style="font-size:17px">${item.jMin.toFixed(2)}</span></td>
-      <td style="font-size:12px;color:var(--text3)">${formatMaybeScore(item.k70)} / ${formatMaybeScore(item.j70)}</td>
-      <td style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:${dc};font-variant-numeric:tabular-nums">
-        ${item.diff > 0 ? '+' : ''}${item.diff.toFixed(2)}
-      </td>
-      <td><span class="vs-label vs-${advCls}">${adv}</span><br><span style="font-size:11px;color:var(--text3)">${esc(item.sntBrief)}</span></td>
-    </tr>`;
-  }
-
-  const vsHead = `<table class="cmp-table"><thead><tr>
-    <th>권역</th><th>대학·모집단위</th>
-    <th style="color:var(--accent)">교과 50%</th>
-    <th style="color:var(--accent2)">종합 50%</th>
-    <th>70% 교과/종합</th><th>수치 차이</th><th>수치 비교·최저</th>
-  </tr></thead><tbody>`;
-
-  const section = (icon, label, sub, items) =>
-    `<div class="compare-section">
-      <div class="compare-section-head">
-        <span style="font-size:16px">${icon}</span>
-        <span class="compare-section-title">${label}</span>
-        <span class="compare-section-sub">${sub} · ${items.length}개</span>
-      </div>
-      ${vsHead}${items.map(vsRow).join('')}</tbody></table>
-    </div>`;
-
-  let html = '';
-  if (kAdv.length) html += section('📘', '종합 공개 수치가 낮음', '유불리 판정 아님', kAdv);
-  if (jAdv.length) html += section('📗', '교과 공개 수치가 낮음', '유불리 판정 아님', jAdv);
-  if (same.length) html += section('⚖️', '공개 수치 유사', '차이 0.1 이내', same);
-  const excludedMetricCount = rows.reduce((sum, row) => sum + row.jtypes.filter(t => t.isScore||t.metricUnverified||t.metricKind==='donggukOfficial').length, 0);
-  const excludedMetricText = excludedMetricCount ? ' 지표가 달라 자동 비교에서 제외된 전형 ' + excludedMetricCount.toLocaleString() + '개.' : '';
-  const metricNote = '<div class="compare-metric-note">산출 방식이 다른 교과·종합의 단순 수치 비교' + excludedMetricText + '</div>';
-  setHTML(DOM.viewCompare, '<div class="compare-wrap">' + metricNote + html + '</div>');
+  const renderTrack=(row,t)=>{
+    const status=getSntStatusForEntrance(row,t,grades);
+    const item=buildPickPayload(row.r,row.c,row.u,row.m,t), picked=isPicked(item.id);
+    const detail=[t.name,pickedChoiceLabel(item)].filter(Boolean).join(' · ');
+    return `<strong class="score-num ${scoreClass(t[basis])}">${Number(t[basis]).toFixed(2)}</strong>
+      <span class="root-minor">${esc(detail)}</span>
+      <span class="sn-status sn-status-${esc(status.state)}">${esc(friendlySntLabel(status))}</span>
+      <button type="button" class="ui-button" data-compare-pick="${esc(item.id)}" aria-pressed="${picked}" aria-label="${esc(row.u+' '+row.m+' '+detail+' 후보')}">${picked?'후보 제외':'후보 담기'}</button>`;
+  };
+  const renderRow=({row,k,j,diff})=>`<tr>
+    <td>${esc(row.r)}</td><td><strong>${esc(row.u)}</strong><br>${esc(row.m)}${renderProgramBadges(row.program)}<div class="related-links">${otherYears(row.u,row.m)}</div></td>
+    <td data-label="교과 ${label}">${renderTrack(row,k)}</td>
+    <td data-label="종합 ${label}">${renderTrack(row,j)}</td>
+    <td data-label="${other} 교과 / 종합">${esc(scoreDisplay(k,alternate))} / ${esc(scoreDisplay(j,alternate))}</td>
+    <td data-label="교과 − 종합">${diff>0?'+':''}${diff.toFixed(2)}</td></tr>`;
+  const names=['종합 등급 수치가 낮음','교과 등급 수치가 낮음','등급 수치 유사 · 차이 0.10 이내'];
+  const summary=`<p class="compare-metric-note">${label} 컷이 가장 낮은 전형을 유형별로 하나씩 표시합니다. ${other}도 같은 전형의 수치입니다. 환산점수·별도 기준·미공개·미확인 자료는 제외하며 합격 가능성을 판단하지 않습니다.</p>`;
+  const sections=groups.map((group,index)=>{
+    if(!group.length)return '';
+    group.sort((a,b)=>Math.abs(b.diff)-Math.abs(a.diff));
+    return `<section class="compare-section">
+      <h3 class="compare-section-head">${names[index]} · ${group.length.toLocaleString()}개</h3>
+      <table class="cmp-table"><thead><tr><th>권역</th><th>대학·모집단위</th><th>교과 ${label}</th><th>종합 ${label}</th><th>${other} 교과 / 종합</th><th>교과 − 종합</th></tr></thead>
+      <tbody>${group.map(renderRow).join('')}</tbody></table></section>`;
+  }).join('');
+  setHTML(DOM.viewCompare,'<div class="compare-wrap">'+summary+sections+'</div>');
 }
 
 // ── 초기화 ──
@@ -2785,6 +2543,8 @@ function doReset() {
   setChecked('chkScoreType', !byId('chkScoreType').disabled);
   setChecked('chkHideFail', false);
   byId('scoreDataFilter').value = '';
+  byId('metricFilter').value = '';
+  byId('gradeBasis').value = 's50';
   byId('programTypeFilter').value = '';
   byId('sntStatusFilter').value = '';
 
@@ -2805,6 +2565,7 @@ function doReset() {
 }
 
 __WORKSPACE_UI__
+__COUNSEL_UI__
 
 // ── Enter 키 검색 ──
 setupScoreTypeAvailability();

@@ -140,7 +140,7 @@ function liveRootSearchContext() {
   };
   const raw = JSON.parse(read('data/baseline/admissions.json'));
   const cutoff = JSON.parse(read('data/cutoff-current.json')).baseline;
-  raw.forEach((row, i) => { row.cutoffCurrent = cutoff[i + 1] || {}; });
+  raw.forEach((row, i) => { row.sourceRow=i+1; row.cutoffCurrent = cutoff[i + 1] || {}; });
   const c = {
     RAW: raw, AdmissionsUI: sharedContext(false).api, byId: element,
     DOM: { grade: element('gradeInput'), slider: element('rangeSlider'), gradeDisplay: element('gradeDisplay'), rangeVal: element('rangeVal'), rangeDesc: element('rangeDesc'), changeCount: element('changeCount') },
@@ -152,6 +152,7 @@ function liveRootSearchContext() {
     validateRootInputs: () => ['gradeInput', 'sntK'].every(id => element(id).checkValidity()),
   };
   element('rangeSlider').value = '0.3';
+  element('gradeBasis').value = 's50';
   element('chkKwagwa').checked = element('chkJonghap').checked = true;
   vm.createContext(c);
   const functionSource = name => {
@@ -160,16 +161,151 @@ function liveRootSearchContext() {
     return match[0];
   };
   vm.runInContext(template.match(/^const ENTRANCE_SLOTS = \[[^]*?^\];/m)[0], c);
-  vm.runInContext(['cutoffHasPoints', 'cutoffEntrance', 'parseGrade', 'parseRange', 'updateRangeDesc', 'refreshRootSearchFromFilters', 'selectedEntranceTypes', 'buildJtypes', 'getSearchOptions', 'rowMatchesSearch', 'entranceInGradeRange', 'hasAdmissionScore', 'entranceMatchesScoreDataFilter', 'matchingProgram', 'doSearch'].map(functionSource).join('\n'), c);
+  vm.runInContext(template.slice(template.indexOf('function cutoffHasPoints'),template.indexOf('const SN  =')),c);
+  c.prepareReviewedRows(raw);
+  vm.runInContext(['parseGrade', 'parseRange', 'updateRangeDesc', 'refreshRootSearchFromFilters','updateMetricControls', 'selectedEntranceTypes', 'buildJtypes', 'getSearchOptions', 'rowMatchesSearch', 'entranceInGradeRange', 'hasAdmissionScore', 'entranceMatchesScoreDataFilter', 'matchingProgram', 'doSearch'].map(functionSource).join('\n'), c);
   const gradeEvents = template.slice(template.indexOf("DOM.slider.addEventListener('input'"), template.indexOf('// ── 칩 ──'));
   vm.runInContext(gradeEvents, c);
-  for (const id of ['chkScoreType', 'scoreDataFilter']) {
+  for (const id of ['chkScoreType', 'scoreDataFilter', 'metricFilter', 'gradeBasis']) {
     const line = template.split(/\r?\n/).find(line => line.startsWith(`byId('${id}').addEventListener('change'`));
     assert.ok(line, `missing change handler: ${id}`);
     vm.runInContext(line, c);
   }
+  vm.runInContext(template.slice(template.indexOf('function admissionScoreLabels'),template.indexOf('function togglePick(')),c);
+  vm.runInContext(['pickedScoreText','representativeTrack','scoreValuesByType','getMinGrade'].map(functionSource).join('\n'),c);
   return { c, element, fire: (id, event) => handlers.get(`${id}:${event}`)(), result: () => JSON.stringify(c.currentResults) };
 }
+
+test('all 58 historical collision groups are classified before displaying or restoring grades',()=>{
+  const {c,element}=liveRootSearchContext();
+  const {byName,byId}=vm.runInContext('rootChoiceIndex',c);
+  assert.equal(byId.size,12059);
+  const duplicates=[...byName.values()].filter(group=>group.length>1);
+  assert.equal(duplicates.length,58);
+  assert.equal(duplicates.flat().length,125);
+  const skipped=duplicates.filter(g=>g.every(e=>e.row.excluded2026));
+  const pending=duplicates.filter(g=>g.every(e=>e.review?.pendingMajor));
+  const identical=duplicates.filter(g=>g.every(e=>e.review?.pendingMajor===false));
+  assert.deepEqual([skipped.length,pending.length,identical.length],[6,40,12]);
+  assert.deepEqual([skipped.flat().length,pending.flat().length,identical.flat().length],[12,89,24]);
+  for(const group of identical){
+    const official=group.map(e=>e.row.cutoffCurrent[e.prefix]);
+    assert.ok(official.every(s=>s.status==='matched'&&s.year===2026&&s.sourceIds.length));
+    assert.equal(new Set(official.map(s=>JSON.stringify(s))).size,1);
+  }
+  const stored=[];
+  for(const entry of byId.values()){
+    const row=entry.row;
+    const oldKey=entry.id.split('|2026.')[0];
+    const [univ,dept,type,name]=oldKey.split('|');
+    const old={id:oldKey,univ,dept,type,name,region:row.r,category:row.c};
+    const saved={...old,id:entry.id};
+    const track=c.buildJtypes(row,true,true).find(t=>t.slot===entry.prefix);
+    if(row.excluded2026){
+      assert.equal(track,undefined);
+      assert.equal(c.resolveSavedChoice(saved),null);
+      assert.equal(c.resolveSavedChoice(old),null);
+      continue;
+    }
+    const item=c.buildPickPayload(row.r,row.c,row.u,row.m,track);
+    assert.equal(item.id,entry.review?.primaryId||entry.id);
+    assert.equal(c.resolveSavedChoice(saved).id,item.id);
+    assert.equal(c.resolveSavedChoice(old).id,item.id);
+    if(entry.review?.pendingMajor){
+      assert.equal(c.metricGroup(track),'pending');
+      assert.equal(c.comparisonGrade(track,'s50'),null);
+      assert.equal(c.comparisonGrade(track,'s70'),null);
+      assert.equal(c.scoreDisplay(track,'s50'),'표시 보류');
+      assert.match(c.pickedScoreText(c.resolveSavedChoice(saved)),/모집단위 확인 중/);
+      assert.equal(c.resolveSavedChoice(saved).unresolved,true);
+    }
+    if(entry.group.length>1)stored.push(old,saved);
+  }
+  c.sessionStorage={getItem:()=>JSON.stringify(stored)};
+  const restored=c.loadPickedItems();
+  assert.equal(restored.length,52);
+  assert.equal(restored.filter(item=>item.unresolved).length,40);
+  element('chkScoreType').checked=true;
+  c.doSearch();
+  const shown=c.currentResults.flatMap(r=>r.jtypes);
+  assert.equal(shown.length,11977);
+  assert.equal(shown.filter(t=>t.pendingMajor).length,40);
+  assert.equal(shown.filter(t=>t.primaryId&&!t.pendingMajor).length,12);
+});
+
+test('Sejong 2026 suppresses seven copied rows and preserves each official program and track',()=>{
+  const {c,element}=liveRootSearchContext();
+  const copies=[617,752,766,768,804,886,994];
+  assert.deepEqual(c.RAW.filter(d=>d.excluded2026).map(d=>d.sourceRow),copies);
+  const official=c.RAW.filter(d=>d.sejong2026);
+  assert.deepEqual(official.map(d=>d.sourceRow),[616,751,765,767,805,885,995]);
+  element('chkScoreType').checked=true;
+  element('univSearch').value='세종대';
+  for(const dept of ['자연생명계열','공과계열','IT계열','인문사회계열','경상호텔관광계열']){
+    element('deptSearch').value=dept;c.doSearch();
+    assert.equal(c.currentResults.length,0,dept);
+  }
+  for(const row of official){
+    element('deptSearch').value=row.m;c.doSearch();
+    const matched=c.currentResults.filter(d=>d.u===row.u&&d.m===row.m);
+    assert.equal(matched.length,1);
+    assert.equal(matched[0].jtypes.length,3);
+    for(const t of matched[0].jtypes){
+      const candidate=c.buildPickPayload(row.r,row.c,row.u,row.m,t);
+      assert.equal(candidate.dept,row.m);
+      assert.equal(c.resolveSavedChoice(candidate).dept,row.m);
+      const score=c.pickedScoreText(candidate);
+      assert.ok(score.includes(row[t.slot+'a'])&&score.includes(row[t.slot+'b']),score);
+      assert.match(score,t.type==='교과'?/진로선택 포함/:/진로선택 제외/);
+      assert.equal(c.metricGroup(t),t.type==='교과'?'points':'separate');
+      assert.equal(c.comparisonGrade(t,'s50'),null);
+      assert.equal(c.comparisonGrade(t,'s70'),null);
+    }
+  }
+});
+
+test('grade bounds are inclusive and 50/70 grade comparisons never mix metrics or tracks',()=>{
+  const {c,element,fire}=liveRootSearchContext();
+  element('chkScoreType').checked=true;
+  element('gradeInput').value='2.30';
+  c.doSearch();
+  const shown=()=>c.currentResults.flatMap(r=>r.jtypes);
+  assert.equal(shown().filter(t=>t.s50==='2.6').length,14);
+  assert.ok(shown().every(t=>Number(t.s50)>=2&&Number(t.s50)<=2.6&&c.metricGroup(t)==='grades'));
+  assert.ok(c.currentResults.some(r=>r.u==='한양대'&&r.m==='신소재공학부'&&r.jtypes.some(t=>t.s50==='2.6')));
+  const before=shown().length;
+  element('gradeBasis').value='s70';fire('gradeBasis','change');
+  assert.notEqual(shown().length,before);
+  assert.ok(shown().every(t=>Number(t.s70)>=2&&Number(t.s70)<=2.6&&c.metricGroup(t)==='grades'));
+  element('gradeInput').value='1.00';element('rangeSlider').value='0.10';
+  element('gradeBasis').value='s50';fire('gradeBasis','change');
+  assert.equal(shown().length,42);
+  const sample={jtypes:[{type:'교과',s50:'2',s70:'3'},{type:'교과',s50:'2.1',s70:'2.3'}]};
+  assert.equal(c.representativeTrack(sample,'교과','s50').s70,'3');
+  assert.equal(c.representativeTrack(sample,'교과','s70').s50,'2.1');
+  element('gradeInput').value='';element('metricFilter').value='separate';fire('metricFilter','change');
+  assert.equal(shown().filter(t=>t.reference).length,42);
+  for(const t of shown().filter(t=>t.reference)){
+    assert.match(c.metricContext(t),/참고등급/);
+    assert.ok([c.scoreDisplay(t,'s50'),c.scoreDisplay(t,'s70')].some(v=>v.endsWith('등급')));
+    assert.equal(c.comparisonGrade(t,'s70'),null);
+  }
+  element('metricFilter').value='over';fire('metricFilter','change');
+  assert.equal(shown().length,128);
+  element('chkScoreType').checked=false;fire('chkScoreType','change');
+  assert.equal(element('metricFilter').value,'');
+  element('scoreDataFilter').value='missing';fire('scoreDataFilter','change');
+  element('metricFilter').value='over';fire('metricFilter','change');
+  assert.equal(element('chkScoreType').checked,true);
+  assert.equal(element('scoreDataFilter').value,'');
+  assert.equal(shown().length,128);
+  assert.ok(shown().every(t=>t.over&&/초과/.test(c.metricContext(t))));
+  for(const key of ['missing','unverified','grades']){
+    element('metricFilter').value=key;fire('metricFilter','change');
+    assert.ok(shown().length);
+    assert.ok(shown().every(t=>c.metricGroup(t)===key));
+  }
+});
 
 test('interest fields cover the whole catalog without changing the original admission category', () => {
   const { context } = rootContext();
@@ -186,16 +322,18 @@ test('interest fields cover the whole catalog without changing the original admi
     assert.equal(row.c, source);
   }
   c.doSearch();
-  const count = c.currentResults.length;
-  let matched = 0;
+  // A confirmed program can be browsed in more than one original category.
+  // Compare the union of canonical slots rather than adding category totals.
+  const ids=()=>c.currentResults.flatMap(row=>row.jtypes.map(t=>c.buildPickPayload(row.r,row.c,row.u,row.m,t).id));
+  const all=new Set(ids()),matched=new Set();
   for (const field of fields) {
     element('interestField').value = field;
     c.doSearch();
-    matched += c.currentResults.length;
+    for(const id of ids())matched.add(id);
     if (field === '보건·간호계열') assert.ok(c.currentResults.some(row=>row.m==='간호학과'));
     for (const row of c.currentResults) assert.equal(context.interestField(row),field);
   }
-  assert.equal(matched,count);
+  assert.deepEqual(matched,all);
 });
 
 test('real search events keep the initial state and automatically apply valid grade/range edits', () => {
@@ -248,7 +386,7 @@ test('grade and range changes also recover an empty search without clearing cand
   const { c, element, fire } = liveRootSearchContext();
   const row = c.RAW.find(row => {
     const types = c.buildJtypes(row, true, true);
-    return !row.su && types.length === 1 && !types[0].isScore && !types[0].metricUnverified && Number(types[0].s50) > 1.5 && Number(types[0].s50) < 8.5;
+    return !row.su && types.length === 1 && c.metricGroup(types[0])==='grades' && Number(types[0].s50) > 1.5 && Number(types[0].s50) < 8.5;
   });
   assert.ok(row); c.RAW = [row];
   const grade = Number(c.buildJtypes(row, true, true)[0].s50);
@@ -276,6 +414,22 @@ test('picked candidates recalculate current minimum status for comparison and pr
   c.grades = {};
   assert.equal(c.getPickedStatus(item).state, 'check');
   assert.equal(item.sntState, 'fail', 'saved candidate object was unexpectedly rewritten');
+});
+
+test('minimum status keeps ambiguous links on hold and applies compulsory Korean or math correctly',()=>{
+  const {context:c}=rootContext();
+  const grades={K:1,M:8,E:2,S1:1,H:4};
+  const check=(note,state='exact')=>c.checkSntStatus({grade:'2개 합 4등급',area:'국,수,영,탐(1)',note},grades,{state}).state;
+  assert.equal(check('※ 국/수 포함'),'ok');
+  assert.equal(check('※ 수 포함'),'fail');
+  assert.equal(check('※ 국 포함'),'ok');
+  assert.equal(check('※ 수(확) 1등급하향'),'check');
+  assert.equal(check('※ 수 포함','alias'),'check');
+  assert.equal(check('※ 수 포함','ambiguous'),'check');
+  assert.equal(check('※ 한국사 3등급'),'fail');
+  assert.equal(check('※ 한국사 4등급'),'ok');
+  assert.equal(c.checkSntStatus({grade:'2개 합 4등급',area:'국,수,영',note:'※ 국 포함'},{K:8,M:1,E:1}).state,'fail');
+  assert.equal(c.checkSntStatus({grade:'2개 합 4등급',area:'국,수,영',note:'※ 한국사 4등급'},{K:1,M:1,E:1}).state,'check');
 });
 
 test('root condition reset preserves candidates; new counseling clears them', () => {

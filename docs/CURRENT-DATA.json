@@ -1,0 +1,107 @@
+{
+  "version": "16.0.0",
+  "historical2026": {
+    "sourceRows": 5863,
+    "sourceTracks": 12059,
+    "lookup": {
+      "matched": 8676,
+      "unmatched": 3383
+    },
+    "overMaximum": 128,
+    "sejongExcludedCopies": 7
+  },
+  "applications2027": {
+    "publishedRows": 28362,
+    "withoutApplicants": 227,
+    "previousSnapshot": {
+      "경운대학교": 70,
+      "원광대학교": 276
+    },
+    "exact": 10701,
+    "increase": 1885,
+    "same": 7267,
+    "decrease": 1549,
+    "held": {
+      "G": 14,
+      "H": 3530,
+      "M": 78,
+      "N": 9881,
+      "P": 272,
+      "Q": 2516,
+      "T": 1370
+    }
+  },
+  "plans2028": {
+    "all": 22782,
+    "archived": 1031,
+    "active": 21751,
+    "verified": 20194,
+    "pending": 1557,
+    "priorResults": 18559,
+    "seasons": {
+      "unspecified": 20061,
+      "수시": 125,
+      "전형기간 자율화": 2,
+      "정시(나군)": 6
+    },
+    "unresolved": {
+      "current-track-not-listed": 100,
+      "historical-track-no-recruitment": 19,
+      "major-identity-unresolved": 1,
+      "matching-unresolved": 302,
+      "no-recruitment": 113,
+      "pooled-quota-unresolved": 8,
+      "quota-unpublished": 72,
+      "unit-scope-unresolved": 233,
+      "unreviewed": 709
+    },
+    "firstReviewBySchool": {
+      "가톨릭대학교": 2,
+      "경동대학교": 4,
+      "경운대학교": 3,
+      "고신대학교": 3,
+      "국립목포대학교": 1,
+      "국립한국해양대학교": 1,
+      "남서울대학교": 2,
+      "대구한의대학교": 4,
+      "덕성여자대학교": 1,
+      "배재대학교": 2,
+      "부산가톨릭대학교": 2,
+      "삼육대학교": 1,
+      "상명대학교": 1,
+      "서강대학교": 1,
+      "서경대학교": 1,
+      "성결대학교": 1,
+      "송원대학교": 2,
+      "수원대학교": 1,
+      "울산대학교": 1,
+      "원광대학교": 3,
+      "이화여자대학교": 1,
+      "중원대학교": 5,
+      "차의과학대학교": 2,
+      "충남대학교": 1,
+      "한국성서대학교": 3,
+      "한국체육대학교": 1,
+      "한라대학교": 1,
+      "한신대학교": 3
+    }
+  },
+  "contracts": {
+    "units": 87,
+    "with2026": 14
+  },
+  "courses": {
+    "rows": 1352,
+    "policies": 56,
+    "unitReviews": 24
+  },
+  "offices": {
+    "all": 223,
+    "connected": 218,
+    "distinct": 198
+  },
+  "monitor": {
+    "addresses": 653,
+    "rejected": 0
+  }
+}

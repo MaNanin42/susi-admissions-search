@@ -29,7 +29,12 @@ async function main() {
   })), json(path.join(repo, 'data/application-2027.json')))));
   const packedText = read(path.join(root, 'explorer-data.json'));
   const start = performance.now(), records = unpack(JSON.parse(packedText)), decodedMs = performance.now() - start;
-  assert.deepEqual(records, expected, 'all fields, missing values, arrays and source metadata must survive transport');
+  const visible = expected.filter(d=>!d.legacyDisposition2028);
+  assert.equal(visible.length,source.meta.current2028Candidates);
+  assert.deepEqual(records,visible.map(row=>Object.fromEntries(Object.entries(row).filter(([key])=>
+    !['history','source','sourceRow','sourceFile','collected','rawCampus','competitionRaw'].includes(key)))),'every public field and the sequence must survive projection');
+  assert.equal(records.some(r=>r.legacyDisposition2028),false);
+  assert.ok(!/\b(?:d|row|record)\.(?:history|sourceFile|sourceRow|source|collected|rawCampus|competitionRaw)\b/.test(read(path.join(root,'scripts/real-ui.js'))));
   const {applicationCatalog}=await import('../../../scripts/application-catalog.mjs');
   const apps=json(path.join(repo,'data/application-2027.json'));
   const applicationText=read(path.join(root,'application-data.json'));
@@ -37,7 +42,7 @@ async function main() {
   const packed=JSON.parse(packedText);
   assert.deepEqual(packed.comparable.map(i=>records[i].id).sort(),snapshot.plans.filter(Boolean).sort());
   assert.ok(!Object.hasOwn(packed,'applications'));
-  assert.deepEqual(snapshot,JSON.parse(applicationCatalog(apps,records)),'catalog and audited plan IDs must match the sources');
+  assert.deepEqual(snapshot,JSON.parse(applicationCatalog(apps,expected)),'catalog and audited plan IDs must match the sources');
   const i=snapshot.plans.findIndex(Boolean);
   const row=apps.records[i], plan=records.find(d=>d.id===snapshot.plans[i]);
   const fixture=(plans,rows=[row])=>JSON.parse(applicationCatalog({...apps,records:rows},plans)).plans;
@@ -61,7 +66,7 @@ async function main() {
   assert.ok(!html.includes('const DATA=['), 'large records must not be duplicated in HTML');
   const oldPayload = JSON.stringify({plans:expected,applications:apps.records});
   assert.ok(Buffer.byteLength(html) < 500000, 'initial HTML budget');
-  assert.ok(Buffer.byteLength(packedText)<12*1024**2,'initial data budget');
+  assert.ok(Buffer.byteLength(packedText)<10*1024**2,'initial data budget');
   assert.ok(Buffer.byteLength(packedText)+Buffer.byteLength(applicationText) < Buffer.byteLength(oldPayload) * 0.4, 'uncompressed transfer reduction');
   assert.ok(gzipSync(packedText).length+gzipSync(applicationText).length < gzipSync(oldPayload).length * 0.8, 'gzip transfer reduction');
   for (const script of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) new vm.Script(script[1]);
@@ -83,7 +88,7 @@ async function main() {
   }
   const small = pack([{id: 'sample', quota: null}]);
   small.comparable=[];
-  const sampleCatalog={dataVersion:'test',rows:[[0,0,0,0,1,0,0,2,0]],schools:[['A','A','']],labels:[''],plans:[null]};
+  const sampleCatalog={dataVersion:'test',rows:[[0,0,0,0,1,0,0,2,0]],schools:[['A','A','']],labels:[''],plans:[null],reasons:'N'};
   const localPath=path.join(root,'offline.html');
   if(fs.existsSync(localPath)){
     const embedded=read(localPath).match(/<script type="application\/json" id="localExplorerData">([\s\S]*?)<\/script>/);
@@ -99,7 +104,7 @@ async function main() {
   await offline.controller.load();
   assert.ok(offlineReady&&offline.elements.explorerLoadStatus.hidden);
   assert.deepEqual(JSON.parse(JSON.stringify(await offlineLoader())),sampleCatalog);
-  const invalid=[{dataVersion:'stale'},{rows:[]},{plans:['unknown']},{rows:[[0]]},{schools:[[]]},{labels:[null]}];
+  const invalid=[{dataVersion:'stale'},{rows:[]},{plans:['unknown']},{reasons:'='},{reasons:'?'},{reasons:''},{rows:[[0]]},{schools:[[]]},{labels:[null]}];
   let requests=0, lazy;
   const deferred=harness(async (url,options)=>{
     if(url.startsWith('explorer-data'))return {ok:true,json:async()=>small};
@@ -164,7 +169,7 @@ async function main() {
   const initFailure = harness(async () => ({ok: true, json: async () => small}), () => { throw new Error('init failure'); });
   await initFailure.controller.load(); assert.equal(initFailure.elements.explorerLoadRetry.textContent, '새로고침');
   await initFailure.controller.load(); assert.equal(initFailure.reloads(), 1);
-  console.log('PASS lossless transport, complete source equality, versioned payload, loading/error/retry and duplicate initialization guards');
+  console.log('PASS lossless transport, every active display field verified, versioned payload, loading/error/retry and duplicate initialization guards');
   console.log(JSON.stringify({records: records.length, initialHtmlBytes: Buffer.byteLength(html), originalDataBytes: Buffer.byteLength(oldPayload), packedDataBytes: Buffer.byteLength(packedText), deferredBytes: Buffer.byteLength(applicationText), originalDataGzipBytes: gzipSync(oldPayload).length, packedDataGzipBytes: gzipSync(packedText).length, localDecodeMs: Math.round(decodedMs)}));
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

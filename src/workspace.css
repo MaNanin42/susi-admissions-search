@@ -300,6 +300,7 @@ input:invalid { border-color:#ab342e; }
 }
 @media print {
   @page { size:A4 landscape; margin:12mm; }
+  html, body { height:auto !important; min-height:0 !important; overflow:visible !important; }
   body { background:#fff; font:10pt var(--ui-font); }
   body>*:not(#printSheet) { display:none !important; }
   #printSheet { display:block !important; position:static; width:100%; padding:0; color:#000; }
@@ -363,11 +364,7 @@ input:invalid { border-color:#ab342e; }
   #view-picked td:nth-child(4)::before { content:"전형"; }
   #view-picked td:nth-child(5)::before { content:"2026 입결 지표"; }
   #view-picked td:nth-child(6)::before { content:"수능최저"; }
-  #view-compare td:nth-child(3)::before { content:"교과 50%"; }
-  #view-compare td:nth-child(4)::before { content:"종합 50%"; }
-  #view-compare td:nth-child(5)::before { content:"70% 교과 / 종합"; }
-  #view-compare td:nth-child(6)::before { content:"수치 차이"; }
-  #view-compare td:nth-child(7)::before { content:"수치 비교·최저"; }
+  #view-compare td[data-label]::before { content:attr(data-label); }
   .cmp-table td:last-child button { width:100%; min-height:36px; }
 }
 @media screen {
@@ -432,3 +429,27 @@ input:invalid { border-color:#ab342e; }
   .root-detail-layout dd {font-size:18px}
   .root-detail-layout .related-links button {flex:1;min-height:40px}
 }
+
+
+/* 입결 수치와 비교 가능 범위를 같은 자리에서 안내한다. */
+#workspace-search .basis-choice { display:flex; align-items:center; gap:10px; margin-bottom:10px; font-size:13px; font-weight:600; }
+#workspace-search .basis-choice select { flex:1; min-width:0; width:auto; margin:0; }
+#rootScoreSummary { font-variant-numeric:tabular-nums; line-height:1.65; }
+#rootScoreSummary button { padding:2px 5px; background:white; color:var(--accent); border:1px solid var(--accent-ring); border-radius:4px; cursor:pointer; }
+.entrance-result .metric-flag { display:block; font-size:12px; line-height:1.55; color:var(--text3); margin-top:4px; overflow-wrap:anywhere; }
+.entrance-result:is([data-metric="over"],[data-metric="unverified"]) .metric-flag { color:#8b440a; }
+.entrance-result .root-score.selected-cut { color:var(--accent); }
+#view-compare .compare-section-head { font-size:15px; }
+#view-compare .compare-section { overflow:auto; }
+#view-compare .cmp-table td { vertical-align:top; font-variant-numeric:tabular-nums; }
+#view-compare .sn-status { display:block; width:fit-content; margin:5px 0; }
+#view-compare [data-compare-pick] { font-size:13px; padding:5px 8px; }
+#view-compare [data-compare-pick][aria-pressed=true] { background:#e9f3f3; color:var(--accent); }
+@media screen and (max-width:760px) {
+  #view-compare .cmp-table tbody td:last-child { grid-column:auto; }
+  #view-compare .cmp-table td[data-label]::before { font-weight:700; }
+}
+
+.entrance-result[data-metric="pending"] .metric-flag { color:#80400b; font-weight:700; }
+.entrance-result[data-metric="pending"] .root-score { color:var(--text3); font-weight:500; }
+.root-detail-layout .major-pending { grid-column:1/-1; }

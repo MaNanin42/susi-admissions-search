@@ -15,7 +15,12 @@ function campusMatches(r,b){
 }
 function linkBaseline(records,baseline,{auditExisting=false}={}){
  const index=new Map(),links={},stats={linked:0,ambiguous:0,already2026:0};
- baseline.forEach((row,i)=>{for(const slot of ['k1','k2','k3','j1','j2']){
+ // Sejong 2026 rolling results pp. 28–30 list individual departments only.
+ // Preserve source indices but never attach their duplicated values to a later broad unit.
+ const sejongGroups = new Set(['자연생명계열','공과계열','IT계열','인문사회계열','경상호텔관광계열']);
+ baseline.forEach((row,i)=>{
+  if(row.u==='세종대'&&sejongGroups.has(row.m))return;
+  for(const slot of ['k1','k2','k3','j1','j2']){
   if(!row[slot+'n']||row[slot+'metric']==='donggukOfficial')continue; // mean/minimum != percentile cut
   const cut=grade(row[slot+'b']);if(cut===null)continue;
   const key=[uni(row.u),norm(row.m),track(row[slot+'n']),slot[0]==='k'?'학생부교과':'학생부종합'].join('|');

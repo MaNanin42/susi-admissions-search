@@ -6,7 +6,7 @@
     "candidates": 22782,
     "sourceRecords": 16412,
     "planOnly": 8008,
-    "verified2028": 20185,
+    "verified2028": 20194,
     "sourceSHA256": "5bbec3a421c2a5422b46d7db53594068206bbd971b58153d8a6b23911111b336",
     "source": "local source CSV excluded; integrity retained in sourceSHA256",
     "years": [
@@ -296,8 +296,8 @@
     ],
     "current2028Candidates": 21751,
     "legacyArchivedCandidates": 1031,
-    "current2028Verified": 20185,
-    "current2028Percent": 92.80033101926348,
+    "current2028Verified": 20194,
+    "current2028Percent": 92.84170842719875,
     "originalCandidates": 22751,
     "originalConnectionPercent": 88.58072172651752,
     "verifiedCampuses": [
@@ -742,7 +742,7 @@
       "홍익대학교 세종",
       "화성의과학대학교 본교"
     ],
-    "newOfficialCombinations": 20185,
+    "newOfficialCombinations": 20194,
     "latestPartialReview": {
       "reviewed": "2026-12-01",
       "universities": [
@@ -809,17 +809,55 @@
         "서울기독대학교",
         "세한대학교"
       ]
+    },
+    "review20261227": {
+      "reviewed": "2026-12-27",
+      "newOfficialRows": 9,
+      "additionalResearchNotes": 250,
+      "previouslyUnreviewed": 968,
+      "screenedWithApplication2027": 175,
+      "reviewedWithApplication2027": 121,
+      "reviewedUniversities": [
+        "건양대학교",
+        "경북대학교",
+        "국립공주대학교",
+        "국립목포해양대학교",
+        "국립부경대학교",
+        "국립순천대학교",
+        "단국대학교",
+        "대진대학교",
+        "동신대학교",
+        "목원대학교",
+        "백석대학교",
+        "부산외국어대학교",
+        "서울여자대학교",
+        "서원대학교",
+        "선문대학교",
+        "세명대학교",
+        "세종대학교",
+        "신라대학교",
+        "우송대학교",
+        "원광대학교",
+        "인하대학교",
+        "전남대학교",
+        "중앙대학교",
+        "평택대학교",
+        "한국항공대학교",
+        "한남대학교",
+        "한성대학교",
+        "호서대학교"
+      ]
     }
   },
-  "sha256": "3ed2f761c21a011b773027a0a33c544b281c0222d8c264092789efb756145201",
+  "sha256": "b1b20255b9504acc59f4bdd78c74eabd6af9622c8a885a5818681c6d7b5d93a8",
   "regions": {
     "seoul": {
       "count": 4349,
-      "sha256": "2dd1c6ed10396a3e80c2b55310ac47f810bc01df84b2bf4e64b05b61299648f1"
+      "sha256": "82d2882ce867e712ffe0c5c477a6805725a5b58d7cd327a92d774096de343b3c"
     },
     "gyeongin": {
       "count": 3786,
-      "sha256": "a7ada62f36720a8b3537efe490e5a11fa31a1be79aeb480db10ee7a52c42bdea"
+      "sha256": "fc12665d6a3e6bb7c895bd06d22e79d2e62a62f612bb6fc29c9661aa853126ef"
     },
     "gangwon": {
       "count": 1311,
@@ -827,15 +865,15 @@
     },
     "chungcheong": {
       "count": 4571,
-      "sha256": "b5ddb4ad006a9c7793ff6ce5e756b9c6335f05ddfbac872e4b45680bf363690a"
+      "sha256": "9c81897efc7c04e5d69d7499abe3eda3df66ceca6a810e85d0921d7c561750f0"
     },
     "jeolla": {
       "count": 2033,
-      "sha256": "a3379b3dc22555fe8698a471974694aececa5882a163b7b451531a42389e8c56"
+      "sha256": "0a5b9693a41a36e184e4c019571b687462a810f0872ccbfecff350869630eaae"
     },
     "gyeongsang": {
       "count": 5694,
-      "sha256": "b513bc5545ce53b7d4444a3aaefb2cfb82fe2c7feef6bb8bdfa7f2099aa83be5"
+      "sha256": "dfc1b3919356c9990ca1488ea1b132503e4567be00a2995d5f0a28e19d6e87a9"
     },
     "jeju": {
       "count": 345,
@@ -843,7 +881,7 @@
     },
     "unassigned": {
       "count": 693,
-      "sha256": "1ee9d403011b40fadce0b9d2fee98fb7f864048672170c205f7a13a4cc357f71"
+      "sha256": "1014d24dc1f7a3751cbf5bddbf4613b7616e68399918849e28b2ba7925f67f9a"
     }
   }
 }

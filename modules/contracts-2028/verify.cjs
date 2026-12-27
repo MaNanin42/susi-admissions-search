@@ -17,9 +17,9 @@ assert.equal(known.filter(r=>r.uni==='선문대학교').reduce((n,r)=>n+r.quota,
 assert.equal(known.filter(r=>r.uni==='백석대학교').reduce((n,r)=>n+r.quota,0),90);
 assert.equal(known.filter(r=>r.uni==='전남대학교'&&r.quota===null).length,4);
 const c={DB:db,URL,document:{},Set};c.window=c;c.parent=c;vm.createContext(c);vm.runInContext(fs.readFileSync(path.join(root,'../../src/shared-ui.js'),'utf8'),c);vm.runInContext(ui.replace(/init\(\);\s*$/,''),c);
-const base={query:'',field:'',region:'',kind:'',work:'',evaluation:'',resultSchool:'',noMinimum:false,references:false,dorm:false};
+const base={query:'',field:'',region:'',kind:'',work:'',evaluation:'',noMinimum:false,references:false,dorm:false};
 const search=p=>db.records.filter(r=>c.matches(r,{...base,...p}));
-assert.equal(search({}).length,87);assert.equal(search({evaluation:'sincerity'}).length,4);assert.ok(search({evaluation:'interview'}).every(r=>r.interviewWeight>=50));assert.equal(search({region:'부산'}).length,4);assert.equal(search({resultSchool:'general'}).length,0);assert.equal(search({resultSchool:'science'}).length,0);assert.equal(search({kind:'worker'}).length,0);assert.equal(search({work:'no'}).length,47);assert.equal(search({references:true}).length,88);assert.equal(search({dorm:true}).length,87);assert.equal(vm.runInContext("safeUrl('javascript:alert(1)')",c),null);
+assert.equal(search({}).length,87);assert.equal(search({evaluation:'sincerity'}).length,4);assert.ok(search({evaluation:'interview'}).every(r=>r.interviewWeight>=50));assert.equal(search({region:'부산'}).length,4);assert.doesNotMatch(html,/resultSchool|과거 입결의 출신 고교 유형/);assert.equal(search({work:'yes'}).length,40);assert.ok(search({work:'yes'}).every(r=>r.workStudy===true));assert.equal(search({kind:'worker'}).length,0);assert.equal(search({work:'no'}).length,47);assert.equal(search({references:true}).length,88);assert.equal(search({dorm:true}).length,87);assert.equal(vm.runInContext("safeUrl('javascript:alert(1)')",c),null);
 assert.ok(html.includes(ui));assert.ok(html.includes("connect-src 'none'"));assert.ok(!/localStorage|sessionStorage|indexedDB|sendBeacon|fetch\(|XMLHttpRequest|WebSocket/.test(html));new vm.Script(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
 // New plans are rolling figures. Unassigned places, references and regular tracks stay separate.
 const additions=known.filter(r=>/^c28-0(5[3-9]|6[0-6])$/.test(r.id));
@@ -102,12 +102,12 @@ const histories=db.records.flatMap(r=>r.history);
 const ssu=db.records.find(r=>r.id==='contract-007');
 assert.equal(ssu.quota,8);assert.equal(ssu.history[0].cut70,2.55);assert.equal(ssu.history[0].competitionRatio,15.8);assert.match(ssu.method,/3배수/);
 for(const [id,total] of [['contract-001',28],['contract-002',20],['contract-003',30]]){const r=db.records.find(r=>r.id===id);assert.equal(r.tracks.reduce((n,t)=>n+t.quota,0),total);assert.equal(r.track,'계열적합전형');assert.equal(r.minimum,'none');assert.match(r.tracks[1].method,/4개 합 9/);assert.match(r.support,/2027 참고/)}
-assert.equal(db.records.filter(r=>r.history.length).length,14);assert.equal(histories.length,16);
+assert.equal(db.records.filter(r=>r.history.length).length,14);assert.equal(histories.length,18);
 assert.equal(histories.filter(h=>h.sourceType==='official').length,10);
-assert.equal(histories.filter(h=>Number.isFinite(h.competitionRatio)).length,10);
+assert.equal(histories.filter(h=>Number.isFinite(h.competitionRatio)).length,12);
 for(const h of histories){assert.ok(Number.isFinite(h.cut70)||Number.isFinite(h.gradeMean));for(const key of ['cut50','cut70','gradeMean'])if(h[key]!=null)assert.ok(h[key]>=1&&h[key]<=9);if(h.sourceType==='official'){assert.match(h.sourceSha256,/^[a-f0-9]{64}$/);assert.ok(h.sourceLocation);assert.equal(h.year,2026);assert.ok(h.note)}}
 const g=db.records.find(r=>r.uni==='가천대학교'&&r.major==='게임·영상학과').history[0];assert.equal(g.cut70,4.95);assert.equal(g.competitionRatio,25.67);
-const t=db.records.find(r=>r.uni==='한국공학대학교'&&r.major==='IT융합디자인공학과').history[0];assert.equal(t.gradeMean,5.1);assert.equal(t.cut70,undefined);assert.equal(c.historyMetric(t),'평균 5.10등급');assert.equal(c.historyMetric(g),'70% 컷 4.95등급');assert.equal(c.historyText({history:[]} ),'-');assert.equal(c.competitionText({}),'-');assert.equal(c.competitionText(g),'25.67:1');
+const t=db.records.find(r=>r.uni==='한국공학대학교'&&r.major==='IT융합디자인공학과').history[0];assert.equal(t.gradeMean,5.1);assert.equal(t.cut70,undefined);assert.equal(c.historyMetric(t),'평균 5.10등급');assert.equal(c.historyMetric(g),'70% 컷 4.95등급');
 const samples=[{id:'b',uni:'나',major:'학과',quota:10,history:[{year:2026,cut70:2,competitionRatio:10}]},{id:'a',uni:'가',major:'학과',quota:2,history:[{year:2025,cut70:1,competitionRatio:20},{year:2026,cut70:4,competitionRatio:2}]},{id:'m',uni:'다',major:'학과',quota:4,history:[{year:2026,gradeMean:1}]},{id:'z',uni:'라',major:'학과',quota:null,history:[]}];
 for(const sample of samples)sample.status='plan2028';
 const order=(key,dir)=>samples.slice().sort((a,b)=>c.compareRows(a,b,key,dir)).map(r=>r.id).join(',');
@@ -164,7 +164,7 @@ assert.equal(vm.runInContext("selected.has('contract-026')",c),true);
 assert.equal(resetNodes.filters.query,'');assert.equal(resetNodes.moreFilters.open,false);assert.equal(resetNodes.comparison.hidden,false);assert.equal(vm.runInContext('sortKey',c),'uni');assert.equal(renders,1);
 vm.runInContext('startNewConsultation()',c);
 assert.equal(vm.runInContext('selected.size',c),0);assert.equal(resetNodes.comparison.hidden,true);assert.equal(resetNodes.comparison.cleared,true);assert.equal(resetNodes.query.focused,true);assert.equal(renders,2);
-console.log('PASS contracts: 87 student programs / 1 reference, 8 early-program quota totals, qualification/work/school-type filters, sources, privacy and syntax');
+console.log('PASS contracts: 87 student programs / 1 reference, 8 early-program quota totals, qualification/work filters and consultation fields, sources, privacy and syntax');
 console.log('PASS contracts UX: normalized AND search, empty query, impossible token, filter reset preserves candidates, new consultation clears candidates');
 
 // Official 2028 PNU contract: four early tracks, separate regular quota and historical terms.
@@ -238,7 +238,7 @@ class Element{
  setAttribute(key,value){this.attributes[key]=String(value);}addEventListener(key,fn){this.listeners[key]=fn;}focus(){}scrollIntoView(){}after(){}remove(){}
  querySelector(){return null;}
 }
-const controls={};for(const key of ['query','field','region','kind','work','evaluation','resultSchool','noMinimum','references','dorm','grade5','school','printArea','detail'])controls[key]=new Element('div');
+const controls={};for(const key of ['query','field','region','kind','work','evaluation','noMinimum','references','dorm','grade5','school','printArea','detail'])controls[key]=new Element('div');
 controls.noMinimum.checked=true;controls.grade5.value='2.35';controls.school.value='일반고';
 const directory=new Element('div');
 c.document={getElementById:id=>controls[id],createElement:tag=>new Element(tag),querySelector:selector=>selector==='.directory'?directory:null,querySelectorAll:()=>[]};
@@ -246,6 +246,13 @@ const catalog=c.catalog([pnu]);
 assert.match(catalog.textContent,/탐구전형\) 6명/);assert.match(catalog.textContent,/면접지역전형\) 5명/);assert.doesNotMatch(catalog.textContent,/서류전형/);
 vm.runInContext("selected.clear();selected.add('c28-045');preparePrint()",c);
 const printText=controls.printArea.textContent;
+const brief=c.publicCandidates();
+assert.equal(brief.length,1);
+assert.equal(Object.keys(brief[0]).sort().join(','),'campus,major,quota,track,uni');
+assert.equal(brief[0].quota,22);
+assert.doesNotMatch(JSON.stringify(brief),/2\.35|일반고|grade5|schoolType/);
+assert.match(printText,/입학 후 비용과 근무 조건/);
+assert.match(c.table([pnu]).textContent,/장학금·근무 조건/);
 assert.ok(printText.includes(pnu.support),'print preserves complete scholarship/cost conditions');
 assert.ok(printText.includes(pnu.obligations),'print preserves obligations');
 assert.match(printText,/5등급제 내신 평균: 2\.35등급/);assert.match(printText,/학생 고교 유형: 일반고/);
@@ -428,7 +435,7 @@ assert.equal(search({query:'서경대 준오뷰티 커커'}).length,0);
 assert.deepEqual(search({query:'백석대 CJ프레시웨이'}).map(r=>r.id),['c28-037']);
 assert.deepEqual(search({query:'한국공학 고분자'}).map(r=>r.id),['c28-004']);
 assert.deepEqual(search({query:'한양대 BIM'}).map(r=>r.id),['c28-012']);
-assert.equal(known.filter(r=>r.learning||r.careerExamples).length,19);
+assert.equal(known.filter(r=>r.learning||r.careerExamples).length,23);
 for(const r of known)for(const name of [...(r.studySourceIds||[]),...(r.termSourceIds||[]),...r.sourceIds]){
  const src=db.sources[name];assert.ok(src,name);
  if(name.startsWith('student-')){
@@ -444,7 +451,7 @@ assert.match(controls.detail.textContent,/2027 수시 · 기업별 지원 결과
 assert.match(controls.detail.textContent,/CJ프레시웨이\s*검색 일치/);
 assert.match(controls.detail.textContent,/2028 협약기업은 달라질 수 있습니다/);
 controls.query.value='';
-console.log('PASS contract expansion: 6 military, 2 conditional, 177 company results, 19 learning and career examples');
+console.log('PASS contract expansion: 6 military, 2 conditional, 177 company results, 23 learning and career examples');
 const checks=[{checked:true},{checked:false}];
 controls.guideList={querySelectorAll(){return checks}};
 controls.checkCount={};
@@ -453,3 +460,63 @@ assert.equal(controls.checkCount.textContent,'1 / 2 확인');
 c.refreshGuideChecks(true);
 assert.ok(checks.every(b=>!b.checked));
 console.log('PASS student guide: topics, official links, program routing, career search, check list, separate admissions years and proposals');
+
+for(const [id,code,low,high,ratio] of [['c28-028','0001405',3.24,3.66,25.93],['c28-029','0242249',2.53,2.82,17.93]]){
+ const r=known.find(x=>x.id===id),entry=r.history.find(h=>h.sourceType==='adiga');
+ assert.equal(r.history.filter(h=>h.year===2025).length,2);
+ assert.equal(entry.track,'학생부종합(탐구형-계약학과)');
+ const source=new URL(entry.source);
+ assert.equal(source.hostname,'www.adiga.kr');
+ for(const [key,value] of [['ruCd',code],['searchSyr','2026'],['unvCd','0000133']])assert.equal(source.searchParams.get(key),value);
+ assert.deepEqual([entry.year,entry.cut50,entry.cut70,entry.competitionRatio],[2026,low,high,ratio]);
+ assert.equal(c.sortValue(r,'history'),high);
+ assert.ok(c.historyCell(r).textContent.includes(high+'등급'));
+ assert.ok(descendants(c.detailSources(r)).some(e=>e.href===entry.source));
+}
+assert.equal(known.filter(r=>r.history.some(h=>h.year===2026)).length,14);
+for(const id of ['c28-019','c28-020','c28-022','contract-006','contract-024','c28-063','c28-072']){
+ assert.ok(!known.find(x=>x.id===id).history.some(h=>h.year===2026),id+' 2026 동일 전형 수치 대조 전 보류');
+}
+for(const id of ['c28-019','c28-020']){
+ const r=known.find(x=>x.id===id);
+ assert.match(r.obligations,/2026.*10개월.*2028/);
+ assert.equal(db.sources[r.termSourceIds.at(-1)].year,2026);
+}
+for(const id of ['contract-024','c28-072'])assert.match(known.find(x=>x.id===id).obligations,/학군장교.*6년 4개월.*학사장교.*7년/);
+assert.match(known.find(x=>x.id==='c28-022').support,/충남 고교.*상위 10명.*100만 원.*2회/);
+assert.ok(!known.find(x=>x.id==='c28-021').termSourceIds?.includes('deu-2026-work'));
+console.log('PASS official admissions sources, contract terms and public candidate fields');
+
+// Check the actual public payload, including placement relative to the two 2025 source entries.
+const published=JSON.parse(html.split('const DB=')[1].split(';\n')[0]);
+for(const id of ['c28-028','c28-029']){
+ const program=published.records.find(r=>r.id===id);
+ assert.deepEqual(program.history.map(h=>h.year),[2025,2025,2026]);
+ assert.equal(program.history[0].cutoffCurrent.year,2025);
+ assert.equal(program.history[2].cutoffCurrent,undefined);
+ assert.equal(c.history2026(program).length,1);
+ assert.equal(c.sortValue(program,'history'),program.history[2].cut70);
+}
+for(const r of published.records.filter(r=>r.historyCheck?.status==='pending')){
+ assert.equal(c.sortValue(r,'history'),null);
+ assert.match(c.historyCell(r).attributes['aria-label'],/2026 입결 미연결/);
+}
+assert.match(known.find(x=>x.id==='c28-063').learning,/협약기업.*반드시/);
+assert.match(known.find(x=>x.id==='c28-029').learning,/자연어처리/);
+assert.match(known.find(x=>x.id==='c28-028').learning,/회로/);
+
+// Picking or clearing while sorted by selection keeps the detail under its owner.
+const sortPair=known.slice(0,2).sort((a,b)=>c.compareRows(a,b,'uni',1));
+const mockRows=sortPair.map(r=>({dataset:{rowId:r.id}})),moved=[];
+const fakeBody={
+ querySelector:()=>({detail:true}),querySelectorAll:()=>mockRows,
+ append:item=>moved.push(item.detail?'detail':item.dataset.rowId),contains:()=>false
+};
+controls.results={querySelector:()=>fakeBody};
+c.sortPair=sortPair;
+vm.runInContext("activeRows=sortPair.slice();sortKey='picked';sortDirection=-1;detailId=sortPair[1].id;selected.clear();selected.add(detailId);updatePickedOrder()",c);
+assert.deepEqual(moved,[sortPair[1].id,'detail',sortPair[0].id]);
+moved.length=0;
+vm.runInContext("selected.clear();updatePickedOrder()",c);
+assert.deepEqual(moved,[sortPair[0].id,sortPair[1].id,'detail']);
+console.log('PASS public history order, source separation and selected-row sorting');

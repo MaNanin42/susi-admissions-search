@@ -60,8 +60,8 @@ const admission2028Verified = admission2028Active.filter(record => record.offici
 const admission2028Research = admission2028Active.filter(record => !record.official);
 check(admission2028Data.records.length === 22782, `2028 record count: ${admission2028Data.records.length}`);
 check(admission2028Active.length === 21751, `2028 active denominator: ${admission2028Active.length}`);
-check(admission2028Verified.length === 20185, `2028 verified count: ${admission2028Verified.length}`);
-check(admission2028Research.length === 1566, `2028 needs-research count: ${admission2028Research.length}`);
+check(admission2028Verified.length === 20194, `2028 verified count: ${admission2028Verified.length}`);
+check(admission2028Research.length === 1557, `2028 needs-research count: ${admission2028Research.length}`);
 check(admission2028Research.every(record => record.researchStatus === 'needs-research' && record.researchLabel === '추가조사 필요'), '2028 research status boundary changed');
 check(admission2028Data.records.length - admission2028Active.length === 1031, '2028 archived count changed');
 check(admission2028Data.meta.sourceRecords === 16412, '2028 historical source-row count changed');
@@ -302,7 +302,7 @@ generated = generated.replace('__CONTRACT_PROGRAM_DETAILS__', contractProgramDet
 check(!generated.includes('__RAW_DATA__') && !generated.includes('__SNT_DATA__') && !generated.includes('__ADMISSIONS_OFFICE_LINKS__') && !generated.includes('__PROGRAM_TAGS__') && !generated.includes('__CONTRACT_PROGRAM_DETAILS__'), 'build placeholder remains');
 check(!html.includes('id="workspace-tab-applications"') && admission2028Html.includes('id="showApplications"'), '2027 competition must be integrated into 2028');
 check(admission2028Html.includes('id="quotaChange"') && admission2028Html.includes('id="ratioRange"'), 'combined filters missing');
-for (const [token,file] of [['__SHARED_STYLES__','shared-ui.css'],['__WORKSPACE_STYLES__','workspace.css'],['__SHARED_UI__','shared-ui.js'],['__APPLICATION_STYLES__','application.css'],['__WORKSPACE_UI__','workspace-ui.js']]) generated=generated.replace(token,()=>fs.readFileSync(path.join(root,'src',file),'utf8').replace(/\r\n/g,'\n'));
+for (const [token,file] of [['__SHARED_STYLES__','shared-ui.css'],['__WORKSPACE_STYLES__','workspace.css'],['__SHARED_UI__','shared-ui.js'],['__APPLICATION_STYLES__','application.css'],['__WORKSPACE_UI__','workspace-ui.js'],['__COUNSEL_STYLES__','counsel.css'],['__COUNSEL_UI__','counsel-ui.js']]) generated=generated.replace(token,()=>fs.readFileSync(path.join(root,'src',file),'utf8').replace(/\r\n/g,'\n'));
 check(generated === html, 'generated HTML differs from index.html');
 
 const sourceManifest = JSON.parse(fs.readFileSync(path.join(root, 'sources', 'source-manifest.json'), 'utf8'));
@@ -347,7 +347,7 @@ for (const entry of fs.readdirSync(root)) {
   check(allowedRoot.has(entry), `unexpected public path: ${entry}`);
 }
 for (const file of fs.readdirSync(path.join(root, 'scripts'))) {
-  check(['audit-source.py', 'check-file-sizes.mjs', 'check-file-sizes.test.mjs', 'application-catalog.mjs', 'build.mjs', 'extract-baseline.mjs', 'generate-program-tags.py', 'validate-public.mjs', 'link-application-2027.cjs', 'audit-cutoff-workbook.py', 'audit-cutoffs.cjs', 'import-cutoff-current.cjs', 'refresh-cutoff-current.cjs', 'verify-cutoff-metrics.cjs', 'check-all.mjs', 'verify-workspace.cjs', 'check-source-updates.mjs', 'check-source-updates.test.mjs'].includes(file), `unexpected script: ${file}`);
+  check(['audit-source.py', 'check-browser.cjs', 'check-release.mjs', 'check-file-sizes.mjs', 'check-file-sizes.test.mjs', 'application-catalog.mjs', 'build.mjs', 'extract-baseline.mjs', 'generate-program-tags.py', 'validate-public.mjs', 'link-application-2027.cjs', 'audit-cutoff-workbook.py', 'audit-cutoffs.cjs', 'import-cutoff-current.cjs', 'refresh-cutoff-current.cjs', 'verify-cutoff-metrics.cjs', 'check-all.mjs', 'verify-workspace.cjs', 'check-source-updates.mjs', 'check-source-updates.test.mjs'].includes(file), `unexpected script: ${file}`);
 }
 
 const admission2028Allowed = new Set([
@@ -417,6 +417,6 @@ console.log('[PASS] 35 contract-program detail records and badge-to-detail navig
 console.log('[PASS] contract detail admissions results: 23 programs, 35 published rows, 18 unpublished rows');
 console.log('[PASS] synchronized contract grade-range controls and light-red match-card rules');
 console.log('[PASS] official-web enrichment: 12 programs, 17 source links, 4 unique official URLs');
-console.log('[PASS] integrated 2028 explorer: 21,751 active, 20,185 verified, 1,566 needs research');
+console.log('[PASS] integrated 2028 explorer: 21,751 active, 20,194 verified, 1,557 needs research');
 console.log('[PASS] 260813 and program-tag source audits plus public source-binary boundary');
 console.log('[PASS] recovery project file allowlist');

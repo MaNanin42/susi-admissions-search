@@ -67,7 +67,7 @@ function courseSubjectMatches(row,subject){
  });
 }
 function courseResults(university,query,campus='',subject=''){
- const matches=subject?[]:COURSE_DATA.unitReviews.filter(item=>{
+ const matches=COURSE_DATA.unitReviews.filter(item=>{
   if(item.university!==university||(campus&&normalizedCourseCampus(item.campus)!==campus))return false;
   const base={university,campus:item.campus};
   return query&&!courseQueryMatches(base,query)&&courseQueryMatches({...base,major_group:item.name,aliases:[item.name.replaceAll('·','')]},query);
@@ -77,12 +77,13 @@ function courseResults(university,query,campus='',subject=''){
  const reviews=exact.length?exact:matches;
  const rows=COURSE_DATA.rows.filter(r=>r.university===university&&(!campus||courseRowCampus(r)===campus)&&
   (!subject||courseSubjectMatches(r,subject))&&(!query||courseQueryMatches(r,query)||reviews.some(item=>item.group===r.major_group&&item.campus===r.campus)));
- return {rows,reviews};
+ // Keep a remapped unit only when its own recommendation passed the subject filter.
+ return {rows,reviews:subject?reviews.filter(item=>rows.some(r=>item.group===r.major_group&&item.campus===r.campus)):reviews};
 }
 function renderUnitReview(item){
  const box=node('div','','unit-review');
  const source=COURSE_DATA.unitSources[item.university];
- box.append(node('strong',item.name+' · '+item.status),node('p',item.note));
+ box.append(node('strong',item.university+' · '+item.name+' · '+item.status),node('p',item.note));
  const tools=node('div','','unit-actions');
  for(const name of item.choices||[]){
   const choose=node('button',name+' 보기');
@@ -105,8 +106,9 @@ function renderUnitReview(item){
 function renderCourseGuide(){
  const university=$('courseUniversity').value,q=$('courseMajor').value.trim(),out=$('courseGuideResults'),policy=$('coursePolicy');out.replaceChildren();policy.replaceChildren();
  const subject=$('courseSubject').value.trim();
- $('subjectHelp').hidden=!subject;
- $('coursePolicyPanel').hidden=!university;$('resetCourseSearch').disabled=!university&&!q&&!subject;
+ setCourseComparison(false);
+ renderCourseSelection();
+ $('coursePolicyPanel').hidden=!university;
  if(!university){renderUniversityList(q,out,subject);return}
  $('coursePolicySummary').textContent=university+' · 반영 기준과 공식 근거';
  const policies=COURSE_DATA.policies.filter(p=>p['대학명']===university&&
@@ -127,28 +129,187 @@ function renderCourseGuide(){
   policy.append(block);
  }
  const {rows,reviews}=courseResults(university,q,courseNavigationCampus,subject);
+ $('courseResultCount').textContent=university+' · '+rows.length+'개 항목';
  const title=node('div','','panel-heading');title.append(node('h2',university+' · '+(rows.length?rows.length+'개 학과·계열 항목':'모집단위 안내')),node('p',[...new Set(rows.map(r=>{const source=COURSE_DATA.sources?.[r.sourceId];return source?source.year+' · '+courseSourceLabel(source)+' · '+(source.revised||source.basisDate||source.archived||source.published):'원문 미대조'}))].join(' / ')));out.append(title);
+ const browse=courseButton('전체 대학 보기',()=>{
+  $('courseUniversity').value='';showSubjectUniversities=false;
+  $('courseUniversity').dispatchEvent(new Event('change'));
+  $('courseUniversity').focus();
+ });
+ browse.id='courseAllSchools';title.append(browse);
  for(const review of reviews)out.append(renderUnitReview(review));
  if(!rows.length){
   if(!reviews.length)out.append(node('p','검색 결과가 없습니다. 검색어를 변경하세요.','empty'));
   return;
  }
- const wrap=node('div','','compare'),table=node('table',''),head=node('thead',''),tr=node('tr','');const labels=['모집단위·캠퍼스','핵심과목','권장·반영과목','기준·평가방법'];labels.forEach(t=>{const th=node('th',t);th.scope='col';tr.append(th)});const caption=node('caption',university+' 모집단위별 권장과목');caption.className='sr-only';table.append(caption);head.append(tr);table.append(head);const body=node('tbody','');
- for(const r of rows){const row=node('tr',''),name=node('td','');name.append(node('span',r.major_group,'major-name'),node('span',r.campus||'캠퍼스 미기재','campus-name'));const source=COURSE_DATA.sources?.[r.sourceId];if(source){const a=courseEvidenceLink(source,r.sourcePage);a.className='campus-name';name.append(a)}row.append(name);[r.subjectClassification==='common'?'구분 없음':r.core_subjects,r.recommended_subjects,[r.quantitative_criteria,r.evaluation_method].filter(Boolean).join(' · ')].forEach((t,i)=>{const td=node('td',t||'미기재');td.dataset.label=labels[i+1];row.append(td)});body.append(row)}table.append(body);wrap.append(table);out.append(wrap);
-
+ out.append(courseTable(rows,university+' 모집단위별 권장과목',{reviews}));
+}
+// Selections belong to this page session. Row identity keeps campuses and common groups distinct.
+const selectedCourses=new Map();
+const courseRowIds=new Map(COURSE_DATA.rows.map((r,i)=>[r,String(i)]));
+let showSubjectUniversities=false;
+function courseButton(label,onClick,cls='ui-button'){
+ const button=node('button',label,cls);
+ button.type='button';
+ button.addEventListener('click',onClick);
+ return button;
+}
+function updateCoursePick(button,r){
+ const selected=selectedCourses.has(r);
+ const action=selected?'담기 취소':'비교 담기';
+ button.textContent=action;
+ button.setAttribute('aria-pressed',String(selected));
+ button.setAttribute('aria-label',[r.university,r.campus,r.major_group,action].filter(Boolean).join(' '));
+}
+function courseTable(rows,title,{comparison=false,allSchools=false,reviews=[]}={}){
+ const wrap=node('div','','compare'),table=node('table',''),head=node('thead',''),tr=node('tr',''),body=node('tbody','');
+ const labels=[allSchools?'대학·모집단위·캠퍼스':'모집단위·캠퍼스','핵심과목','권장·반영과목','기준·평가방법'];
+ for(const label of labels){const th=node('th',label);th.scope='col';tr.append(th)}
+ wrap.tabIndex=0;
+ wrap.setAttribute('aria-label',title);
+ head.append(tr);table.append(node('caption',title,'sr-only'),head,body);wrap.append(table);
+ function appendRow(r){
+  const row=node('tr',''),name=node('td',''),line=node('div','','course-name-line'),block=node('div','');
+  const id=courseRowIds.get(r);
+  if(allSchools)block.append(node('span',r.university,'course-school'));
+  block.append(node('span',r.major_group,'major-name'),node('span',r.campus||'캠퍼스 미기재','campus-name'));
+  const source=COURSE_DATA.sources?.[r.sourceId];
+  if(source){const a=courseEvidenceLink(source,r.sourcePage);a.className='campus-name';block.append(a)}
+  const notes=comparison?selectedCourses.get(r):reviews.filter(item=>item.university===r.university&&item.campus===r.campus&&item.group===r.major_group);
+  if(comparison)for(const item of notes)block.append(node('small',item.name+' · '+item.status+' · '+item.note,'course-note'));
+  const button=courseButton('',()=>{
+   if(selectedCourses.has(r))selectedCourses.delete(r);else selectedCourses.set(r,notes);
+   if(comparison){
+    const adjacent=row.nextElementSibling||row.previousElementSibling;
+    const nextId=adjacent?.querySelector('[data-course-remove]')?.dataset.courseRemove;
+    renderCourseSelection();
+    const remaining=$('courseComparedRows').querySelector('[data-course-remove="'+nextId+'"]');
+    (remaining||$('courseUniversity')).focus();
+   }else{
+    renderCourseSelection();
+   }
+  },'ui-button course-pick');
+  if(comparison){
+   button.dataset.courseRemove=id;button.textContent='삭제';
+   button.setAttribute('aria-label',[r.university,r.campus,r.major_group,'비교에서 삭제'].filter(Boolean).join(' '));
+  }else{
+   button.dataset.coursePick=id;updateCoursePick(button,r);
+   row.classList.toggle('course-picked',selectedCourses.has(r));
+  }
+  line.append(block,button);name.append(line);row.append(name);
+  const values=[r.subjectClassification==='common'?'구분 없음':r.core_subjects,r.recommended_subjects,[r.quantitative_criteria,r.evaluation_method].filter(Boolean).join(' · ')];
+  values.forEach((value,i)=>{const cell=node('td',value||'미기재');cell.dataset.label=labels[i+1];row.append(cell)});
+  body.append(row);
+ }
+ let shown=0;
+ const more=courseButton('',()=>appendRows(true),'ui-button course-more');
+ function appendRows(moveFocus=false){
+  const first=shown,limit=comparison||!allSchools?rows.length:Math.min(rows.length,shown+40);
+  while(shown<limit)appendRow(rows[shown++]);
+  more.hidden=shown>=rows.length;
+  more.textContent='다음 '+Math.min(40,rows.length-shown)+'개 보기 · '+shown+' / '+rows.length;
+  if(moveFocus)body.children[first].querySelector('button').focus();
+ }
+ appendRows();
+ const container=node('div','');container.append(wrap);
+ if(!more.hidden)container.append(more);
+ return container;
+}
+function setCourseComparison(open){
+ $('courseComparison').hidden=!open;
+ $('courseCompare').setAttribute('aria-expanded',String(open));
+ $('courseCompare').textContent=open?'비교 접기':'비교하기';
+}
+function renderCourseSelection(){
+ const count=selectedCourses.size;
+ $('coursePickedCount').textContent='비교할 항목 '+count+'개';
+ $('courseCompare').disabled=$('courseClear').disabled=!count;
+ $('resetCourseSearch').disabled=!count&&!$('courseUniversity').value&&!$('courseMajor').value.trim()&&!$('courseSubject').value.trim();
+ for(const button of $('courseGuideResults').querySelectorAll('[data-course-pick]')){
+  const row=COURSE_DATA.rows[Number(button.dataset.coursePick)];
+  updateCoursePick(button,row);
+  button.closest('tr').classList.toggle('course-picked',selectedCourses.has(row));
+ }
+ if(!count)setCourseComparison(false);
+ const comparison=$('courseComparedRows');
+ comparison.replaceChildren();
+ if(!$('courseComparison').hidden){
+  comparison.append(courseTable([...selectedCourses.keys()],'담은 권장과목 비교',{comparison:true,allSchools:true}));
+ }
 }
 function renderUniversityList(query,out,subject=''){
- const heading=node('div','','panel-heading');heading.append(node('h2',query||subject?'검색 결과':'수록 대학'));out.append(heading);
- const list=node('div','','university-list');let count=0,total=0;
- for(const university of courseUniversities){const {rows,reviews}=courseResults(university,query,'',subject);if(!rows.length&&!reviews.length)continue;count++;total+=rows.length;const button=node('button','','university-choice');button.type='button';button.dataset.university=university;button.append(node('strong',university),node('span',rows.length?rows.length+'개 항목 · '+[...new Set(rows.map(r=>r.campus||'캠퍼스 미기재'))].join('·'):'2028 모집단위 안내'));button.addEventListener('click',()=>{courseNavigationCampus='';$('courseNavigationStatus').textContent='';$('courseUniversity').value=university;$('coursePolicyPanel').open=false;renderCourseGuide();$('courseUniversity').focus({preventScroll:true})});list.append(button)}
- if(count)heading.append(node('p',count+'개 대학·캠퍼스 · '+total.toLocaleString('ko-KR')+'개 항목'));
- if(count)out.append(list);else out.append(node('p','검색 결과가 없습니다. 검색어를 변경하세요.','empty'));
+ const groups=[];
+ for(const university of courseUniversities){
+  const {rows,reviews}=courseResults(university,query,'',subject);
+  if(rows.length||reviews.length)groups.push({university,rows,reviews});
+ }
+ const rows=groups.flatMap(g=>g.rows);
+ const heading=node('div','','panel-heading'),tools=node('div','','course-buttons');
+ const summary='대학·캠퍼스 선택지 '+groups.length+'개 · '+rows.length.toLocaleString('ko-KR')+'개 항목';
+ $('courseResultCount').textContent=summary;
+ const matching=subject&&!showSubjectUniversities;
+ heading.append(node('h2',matching?'이수 과목 검색 결과':query||subject?'검색 결과':'수록 대학'),tools);
+ out.append(heading);
+ if(!groups.length){out.append(node('p','검색 결과가 없습니다. 대학·학과명이나 과목명을 확인하세요.','empty'));return}
+ tools.append(node('p',summary));
+ if(subject){
+  const view=courseButton(matching?'대학별로 보기':'일치 학과 모두 보기',()=>{
+   showSubjectUniversities=!showSubjectUniversities;
+   renderCourseGuide();
+   $('courseSubjectView').focus({preventScroll:true});
+  });
+  view.id='courseSubjectView';tools.append(view);
+ }
+ if(matching){
+  const reviews=groups.flatMap(g=>g.reviews);
+  for(const review of reviews)out.append(renderUnitReview(review));
+  out.append(courseTable(rows,'이수 과목이 포함된 대학별 권장과목',{allSchools:true,reviews}));
+  return;
+ }
+ const list=node('div','','university-list');
+ for(const {university,rows} of groups){
+  const button=courseButton('',()=>{
+   courseNavigationCampus='';$('courseNavigationStatus').textContent='';$('courseUniversity').value=university;
+   $('coursePolicyPanel').open=false;renderCourseGuide();$('courseUniversity').focus({preventScroll:true});
+  },'university-choice');
+  button.dataset.university=university;
+  button.append(node('strong',university),node('span',rows.length?rows.length+'개 항목 · '+[...new Set(rows.map(r=>r.campus||'캠퍼스 미기재'))].join('·'):'2028 모집단위 안내'));
+  list.append(button);
+ }
+ out.append(list);
 }
 const courseUniversities=[...new Set([...COURSE_DATA.rows.map(r=>r.university),...COURSE_DATA.policies.map(p=>p['대학명'])])].sort((a,b)=>a.localeCompare(b,'ko'));
 courseUniversities.forEach(u=>$('courseUniversity').add(new Option(u,u)));
-$('courseCoverage').textContent='2028 · '+courseUniversities.length+'개 대학·캠퍼스 · '+COURSE_DATA.rows.length.toLocaleString('ko-KR')+'개 항목';
-$('courseUniversity').addEventListener('change',()=>{courseNavigationCampus='';$('courseNavigationStatus').textContent='';$('coursePolicyPanel').open=false;renderCourseGuide()});$('resetCourseSearch').addEventListener('click',()=>{courseNavigationCampus='';$('courseNavigationStatus').textContent='';$('courseUniversity').value='';$('courseMajor').value='';$('courseSubject').value='';$('coursePolicyPanel').open=false;renderCourseGuide()});$('courseMajor').addEventListener('input',renderCourseGuide);
-$('courseSubject').addEventListener('input',renderCourseGuide);
+$('courseCoverage').textContent='2028 · 대학·캠퍼스 선택지 '+courseUniversities.length+'개 · '+COURSE_DATA.rows.length.toLocaleString('ko-KR')+'개 항목';
+$('courseUniversity').addEventListener('change',()=>{
+ courseNavigationCampus='';$('courseNavigationStatus').textContent='';
+ $('coursePolicyPanel').open=false;renderCourseGuide();
+});
+$('courseCompare').addEventListener('click',()=>{
+ const opening=$('courseComparison').hidden;
+ setCourseComparison(opening);
+ renderCourseSelection();
+ if(opening){
+  $('courseCompareHeading').focus({preventScroll:true});
+  $('courseComparison').scrollIntoView({block:'start'});
+ }
+});
+$('courseClear').addEventListener('click',()=>{
+ selectedCourses.clear();
+ renderCourseSelection();
+ $('courseUniversity').focus();
+});
+$('resetCourseSearch').addEventListener('click',()=>{
+ selectedCourses.clear();showSubjectUniversities=false;
+ courseNavigationCampus='';$('courseNavigationStatus').textContent='';
+ $('courseUniversity').value='';$('courseMajor').value='';$('courseSubject').value='';
+ $('coursePolicyPanel').open=false;renderCourseGuide();$('courseUniversity').focus();
+});
+$('courseMajor').addEventListener('input',renderCourseGuide);
+$('courseSubject').addEventListener('input',()=>{
+ showSubjectUniversities=false;
+ renderCourseGuide();
+});
 
 renderCourseGuide();
 

@@ -21,7 +21,9 @@ function applicationLoader(url,local,version,count,comparable){
        !Array.isArray(data.labels) || data.labels.some(label=>typeof label!=='string') ||
        !Array.isArray(data.schools) || data.schools.some(s=>!Array.isArray(s)||s.length!==3||
          !s[0]||!s[1]||s.some(value=>typeof value!=='string')) ||
-       !Array.isArray(data.plans) || data.plans.length!==count)throw new Error('경쟁률 자료 확인 실패');
+       !Array.isArray(data.plans) || data.plans.length!==count ||
+       typeof data.reasons!=='string'||data.reasons.length!==count||/[^NMDSHPCTKQG=]/.test(data.reasons)||
+       data.plans.some((id,i)=>(id!==null)!==(data.reasons[i]==='=')))throw new Error('경쟁률 자료 확인 실패');
     const remaining=new Set(comparable);
     for(const id of data.plans){
       if(id!==null&&!remaining.delete(id))throw new Error('경쟁률 연결 불일치');

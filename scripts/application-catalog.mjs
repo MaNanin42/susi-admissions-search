@@ -33,31 +33,32 @@ const planUnit = plan => JSON.stringify([plan.uni,campusKey(plan.campus),majorKe
 
 // These records already passed linkApplications. Its historical references may
 // include renames, splits and changes of selection type. A quota delta cannot.
-function comparable(row, plan, source) {
+// The first reason why a 2027 row cannot be compared, or "=" for an exact pair.
+function comparisonCode(row, plan, source) {
   const h = plan.application2027, o = plan.official;
   if (!o || plan.legacyDisposition2028 || o.application2027Hold || plan.researchReview?.application2027Hold ||
       (o.admissionsSeason && o.admissionsSeason !== '수시') || !Number.isInteger(o.recruitment2028) ||
-      o.recruitment2028 < 0 || typeof plan.id !== 'string' || !plan.id.trim()) return false;
+      o.recruitment2028 < 0 || typeof plan.id !== 'string' || !plan.id.trim()) return 'P';
   if (!Number.isInteger(row.sourceTable) || row.sourceTable < 0 || !Number.isInteger(row.sourceRow) || row.sourceRow < 1 ||
       fields.some(key => row[key] !== h[key]) || row.university !== plan.uni ||
       (h.source && h.source !== source.url) || row.aggregation || row.componentRows || h.aggregation || h.componentRows ||
-      (row.unitBasis && row.unitBasis !== 'single-unit-guide')) return false;
+      (row.unitBasis && row.unitBasis !== 'single-unit-guide')) return 'S';
   if (h.linkCategoryChanged || h.linkNote || h.linkMajorNote || plan.application2027Options ||
       plan.companyResults2027 || plan.quotaNote || o.quotaNote || o.aggregation || plan.aggregation ||
       /정시/.test(plan.track) ||
       !plan.campus || (plan.locationStatus && plan.locationStatus !== 'official-2028') ||
-      /미확인|미정|확인|학과별|전공별/.test(plan.campus)) return false;
+      /미확인|미정|확인|학과별|전공별/.test(plan.campus)) return 'H';
   // For a university-wide table the verified linker already resolved the campus.
   // Campus-specific tables and branch-only notices must also agree directly.
   const branch = row.campus || source.sourceCampus?.match(/\(([^()]+)\)$/)?.[1];
-  if (branch && campusKey(branch) !== campusKey(plan.campus)) return false;
+  if (branch && campusKey(branch) !== campusKey(plan.campus)) return 'C';
   if (!majorKey(row.major) || majorKey(row.major) !== majorKey(plan.major) ||
-      !trackKey(row.track) || trackKey(row.track) !== trackKey(plan.track)) return false;
+      !trackKey(row.track) || trackKey(row.track) !== trackKey(plan.track)) return 'T';
   const from = category(row.track), to = category(plan.category);
-  if (!to || (from && from !== to)) return false;
+  if (!to || (from && from !== to)) return 'K';
   const targetQuota = [plan.track,o.sourceTrackLabel,o.eligibility].map(quota).filter(Boolean);
-  if (targetQuota.some(q => q !== quota(row.track)) || (!targetQuota.length && quota(row.track))) return false;
-  return ![row.major,row.track,plan.major,plan.track,o.sourceMajorLabel,o.sourceTrackLabel,o.eligibility,o.quotaScope].some(pooled);
+  if (targetQuota.some(q => q !== quota(row.track)) || (!targetQuota.length && quota(row.track))) return 'Q';
+  return [row.major,row.track,plan.major,plan.track,o.sourceMajorLabel,o.sourceTrackLabel,o.eligibility,o.quotaScope].some(pooled) ? 'G' : '=';
 }
 
 function comparablePlans({records,sources}, linkedRecords) {
@@ -66,12 +67,20 @@ function comparablePlans({records,sources}, linkedRecords) {
   const byId = uniqueIndex(linkedRecords, plan => plan.id);
   const byPlan = uniqueIndex(linkedRecords.filter(plan => plan.official), planUnit);
   const bySource = uniqueIndex(linkedRecords.filter(plan => plan.application2027), plan => location(plan.application2027));
-  return records.map(row => {
+  const reasons = [];
+  const plans = records.map(row => {
     const key = location(row), plan = bySource.get(key);
-    if (!plan || originals.get(key) !== row || units.get(sourceUnit(row)) !== row ||
-        byId.get(plan.id) !== plan || byPlan.get(planUnit(plan)) !== plan) return null;
-    return comparable(row, plan, sources[row.sourceId]) ? plan.id : null;
+    let code;
+    if (!bySource.has(key)) code='N';
+    else if (!plan) code='M';
+    else if (!plan.official) code='P';
+    else if (originals.get(key) !== row || units.get(sourceUnit(row)) !== row ||
+        byId.get(plan.id) !== plan || byPlan.get(planUnit(plan)) !== plan) code='D';
+    else code=comparisonCode(row, plan, sources[row.sourceId]);
+    reasons.push(code);
+    return code==='=' ? plan.id : null;
   });
+  return {plans, reasons:reasons.join('')};
 }
 
 // Compact offline index. Keep each source row distinct even if labels match.
@@ -99,6 +108,6 @@ export function applicationCatalog(data, linkedRecords) {
       r.ratio,r.ratioPrecision,code(r.unitBasis || '')];
   });
   const catalog = {schools, labels:[...names.keys()], rows};
-  if (linkedRecords !== undefined) catalog.plans = comparablePlans(data,linkedRecords);
+  if (linkedRecords !== undefined) Object.assign(catalog,comparablePlans(data,linkedRecords));
   return JSON.stringify(catalog).replaceAll('<', '\\u003c');
 }

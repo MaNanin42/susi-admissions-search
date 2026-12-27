@@ -21,6 +21,7 @@ const steps = [
   ['2028 regression checks', 'modules/admission-2028/scripts/verify.cjs', ...(build ? [] : ['--read-only'])],
   ['2028 loading and lossless data checks', 'modules/admission-2028/scripts/verify-loader.cjs'],
   ['unconfirmed reason boundaries', 'modules/admission-2028/scripts/verify-research.cjs'],
+  ['release coverage and comparison evidence', 'scripts/check-release.mjs', ...(build ? ['--write'] : [])],
   ['source update monitor checks', 'scripts/check-source-updates.test.mjs'],
   ['contract regression checks', 'modules/contracts-2028/verify.cjs'],
   ['grade and converted-score boundaries', 'scripts/verify-cutoff-metrics.cjs'],

@@ -48,11 +48,13 @@ const courseUi=fs.readFileSync(path.join(root,'scripts','course-ui.js'),'utf8').
 // Round-trip through JSON first: preserve the old inline JSON's treatment of
 // undefined properties, nulls and numeric values before transport encoding.
 const applicationUi=fs.readFileSync(path.join(sharedRoot,'application-ui.js'),'utf8').replace(/\r\n/g,'\n');
-const packed=codec.pack(JSON.parse(JSON.stringify(dataset.records)));
+// Source provenance and archives remain in the audited regional files.
+const webRows = active.map(({history,sourceFile,sourceRow,source,collected,rawCampus,competitionRaw,...row})=>row);
+const packed=codec.pack(JSON.parse(JSON.stringify(webRows)));
 const applications=JSON.parse(applicationCatalog(applicationData,dataset.records));
 // Keep only the row positions needed for quota differences in the default view.
 const comparable=new Set(applications.plans.filter(Boolean));
-packed.comparable=dataset.records.flatMap((d,i)=>comparable.has(d.id)?[i]:[]);
+packed.comparable=webRows.flatMap((d,i)=>comparable.has(d.id)?[i]:[]);
 if(packed.comparable.length!==comparable.size)throw Error('Comparable plan index mismatch');
 const versionOf=text=>createHash('sha256').update(text).digest('hex').slice(0,16);
 const dataText=JSON.stringify(packed),dataVersion=versionOf(dataText);
@@ -74,7 +76,7 @@ const generated = withShared(template)
   .replace('__DATA_URL__', 'explorer-data.json?v='+dataVersion)
   .replace('__DATA_VERSION__',dataVersion)
   .replace('__APPLICATION_URL__','application-data.json?v='+applicationVersion)
-  .replace('__DATA_COUNT__', String(dataset.records.length))
+  .replace('__DATA_COUNT__', String(webRows.length))
   .replace('__APPLICATION_COUNT__', String(applicationData.records.length))
   .replace('__APPLICATION_UI__', ()=>applicationUi)
   .replace('__GRADE_UI__', gradeUi)
