@@ -12,6 +12,24 @@ const attributes = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(
 let checks = 0;
 const test = (name, fn) => { fn(); checks += 1; console.log(`[PASS] ${name}`); };
 
+test('local scratch exclusion requires a project ignore rule and clean Git index and history tip', () => {
+  const src = read('scripts/validate-public.mjs');
+  const fn = src.slice(src.indexOf('function isLocalScratch('), src.indexOf('const localScratch ='));
+  const check = (overrides = {}, repo = true, directory = true) => {
+    const results = { 'rev-parse': '\n', 'check-ignore': '.gitignore:5:tmp/\ttmp/', 'ls-files': '', 'ls-tree': '', ...overrides };
+    const execFileSync = (_, [cmd]) => { if (results[cmd] == null) throw Error('Git unavailable'); return results[cmd]; };
+    const fs = { existsSync: () => repo, lstatSync: () => ({ isDirectory: () => directory }) };
+    return vm.runInNewContext(fn + '\nisLocalScratch(root)', { root, path, fs, execFileSync });
+  };
+  assert.equal(check(), true);
+  assert.equal(check({}, false), false);
+  assert.equal(check({}, true, false), false);
+  for (const bad of [{ 'rev-parse':'parent/' }, { 'check-ignore':'.git/info/exclude:5:tmp/' },
+    { 'check-ignore':null }, { 'ls-files':'tmp/staged.hwp' }, { 'ls-tree':'tmp/tracked.pdf' }]) {
+    assert.equal(check(bad), false);
+  }
+});
+
 const html = read('index.html');
 const markup = markupOnly(html);
 const tags = [...markup.matchAll(/<[a-z][^>]*>/gi)].map(match => ({ tag: match[0], attributes: attributes(match[0]) }));

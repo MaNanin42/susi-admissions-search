@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -60,8 +61,8 @@ const admission2028Verified = admission2028Active.filter(record => record.offici
 const admission2028Research = admission2028Active.filter(record => !record.official);
 check(admission2028Data.records.length === 22782, `2028 record count: ${admission2028Data.records.length}`);
 check(admission2028Active.length === 21751, `2028 active denominator: ${admission2028Active.length}`);
-check(admission2028Verified.length === 20194, `2028 verified count: ${admission2028Verified.length}`);
-check(admission2028Research.length === 1557, `2028 needs-research count: ${admission2028Research.length}`);
+check(admission2028Verified.length === 20236, `2028 verified count: ${admission2028Verified.length}`);
+check(admission2028Research.length === 1515, `2028 needs-research count: ${admission2028Research.length}`);
 check(admission2028Research.every(record => record.researchStatus === 'needs-research' && record.researchLabel === '추가조사 필요'), '2028 research status boundary changed');
 check(admission2028Data.records.length - admission2028Active.length === 1031, '2028 archived count changed');
 check(admission2028Data.meta.sourceRecords === 16412, '2028 historical source-row count changed');
@@ -327,15 +328,34 @@ check(!JSON.stringify(programAudit).includes('D:\\\\'), 'program audit contains 
 
 const ignoredLocalDirectories = new Set(['.git', '.venv']);
 
+// Only a local Git checkout can exclude an ignored root tmp/ from the public tree.
+// Reject source archives containing tmp/, tracked files (including staged additions)
+// and any failure to establish the exclusion.
+function isLocalScratch(root) {
+  const folder = path.join(root, 'tmp');
+  if (!fs.existsSync(path.join(root, '.git')) || !fs.lstatSync(folder).isDirectory()) return false;
+  const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  try {
+    return git('rev-parse', '--show-prefix').trim() === '' &&
+      git('check-ignore', '-v', '--', 'tmp/').startsWith('.gitignore:') &&
+      git('ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', 'tmp/') === '' &&
+      git('ls-tree', '-rz', '--name-only', 'HEAD', '--', 'tmp/') === '';
+  } catch {
+    return false;
+  }
+}
+const localScratch = fs.existsSync(path.join(root, 'tmp')) && isLocalScratch(root);
+
 function listFiles(directory) {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+    if (directory === root && entry.name === 'tmp' && localScratch) return [];
     if (entry.isDirectory() && ignoredLocalDirectories.has(entry.name)) return [];
     const fullPath = path.join(directory, entry.name);
     return entry.isDirectory() ? listFiles(fullPath) : [fullPath];
   });
 }
 for (const file of listFiles(root)) {
-  check(!/\.(xlsx?|pdf)$/i.test(file), `source binary must not be committed: ${path.relative(root, file)}`);
+  check(!/\.(xlsx?|pdf|hwpx?)$/i.test(file), `source binary must not be committed: ${path.relative(root, file)}`);
 }
 
 const allowedRoot = new Set([
@@ -343,7 +363,7 @@ const allowedRoot = new Set([
   'modules', 'package.json', 'requirements.txt', 'scripts', 'sources', 'src'
 ]);
 for (const entry of fs.readdirSync(root)) {
-  if (ignoredLocalDirectories.has(entry)) continue;
+  if (ignoredLocalDirectories.has(entry) || (entry === 'tmp' && localScratch)) continue;
   check(allowedRoot.has(entry), `unexpected public path: ${entry}`);
 }
 for (const file of fs.readdirSync(path.join(root, 'scripts'))) {
@@ -417,6 +437,6 @@ console.log('[PASS] 35 contract-program detail records and badge-to-detail navig
 console.log('[PASS] contract detail admissions results: 23 programs, 35 published rows, 18 unpublished rows');
 console.log('[PASS] synchronized contract grade-range controls and light-red match-card rules');
 console.log('[PASS] official-web enrichment: 12 programs, 17 source links, 4 unique official URLs');
-console.log('[PASS] integrated 2028 explorer: 21,751 active, 20,194 verified, 1,557 needs research');
+console.log('[PASS] integrated 2028 explorer: 21,751 active, 20,236 verified, 1,515 needs research');
 console.log('[PASS] 260813 and program-tag source audits plus public source-binary boundary');
 console.log('[PASS] recovery project file allowlist');

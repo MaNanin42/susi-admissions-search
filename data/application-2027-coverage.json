@@ -3178,11 +3178,11 @@
   "currentCoverage": {
     "reviewed": "2026-12-27",
     "denominator": 21751,
-    "linked": 18559,
-    "rate": 85.32481265229185,
-    "unlinked": 3192,
+    "linked": 18575,
+    "rate": 85.3983724886212,
+    "unlinked": 3176,
     "target90Rows": 19576,
-    "shortfall": 1017,
+    "shortfall": 1001,
     "note": "활성 2028 전형 중 2027 지원 결과를 참고할 수 있는 건수. 모집인원 증감은 일대일 비교만 계산. totals와 linkTarget90은 과거 조사 기록."
   }
 }

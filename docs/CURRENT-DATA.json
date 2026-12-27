@@ -17,74 +17,157 @@
       "경운대학교": 70,
       "원광대학교": 276
     },
-    "exact": 10701,
+    "exact": 10711,
     "increase": 1885,
-    "same": 7267,
-    "decrease": 1549,
+    "same": 7276,
+    "decrease": 1550,
     "held": {
+      "C": 1,
       "G": 14,
-      "H": 3530,
-      "M": 78,
-      "N": 9881,
-      "P": 272,
+      "H": 3537,
+      "M": 81,
+      "N": 9868,
+      "P": 259,
       "Q": 2516,
-      "T": 1370
+      "T": 1375
     }
   },
   "plans2028": {
     "all": 22782,
     "archived": 1031,
     "active": 21751,
-    "verified": 20194,
-    "pending": 1557,
-    "priorResults": 18559,
+    "verified": 20236,
+    "pending": 1515,
+    "priorResults": 18575,
     "seasons": {
-      "unspecified": 20061,
-      "수시": 125,
+      "unspecified": 20060,
+      "수시": 168,
       "전형기간 자율화": 2,
       "정시(나군)": 6
     },
     "unresolved": {
-      "current-track-not-listed": 100,
+      "current-track-not-listed": 224,
       "historical-track-no-recruitment": 19,
-      "major-identity-unresolved": 1,
-      "matching-unresolved": 302,
-      "no-recruitment": 113,
-      "pooled-quota-unresolved": 8,
+      "major-identity-unresolved": 106,
+      "matching-unresolved": 354,
+      "no-recruitment": 262,
+      "pooled-quota-unresolved": 45,
       "quota-unpublished": 72,
-      "unit-scope-unresolved": 233,
-      "unreviewed": 709
+      "unit-scope-unresolved": 433
     },
-    "firstReviewBySchool": {
-      "가톨릭대학교": 2,
-      "경동대학교": 4,
-      "경운대학교": 3,
-      "고신대학교": 3,
-      "국립목포대학교": 1,
-      "국립한국해양대학교": 1,
-      "남서울대학교": 2,
-      "대구한의대학교": 4,
-      "덕성여자대학교": 1,
-      "배재대학교": 2,
-      "부산가톨릭대학교": 2,
-      "삼육대학교": 1,
-      "상명대학교": 1,
-      "서강대학교": 1,
-      "서경대학교": 1,
-      "성결대학교": 1,
-      "송원대학교": 2,
-      "수원대학교": 1,
-      "울산대학교": 1,
-      "원광대학교": 3,
-      "이화여자대학교": 1,
-      "중원대학교": 5,
-      "차의과학대학교": 2,
-      "충남대학교": 1,
-      "한국성서대학교": 3,
-      "한국체육대학교": 1,
-      "한라대학교": 1,
-      "한신대학교": 3
-    }
+    "priorityBatch": {
+      "audit": "2028-priority-54",
+      "reviewed": "2026-12-27",
+      "baseCommit": "469fb3f",
+      "scope": "2028 미조사 중 2027 수시 최종 경쟁률과 연결된 전형",
+      "previouslyUnreviewed": 709,
+      "reviewedRows": 54,
+      "universities": 28,
+      "distinctApplicationRows": 53,
+      "newOfficialRows": 11,
+      "addedSeats": 232,
+      "additionalResearchNotes": 43,
+      "reasonTotals": {
+        "no-recruitment": 11,
+        "current-track-not-listed": 22,
+        "unit-scope-unresolved": 7,
+        "matching-unresolved": 3
+      },
+      "partialReview": [],
+      "applicationReview": {
+        "unchangedSourcePages": 25,
+        "rowsCompared": "한국성서대 2027 교과성적우수자 3행 모집·지원인원 및 경쟁률 일치",
+        "previouslyCheckedSources": [
+          "n118",
+          "n180"
+        ],
+        "cachedFinal": {
+          "sourceId": "n180",
+          "rows": 70,
+          "matchedPriorityRows": 3,
+          "fieldsSHA256": "a2e2ced9a6ab3367cf681e8ad127eb4928b2055736dbe19cb6fb8ba23c01e769",
+          "note": "경운대 2027 수시 최종 게시물의 검색 보존본. 현재 응답으로 확인일을 갱신하지 않음."
+        },
+        "quotaOnly": {
+          "sourceId": "n118",
+          "matchedPriorityRows": 3,
+          "note": "원광대 9월 7일 최초 접수표에서 전형과 모집인원만 대조. 지원인원과 경쟁률은 기존 최종표 기준."
+        }
+      },
+      "remainingUnreviewed": 655,
+      "completedReview": [
+        "RES-003515",
+        "RES-003518",
+        "RES-016284",
+        "RES-016285",
+        "RES-016288"
+      ],
+      "adjacentCorrection": {
+        "id": "RES-016283",
+        "from": 40,
+        "to": 45
+      }
+    },
+    "followupBatch": {
+      "audit": "2028-followup-46",
+      "reviewed": "2026-12-27",
+      "previouslyUnreviewed": 655,
+      "reviewedRows": 46,
+      "bySchool": {
+        "충남대학교": 15,
+        "가천대학교": 15,
+        "성균관대학교": 16
+      },
+      "reasonTotals": {
+        "current-track-not-listed": 13,
+        "no-recruitment": 7,
+        "unit-scope-unresolved": 17,
+        "matching-unresolved": 9
+      },
+      "remainingUnreviewed": 609,
+      "supportingSources": [
+        {
+          "university": "가천대학교",
+          "note": "2027 수시모집요강 30쪽, 정보보호학과 명칭과 인공지능시스템학과 신설 확인",
+          "url": "https://admission.gachon.ac.kr/upload/BBS0021/20260522154511HBZYTW.PDF#page=30",
+          "sourceSHA256": "ce151dfa692666424223b88253785f517b6b4baf7dd8730128efc25af329de17"
+        },
+        {
+          "university": "가천대학교",
+          "note": "2026 학사구조 개편 1·9쪽, 스마트팩토리학과와 건설환경공학과 명칭 확인",
+          "url": "https://www.gachon.ac.kr/bbs/kor/1152/128533/download.do#page=9"
+        }
+      ]
+    },
+    "review609": {
+      "audit": "2028-rollup-609",
+      "reviewed": "2026-12-27",
+      "scope": "2027 수시 지원 결과가 연결되지 않은 미조사 전형",
+      "reviewedRows": 609,
+      "universities": 102,
+      "scopeIdSHA256": "3f62cf28a2f5b9d1ef8b5483d20b67f12d53ec64a1e13447979b395f6c8e9a30",
+      "newOfficialRows": 31,
+      "confirmedUniversities": 17,
+      "addedSeats": 471,
+      "newApplicationLinks": 16,
+      "manualChecks": 20,
+      "additionalResearchNotes": 578,
+      "reasonTotals": {
+        "unit-scope-unresolved": 176,
+        "major-identity-unresolved": 105,
+        "no-recruitment": 131,
+        "current-track-not-listed": 89,
+        "pooled-quota-unresolved": 37,
+        "matching-unresolved": 40
+      },
+      "revisionPending": 17,
+      "remainingUnreviewed": 0
+    },
+    "revisionPendingBySchool": {
+      "조선대학교": 17
+    },
+    "unreviewedWithResults": 0,
+    "firstReviewBySchool": {}
   },
   "contracts": {
     "units": 87,
@@ -101,7 +184,7 @@
     "distinct": 198
   },
   "monitor": {
-    "addresses": 653,
+    "addresses": 663,
     "rejected": 0
   }
 }

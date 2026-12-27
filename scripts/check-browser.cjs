@@ -106,7 +106,7 @@ await a('#showApplications').click();
 await a('#showApplications[aria-pressed=true]').waitFor({state:'attached',timeout:45000});
 await a('#quotaChange').selectOption('known');
 await log('quota',a('#summary'));
-assert.match(await a('#summary').innerText(),/10,701/);
+assert.match(await a('#summary').innerText(),/10,711/);
 await a('#resetFilters').click();
 await a('#ratioRange').selectOption('zero');
 assert.match(await a('#summary').innerText(),/227건/);

@@ -39,7 +39,7 @@ const {sources,rejected}=collectSources(office,raw,contracts,courses,app);
 const linked=number(plans,p=>p.application2027), target=Math.ceil(plans.length*0.9);
 const coverageFile='data/application-2027-coverage.json',coverage=json(coverageFile);
 coverage.currentCoverage={
- reviewed:raw.meta.review20261227.reviewed,denominator:plans.length,linked,
+ reviewed:raw.meta.review609.reviewed,denominator:plans.length,linked,
  rate:100*linked/plans.length,unlinked:plans.length-linked,target90Rows:target,shortfall:Math.max(0,target-linked),
  note:'활성 2028 전형 중 2027 지원 결과를 참고할 수 있는 건수. 모집인원 증감은 일대일 비교만 계산. totals와 linkTarget90은 과거 조사 기록.'
 };
@@ -75,14 +75,26 @@ const summary={
    verified:verified.length,pending:review.length,priorResults:linked,
    seasons:countBy(verified,p=>p.official.admissionsSeason||'unspecified'),
    unresolved:countBy(review,p=>p.researchReview?.status||(p.universityPlan?'university-only':'unreviewed')),
-   firstReviewBySchool:countBy(pending.filter(p=>p.application2027),p=>p.uni)},
+   priorityBatch:raw.meta.priorityReview20261227,followupBatch:raw.meta.followupReview20261227,
+   review609:raw.meta.review609,revisionPendingBySchool:countBy(review.filter(p=>p.researchReview?.revisionPending),p=>p.uni),
+   unreviewedWithResults:number(pending,p=>p.application2027),
+   firstReviewBySchool:countBy(pending,p=>p.uni)},
  contracts:{units:catalogRows.length,with2026:number(catalogRows,r=>r.history.some(h=>h.year===2026))},
  courses:{rows:courses.rows.length,policies:courses.policies.length,unitReviews:courses.unitReviews.length},
  offices:{all:offices.length,connected:docs.length,distinct:new Set(docs.map(d=>d.url)).size},
  monitor:{addresses:sources.length,rejected}
 };
 assert.equal(summary.historical2026.sejongExcludedCopies,7);
-assert.equal(summary.applications2027.exact,10701);
+assert.equal(summary.applications2027.exact,10711);
+assert.equal(summary.plans2028.priorResults,18575);
+assert.equal(summary.plans2028.followupBatch.remainingUnreviewed-summary.plans2028.review609.reviewedRows,pending.length);
+assert.equal(summary.plans2028.review609.remainingUnreviewed,pending.length);
+assert.deepEqual(catalog.plans.filter(id=>byId.get(id)?.official?.audit==='2028-rollup-609').sort(),
+ ['RES-014239','RES-014501','RES-021720']);
+assert.equal(summary.plans2028.unreviewedWithResults,0);
+const revisedIndex=catalog.plans.indexOf('RES-016283');
+assert.ok(revisedIndex>=0,'AI융합학부 일반학생전형 비교 연결');
+assert.equal(byId.get('RES-016283').official.recruitment2028-app.records[revisedIndex].recruitment,20);
 assert.equal(summary.contracts.with2026,14);
 sync(coverageFile,coverage);
 sync('docs/CURRENT-DATA.json',summary);

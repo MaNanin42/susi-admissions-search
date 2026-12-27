@@ -6,7 +6,7 @@
     "candidates": 22782,
     "sourceRecords": 16412,
     "planOnly": 8008,
-    "verified2028": 20194,
+    "verified2028": 20236,
     "sourceSHA256": "5bbec3a421c2a5422b46d7db53594068206bbd971b58153d8a6b23911111b336",
     "source": "local source CSV excluded; integrity retained in sourceSHA256",
     "years": [
@@ -285,7 +285,7 @@
       "충남",
       "충북"
     ],
-    "unresolvedLocations": 438,
+    "unresolvedLocations": 432,
     "missingUniversities": [
       "공주교육대학교",
       "대전가톨릭대학교",
@@ -296,8 +296,8 @@
     ],
     "current2028Candidates": 21751,
     "legacyArchivedCandidates": 1031,
-    "current2028Verified": 20194,
-    "current2028Percent": 92.84170842719875,
+    "current2028Verified": 20236,
+    "current2028Percent": 93.03480299756333,
     "originalCandidates": 22751,
     "originalConnectionPercent": 88.58072172651752,
     "verifiedCampuses": [
@@ -742,7 +742,7 @@
       "홍익대학교 세종",
       "화성의과학대학교 본교"
     ],
-    "newOfficialCombinations": 20194,
+    "newOfficialCombinations": 20236,
     "latestPartialReview": {
       "reviewed": "2026-12-01",
       "universities": [
@@ -847,41 +847,149 @@
         "한성대학교",
         "호서대학교"
       ]
+    },
+    "priorityReview20261227": {
+      "audit": "2028-priority-54",
+      "reviewed": "2026-12-27",
+      "baseCommit": "469fb3f",
+      "scope": "2028 미조사 중 2027 수시 최종 경쟁률과 연결된 전형",
+      "previouslyUnreviewed": 709,
+      "reviewedRows": 54,
+      "universities": 28,
+      "distinctApplicationRows": 53,
+      "newOfficialRows": 11,
+      "addedSeats": 232,
+      "additionalResearchNotes": 43,
+      "reasonTotals": {
+        "no-recruitment": 11,
+        "current-track-not-listed": 22,
+        "unit-scope-unresolved": 7,
+        "matching-unresolved": 3
+      },
+      "partialReview": [],
+      "applicationReview": {
+        "unchangedSourcePages": 25,
+        "rowsCompared": "한국성서대 2027 교과성적우수자 3행 모집·지원인원 및 경쟁률 일치",
+        "previouslyCheckedSources": [
+          "n118",
+          "n180"
+        ],
+        "cachedFinal": {
+          "sourceId": "n180",
+          "rows": 70,
+          "matchedPriorityRows": 3,
+          "fieldsSHA256": "a2e2ced9a6ab3367cf681e8ad127eb4928b2055736dbe19cb6fb8ba23c01e769",
+          "note": "경운대 2027 수시 최종 게시물의 검색 보존본. 현재 응답으로 확인일을 갱신하지 않음."
+        },
+        "quotaOnly": {
+          "sourceId": "n118",
+          "matchedPriorityRows": 3,
+          "note": "원광대 9월 7일 최초 접수표에서 전형과 모집인원만 대조. 지원인원과 경쟁률은 기존 최종표 기준."
+        }
+      },
+      "remainingUnreviewed": 655,
+      "completedReview": [
+        "RES-003515",
+        "RES-003518",
+        "RES-016284",
+        "RES-016285",
+        "RES-016288"
+      ],
+      "adjacentCorrection": {
+        "id": "RES-016283",
+        "from": 40,
+        "to": 45
+      }
+    },
+    "followupReview20261227": {
+      "audit": "2028-followup-46",
+      "reviewed": "2026-12-27",
+      "previouslyUnreviewed": 655,
+      "reviewedRows": 46,
+      "bySchool": {
+        "충남대학교": 15,
+        "가천대학교": 15,
+        "성균관대학교": 16
+      },
+      "reasonTotals": {
+        "current-track-not-listed": 13,
+        "no-recruitment": 7,
+        "unit-scope-unresolved": 17,
+        "matching-unresolved": 9
+      },
+      "remainingUnreviewed": 609,
+      "supportingSources": [
+        {
+          "university": "가천대학교",
+          "note": "2027 수시모집요강 30쪽, 정보보호학과 명칭과 인공지능시스템학과 신설 확인",
+          "url": "https://admission.gachon.ac.kr/upload/BBS0021/20260522154511HBZYTW.PDF#page=30",
+          "sourceSHA256": "ce151dfa692666424223b88253785f517b6b4baf7dd8730128efc25af329de17"
+        },
+        {
+          "university": "가천대학교",
+          "note": "2026 학사구조 개편 1·9쪽, 스마트팩토리학과와 건설환경공학과 명칭 확인",
+          "url": "https://www.gachon.ac.kr/bbs/kor/1152/128533/download.do#page=9"
+        }
+      ]
+    },
+    "review609": {
+      "audit": "2028-rollup-609",
+      "reviewed": "2026-12-27",
+      "scope": "2027 수시 지원 결과가 연결되지 않은 미조사 전형",
+      "reviewedRows": 609,
+      "universities": 102,
+      "scopeIdSHA256": "3f62cf28a2f5b9d1ef8b5483d20b67f12d53ec64a1e13447979b395f6c8e9a30",
+      "newOfficialRows": 31,
+      "confirmedUniversities": 17,
+      "addedSeats": 471,
+      "newApplicationLinks": 16,
+      "manualChecks": 20,
+      "additionalResearchNotes": 578,
+      "reasonTotals": {
+        "unit-scope-unresolved": 176,
+        "major-identity-unresolved": 105,
+        "no-recruitment": 131,
+        "current-track-not-listed": 89,
+        "pooled-quota-unresolved": 37,
+        "matching-unresolved": 40
+      },
+      "revisionPending": 17,
+      "remainingUnreviewed": 0
     }
   },
-  "sha256": "b1b20255b9504acc59f4bdd78c74eabd6af9622c8a885a5818681c6d7b5d93a8",
+  "sha256": "1f299cccb7c476f5b0c28f751d395ab3092e0e8d2942e58b09b88636faf59870",
   "regions": {
     "seoul": {
       "count": 4349,
-      "sha256": "82d2882ce867e712ffe0c5c477a6805725a5b58d7cd327a92d774096de343b3c"
+      "sha256": "110d3c4dab419977ead00c60b3864f29837b0bee280274a238c0541c5b84063d"
     },
     "gyeongin": {
       "count": 3786,
-      "sha256": "fc12665d6a3e6bb7c895bd06d22e79d2e62a62f612bb6fc29c9661aa853126ef"
+      "sha256": "e4f91cf398fad86d1fdff04d9d00e27ffe814ce7509800dd7711ae144ab108ff"
     },
     "gangwon": {
       "count": 1311,
-      "sha256": "83b17bea745ba3cd67b4ae7f5cbb79894c9d5fc7b401cdd331f74a9f7a81def8"
+      "sha256": "b26893ffd5870d784b3659337584ae70fdf9603aa9b4613283d247e82bc02cff"
     },
     "chungcheong": {
-      "count": 4571,
-      "sha256": "9c81897efc7c04e5d69d7499abe3eda3df66ceca6a810e85d0921d7c561750f0"
+      "count": 4575,
+      "sha256": "6803a546ac411b708bc897ef97cf5547978cf42cf2b92ae55829f02629ee7077"
     },
     "jeolla": {
-      "count": 2033,
-      "sha256": "0a5b9693a41a36e184e4c019571b687462a810f0872ccbfecff350869630eaae"
+      "count": 2035,
+      "sha256": "031c81e79fc9546a1411876d5a2ffb52eb4bb88e12ff67351402e73964f52c85"
     },
     "gyeongsang": {
       "count": 5694,
-      "sha256": "dfc1b3919356c9990ca1488ea1b132503e4567be00a2995d5f0a28e19d6e87a9"
+      "sha256": "f9fc1cf0eee5adcae421681d9c45517e7bde2b0baf3fb576eaa60944d2a6f9ec"
     },
     "jeju": {
       "count": 345,
-      "sha256": "099cc03a2dfc86263a3c5d30b83425a70db90931a6c1f16495c241a40ef62341"
+      "sha256": "6db9f8984043eab20862f5b864713e5a166c05145e11c9190078323cae1e5fd1"
     },
     "unassigned": {
-      "count": 693,
-      "sha256": "1014d24dc1f7a3751cbf5bddbf4613b7616e68399918849e28b2ba7925f67f9a"
+      "count": 687,
+      "sha256": "8973071e6731c4d364c6104537d8a0e2bcf01ca1a709191c0c570903fd39f63d"
     }
   }
 }

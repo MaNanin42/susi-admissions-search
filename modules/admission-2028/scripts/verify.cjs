@@ -68,8 +68,8 @@ test('current 2028 denominator and research boundary', () => {
   const research = active.filter(record => !record.official);
   assert.equal(data.records.length, 22782);
   assert.equal(active.length, 21751);
-  assert.equal(verified.length, 20194);
-  assert.equal(research.length, 1557);
+  assert.equal(verified.length, 20236);
+  assert.equal(research.length, 1515);
   assert.equal(data.records.length - active.length, 1031);
   assert.ok(research.every(record => record.researchStatus === 'needs-research'));
   assert.ok(research.every(record => record.researchLabel === '추가조사 필요'));
@@ -77,8 +77,8 @@ test('current 2028 denominator and research boundary', () => {
 
 test('coverage figures and historical source rows remain intact', () => {
   assert.equal(data.meta.current2028Candidates, 21751);
-  assert.equal(data.meta.current2028Verified, 20194);
-  assert.equal(data.meta.current2028Percent, 92.84170842719875);
+  assert.equal(data.meta.current2028Verified, 20236);
+  assert.equal(data.meta.current2028Percent, 93.03480299756333);
   assert.equal(data.meta.sourceRecords, 16412);
   assert.equal(data.meta.source, 'local source CSV excluded; integrity retained in sourceSHA256');
   assert.match(data.meta.sourceSHA256, /^[a-f0-9]{64}$/);
@@ -322,11 +322,11 @@ test('combined search keeps all applications, applies numeric filters and leaves
  assert.equal(rows.length,28362);
  assert.equal(rows.filter(d=>c.matchesLimits(d,'zero','')).length,227);
  assert.equal(rows.filter(d=>c.matchesLimits(d,'under','')).length,applications.records.filter(r=>r.applicants<r.recruitment).length);
- assert.equal(rows.filter(d=>c.matchesLimits(d,'','unknown')).length,17661);
- assert.equal(rows.filter(d=>c.matchesLimits(d,'','known')).length,10701);
+ assert.equal(rows.filter(d=>c.matchesLimits(d,'','unknown')).length,17651);
+ assert.equal(rows.filter(d=>c.matchesLimits(d,'','known')).length,10711);
  assert.equal(rows.filter(d=>c.matchesLimits(d,'','up')).length,1885);
- assert.equal(rows.filter(d=>c.matchesLimits(d,'','down')).length,1549);
- assert.equal(rows.filter(d=>c.matchesLimits(d,'','same')).length,7267);
+ assert.equal(rows.filter(d=>c.matchesLimits(d,'','down')).length,1550);
+ assert.equal(rows.filter(d=>c.matchesLimits(d,'','same')).length,7276);
  assert.ok(!c.matchesLimits({},'zero','')&&!c.matchesLimits({},'under','')&&!c.matchesLimits({},'','same'));
  assert.equal(c.applicationMatches({programQuery:'연세대 미래'}).length,141);
  inputs.ratioSchool.value='창신대';inputs.ratioMajor.value='사회복지';inputs.ratioTrack.value='만학도';
@@ -582,7 +582,15 @@ test('2026 separate grade bases remain visible but outside common grade comparis
  console.log('  separately labelled active records:',reviewed.length);
 });
 test('first-tab history joins without borrowing another campus or admission track',()=>{
- assert.equal(baselineLinks.stats.linked,299);
+ assert.equal(baselineLinks.stats.linked,302);
+ // The plan is recorded once. Its supplemental 2026 cutoff must agree with the separate historical record.
+ for(const [target,history] of [['019992','019839'],['020022','019867'],['020039','019885']]){
+  const current=data.records.find(r=>r.id==='RES-'+target),past=data.records.find(r=>r.id==='RES-'+history);
+  assert.equal(current.campus,'공주');
+  assert.equal(current.major,past.major);
+  assert.equal(current.baseline2026.cut70,past.cut70);
+  assert.ok(current.official&&!past.official);
+ }
  const g=data.records.find(r=>r.uni==='가천대학교'&&r.major==='정보보호학과'&&r.track==='가천바람개비전형');assert.equal(g.baseline2026.cut70,4.05);assert.equal(g.cut70,null);
  const sample={id:'test',uni:'강원대학교',campus:'춘천',regionCandidates:['강원'],major:'간호학과',category:'학생부종합',track:'미래인재면접전형',year:null,cut70:null};
  const rows=[{r:'강원권',u:'강원대',m:'간호학과',j1n:'미래인재면접',j1a:'2.4',j1b:'2.47'}];
@@ -731,7 +739,7 @@ test('education university final summaries agree with single-unit guide quotas a
 test('current application coverage includes newly verified Changshin regional nursing',()=>{
  const active=data.records.filter(r=>!r.legacyDisposition2028);
  assert.equal(active.length,21751);
- assert.equal(active.filter(r=>r.application2027).length,18559);
+ assert.equal(active.filter(r=>r.application2027).length,18575);
  assert.ok(active.filter(r=>r.application2027).length/active.length>=.85);
  assert.ok(active.filter(r=>r.application2027).length/active.length<.90);
 });
@@ -1023,6 +1031,6 @@ if(!process.argv.includes('--read-only'))fs.writeFileSync(path.join(root, 'data'
   records: data.records.length,
   current2028Candidates: data.meta.current2028Candidates,
   current2028Verified: data.meta.current2028Verified,
-  needsResearch: 1557,
+  needsResearch: 1515,
   type: 'integrated module data, build, privacy and candidate-group checks'
 }, null, 2)}\n`, 'utf8');
