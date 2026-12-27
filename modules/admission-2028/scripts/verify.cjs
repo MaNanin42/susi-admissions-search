@@ -14,6 +14,7 @@ const {linkApplications}=require('../../../scripts/link-application-2027.cjs');
 const applications=JSON.parse(fs.readFileSync(path.join(root,'..','..','data','application-2027.json'),'utf8'));
 data.records=linkApplications(data.records,applications);
 const realUi = fs.readFileSync(path.join(root, 'scripts', 'real-ui.js'), 'utf8').replace(/\r\n/g, '\n');
+const applicationUi = fs.readFileSync(path.join(root,'../../src/application-ui.js'),'utf8').replace(/\r\n/g,'\n');
 const gradeUi = fs.readFileSync(path.join(root, 'scripts', 'grade-ui.js'), 'utf8').replace(/\r\n/g, '\n');
 let checks = 0;
 const test = (name, fn) => { fn(); checks += 1; console.log(`PASS ${name}`); };
@@ -21,7 +22,7 @@ const test = (name, fn) => { fn(); checks += 1; console.log(`PASS ${name}`); };
 test('template DOM references survive removal of optional help text', () => {
  const template=fs.readFileSync(path.join(root,'src','index.template.html'),'utf8');
  const ids=new Set([...template.matchAll(/id="([^"]+)"/g)].map(m=>m[1]));
- const code=template.slice(template.indexOf('<script>'))+'\n'+realUi+'\n'+gradeUi;
+ const code=template.slice(template.indexOf('<script>'))+'\n'+applicationUi+'\n'+realUi+'\n'+gradeUi;
  const refs=[...code.matchAll(/\$\s*\(\s*['"]([^'"]+)['"]\s*\)/g)].map(m=>m[1]);
  assert.deepEqual([...new Set(refs)].filter(id=>!ids.has(id)),[],'UI refers to removed element');
  assert.ok(template.includes('<option value="general">일반고</option>'));
@@ -65,9 +66,9 @@ test('current 2028 denominator and research boundary', () => {
   const active = data.records.filter(record => !record.legacyDisposition2028);
   const verified = active.filter(record => record.official);
   const research = active.filter(record => !record.official);
-  assert.equal(data.records.length, 22766);
-  assert.equal(active.length, 21735);
-  assert.equal(verified.length, 20169);
+  assert.equal(data.records.length, 22782);
+  assert.equal(active.length, 21751);
+  assert.equal(verified.length, 20185);
   assert.equal(research.length, 1566);
   assert.equal(data.records.length - active.length, 1031);
   assert.ok(research.every(record => record.researchStatus === 'needs-research'));
@@ -75,12 +76,30 @@ test('current 2028 denominator and research boundary', () => {
 });
 
 test('coverage figures and historical source rows remain intact', () => {
-  assert.equal(data.meta.current2028Candidates, 21735);
-  assert.equal(data.meta.current2028Verified, 20169);
-  assert.equal(data.meta.current2028Percent, 92.79503105590062);
+  assert.equal(data.meta.current2028Candidates, 21751);
+  assert.equal(data.meta.current2028Verified, 20185);
+  assert.equal(data.meta.current2028Percent, 92.80033101926348);
   assert.equal(data.meta.sourceRecords, 16412);
   assert.equal(data.meta.source, 'local source CSV excluded; integrity retained in sourceSHA256');
   assert.match(data.meta.sourceSHA256, /^[a-f0-9]{64}$/);
+});
+
+test('December 26 Hallym rolling plans keep regional quotas and previous results distinct',()=>{
+ const added=data.records.filter(r=>r.official?.audit==='2028-plan-review-20261226');
+ assert.equal(added.length,16);
+ assert.ok(added.every(r=>r.uni==='한림대학교'&&r.planOnly&&r.official.admissionsSeason==='수시'&&r.cut70===null&&r.year===null&&r.history.length===0&&!r.baseline2026));
+ const quota=rows=>rows.reduce((sum,r)=>sum+r.official.recruitment2028,0);
+ for(const [major,n]of [['의학과',33],['간호학과',25],['체육학과',24]])assert.equal(quota(added.filter(r=>r.major===major)),n);
+ const physician=added.filter(r=>r.track.startsWith('지역의사전형_'));
+ assert.equal(physician.length,7);
+ assert.equal(quota(physician),8);
+ assert.ok(physician.every(r=>r.type==='manual'&&r.official.eligibility.includes('10년')&&r.minimum===null));
+ assert.equal(added.filter(r=>r.application2027).length,10);
+ assert.ok(!added.find(r=>r.major==='간호학과'&&r.track==='지역인재전형').application2027);
+ assert.ok(added.filter(r=>r.major==='체육학과').every(r=>r.category==='실기/실적'&&!r.application2027));
+ const reviews=data.records.filter(r=>r.researchReview?.reviewed==='2026-12-26');
+ assert.equal(reviews.length,67);
+ assert.ok(reviews.every(r=>!r.official&&r.count===null&&r.researchReview.sourceSHA256.length===64&&r.researchReview.pages.length));
 });
 
 test('December 12 verified plans preserve admissions season, categories and historical boundaries',()=>{
@@ -142,6 +161,7 @@ test('reviewed legacy Tongmyong and Changshin tracks remain unresolved with sour
 test('Cheongju research does not duplicate pooled quotas or promote unmatched tracks', () => {
  const reviewed=data.records.filter(r=>r.uni==='청주대학교'&&r.researchReview);
  assert.equal(reviewed.length,36);
+ assert.ok(reviewed.every(r=>new URL(r.researchReview.sourceUrl).hostname==='use.go.kr'));
  const counts={};
  for(const r of reviewed){
   assert.equal(r.official,null);
@@ -242,6 +262,97 @@ function candidateContext() {
     exam: [null,null,null,null,null,null], cutMin: null, cutMax: null, dataMode: 'all', minimumState: 'all' };
   return { context, profile };
 }
+
+test('parent plan requests authenticate the sending frame and preserve university and campus scope',()=>{
+ const {context:c,profile:p}=candidateContext();
+ const requests=[],messages=[],frame={location:{href:'https://example.org/app/index.html'},parent:{postMessage:(m,target)=>messages.push([m.type,target])},addEventListener:(type,fn)=>frame[type]=fn};
+ c.window=frame;
+ vm.runInContext(fs.readFileSync(path.join(root,'../../src/shared-ui.js'),'utf8'),c);
+ c.connectPlanLookup(frame,scope=>requests.push(scope));
+ assert.deepEqual(messages,[['admissions:explorer-ready','https://example.org']]);
+ const data={type:'admissions:find-plan',university:'동국대',major:'광고홍보학과'};
+ const event={origin:'https://example.org',source:frame.parent,data};
+ for(const bad of [{source:{}},{origin:'https://wrong.example'},{data:{...data,major:{}}},{data:{...data,type:'unrelated'}},{data:{...data,university:' '}}])frame.message({...event,...bad});
+ assert.equal(requests.length,0);
+ frame.message(event);
+ assert.equal(requests.length,1);
+ function rows(planScope){
+  return c.candidates({...p,planScope,programQuery:planScope.query,browseMode:'all'});
+ }
+ const dongguk=rows(requests[0]);
+ assert.ok(dongguk.length>0&&dongguk.every(r=>r.uni==='동국대학교'&&r.major==='광고홍보학과'));
+ const hallym=rows(c.planLookup({...data,university:'한림대학교',major:'간호학과'}));
+ assert.ok(hallym.length>=6&&hallym.every(r=>r.uni==='한림대학교'&&r.major==='간호학과'));
+ const erica=rows(c.planLookup({...data,university:'한양대(ERICA)',major:''}));
+ assert.ok(erica.length&&erica.every(r=>r.campus.includes('ERICA')));
+ const foreign={uni:'한국외국어대학교',campus:'글로벌(용인)',major:'영어학과'};
+ assert.ok(c.programQueryMatches(foreign,'한국외대 글로벌 영어'));
+ assert.ok(c.programQueryMatches({uni:'이화여자대학교'},'이화여대'));
+ assert.ok(!c.programQueryMatches({uni:'서울시립대학교'},'서울대',c.planLookup({...data,university:'서울대',major:''})));
+ const empty=c.planLookup({...data,major:'존재하지않는학과'});
+ assert.equal(rows(empty).length,0);
+ assert.ok(rows(c.planLookup({...data,major:''})).length>0);
+});
+
+test('three-year comparison requires ordinary 2026 grade, final 2027 ratio and official 2028 quota',()=>{
+ const {context:c}=candidateContext();
+ const sample={year:2026,metric:'등급',cut70:2.9,application2027:{year:2027,season:'수시',status:'final',ratio:0},official:{recruitment2028:0}};
+ const rows=[sample,{...sample,official:null},{...sample,official:{recruitment2028:null}},{...sample,metric:'점수'},{...sample,year:2025},
+  {...sample,cutoffCurrent:{status:'matched',year:2026,perfectScore:700,grade70:2.2,point70:600}},
+  {...sample,category:'학생부교과',uni:'동국대학교',track:'학교장추천인재전형'},
+  ...[{ratio:null},{status:'interim'},{season:'정시'},{year:2026}].map(extra=>({...sample,application2027:{...sample.application2027,...extra}}))];
+ const groups=c.evidenceGroups(rows);
+ assert.equal(groups.all,rows);assert.equal(groups.linked.length,7);
+ assert.equal(groups.complete.length,1);assert.equal(groups.complete[0],sample);
+ assert.equal(groups,c.evidenceGroups(rows));
+});
+
+test('combined search keeps all applications, applies numeric filters and leaves missing values last',()=>{
+ const {context:c}=candidateContext();
+ c.APPLICATIONS=JSON.parse(fs.readFileSync(path.join(root,'explorer-data.json'),'utf8')).applications;
+ c.window={};c.window.parent=c.window;
+ vm.runInContext(fs.readFileSync(path.join(root,'../../src/shared-ui.js'),'utf8'),c);
+ c.AdmissionsUI=c.window.AdmissionsUI;
+ const inputs={ratioSchool:{value:''},ratioMajor:{value:''},ratioTrack:{value:''}};
+ c.$=id=>inputs[id];
+ vm.runInContext(applicationUi,c);
+ const rows=c.applicationMatches({programQuery:''});
+ assert.equal(rows.length,28362);
+ assert.equal(rows.filter(d=>c.matchesLimits(d,'zero','')).length,227);
+ assert.equal(rows.filter(d=>c.matchesLimits(d,'under','')).length,applications.records.filter(r=>r.applicants<r.recruitment).length);
+ assert.equal(rows.filter(d=>c.matchesLimits(d,'','unknown')).length,17661);
+ assert.equal(rows.filter(d=>c.matchesLimits(d,'','known')).length,10701);
+ assert.equal(rows.filter(d=>c.matchesLimits(d,'','up')).length,1885);
+ assert.equal(rows.filter(d=>c.matchesLimits(d,'','down')).length,1549);
+ assert.equal(rows.filter(d=>c.matchesLimits(d,'','same')).length,7267);
+ assert.ok(!c.matchesLimits({},'zero','')&&!c.matchesLimits({},'under','')&&!c.matchesLimits({},'','same'));
+ assert.equal(c.applicationMatches({programQuery:'연세대 미래'}).length,141);
+ inputs.ratioSchool.value='창신대';inputs.ratioMajor.value='사회복지';inputs.ratioTrack.value='만학도';
+ const filtered=c.applicationMatches({programQuery:''});
+ assert.equal(filtered.length,1);assert.equal(c.resultNumber(filtered[0],'applicants2027'),31);
+ const sample=rows.find(d=>d.plan&&c.quotaDifference(d)>0);
+ assert.equal(c.quotaDifference(sample.plan),c.quotaDifference(sample));
+ assert.equal(c.quotaDifference({...sample.plan,official:{recruitment2028:0}}),-sample.application2027.recruitment);
+ assert.equal(c.quotaDifference({...sample.plan,official:{recruitment2028:null}}),null);
+ c.sample=[sample.plan,{id:'missing'},rows.find(d=>d.plan&&c.quotaDifference(d)<0).plan];
+ for(const key of ['applicants2027','delta'])for(const direction of [1,-1]){
+  const sorted=vm.runInContext('resultSort={key:"'+key+'",direction:'+direction+'};sortResults(sample)',c);
+  assert.equal(sorted.at(-1).id,'missing');
+  assert.ok((c.resultNumber(sorted[1],key)-c.resultNumber(sorted[0],key))*direction>=0);
+ }
+});
+test('validated year requests allow scoped searches and explicit full-view shortcuts only',()=>{
+ const {context:c}=candidateContext();
+ const open={type:'admissions:find-plan',university:'',major:'',campus:''};
+ assert.equal(c.planLookup(open),null);
+ assert.equal(c.planLookup({...open,view:'invalid'}),null);
+ for(const view of ['plans','applications']){
+  assert.equal(c.planLookup({...open,view}).view,view);
+  assert.equal(c.planLookup({...open,view,major:'간호'}),null);
+ }
+ const scope=c.planLookup({...open,view:'applications',university:'한양대(ERICA)',major:'건설환경공학과'});
+ assert.equal(scope.view,'applications');assert.equal(scope.campus,'erica');
+});
 
 test('minimum states distinguish absent, pending, pass and fail at thresholds', () => {
   const { context: c, profile: p } = candidateContext();
@@ -349,7 +460,7 @@ test('full browse keeps manual eligibility visible but excludes explicit regular
 
 test('course data preserves public fields and does not invent a missing-subject verdict',()=>{
  const courses=JSON.parse(fs.readFileSync(path.join(root,'data','recommended-courses.json'),'utf8'));
- assert.equal(courses.rows.length,1293);assert.equal(new Set(courses.rows.map(r=>r.university)).size,47);assert.equal(courses.policies.length,48);
+ assert.equal(courses.rows.length,1352);assert.equal(new Set(courses.rows.map(r=>r.university)).size,55);assert.equal(courses.policies.length,56);
  assert.ok(courses.rows.every(r=>courses.sources[r.sourceId]?.year===2028&&Number.isInteger(r.sourcePage)&&r.sourcePage>0));
  assert.equal(courses.unitReviews.length,24);
  assert.equal(new Set(courses.unitReviews.map(r=>r.university+'|'+r.name)).size,24);
@@ -371,6 +482,12 @@ test('course data preserves public fields and does not invent a missing-subject 
   if(item.group)assert.ok(result.rows[0].major_group===item.group&&result.rows[0].campus===item.campus);
   for(const choice of item.choices||[])assert.ok(ctx.courseResults(item.university,choice).rows.length>0);
  }
+ for(const term of ['미적분Ⅱ 인공지능수학','미적분Ⅱ, 인공지능 수학','미적분 II,인공지능수학']){
+  const rows=ctx.courseResults('전주대','컴퓨터','',term).rows;
+  assert.equal(rows.length,1);
+  assert.equal(rows[0].major_group,'컴퓨터공학과');
+ }
+ assert.equal(ctx.courseResults('전주대','컴퓨터','','미적분Ⅱ, 없는과목').rows.length,0);
  assert.equal(ctx.courseResults('한양대','인공지능대학','erica').reviews.length,0);
  assert.equal(ctx.courseResults('건국대','수학교육과').rows.length,1);
  assert.match(ctx.courseResults('건국대','수학교육과').rows[0].recommended_subjects,/과학 일반선택/);
@@ -487,7 +604,10 @@ test('2027 applications are final, track-specific and independent from 2026 hist
 });
 test('national application coverage preserves campus, category and final-status boundaries',()=>{
  assert.equal(new Set(applications.records.map(r=>r.university)).size,applications.coverage.universitiesCollected);
- assert.ok(applications.coverage.universitiesCollected>=153);
+ assert.equal(applications.coverage.universitiesCollected,167);
+ const retained=data.records.filter(r=>r.application2027?.previouslyVerified);
+ assert.equal(retained.length,146);
+ assert.deepEqual([...new Set(retained.map(r=>r.uni))].sort(),['경운대학교','원광대학교'].sort());
  assert.equal(Object.values(applications.sources).reduce((n,s)=>n+s.validatedTrackTotals,0),applications.coverage.validatedTrackTotals);
  for(const s of Object.values(applications.sources)){assert.equal(s.status,'final');assert.match(s.evidenceSha256,/^[a-f0-9]{64}$/);assert.ok(s.finalEvidence);assert.ok(s.validatedTrackTotals>0)}
  const base={university:'건국대학교',major:'검증용학과',track:'학생부교과(지역균형전형)',campus:'',year:2027,season:'수시',status:'final',recruitment:10,applicants:30,ratio:3};
@@ -601,8 +721,8 @@ test('education university final summaries agree with single-unit guide quotas a
 });
 test('current application coverage includes newly verified Changshin regional nursing',()=>{
  const active=data.records.filter(r=>!r.legacyDisposition2028);
- assert.equal(active.length,21735);
- assert.equal(active.filter(r=>r.application2027).length,18549);
+ assert.equal(active.length,21751);
+ assert.equal(active.filter(r=>r.application2027).length,18559);
  assert.ok(active.filter(r=>r.application2027).length/active.length>=.85);
  assert.ok(active.filter(r=>r.application2027).length/active.length<.90);
 });
@@ -780,7 +900,7 @@ test('condition reset retains candidates while new consultation clears them',()=
  c.resetCandidateSelection(false);assert.equal(vm.runInContext('pickedCandidates.size',c),1);
  c.resetCandidateSelection(true);assert.equal(vm.runInContext('pickedCandidates.size',c),0);
  const template=fs.readFileSync(path.join(root,'src/index.template.html'),'utf8');
- assert.ok(template.includes("$('resetFilters').addEventListener('click',()=>clearAll(false))"));
+ assert.ok(template.includes("if(applicationView)resetApplicationSearch();else clearAll(false)"));
  assert.ok(template.includes("$('restart').addEventListener('click',()=>clearAll(true))"));
  assert.ok(template.includes('if(focusQuery)show(0)'));
  assert.ok(template.includes('if(e.persisted)clearAll(false,false)});clearAll(false,false);'));

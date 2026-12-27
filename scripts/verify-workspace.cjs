@@ -59,6 +59,10 @@ test('shared search normalizes width, case, separators and combined keywords', (
   assert.equal(api.matchesQuery(values, ' ,， '), true);
   assert.equal(api.matchesQuery(null, 'AI'), false);
   assert.equal(api.normalize(null), '');
+  assert.ok(api.universityMatches('연세대(미래)','연세대학교 미래'));
+  assert.ok(api.universityMatches('서울과기대','서울과학기술대학교'));
+  assert.ok(api.universityMatches('한국과학기술원','카이스트'));
+  assert.equal(api.universityMatches('부산외국어대학교','한국외대'),false);
 });
 
 test('cross-workspace helpers send only bounded public navigation and counts', () => {
@@ -142,7 +146,8 @@ function liveRootSearchContext() {
     DOM: { grade: element('gradeInput'), slider: element('rangeSlider'), gradeDisplay: element('gradeDisplay'), rangeVal: element('rangeVal'), rangeDesc: element('rangeDesc'), changeCount: element('changeCount') },
     SNT_INPUT_IDS: ['sntK'], rootHasSearched: false, currentResults: [], pickedItems: [{ id: 'saved-candidate' }], renders: 0,
     checked: id => element(id).checked, val: id => element(id).value, trimVal: id => element(id).value.trim(),
-    activeChipValues: () => [], getProgramInfo: () => null, syncContractGradeControls() {}, contractDirectoryReady: false,
+    activeChipValues: () => [], ADMISSIONS_REGION_ALIASES: { '수도권':'경인권', '호남권':'전라권' },
+    getProgramInfo: () => null, syncContractGradeControls() {}, contractDirectoryReady: false,
     resetVisibleLimit() {}, rerender() { c.renders++; },
     validateRootInputs: () => ['gradeInput', 'sntK'].every(id => element(id).checkValidity()),
   };
@@ -303,8 +308,51 @@ test('root accepts candidate counts only from the matching known module frame', 
   assert.equal(elements.get('allCandidateCount').textContent, 4);
 });
 
-test('all five workspaces have matching named tabs and panels', () => {
-  assert.equal(tags.filter(item => item.attributes.role === 'tab' && item.attributes.id?.startsWith('workspace-tab-')).length, 5);
+test('all final 2027 rows survive compact offline indexing with original campus, precision and source status', () => {
+  const source = JSON.parse(read('data/application-2027.json'));
+  const catalog = JSON.parse(read('modules/admission-2028/explorer-data.json')).applications;
+  assert.equal(catalog.plans.length,source.records.length);
+  const mapped=catalog.plans.filter(Boolean);
+  assert.ok(mapped.length>0);
+  assert.equal(mapped.length,new Set(mapped).size);
+  const { schools, labels, rows } = catalog;
+  assert.equal(rows.length, 28362);
+  assert.equal(rows.length, source.records.length);
+  assert.equal(schools.length, 174);
+  assert.equal(new Set(schools.map(s => s[0])).size, 167);
+  assert.equal(rows.filter(r => r[5] === 0 && r[6] === 0).length, 227);
+  assert.equal(rows.filter(r => schools[r[0]][2]).length, 346);
+  for (const [id, item] of Object.entries(source.sources)) {
+    assert.equal(new URL(item.url).protocol, 'https:');
+    assert.equal(item.lastChecked, source.latestReview.checked);
+    assert.equal(source.latestReview.retainedSources.includes(id), item.reviewed !== item.lastChecked);
+  }
+  for (const [i,r] of source.records.entries()) {
+    const [key,campus,major,track,seats,demand,ratio,precision,unit] = rows[i];
+    const s = source.sources[r.sourceId];
+    assert.deepEqual(schools[key], [r.university, s.sourceCampus, s.reviewed === s.lastChecked ? '' : s.reviewed]);
+    assert.deepEqual([labels[campus],labels[major],labels[track],seats,demand,ratio,precision,labels[unit]],
+      [r.campus,r.major,r.track,r.recruitment,r.applicants,r.ratio,r.ratioPrecision,r.unitBasis || '']);
+  }
+  const corrected = source.records.find(r => r.sourceId==='n184' && r.major==='사회복지학과' && r.track==='만학도(정원외)');
+  assert.deepEqual([corrected.recruitment, corrected.applicants, corrected.ratio], [10,31,3.1]);
+});
+
+test('campus labels and school aliases are search terms, not new matching keys', () => {
+  const {api} = sharedContext(false);
+  assert.ok(api.universityMatches('연세대','연세대학교 미래','연세대(미래)'));
+  assert.ok(!api.universityMatches('연세대','연세대 미래','연세대(서울)'));
+  assert.ok(api.universityMatches('한국외국어대학교','한국외대'));
+  assert.ok(api.universityMatches('한국과학기술원','kaist'));
+  assert.ok(!api.universityMatches('광주과학기술원','kaist'));
+});
+
+test('five top workspaces with 2027 kept inside the 2028 explorer', () => {
+  assert.ok(!find('workspace-applications') && !find('workspace-tab-applications'));
+  const explorer = read('modules/admission-2028/index.html');
+  for (const id of ['sourceViews','showPlans','showApplications','ratioRange','quotaChange']) assert.ok(explorer.includes('id="'+id+'"'));
+  assert.ok(!html.includes('readApplicationCatalog'));
+  assert.equal(tags.filter(item => item.attributes.role === 'tab' && item.attributes.id?.startsWith('workspace-tab-')).length, workspaces.length);
   for (const name of workspaces) {
     const tab = find(`workspace-tab-${name}`)?.attributes;
     const panel = find(`workspace-${name}`);

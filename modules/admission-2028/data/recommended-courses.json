@@ -1,8 +1,8 @@
 {
   "retrieved": "2026-10-04",
-  "latestReviewed": "2026-12-13",
+  "latestReviewed": "2026-12-26",
   "sourceProject": "권장이수과목-GAS 공개 대학·과목 표",
-  "scope": "2028학년도 47개 대학·캠퍼스 1,293행. 기존 미대조 447행을 대학 발행 자료와 대교협 자료집 기준으로 재구성. 기존 보류 24건은 시행계획과 과목표를 재대조해 모집단위·단과대학 기준과 미확인 사유를 구분함. 전남대 4행은 종전의 적용 미확정 상태 유지. retrieved는 최초 수집일.",
+  "scope": "2028학년도 55개 대학·캠퍼스 1,352행. 전주대·감리교신학대 권장, 광주대 미지정, 창신대 교과성적 반영, 대교협 미지정 4개 대학 추가. 한양대 ERICA 31행은 대학 발표 원문으로 대조. 기존 보류 24건과 전남대 적용 미확정 4행의 상태는 유지. retrieved는 최초 수집일.",
   "rows": [
     {
       "university": "가톨릭대",
@@ -14757,10 +14757,10 @@
       "major_group": "건축학부(건축학전공)",
       "core_subjects": "-",
       "recommended_subjects": "대수, 미적분",
-      "quantitative_criteria": "자료집의 미적분은 Ⅰ·Ⅱ 구분 미기재",
+      "quantitative_criteria": "미적분 Ⅰ·Ⅱ 구분 미기재",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 62,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 3,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -14770,10 +14770,10 @@
       "major_group": "건축학부(건축공학전공)",
       "core_subjects": "-",
       "recommended_subjects": "대수, 미적분, 물리학, 화학, 지구과학",
-      "quantitative_criteria": "자료집의 미적분은 Ⅰ·Ⅱ 구분 미기재",
+      "quantitative_criteria": "미적분 Ⅰ·Ⅱ 구분 미기재",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 62,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 3,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -14783,10 +14783,10 @@
       "major_group": "건설환경공학과",
       "core_subjects": "-",
       "recommended_subjects": "미적분, 물리학, 화학",
-      "quantitative_criteria": "자료집의 미적분은 Ⅰ·Ⅱ 구분 미기재",
+      "quantitative_criteria": "미적분 Ⅰ·Ⅱ 구분 미기재",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 62,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 3,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -14796,10 +14796,10 @@
       "major_group": "교통·물류공학과",
       "core_subjects": "-",
       "recommended_subjects": "미적분, 확률과 통계",
-      "quantitative_criteria": "자료집의 미적분은 Ⅰ·Ⅱ 구분 미기재",
+      "quantitative_criteria": "미적분 Ⅰ·Ⅱ 구분 미기재",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 62,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 3,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -14809,10 +14809,10 @@
       "major_group": "전자공학부",
       "core_subjects": "-",
       "recommended_subjects": "대수, 미적분, 물리학",
-      "quantitative_criteria": "자료집의 미적분은 Ⅰ·Ⅱ 구분 미기재",
+      "quantitative_criteria": "미적분 Ⅰ·Ⅱ 구분 미기재",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 62,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 3,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -14822,10 +14822,10 @@
       "major_group": "배터리소재화학공학과",
       "core_subjects": "-",
       "recommended_subjects": "대수, 미적분, 물리학, 화학",
-      "quantitative_criteria": "자료집의 미적분은 Ⅰ·Ⅱ 구분 미기재",
+      "quantitative_criteria": "미적분 Ⅰ·Ⅱ 구분 미기재",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 62,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 3,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -14835,10 +14835,10 @@
       "major_group": "기계공학과",
       "core_subjects": "-",
       "recommended_subjects": "미적분, 물리학",
-      "quantitative_criteria": "자료집의 미적분은 Ⅰ·Ⅱ 구분 미기재",
+      "quantitative_criteria": "미적분 Ⅰ·Ⅱ 구분 미기재",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 62,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 3,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -14848,10 +14848,10 @@
       "major_group": "로봇공학과",
       "core_subjects": "-",
       "recommended_subjects": "미적분, 확률과 통계, 물리학",
-      "quantitative_criteria": "자료집의 미적분은 Ⅰ·Ⅱ 구분 미기재",
+      "quantitative_criteria": "미적분 Ⅰ·Ⅱ 구분 미기재",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 63,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 3,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -14861,10 +14861,10 @@
       "major_group": "에너지바이오학과",
       "core_subjects": "-",
       "recommended_subjects": "미적분, 확률과 통계, 화학",
-      "quantitative_criteria": "자료집의 미적분은 Ⅰ·Ⅱ 구분 미기재",
+      "quantitative_criteria": "미적분 Ⅰ·Ⅱ 구분 미기재",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 63,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 3,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -14874,10 +14874,10 @@
       "major_group": "해양융합공학과",
       "core_subjects": "-",
       "recommended_subjects": "미적분, 확률과 통계, 화학, 지구과학",
-      "quantitative_criteria": "자료집의 미적분은 Ⅰ·Ⅱ 구분 미기재",
+      "quantitative_criteria": "미적분 Ⅰ·Ⅱ 구분 미기재",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 63,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 3,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -14888,9 +14888,9 @@
       "core_subjects": "-",
       "recommended_subjects": "대수, 기본수학",
       "quantitative_criteria": "",
-      "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 63,
+      "evaluation_method": "수시 특성화고졸 재직자 전형에 해당",
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 3,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -14900,10 +14900,10 @@
       "major_group": "산업경영공학과",
       "core_subjects": "-",
       "recommended_subjects": "미적분, 확률과 통계",
-      "quantitative_criteria": "자료집의 미적분은 Ⅰ·Ⅱ 구분 미기재",
+      "quantitative_criteria": "미적분 Ⅰ·Ⅱ 구분 미기재",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 63,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 3,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -14913,12 +14913,15 @@
       "major_group": "스마트융합공학부 소재부품융합전공",
       "core_subjects": "-",
       "recommended_subjects": "미적분, 확률과 통계, 물리학, 화학",
-      "quantitative_criteria": "자료집의 미적분은 Ⅰ·Ⅱ 구분 미기재",
-      "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 63,
+      "quantitative_criteria": "미적분 Ⅰ·Ⅱ 구분 미기재",
+      "evaluation_method": "수시 조기취업형 계약학과",
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 3,
       "year": 2028,
-      "subjectClassification": "common"
+      "subjectClassification": "common",
+      "aliases": [
+        "소재·부품융합전공"
+      ]
     },
     {
       "university": "한양대",
@@ -14926,10 +14929,10 @@
       "major_group": "스마트융합공학부 로봇융합전공",
       "core_subjects": "-",
       "recommended_subjects": "대수, 미적분, 물리학",
-      "quantitative_criteria": "자료집의 미적분은 Ⅰ·Ⅱ 구분 미기재",
-      "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 63,
+      "quantitative_criteria": "미적분 Ⅰ·Ⅱ 구분 미기재",
+      "evaluation_method": "수시 조기취업형 계약학과",
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 3,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -14939,10 +14942,10 @@
       "major_group": "스마트융합공학부 스마트ICT융합전공",
       "core_subjects": "-",
       "recommended_subjects": "대수, 확률과 통계, 미적분, 물리학",
-      "quantitative_criteria": "자료집의 미적분은 Ⅰ·Ⅱ 구분 미기재",
-      "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 63,
+      "quantitative_criteria": "미적분 Ⅰ·Ⅱ 구분 미기재",
+      "evaluation_method": "수시 조기취업형 계약학과",
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 3,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -14953,9 +14956,9 @@
       "core_subjects": "-",
       "recommended_subjects": "대수, 확률과 통계, 물리학, 화학",
       "quantitative_criteria": "",
-      "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 63,
+      "evaluation_method": "수시 조기취업형 계약학과",
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 3,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -14966,9 +14969,9 @@
       "core_subjects": "-",
       "recommended_subjects": "확률과 통계, 물리학, 화학",
       "quantitative_criteria": "",
-      "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 63,
+      "evaluation_method": "수시 조기취업형 계약학과",
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 3,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -14978,10 +14981,10 @@
       "major_group": "컴퓨터학부",
       "core_subjects": "-",
       "recommended_subjects": "미적분, 확률과 통계",
-      "quantitative_criteria": "자료집의 미적분은 Ⅰ·Ⅱ 구분 미기재",
+      "quantitative_criteria": "미적분 Ⅰ·Ⅱ 구분 미기재",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 63,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 4,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -14993,8 +14996,8 @@
       "recommended_subjects": "확률과 통계, 물리학, 화학",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 63,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 4,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -15004,10 +15007,10 @@
       "major_group": "인공지능학과",
       "core_subjects": "-",
       "recommended_subjects": "미적분, 확률과 통계",
-      "quantitative_criteria": "자료집의 미적분은 Ⅰ·Ⅱ 구분 미기재",
+      "quantitative_criteria": "미적분 Ⅰ·Ⅱ 구분 미기재",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 63,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 4,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -15019,8 +15022,8 @@
       "recommended_subjects": "수학 전 과목",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 64,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 4,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -15032,8 +15035,8 @@
       "recommended_subjects": "화학, 생명과학",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 64,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 4,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -15043,10 +15046,10 @@
       "major_group": "차세대반도체융합공학부",
       "core_subjects": "-",
       "recommended_subjects": "미적분, 확률과 통계, 물리학, 화학",
-      "quantitative_criteria": "자료집의 미적분은 Ⅰ·Ⅱ 구분 미기재",
+      "quantitative_criteria": "미적분 Ⅰ·Ⅱ 구분 미기재",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 64,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 4,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -15056,10 +15059,10 @@
       "major_group": "신소재·반도체공학전공",
       "core_subjects": "-",
       "recommended_subjects": "미적분, 확률과 통계, 물리학, 화학",
-      "quantitative_criteria": "자료집의 미적분은 Ⅰ·Ⅱ 구분 미기재",
+      "quantitative_criteria": "미적분 Ⅰ·Ⅱ 구분 미기재",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 64,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 4,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -15069,10 +15072,10 @@
       "major_group": "반도체·디스플레이공학전공",
       "core_subjects": "-",
       "recommended_subjects": "미적분, 물리학, 화학",
-      "quantitative_criteria": "자료집의 미적분은 Ⅰ·Ⅱ 구분 미기재",
+      "quantitative_criteria": "미적분 Ⅰ·Ⅱ 구분 미기재",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 64,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 4,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -15084,8 +15087,8 @@
       "recommended_subjects": "화학, 생명과학",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 64,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 4,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -15097,8 +15100,8 @@
       "recommended_subjects": "생명과학",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 64,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 4,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -15108,10 +15111,10 @@
       "major_group": "바이오나노공학전공",
       "core_subjects": "-",
       "recommended_subjects": "미적분, 확률과 통계, 화학, 생명과학",
-      "quantitative_criteria": "자료집의 미적분은 Ⅰ·Ⅱ 구분 미기재",
+      "quantitative_criteria": "미적분 Ⅰ·Ⅱ 구분 미기재",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 64,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 4,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -15121,10 +15124,10 @@
       "major_group": "지능정보양자공학전공",
       "core_subjects": "-",
       "recommended_subjects": "미적분, 확률과 통계, 물리학, 지구과학",
-      "quantitative_criteria": "자료집의 미적분은 Ⅰ·Ⅱ 구분 미기재",
+      "quantitative_criteria": "미적분 Ⅰ·Ⅱ 구분 미기재",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 64,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 4,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -15136,8 +15139,8 @@
       "recommended_subjects": "물리학, 지구과학",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 64,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 4,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -15149,8 +15152,8 @@
       "recommended_subjects": "수학, 과학 전 과목",
       "quantitative_criteria": "",
       "evaluation_method": "",
-      "sourceId": "kcue2028-20250930",
-      "sourcePage": 64,
+      "sourceId": "courses-2028-erica",
+      "sourcePage": 4,
       "year": 2028,
       "subjectClassification": "common"
     },
@@ -17987,6 +17990,948 @@
         "의과대학",
         "대전"
       ]
+    },
+    {
+      "university": "감리교신학대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "신학부",
+      "core_subjects": "-",
+      "recommended_subjects": "일반선택 · 화법과 언어, 독서와 작문, 문학, 영어Ⅰ·Ⅱ, 영어 독해와 작문, 세계시민과 지리, 세계사, 사회와 문화, 현대사회와 윤리, 물리학, 화학, 생명과학, 지구과학",
+      "quantitative_criteria": "공통 · 공통국어1·2, 공통영어1·2, 통합사회1·2, 통합과학1·2",
+      "evaluation_method": "전공 배정 전 학부 공통 권장",
+      "sourceId": "courses-2028-mtu",
+      "sourcePage": 1,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "신학",
+        "기독교교육학",
+        "종교철학",
+        "기독교심리상담학"
+      ]
+    },
+    {
+      "university": "광주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "전 모집단위",
+      "core_subjects": "-",
+      "recommended_subjects": "이수 권장과목·연계과목 미지정",
+      "quantitative_criteria": "",
+      "evaluation_method": "대학 사전 안내 기준",
+      "sourceId": "courses-2028-gwangju",
+      "sourcePage": 1,
+      "year": 2028,
+      "subjectClassification": "common"
+    },
+    {
+      "university": "창신대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "전 모집단위 · 학생부 교과성적",
+      "core_subjects": "-",
+      "recommended_subjects": "반영 교과 · 국어, 영어, 수학, 사회, 과학",
+      "quantitative_criteria": "졸업예정자 3학년 1학기까지 등급이 표기된 상위 12과목",
+      "evaluation_method": "학년별 가중치 없음 · 교과성적 반영 전형에 적용",
+      "sourceId": "courses-2028-changshin",
+      "sourcePage": 13,
+      "year": 2028,
+      "subjectClassification": "common"
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "인문콘텐츠대학",
+      "core_subjects": "-",
+      "recommended_subjects": "일반선택 · 국어·영어·사회 2과목 이상, 예술·제2외국어·교양 2과목 이상",
+      "quantitative_criteria": "",
+      "evaluation_method": "단과대학 공통 · 학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 2,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "영어영문학과",
+        "일본언어문화학과",
+        "중국어중국학과",
+        "역사콘텐츠학과",
+        "웹툰만화콘텐츠학과",
+        "한국어문학과"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "경찰학과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반 · 사회와 문화, 현대사회와 윤리 / 진로 · 도시의 미래 탐구, 법과 사회, 윤리와 사상",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 2,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "사회과학대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "문헌정보학과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반 · 사회와 문화, 현대사회와 윤리, 화법과 언어, 독서와 작문, 문학, 영어Ⅰ / 진로 · 정치, 법과 사회, 경제, 윤리와 사상, 인문학과 윤리, 주제 탐구 독서, 문학과 영상, 직무 의사소통, 영미 문학 읽기, 독해와 작문 / 융합 · 독서 토론과 글쓰기, 매체 의사소통, 언어생활 탐구, 실생활 영어 회화, 세계 문화와 영어",
+      "quantitative_criteria": "영어 진로선택은 대학 표기 기준",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 2,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "사회과학대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "법학과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반 · 사회와 문화, 현대사회와 윤리 / 진로 · 정치, 법과 사회, 윤리와 사상, 국제 관계의 이해",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 2,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "사회과학대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "사회복지학과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반 · 사회와 문화, 현대사회와 윤리, 화법과 언어, 생태와 환경 / 진로 · 정치, 법과 사회, 경제, 윤리와 사상, 인문학과 윤리, 직무 의사소통, 인간과 심리 / 융합 · 언어생활 탐구, 인간과 경제활동",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 2,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "사회과학대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "상담심리학과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반 · 화법과 언어, 독서와 작문 / 진로 · 주제 탐구 독서, 직무 의사소통",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 2,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "사회과학대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "행정학과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반 · 사회와 문화, 현대사회와 윤리, 확률과 통계, 영어Ⅰ, 진로와 직업 / 진로 · 정치, 법과 사회, 윤리와 사상, 국제 관계의 이해, 직무 수학, 직무 영어, 인간과 철학, 인간과 심리 / 융합 · 실용 통계, 실생활 영어 회화, 논술",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 2,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "사회과학대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "경영대학",
+      "core_subjects": "-",
+      "recommended_subjects": "국어 2과목 이상",
+      "quantitative_criteria": "",
+      "evaluation_method": "단과대학 공통 · 학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 2,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "경영학과",
+        "물류무역학과",
+        "회계세무학과",
+        "IT금융학과",
+        "금융보험학과",
+        "부동산국토정보학과"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "간호학과",
+      "core_subjects": "-",
+      "recommended_subjects": "국어·수학·영어·과학 2과목 이상",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 2,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "의과학대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "물리치료학과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반선택 · 영어·과학 2과목 이상",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 2,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "의과학대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "방사선학과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반 · 대수, 미적분Ⅰ, 확률과 통계, 물리학, 화학, 생명과학 / 진로 · 기하, 미적분Ⅱ, 인공지능 수학, 역학과 에너지, 전자기와 양자, 화학 반응의 세계, 세포와 물질대사, 과학과제 연구 / 융합 · 수학과제 탐구, 과학의 역사와 문화, 융합과학 탐구",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 2,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "의과학대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "보건관리학과",
+      "core_subjects": "-",
+      "recommended_subjects": "과학·영어 2과목 이상",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 2,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "의과학대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "작업치료학과",
+      "core_subjects": "-",
+      "recommended_subjects": "국어 2과목 이상, 사회·과학 2과목 이상",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 2,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "의과학대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "식품영양학과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반·진로선택 과학 1과목 이상",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 2,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "의과학대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "재활학과",
+      "core_subjects": "-",
+      "recommended_subjects": "국어 1과목 이상, 사회·교양 각 2과목 이상",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 2,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "의과학대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "운동처방학과",
+      "core_subjects": "-",
+      "recommended_subjects": "국어·영어·과학·체육 각 2과목 이상",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 2,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "의과학대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "건축공학과",
+      "core_subjects": "-",
+      "recommended_subjects": "수학 일반 · 대수, 미적분Ⅰ / 진로 · 기하, 미적분Ⅱ",
+      "quantitative_criteria": "국어·영어·사회 각 1과목 이상, 과학 일반·진로선택 2과목 이상",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "공과대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "건축학과",
+      "core_subjects": "-",
+      "recommended_subjects": "권장과목 표에 별도 과목 기재 없음",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "공과대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "토목환경공학과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반선택 · 국어·수학 각 1과목 이상",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "공과대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "기계공학과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반 · 대수, 미적분Ⅰ / 진로 · 기하, 미적분Ⅱ / 융합 · 수학과제 탐구",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "공과대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "기계자동차공학과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반 · 미적분Ⅰ, 물리학 / 진로 · 미적분Ⅱ",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "공과대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "소방안전공학과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반 · 미적분Ⅰ, 물리학, 화학",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "공과대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "신소재화학공학과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반·진로선택 과학 1과목 이상",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "공과대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "전기전자공학과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반 · 미적분Ⅰ",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "공과대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "정보통신공학과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반 · 기술·가정, 정보, 물리학 / 진로 · 로봇과 공학세계, 인공지능 기초, 데이터 과학 / 융합 · 창의 공학 설계, 소프트웨어와 생활",
+      "quantitative_criteria": "과학 진로·융합선택 1과목 이상, 수학 1과목 이상",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "공과대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "데이터사이언스학과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반 · 대수, 미적분Ⅰ, 확률과 통계 / 진로 · 인공지능 수학",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "소프트웨어융합대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "스마트미디어학과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반 · 정보 / 진로 · 인공지능 기초, 데이터 과학 / 융합 · 소프트웨어와 생활",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "소프트웨어융합대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "인공지능학과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반 · 대수, 미적분Ⅰ, 확률과 통계 / 진로 · 인공지능 수학",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "소프트웨어융합대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "컴퓨터공학과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반 · 대수, 미적분Ⅰ, 확률과 통계, 기술·가정, 정보 / 진로 · 미적분Ⅱ, 인공지능 수학, 인공지능 기초, 데이터 과학 / 융합 · 창의 공학 설계, 소프트웨어와 생활",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "소프트웨어융합대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "게임콘텐츠학과",
+      "core_subjects": "-",
+      "recommended_subjects": "국어·수학·예술 6과목 이상",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "문화융합대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "산업디자인학과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반 · 미술, 기술·가정, 진로와 직업, 생태와 환경 / 진로 · 로봇과 공학세계, 생활과학 탐구, 인간과 철학, 인간과 심리, 논리와 사고 / 융합 · 창의 공학 설계",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "문화융합대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "공연예술학과",
+      "core_subjects": "-",
+      "recommended_subjects": "권장과목 표에 별도 과목 기재 없음",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "문화융합대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "영화방송학과",
+      "core_subjects": "-",
+      "recommended_subjects": "국어·사회·예술 2과목 이상",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "문화융합대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "예술심리치료학과",
+      "core_subjects": "-",
+      "recommended_subjects": "권장과목 표에 별도 과목 기재 없음",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "문화융합대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "시각디자인학과",
+      "core_subjects": "-",
+      "recommended_subjects": "권장과목 표에 별도 과목 기재 없음",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "문화융합대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "생활체육학과",
+      "core_subjects": "-",
+      "recommended_subjects": "권장과목 표에 별도 과목 기재 없음",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "문화융합대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "축구학과",
+      "core_subjects": "-",
+      "recommended_subjects": "권장과목 표에 별도 과목 기재 없음",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "문화융합대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "태권도학과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반 · 체육1, 체육2 / 진로 · 운동과 건강, 스포츠 문화, 스포츠 과학 / 융합 · 윤리문제 탐구, 스포츠 생활1, 스포츠 생활2",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "문화융합대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "관광경영학과",
+      "core_subjects": "-",
+      "recommended_subjects": "영어 2과목 이상",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 4,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "문화관광대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "외식산업조리학과",
+      "core_subjects": "-",
+      "recommended_subjects": "영어·사회 각 1과목 이상",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 4,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "문화관광대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "호텔경영학과",
+      "core_subjects": "-",
+      "recommended_subjects": "영어 2과목 이상",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 4,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "문화관광대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "패션산업학과",
+      "core_subjects": "-",
+      "recommended_subjects": "영어 1과목 이상, 진로선택 생활과학 탐구",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 4,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "문화관광대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "한식조리학과",
+      "core_subjects": "-",
+      "recommended_subjects": "영어 2과목 이상",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 4,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "문화관광대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "국어교육과",
+      "core_subjects": "-",
+      "recommended_subjects": "국어 1과목 이상",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 4,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "사범대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "영어교육과",
+      "core_subjects": "-",
+      "recommended_subjects": "영어 2과목 이상",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 4,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "사범대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "중등특수교육과",
+      "core_subjects": "-",
+      "recommended_subjects": "국어 2과목 이상",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 4,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "사범대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "한문교육과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반 · 문학, 한문 / 진로 · 주제 탐구 독서, 한문 고전 읽기 / 융합 · 독서 토론과 글쓰기, 언어생활과 한자",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 4,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "사범대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "가정교육과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반 · 기술·가정 / 진로 · 생활과학 탐구 / 융합 · 아동발달과 부모",
+      "quantitative_criteria": "융합선택에 추가로 기재된 ‘활설계와자립’은 정확한 과목명 미확인",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 4,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "사범대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "과학교육과",
+      "core_subjects": "-",
+      "recommended_subjects": "일반 · 물리학, 화학, 생명과학, 지구과학 / 진로 · 역학과 에너지, 전자기와 양자, 물질과 에너지, 화학 반응의 세계, 행성우주과학 / 융합 · 과학의 역사와 문화, 융합과학 탐구",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 4,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "사범대학",
+        "물리교육",
+        "화학교육"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "수학교육과",
+      "core_subjects": "-",
+      "recommended_subjects": "수학 일반선택 3과목 이상, 진로선택 2과목 이상",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 4,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "사범대학"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "자유전공학부",
+      "core_subjects": "-",
+      "recommended_subjects": "권장과목 표에 별도 과목 기재 없음",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 4,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "수퍼스타칼리지"
+      ]
+    },
+    {
+      "university": "전주대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "반려동물산업학부",
+      "core_subjects": "-",
+      "recommended_subjects": "일반 · 영어Ⅰ, 영어Ⅱ",
+      "quantitative_criteria": "",
+      "evaluation_method": "학생부종합전형 참고",
+      "sourceId": "courses-2028-jeonju",
+      "sourcePage": 4,
+      "year": 2028,
+      "subjectClassification": "common",
+      "aliases": [
+        "동물보건학과",
+        "펫산업학과"
+      ]
+    },
+    {
+      "university": "삼육대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "전 모집단위",
+      "core_subjects": "-",
+      "recommended_subjects": "모집단위별 권장 이수과목 미지정",
+      "quantitative_criteria": "대교협 2025-09-30 기준",
+      "evaluation_method": "대학별 이후 변경 가능",
+      "sourceId": "kcue2028-20250930",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common"
+    },
+    {
+      "university": "한성대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "전 모집단위",
+      "core_subjects": "-",
+      "recommended_subjects": "모집단위별 권장 이수과목 미지정",
+      "quantitative_criteria": "대교협 2025-09-30 기준",
+      "evaluation_method": "대학별 이후 변경 가능",
+      "sourceId": "kcue2028-20250930",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common"
+    },
+    {
+      "university": "상지대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "전 모집단위",
+      "core_subjects": "-",
+      "recommended_subjects": "모집단위별 권장 이수과목 미지정",
+      "quantitative_criteria": "대교협 2025-09-30 기준",
+      "evaluation_method": "대학별 이후 변경 가능",
+      "sourceId": "kcue2028-20250930",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common"
+    },
+    {
+      "university": "위덕대",
+      "campus": "캠퍼스 미기재",
+      "major_group": "전 모집단위",
+      "core_subjects": "-",
+      "recommended_subjects": "모집단위별 권장 이수과목 미지정",
+      "quantitative_criteria": "대교협 2025-09-30 기준",
+      "evaluation_method": "대학별 이후 변경 가능",
+      "sourceId": "kcue2028-20250930",
+      "sourcePage": 3,
+      "year": 2028,
+      "subjectClassification": "common"
     }
   ],
   "policies": [
@@ -18544,18 +19489,18 @@
       "대학명": "한양대",
       "캠퍼스": "ERICA",
       "학과·모집단위": "",
-      "권장 이유": "ERICA의 모집단위별 권장과목입니다. 자료집에 미적분으로만 표시한 경우 Ⅰ과 Ⅱ를 구분해 지정하지 않았습니다.",
-      "평가 성격": "수시 교과 정량 / 정시 수능 중심",
+      "권장 이유": "자연계열의 수학·과학 선택을 위한 권장 사항입니다. 인문·사회계열과 예체능계열은 진로에 맞게 자유롭게 선택하도록 안내합니다.",
+      "평가 성격": "학생부종합전형 진로역량 참고",
       "정시 학생부 반영": "정시 가·나·다군 수능100",
       "융합선택과목 반영": "수시 지역균형: 사회·과학 융합선택은 성취도 환산점수, 그 외 융합선택은 석차등급 환산점수 반영",
-      "자료 기준일": "2025-09-30",
-      "근거·출처": "대교협 2028 모집단위별 반영과목 및 대학별 권장과목 자료집",
-      "확인 상태": "대교협 자료집 대조",
-      "안내·주의": "대교협이 2025년 9월까지 취합한 자료로 이후 대학별 수정 사항이 있을 수 있습니다.",
-      "공식 원문 URL": "https://www.hscredit.kr/dataDetail?post_seq=318",
-      "원문 유형": "대교협 자료집 열기",
-      "URL 확인일": "2026-12-13",
-      "과목 자료 구분": "대교협 자료집",
+      "자료 기준일": "2025-09",
+      "근거·출처": "한양대학교 ERICA 2028 모집단위 반영과목 안내",
+      "확인 상태": "대학 원문 대조",
+      "안내·주의": "학생부종합전형은 고교 환경과 이수 과정을 함께 평가합니다. 미적분은 대학 표에서 Ⅰ·Ⅱ를 구분하지 않았습니다.",
+      "공식 원문 URL": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000241665&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000204&searchSyr=2026",
+      "원문 유형": "대학 원문 열기",
+      "URL 확인일": "2026-12-26",
+      "과목 자료 구분": "대학 원문",
       "정시 기준일": "2026-06-08",
       "정시 근거": "쎈(SEN)진학 2026학년도 고1·2학년 진학지도 자료집 424쪽"
     },
@@ -18830,6 +19775,126 @@
       "공식 원문 URL": "https://ipsi.konyang.ac.kr/cop/bbs/BBSMSTR_000000000615/selectBoardArticle.do?nttId=289965",
       "원문 유형": "기본계획 3차 공지",
       "URL 확인일": "2026-12-13"
+    },
+    {
+      "대학명": "감리교신학대",
+      "캠퍼스": "",
+      "학과·모집단위": "",
+      "권장 이유": "신학부 공통 안내입니다. 2028 입시 기본계획의 모집단위와 2학년 진급 시 배정되는 전공을 구분합니다.",
+      "평가 성격": "공통과목·일반선택 권장",
+      "자료 기준일": "2025-08-28",
+      "근거·출처": "감리교신학대학교 2028학년도 입시를 위한 이수 권장 교과목 안내",
+      "확인 상태": "대학 원문 대조",
+      "안내·주의": "권장과목은 선택을 돕는 참고 사항입니다. 사회 과목명은 첨부의 오기를 대학 공지 본문과 대조했습니다.",
+      "공식 원문 URL": "https://www.mtu.ac.kr/mtu/board/view.do?brdIdx=19698&mId=402",
+      "원문 유형": "대학 원문 열기",
+      "URL 확인일": "2026-12-26",
+      "과목 자료 구분": "대학 원문"
+    },
+    {
+      "대학명": "광주대",
+      "캠퍼스": "",
+      "학과·모집단위": "",
+      "권장 이유": "전형·모집단위별 이수 권장과목 및 연계과목을 따로 지정하지 않았습니다.",
+      "평가 성격": "대학 사전 안내",
+      "자료 기준일": "2025-08-28",
+      "근거·출처": "광주대학교 2028학년도 모집단위별 반영과목 안내(예정 사항)",
+      "확인 상태": "대학 원문 대조",
+      "안내·주의": "과목 미지정은 교과 성적 미반영을 뜻하지 않습니다. 2028 시행계획 4쪽에서 실제 교과 반영 기준을 확인하세요.",
+      "공식 원문 URL": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876920&q_fileId=2d09b209-8685-44bf-b55b-94e6fc590faa#page=4",
+      "원문 유형": "2028 시행계획 열기",
+      "URL 확인일": "2026-12-26",
+      "과목 자료 구분": "대학 원문"
+    },
+    {
+      "대학명": "창신대",
+      "캠퍼스": "",
+      "학과·모집단위": "",
+      "권장 이유": "고교 졸업예정자는 3학년 1학기까지 반영합니다. 반영 교과에 해당하는 등급 표기 과목을 대상으로 합니다.",
+      "평가 성격": "학생부 교과성적 반영",
+      "자료 기준일": "2026-07-03",
+      "근거·출처": "창신대학교 2028학년도 대학입학전형 시행계획 주요사항",
+      "확인 상태": "대학 원문 대조",
+      "안내·주의": "교과성적 산출 기준입니다. 특정 과목을 반드시 이수하라는 의미가 아닙니다. 졸업 시기에 따라 진로선택 반영 방식이 다릅니다.",
+      "공식 원문 URL": "https://admission.cs.ac.kr/api/attach/view?BOARD_ID=388&FILE_ID=10959&MENU_CD=569&PATH=%2F569%2F",
+      "원문 유형": "대학 원문 열기",
+      "URL 확인일": "2026-12-26",
+      "과목 자료 구분": "대학 원문"
+    },
+    {
+      "대학명": "전주대",
+      "캠퍼스": "",
+      "학과·모집단위": "",
+      "권장 이유": "학생부종합전형 과목 선택 참고용입니다. 학과명과 소속은 시행계획 수시 모집인원 표와 대조했습니다.",
+      "평가 성격": "학생부종합전형 서류평가",
+      "자료 기준일": "2025-09-23",
+      "근거·출처": "전주대학교 2028학년도 학생부종합전형 권장 이수 과목 안내",
+      "확인 상태": "대학 원문 대조",
+      "안내·주의": "이수하면 서류평가에서 긍정적으로 고려할 수 있으나, 필수 요건은 아닙니다. 교과전형 성적 산출과 구분합니다.",
+      "공식 원문 URL": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000242098&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000171&searchSyr=2026",
+      "원문 유형": "대학 원문 열기",
+      "URL 확인일": "2026-12-26",
+      "과목 자료 구분": "대학 원문"
+    },
+    {
+      "대학명": "삼육대",
+      "캠퍼스": "",
+      "학과·모집단위": "",
+      "권장 이유": "대교협이 취합한 대학별 권장 이수과목 미지정 목록에 수록된 대학입니다. 교과성적 반영 과목은 별도로 정할 수 있습니다.",
+      "평가 성격": "대교협 취합 시점 기준",
+      "자료 기준일": "2025-09-30",
+      "근거·출처": "대교협 2028 모집단위별 반영과목 및 대학별 권장과목 자료집",
+      "확인 상태": "대교협 자료집 대조",
+      "안내·주의": "대교협이 취합한 대학별 발표 자료. 2025-09-30 기준으로 대학별 후속 공지와 구별. PDF 3쪽은 미지정 대학 목록.",
+      "공식 원문 URL": "https://www.hscredit.kr/dataDetail?post_seq=318",
+      "원문 유형": "대교협 자료집 열기",
+      "URL 확인일": "2026-12-26",
+      "과목 자료 구분": "대교협 자료집"
+    },
+    {
+      "대학명": "한성대",
+      "캠퍼스": "",
+      "학과·모집단위": "",
+      "권장 이유": "대교협이 취합한 대학별 권장 이수과목 미지정 목록에 수록된 대학입니다. 교과성적 반영 과목은 별도로 정할 수 있습니다.",
+      "평가 성격": "대교협 취합 시점 기준",
+      "자료 기준일": "2025-09-30",
+      "근거·출처": "대교협 2028 모집단위별 반영과목 및 대학별 권장과목 자료집",
+      "확인 상태": "대교협 자료집 대조",
+      "안내·주의": "대교협이 취합한 대학별 발표 자료. 2025-09-30 기준으로 대학별 후속 공지와 구별. PDF 3쪽은 미지정 대학 목록.",
+      "공식 원문 URL": "https://www.hscredit.kr/dataDetail?post_seq=318",
+      "원문 유형": "대교협 자료집 열기",
+      "URL 확인일": "2026-12-26",
+      "과목 자료 구분": "대교협 자료집"
+    },
+    {
+      "대학명": "상지대",
+      "캠퍼스": "",
+      "학과·모집단위": "",
+      "권장 이유": "대교협이 취합한 대학별 권장 이수과목 미지정 목록에 수록된 대학입니다. 교과성적 반영 과목은 별도로 정할 수 있습니다.",
+      "평가 성격": "대교협 취합 시점 기준",
+      "자료 기준일": "2025-09-30",
+      "근거·출처": "대교협 2028 모집단위별 반영과목 및 대학별 권장과목 자료집",
+      "확인 상태": "대교협 자료집 대조",
+      "안내·주의": "대교협이 취합한 대학별 발표 자료. 2025-09-30 기준으로 대학별 후속 공지와 구별. PDF 3쪽은 미지정 대학 목록.",
+      "공식 원문 URL": "https://www.hscredit.kr/dataDetail?post_seq=318",
+      "원문 유형": "대교협 자료집 열기",
+      "URL 확인일": "2026-12-26",
+      "과목 자료 구분": "대교협 자료집"
+    },
+    {
+      "대학명": "위덕대",
+      "캠퍼스": "",
+      "학과·모집단위": "",
+      "권장 이유": "대교협이 취합한 대학별 권장 이수과목 미지정 목록에 수록된 대학입니다. 교과성적 반영 과목은 별도로 정할 수 있습니다.",
+      "평가 성격": "대교협 취합 시점 기준",
+      "자료 기준일": "2025-09-30",
+      "근거·출처": "대교협 2028 모집단위별 반영과목 및 대학별 권장과목 자료집",
+      "확인 상태": "대교협 자료집 대조",
+      "안내·주의": "대교협이 취합한 대학별 발표 자료. 2025-09-30 기준으로 대학별 후속 공지와 구별. PDF 3쪽은 미지정 대학 목록.",
+      "공식 원문 URL": "https://www.hscredit.kr/dataDetail?post_seq=318",
+      "원문 유형": "대교협 자료집 열기",
+      "URL 확인일": "2026-12-26",
+      "과목 자료 구분": "대교협 자료집"
     }
   ],
   "sources": {
@@ -19109,6 +20174,61 @@
       "reviewed": "2026-12-13",
       "sha256": "01492f4170b0ce759113fef04a27770bf46be240a012e80f47bb1510caf2948b",
       "scope": "입학처의 학생부종합전형 전공참고교과 안내입니다. 이후 변경 공지가 우선합니다.",
+      "kind": "대학 원문"
+    },
+    "courses-2028-erica": {
+      "title": "한양대학교 ERICA 2028 모집단위 반영과목 안내",
+      "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000241665&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000204&searchSyr=2026",
+      "pageUrl": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000241665&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000204&searchSyr=2026",
+      "year": 2028,
+      "basisDate": "2025-09",
+      "reviewed": "2026-12-26",
+      "sha256": "ff49e9ec2c277b23796bb9529f0159832c8c0f7fa5c10321e4770c62afbae058",
+      "scope": "학생부종합전형은 고교 환경과 이수 과정을 함께 평가합니다. 미적분은 대학 표에서 Ⅰ·Ⅱ를 구분하지 않았습니다.",
+      "kind": "대학 원문"
+    },
+    "courses-2028-mtu": {
+      "title": "감리교신학대학교 2028학년도 입시를 위한 이수 권장 교과목 안내",
+      "url": "https://www.mtu.ac.kr/mtu/board/download.do?mId=402&brdIdx=19698&fidx=1&itId=file",
+      "pageUrl": "https://www.mtu.ac.kr/mtu/board/view.do?brdIdx=19698&mId=402",
+      "year": 2028,
+      "basisDate": "2025-08-28",
+      "reviewed": "2026-12-26",
+      "sha256": "e9f5182d6a7a532a1a7599a1f086e6ba5b061e85de454e7bffcf53661a34b9a9",
+      "scope": "권장과목은 선택을 돕는 참고 사항입니다. 사회 과목명은 첨부의 오기를 대학 공지 본문과 대조했습니다.",
+      "kind": "대학 원문"
+    },
+    "courses-2028-gwangju": {
+      "title": "광주대학교 2028학년도 모집단위별 반영과목 안내(예정 사항)",
+      "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000241983&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000231&searchSyr=2026",
+      "pageUrl": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000241983&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000231&searchSyr=2026",
+      "year": 2028,
+      "basisDate": "2025-08-28",
+      "reviewed": "2026-12-26",
+      "sha256": "3fb4eac6f3fb6eaffabfa417d3161c34c28da1f35c83abd7bb16dbe054c6129a",
+      "scope": "과목 미지정은 교과 성적 미반영을 뜻하지 않습니다. 2028 시행계획 4쪽에서 실제 교과 반영 기준을 확인하세요.",
+      "kind": "대학 원문"
+    },
+    "courses-2028-changshin": {
+      "title": "창신대학교 2028학년도 대학입학전형 시행계획 주요사항",
+      "url": "https://admission.cs.ac.kr/api/attach/view?BOARD_ID=388&FILE_ID=10959&MENU_CD=569&PATH=%2F569%2F",
+      "pageUrl": "https://admission.cs.ac.kr/api/attach/view?BOARD_ID=388&FILE_ID=10959&MENU_CD=569&PATH=%2F569%2F",
+      "year": 2028,
+      "basisDate": "2026-07-03",
+      "reviewed": "2026-12-26",
+      "sha256": "579348d5ccab3151689b6feb8d297863ce0ce39af1aff01c7185c3e291efe811",
+      "scope": "교과성적 산출 기준입니다. 특정 과목을 반드시 이수하라는 의미가 아닙니다. 졸업 시기에 따라 진로선택 반영 방식이 다릅니다.",
+      "kind": "대학 원문"
+    },
+    "courses-2028-jeonju": {
+      "title": "전주대학교 2028학년도 학생부종합전형 권장 이수 과목 안내",
+      "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000242098&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000171&searchSyr=2026",
+      "pageUrl": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000242098&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000171&searchSyr=2026",
+      "year": 2028,
+      "basisDate": "2025-09-23",
+      "reviewed": "2026-12-26",
+      "sha256": "10c85db2335f033cec78dffca64f975b767519450b595d0537ecae7050f83292",
+      "scope": "이수하면 서류평가에서 긍정적으로 고려할 수 있으나, 필수 요건은 아닙니다. 교과전형 성적 산출과 구분합니다.",
       "kind": "대학 원문"
     }
   },

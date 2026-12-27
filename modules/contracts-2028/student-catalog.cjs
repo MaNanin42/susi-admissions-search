@@ -8,7 +8,7 @@ function studentCatalog(data) {
   );
   const keys = new Set(data.reviewNotices.map(n => n.sourceId));
   for (const r of records) {
-    for (const ids of [r.sourceIds, r.termSourceIds, r.resultSourceIds, r.campusSourceIds]) {
+    for (const ids of [r.sourceIds, r.termSourceIds, r.resultSourceIds, r.campusSourceIds, r.studySourceIds]) {
       for (const id of ids || []) keys.add(id);
     }
   }

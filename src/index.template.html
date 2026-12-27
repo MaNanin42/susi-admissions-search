@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>대입 상담 탐색 | 2028학년도 V15.0.0 공개용</title>
+<title>수시 입결 검색기 | 2028학년도 V__APP_VERSION__</title>
 
 <style>
 /* ── Professional Calm 테마 변수 ── */
@@ -928,7 +928,8 @@ tr:hover td { background: var(--row-hover); }
 
 </style>
 <style>__SHARED_STYLES__
-__WORKSPACE_STYLES__</style>
+__WORKSPACE_STYLES__
+__APPLICATION_STYLES__</style>
 </head>
 <body>
 
@@ -967,8 +968,8 @@ __WORKSPACE_STYLES__</style>
     <button type="button" class="workspace-tab" id="workspace-tab-courses" data-workspace="courses" role="tab" aria-selected="false" aria-controls="workspace-courses" tabindex="-1" aria-label="대학별 권장과목"><span class="wide-name">대학별 권장과목</span><span class="short-name">권장과목</span></button>
   </div>
   <div class="header-right">
-    <details class="candidate-switcher" id="candidateSwitcher"><summary><svg width="15" height="17" viewBox="0 0 16 18" aria-hidden="true"><path d="M2.5 2h11v14L8 12l-5.5 4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>상담 후보 <span id="allCandidateCount" aria-live="polite">0</span></summary><div class="candidate-menu"><button type="button" data-show-candidates="search">2026 입결 <strong id="candidateCount-search">0개</strong></button><button type="button" data-show-candidates="admission2028">2028 전형 <strong id="candidateCount-admission2028">0개</strong></button><button type="button" data-show-candidates="contracts">계약학과 <strong id="candidateCount-contracts">0개</strong></button></div></details>
-    <span class="header-version">2028학년도 V15.0.0</span>
+    <details class="candidate-switcher" id="candidateSwitcher"><summary><svg width="15" height="17" viewBox="0 0 16 18" aria-hidden="true"><path d="M2.5 2h11v14L8 12l-5.5 4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>상담 후보 <span id="allCandidateCount" aria-live="polite">0</span></summary><div class="candidate-menu"><button type="button" data-show-candidates="search">2026 입결 <strong id="candidateCount-search">0개</strong></button><button type="button" data-show-candidates="admission2028">2028 전형 <strong id="candidateCount-admission2028">0개</strong></button><button type="button" data-show-candidates="contracts">계약학과 <strong id="candidateCount-contracts">0개</strong></button><button type="button" id="resetWholeSession">모든 탭 새 상담 시작</button></div></details>
+    <span class="header-version">2028학년도 V__APP_VERSION__</span>
     <span class="change-notice" id="headerChangeCount" style="display:none"></span>
   </div>
 </div>
@@ -1177,9 +1178,9 @@ __WORKSPACE_STYLES__</style>
   <iframe
     class="admission-2028-frame"
     id="admission2028Frame"
-    title="2028 대입 조건별 대학·학과·전형 탐색"
+    title="2028 대입 조건별 대학·학과·전형 탐색 및 2027 수시 경쟁률"
     data-src="modules/admission-2028/index.html"
-    data-version="15.0.0"
+    data-version="__APP_VERSION__"
     sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals"
   ></iframe>
 </section>
@@ -1512,7 +1513,7 @@ function renderAdmissionsDirectory(region = 'all') {
   const onlyDocs = byId('officePlanOnly').checked;
   const matches = ADMISSIONS_DIRECTORY.filter(item =>
     (!onlyDocs || currentAdmissionsDocument(ADMISSIONS_OFFICE_LINKS.links[item.key])) &&
-    AdmissionsUI.matchesQuery([item.sourceName, item.displayName].map(n => n.replace(/대학교/g,'대')), query)
+    AdmissionsUI.universityMatches(item.sourceName, query, item.displayName)
   );
   const grouped = new Map(ADMISSIONS_REGION_ORDER.map(name => [name, []]));
   matches.forEach(item => grouped.get(item.region).push(item));
@@ -1825,18 +1826,14 @@ function switchWorkspace(workspace) {
   byId('workspace-contracts').hidden = target !== 'contracts';
   byId('workspace-admission2028').hidden = target !== 'admission2028';
   byId('workspace-courses').hidden = target !== 'courses';
-  if(target==='courses'){const frame=byId('coursesFrame');if(!frame.getAttribute('src'))frame.src=frame.dataset.src+'?v=15.0.0&courses=20261213';}
   if (target === 'admissions') setupAdmissionsDirectory();
-  if (target === 'contracts') {
-    setupContractDirectory();
-    const contractFrame=byId('contracts2028Frame');
-    if(!contractFrame.getAttribute('src'))contractFrame.src=contractFrame.dataset.src+'?v=15.0.0';
-  }
-  if (target === 'admission2028') {
-    const frame = byId('admission2028Frame');
+  if (target === 'contracts') setupContractDirectory();
+  const frameId = moduleFrames[target];
+  if (frameId) {
+    const frame = byId(frameId);
     if (!frame.getAttribute('src')) {
-      const version = encodeURIComponent(frame.dataset.version || 'current');
-      if (window.location.protocol==='file:') frame.dataset.src='modules/admission-2028/offline.html';
+      const version = encodeURIComponent(byId('admission2028Frame').dataset.version);
+      if (target==='admission2028' && window.location.protocol==='file:') frame.dataset.src='modules/admission-2028/offline.html';
       frame.setAttribute('src', `${frame.dataset.src}?v=${version}`);
     }
   }
@@ -1953,8 +1950,8 @@ function rowMatchesSearch(row, opt) {
   if (row.su && !opt.showScoreType) return false;
   if (opt.interestField && row.interestField !== opt.interestField) return false;
   if (opt.gyeolVals.length && !opt.gyeolVals.includes(row.c)) return false;
-  if (opt.regionVals.length && !opt.regionVals.includes(row.r)) return false;
-  if (!AdmissionsUI.matchesQuery(row.u, opt.univQ)) return false;
+  if (opt.regionVals.length && !opt.regionVals.includes(ADMISSIONS_REGION_ALIASES[row.r] || row.r)) return false;
+  if (!AdmissionsUI.universityMatches(row.u, opt.univQ, row.campusLabel)) return false;
   if (!AdmissionsUI.matchesQuery(row.m || '', opt.deptQ)) return false;
   return true;
 }
@@ -2606,13 +2603,23 @@ function filterJtypesBySnt(row, grades, hideFail, wantedState) {
   });
 }
 
+let rootPagerObserver;
 function bindLoadMore(totalRows) {
+  rootPagerObserver?.disconnect();
   const btn = $('#loadMoreBtn');
   if (!btn) return;
-  btn.addEventListener('click', () => {
+  const more = () => {
+    if (!btn.isConnected) return;
     visibleLimit = Math.min(visibleLimit + PAGE_SIZE, totalRows);
     renderList();
-  });
+  };
+  btn.addEventListener('click', more);
+  if (window.IntersectionObserver) {
+    rootPagerObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) more();
+    }, {root:btn.closest('.table-wrap'), rootMargin:'0px 0px 160px'});
+    rootPagerObserver.observe(btn);
+  }
 }
 
 function formatMaybeScore(value) {

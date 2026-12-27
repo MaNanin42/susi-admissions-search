@@ -1,4 +1,7 @@
 // Shared workspace navigation; existing domain calculations remain in the template.
+const moduleFrames = {admission2028:'admission2028Frame',contracts:'contracts2028Frame',courses:'coursesFrame'};
+let pendingPlan = null;
+let explorerReady = false;
 const rootOpenDetails = new Set();
 const rootCandidateCounts = { search: 0, admission2028: 0, contracts: 0 };
 let rootHasSearched = false;
@@ -23,7 +26,7 @@ function renderCandidateSection() {
   const grades = getSntGrades();
   const rows = pickedItems.map(item => {
     const status = getPickedStatus(item, grades);
-    return `<tr><td>${esc(item.region || '-')}</td><td><strong>${esc(item.univ)}</strong><br>${esc(item.dept)}</td><td>${esc(item.type)}</td><td>${esc(item.name)}</td><td>${esc(pickedScoreText(item))}</td><td><span class="sn-status sn-status-${esc(status.state)}">${esc(friendlySntLabel(status))}</span><span class="root-minor">${esc(sntRiskText(status))}</span></td><td><button type="button" class="ui-button" data-remove-pick="${esc(item.id)}" aria-label="${esc(item.univ+' '+item.dept+' '+item.name+' 후보 제외')}">제외</button></td></tr>`;
+    return `<tr><td>${esc(item.region || '-')}</td><td><strong>${esc(item.univ)}</strong><br>${esc(item.dept)}<div class="related-links">${otherYears(item.univ,item.dept)}</div></td><td>${esc(item.type)}</td><td>${esc(item.name)}</td><td>${esc(pickedScoreText(item))}</td><td><span class="sn-status sn-status-${esc(status.state)}">${esc(friendlySntLabel(status))}</span><span class="root-minor">${esc(sntRiskText(status))}</span></td><td><button type="button" class="ui-button" data-remove-pick="${esc(item.id)}" aria-label="${esc(item.univ+' '+item.dept+' '+item.name+' 후보 제외')}">제외</button></td></tr>`;
   }).join('');
   return `<div class="root-candidate-tools"><strong>상담 후보 ${pickedItems.length}개</strong><div><button type="button" class="ui-button primary" data-print-picked>상담지 인쇄</button><button type="button" class="ui-button" data-clear-picked>후보 비우기</button></div></div><table class="cmp-table"><thead><tr><th>권역</th><th>대학·모집단위</th><th>유형</th><th>전형</th><th>2026 입결 지표</th><th>수능최저 · 현재 입력 기준</th><th>관리</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
@@ -76,6 +79,48 @@ function startNewCounseling() {
   updateRootCandidates();
 }
 
+function startWholeSession() {
+  if (!window.confirm('모든 탭의 검색 조건, 성적 입력, 상담 후보를 지우고 새 상담을 시작할까요?')) return;
+  byId('candidateSwitcher').open = false;
+  byId('printSheet')?.remove();
+  byId('legacyContracts').open = false;
+  selectedContractProgramId = null;
+  for (const id of ['contractProgramSearch','contractTypeFilter','admissionsSearch']) byId(id).value = '';
+  byId('officePlanOnly').checked = false;
+  directoryRegion = 'all';
+  document.querySelector('[data-admissions-region="all"]')?.click();
+  byId('admissionsDirectory').scrollTop = 0;
+  pendingUniversity = pendingCampus = '';
+  pendingPlan = null;
+  explorerReady = false;
+  for (const id of Object.values(moduleFrames)) byId(id).removeAttribute('src');
+  rootCandidateCounts.admission2028 = rootCandidateCounts.contracts = 0;
+  switchWorkspace('search');
+  startNewCounseling();
+  renderPickPayloads = [];
+  DOM.viewCompare.replaceChildren();
+  byId('univSearch').focus();
+}
+byId('resetWholeSession').addEventListener('click',startWholeSession);
+
+function sendPendingPlan() {
+  if (!pendingPlan || !explorerReady) return;
+  byId(moduleFrames.admission2028).contentWindow.postMessage(pendingPlan,'*');
+  pendingPlan = null;
+}
+function findPlan(university = '', major = '', campus = '', view = '') {
+  pendingPlan = {type:'admissions:find-plan', university, major, campus};
+  if (view) pendingPlan.view = view;
+  switchWorkspace('admission2028');
+  sendPendingPlan();
+  byId(moduleFrames.admission2028).focus();
+}
+function otherYears(university,major) {
+  const attrs = ' type="button" data-school="'+esc(university)+'" data-major="'+esc(major)+'" title="대학·모집단위 이름으로 검색"';
+  const campus = university.match(/\(([^()]+)\)$/)?.[1] || '';
+  return '<button data-find-ratio data-campus="'+esc(campus)+'"'+attrs+'>2027 경쟁률</button><button data-find-plan'+attrs+'>2028 탐색</button>';
+}
+
 function entranceDetail(row,t,info,status) {
   const points=Boolean(row.su||t.isScore),labels=admissionScoreLabels(t),sn=info.sn;
   const stats=[t.s50,t.s70].map((value,i)=>{
@@ -122,7 +167,7 @@ function renderEntranceList() {
     const labels = admissionScoreLabels(t);
     const scoreCell = (value,label) => `<span class="root-score">${value ? formatScore(value,!!(row.su||t.isScore)) : '미공개'}</span>${label!=='50%'&&label!=='70%'?'<span class="root-minor">'+esc(label)+'</span>':''}`;
     html += `<tr class="entrance-result" data-expanded="${open}"><td><span class="root-university">${esc(row.u)}</span><br><strong>${esc(row.m)}</strong><span class="root-minor">${esc(row.c)} ${row.tc&&row.tc!=='유지'?esc(row.tc):''} ${row.mc&&row.mc!=='유지'?esc(row.mc):''}</span>${renderProgramBadges(row.program)}</td><td>${esc(row.r)}</td><td><span class="root-minor">${esc(t.type)}</span>${esc(t.name)}</td><td>${scoreCell(t.s50,labels[0])}</td><td>${scoreCell(t.s70,labels[1])}</td><td><span class="sn-status sn-status-${esc(status.state)}">${esc(friendlySntLabel(status))}</span><span class="root-minor">${esc(info.sn?.grade||'')}</span></td><td class="root-actions"><button type="button" data-root-detail="${esc(payload.id)}" aria-expanded="${open}" aria-controls="root-detail-${index}" aria-label="${esc(row.u+' '+row.m+' '+t.name+' 상세')}">${open?'닫기':'상세'}</button><button type="button" class="pick-btn ${isPicked(payload.id)?'is-picked':''}" data-pick-index="${index}" aria-pressed="${isPicked(payload.id)}" aria-label="${esc(row.u+' '+row.m+' '+t.name+' '+(isPicked(payload.id)?'후보 제외':'후보 담기'))}">${isPicked(payload.id)?'제외':'담기'}</button></td></tr>`;
-    html += `<tr id="root-detail-${index}" ${open?'':'hidden'}><td colspan="7" class="root-detail-cell">${open?'<div class="root-detail-layout">'+entranceDetail(row,t,info,status)+`<div class="related-links"><button type="button" data-related="admissions" data-university="${esc(row.u)}">입학처</button><button type="button" data-related="courses" data-university="${esc(row.u)}">권장과목</button></div></div>`:''}</td></tr>`;
+    html += `<tr id="root-detail-${index}" ${open?'':'hidden'}><td colspan="7" class="root-detail-cell">${open?'<div class="root-detail-layout">'+entranceDetail(row,t,info,status)+`<div class="related-links">${otherYears(row.u,row.m)}<button type="button" data-related="admissions" data-university="${esc(row.u)}">입학처</button><button type="button" data-related="courses" data-university="${esc(row.u)}">권장과목</button></div></div>`:''}</td></tr>`;
   }
   html += '</tbody></table>';
   if (sorted.length>shown.length) html += `<div class="pager"><button id="loadMoreBtn" type="button">결과 더 보기</button><span>${shown.length.toLocaleString()} / ${sorted.length.toLocaleString()}개 모집단위 표시</span></div>`;
@@ -154,8 +199,12 @@ byId('coursesFrame').addEventListener('load',()=>{
 });
 window.addEventListener('admissions:navigate', e=>navigateUniversity(e.detail.target,e.detail.university,e.detail.campus));
 window.addEventListener('message',e=>{
-  const sourceScope = ['admission2028','contracts','courses'].find(scope=>byId({admission2028:'admission2028Frame',contracts:'contracts2028Frame',courses:'coursesFrame'}[scope]).contentWindow===e.source);
+  const sourceScope = Object.keys(moduleFrames).find(scope=>byId(moduleFrames[scope]).contentWindow===e.source);
   if(!sourceScope||!e.data||typeof e.data!=='object')return;
+  if(sourceScope==='admission2028' && e.data.type==='admissions:explorer-ready' && byId(moduleFrames.admission2028).hasAttribute('src')) {
+    explorerReady=true;
+    sendPendingPlan();
+  }
   if(e.data.type==='admissions:navigate'&&typeof e.data.university==='string'&&e.data.university.length<=120&&(e.data.campus===undefined||(typeof e.data.campus==='string'&&e.data.campus.length<=80))) navigateUniversity(e.data.target,e.data.university,e.data.campus);
   if(e.data.type==='admissions:candidates'&&e.data.scope===sourceScope&&['admission2028','contracts'].includes(sourceScope)&&Number.isInteger(e.data.count)&&e.data.count>=0&&e.data.count<=30000){rootCandidateCounts[sourceScope]=e.data.count;updateRootCandidates();}
 });
@@ -163,6 +212,13 @@ byId('admissionsSearch').addEventListener('input',()=>{renderAdmissionsDirectory
 byId('officePlanOnly').addEventListener('change',()=>{renderAdmissionsDirectory(directoryRegion);byId('admissionsDirectory').scrollTop=0;});
 byId('admissionsSearchReset').addEventListener('click',()=>{byId('admissionsSearch').value='';renderAdmissionsDirectory(directoryRegion);byId('admissionsDirectory').scrollTop=0;});
 document.addEventListener('click',e=>{
+  const jump = e.target.closest('[data-find-plan],[data-find-ratio]');
+  if (jump) {
+    const {school, major, campus} = jump.dataset;
+    if (jump.hasAttribute('data-find-ratio')) findPlan(school, major, campus, 'applications');
+    else findPlan(school, major, campus, school ? '' : 'plans');
+    return;
+  }
   const detail=e.target.closest('[data-root-detail]');
   if(detail){const id=detail.dataset.rootDetail;rootOpenDetails.has(id)?rootOpenDetails.delete(id):rootOpenDetails.add(id);renderList();[...document.querySelectorAll('[data-root-detail]')].find(b=>b.dataset.rootDetail===id)?.focus();}
   const remove=e.target.closest('[data-remove-pick]'); if(remove)removePick(remove.dataset.removePick);
@@ -328,8 +384,12 @@ function setupLookup() {
     byId('interestField').append(option);
     return '<button type="button" class="field-choice" data-interest="'+name+'">'+(icons[i]?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[i]+'"/></svg>':'')+'<span>'+name+' <small></small></span><span aria-hidden="true">›</span></button>';
   });
-  startMarkup='<section class="start-lookup"><div class="campus-intro"><div><h1>2026 수시 입결</h1><p>대학·캠퍼스 '+ADMISSIONS_DIRECTORY.length+'곳 <span>·</span> 입결 자료 '+RAW.length.toLocaleString('ko-KR')+'건</p><button type="button" data-all-results>전체 입결 보기 <span aria-hidden="true">→</span></button></div>'+byId('campusDrawing').innerHTML+'</div><div class="group-heading"><h2>관심 계열로 찾기</h2>'+fields.pop()+'</div><div class="field-choices">'+fields.join('')+'</div></section>';
-  RAW.forEach(row=>{row.interestField=interestField(row);});
+  const moreYears = '<div class="year-links"><button type="button" data-find-ratio><span><strong>2027 수시 경쟁률</strong>모집인원과 지원자 수</span><b aria-hidden="true">→</b></button><button type="button" data-find-plan><span><strong>2028 대입 탐색</strong>모집계획과 전형별 평가방법</span><b aria-hidden="true">→</b></button></div>';
+  startMarkup='<section class="start-lookup"><div class="campus-intro"><div><h1>2026 수시 입결</h1><p>대학·캠퍼스 '+ADMISSIONS_DIRECTORY.length+'곳 <span>·</span> 입결 자료 '+RAW.length.toLocaleString('ko-KR')+'건</p><button type="button" data-all-results>전체 입결 보기 <span aria-hidden="true">→</span></button></div>'+byId('campusDrawing').innerHTML+'</div><div class="group-heading"><h2>관심 계열로 찾기</h2>'+fields.pop()+'</div><div class="field-choices">'+fields.join('')+'</div>'+moreYears+'</section>';
+  RAW.forEach(row=>{
+    row.interestField=interestField(row);
+    row.campusLabel=UNIVERSITY_CAMPUS_LABELS[(ADMISSIONS_REGION_ALIASES[row.r]||row.r)+'|'+row.u]||row.u;
+  });
   byId('interestField').addEventListener('change',submitLookup);
   layout.addEventListener('input',scheduleFieldCounts);
   layout.addEventListener('click',e=>{

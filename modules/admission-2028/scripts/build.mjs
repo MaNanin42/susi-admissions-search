@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import codec from './data-codec.cjs';
 import baselineLinker from './link-baseline.cjs';
 import catalog from '../../contracts-2028/student-catalog.cjs';
+import { applicationCatalog } from '../../../scripts/application-catalog.mjs';
 import applicationLinker from '../../../scripts/link-application-2027.cjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -28,9 +29,10 @@ const gradeUi = fs.readFileSync(path.join(root, 'scripts', 'grade-ui.js'), 'utf8
 const realUi = fs.readFileSync(path.join(root, 'scripts', 'real-ui.js'), 'utf8').replace(/\r\n/g, '\n');
 const highschoolContext = JSON.parse(fs.readFileSync(path.join(root, 'data', 'highschool-context.json'), 'utf8'));
 
-if (dataset.records.length !== 22766) throw new Error(`2028 record count changed: ${dataset.records.length}`);
-if (dataset.meta.current2028Candidates !== 21735) throw new Error('2028 active denominator changed');
-if (dataset.meta.current2028Verified !== 20169) throw new Error('2028 verified count changed');
+const active = dataset.records.filter(record => !record.legacyDisposition2028);
+if (dataset.records.length !== dataset.meta.candidates) throw new Error('Record count differs from metadata');
+if (active.length !== dataset.meta.current2028Candidates) throw new Error('Active denominator differs from metadata');
+if (active.filter(record => record.official).length !== dataset.meta.current2028Verified) throw new Error('Verified count differs from metadata');
 
 const courses=JSON.parse(fs.readFileSync(path.join(root,'data','recommended-courses.json'),'utf8'));
 const contractData=catalog.studentCatalog(JSON.parse(fs.readFileSync(path.join(root,'..','contracts-2028','data.json'),'utf8')));
@@ -45,7 +47,10 @@ const withShared=content=>content.replace('__SHARED_STYLES__',()=>sharedStyles).
 const courseUi=fs.readFileSync(path.join(root,'scripts','course-ui.js'),'utf8').replace(/\r\n/g,'\n');
 // Round-trip through JSON first: preserve the old inline JSON's treatment of
 // undefined properties, nulls and numeric values before transport encoding.
-const dataText=JSON.stringify(codec.pack(JSON.parse(JSON.stringify(dataset.records))));
+const applicationUi=fs.readFileSync(path.join(sharedRoot,'application-ui.js'),'utf8').replace(/\r\n/g,'\n');
+const packed=codec.pack(JSON.parse(JSON.stringify(dataset.records)));
+packed.applications=JSON.parse(applicationCatalog(applicationData,dataset.records));
+const dataText=JSON.stringify(packed);
 const dataVersion=createHash('sha256').update(dataText).digest('hex').slice(0,16);
 const dataLoader=fs.readFileSync(path.join(root,'scripts','data-loader.js'),'utf8').replace(/\r\n/g,'\n');
 const payload = [
@@ -62,10 +67,12 @@ const generated = withShared(template)
   .replace('__DATA_LOADER__', ()=>dataLoader)
   .replace('__DATA_URL__', 'explorer-data.json?v='+dataVersion)
   .replace('__DATA_COUNT__', String(dataset.records.length))
+  .replace('__APPLICATION_COUNT__', String(applicationData.records.length))
+  .replace('__APPLICATION_UI__', ()=>applicationUi)
   .replace('__GRADE_UI__', gradeUi)
   .replace('__REAL_UI__', realUi);
 
-for (const placeholder of ['__REAL_DATA__', '__GRADE_UI__', '__REAL_UI__', '__DATA_CODEC__', '__DATA_LOADER__', '__DATA_URL__', '__DATA_COUNT__']) {
+for (const placeholder of ['__REAL_DATA__', '__APPLICATION_COUNT__', '__APPLICATION_UI__', '__GRADE_UI__', '__REAL_UI__', '__DATA_CODEC__', '__DATA_LOADER__', '__DATA_URL__', '__DATA_COUNT__']) {
   if (generated.includes(placeholder)) throw new Error(`build placeholder remains: ${placeholder}`);
 }
 

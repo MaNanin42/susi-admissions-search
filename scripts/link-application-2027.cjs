@@ -129,16 +129,24 @@ function programTotals(data){
 // Contract programs may publish several tracks or separate employer rows.
 // Match only reviewed labels and never use an employer row as the program total.
 function contractHistory(r,rows,sources){
- const id=r.previousTracks?.sourceId||r.companySource,source=sources[id];
+ const id=r.previousTracks?.sourceId||r.previousGroups?.sourceId||r.companySource,source=sources[id];
  if(!source||source.university!==r.uni)return r;
  const available=rows.filter(h=>h.sourceId===id&&h.university===r.uni&&!h.aggregation&&campusMatches(r,h,source));
  const cited=h=>({...h,source:source.url,sourceTitle:source.title,reviewed:source.reviewed});
+ if(r.previousGroups){
+  const {track,sourceTable,labels}=r.previousGroups;
+  const groupRows=available.filter(h=>h.track===track&&h.sourceTable===sourceTable);
+  if(labels.length!==2||new Set(labels).size!==2||groupRows.length!==labels.length||
+     !labels.every(label=>groupRows.filter(h=>h.major===label).length===1))return r;
+  return {...r,application2027Options:labels.map((label,i)=>({...cited(groupRows.find(h=>h.major===label)),quotaGroup:i?'여':'남'}))};
+ }
  if(r.companySource){
-  const track=id==='n090'?'채용조건형[계약]':'정원외 학생부종합(조기취업형계약학과전형)';
-  const prefix=r.major+(id==='n090'?'[':' ');
+  const track={n016:'계약학과 채용조건형 특별전형',n090:'채용조건형[계약]',n096:'학생부교과(교과＋면접)(계약학과 채용조건형_정원외)',n098:'정원외 학생부종합(조기취업형계약학과전형)'}[id];
+  if(!track)return r;
+  const prefix=r.major+(id==='n090'?'[':id==='n016'?'-':' ');
   const matches=available.filter(h=>h.track===track&&h.major.startsWith(prefix));
   if(!matches.length||new Set(matches.map(h=>h.major)).size!==matches.length)return r;
-  return {...r,companyResults2027:matches.map(cited)};
+  return {...r,companyResults2027:matches.map(h=>({...cited(h),company:h.major.slice(prefix.length).replace(/\]$/,'').trim()}))};
  }
  const single=name=>{
   const hits=available.filter(h=>h.major===r.major&&h.track===name);
@@ -166,8 +174,11 @@ function linkApplications(records,data){
  return records.map(original=>{
   const r=original.uni==='한양대학교 ERICA'?{...original,uni:'한양대학교',campus:'ERICA캠퍼스'}:original;
   if(r.official?.application2027Hold||r.researchReview?.application2027Hold)return original;
-  if(r.legacyDisposition2028||/정시/.test(r.official?.admissionsSeason||''))return original;
-  if(r.previousTracks||r.companySource)return contractHistory(r,validRows,data.sources);
+  if(r.legacyDisposition2028)return original;
+  // Seokyeong publishes a shared two-season plan. Its 2027 employer rows are rolling-only.
+  if(r.companySource==='n016'&&r.official?.admissionsSeason==='수시·정시 다군')return contractHistory(r,validRows,data.sources);
+  if(/정시/.test(r.official?.admissionsSeason||''))return original;
+  if(r.previousTracks||r.companySource||r.previousGroups)return contractHistory(r,validRows,data.sources);
   const candidates=!r.track&&['early','employment','worker'].includes(r.kind)?validRows.filter(row=>row.university===r.uni&&sourceMajor(row)===majorKey(r.major)&&(r.kind==='early'?/조기취업/.test(clean(row.track)):r.kind==='worker'?/계약.*재교육/.test(row.track):row.aggregation==='company-total'&&/계약학과/.test(row.track))):targetTracks(r).flatMap(track=>index.get([r.uni,majorKey(r.major),track].join('|'))||[]);
   const hits=candidates.filter(row=>{
    const sourceCategory=category(row.track),targetCategory=category(r.category||r.track);
@@ -183,10 +194,20 @@ function linkApplications(records,data){
   }
   if(hits.length!==1)return original;
   const hit=hits[0],source=data.sources[hit.sourceId];
+  // Expand only the audited rows of this exact campus and admission track.
+  // Keep the published program total separate, including when a company had no applicants.
+  if(r.kind && hit.aggregation==='company-total'){
+   const parts=validRows.filter(h=>h.sourceId===hit.sourceId&&h.sourceTable===hit.sourceTable&&
+    h.university===hit.university&&h.campus===hit.campus&&h.track===hit.track&&
+    hit.componentRows.includes(h.sourceRow)&&h.major.startsWith(hit.major+' '));
+   const companies=parts.map(h=>({...h,company:h.major.slice(hit.major.length).trim(),source:source.url,reviewed:source.reviewed}));
+   if(companies.some(h=>!h.company)||new Set(parts.map(h=>h.sourceRow)).size!==hit.componentRows.length)throw Error('Contract company rows differ from total '+r.id);
+   return {...original,application2027:{...hit,source:source.url,sourceTitle:source.title,reviewed:source.reviewed},companyResults2027:companies};
+  }
   const rule=reviewedRule(r);
   const campusProof=campusEvidenceRules.find(x=>x.university===r.uni&&x.unresolvedCampus===r.campus&&x.sourceIds.includes(hit.sourceId)&&x.campuses[r.major]);
   const labelProof=majorLabelRules.find(x=>x.university===r.uni&&x.source===hit.major&&x.sourceIds.includes(hit.sourceId)&&majorKey(x.target)===majorKey(r.major));
-  return {...original,application2027:{...hit,source:source.url,sourceTitle:source.title,reviewed:source.reviewed,...(rule?{linkNote:rule.note,linkEvidence:rule.evidence,linkEvidencePage:rule.page,...(rule.sourceCategory&&rule.sourceCategory!==rule.category?{linkCategoryChanged:true}:{})}:{}),...(campusProof?{linkCampus2027:campusProof.campuses[r.major],linkCampusEvidence:campusProof.evidence,linkCampusEvidencePage:campusProof.pdfPage,linkCampusNote:campusProof.note}:{}),...(labelProof?{linkMajorNote:labelProof.note,linkMajorEvidence:labelProof.evidence}:{})}};
+  return {...original,application2027:{...hit,source:source.url,sourceTitle:source.title,reviewed:source.reviewed,...(data.latestReview?.retainedSources?.includes(hit.sourceId)?{previouslyVerified:true}:{}),...(rule?{linkNote:rule.note,linkEvidence:rule.evidence,linkEvidencePage:rule.page,...(rule.sourceCategory&&rule.sourceCategory!==rule.category?{linkCategoryChanged:true}:{})}:{}),...(campusProof?{linkCampus2027:campusProof.campuses[r.major],linkCampusEvidence:campusProof.evidence,linkCampusEvidencePage:campusProof.pdfPage,linkCampusNote:campusProof.note}:{}),...(labelProof?{linkMajorNote:labelProof.note,linkMajorEvidence:labelProof.evidence}:{})}};
  });
 }
 module.exports={linkApplications,trackKey};

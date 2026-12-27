@@ -20,17 +20,16 @@ const forbidden = [
 ];
 for (const token of forbidden) check(!html.includes(token), `private token: ${token}`);
 
-check(JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version === '15.0.0', 'package version mismatch');
-check(html.includes('<span class="header-version">2028학년도 V15.0.0</span>'), 'header version missing');
-check(html.includes("frame.src=frame.dataset.src+'?v=15.0.0&courses=20261213'"), 'course cache version missing');
-check(html.includes("contractFrame.src=contractFrame.dataset.src+'?v=15.0.0'"), 'contracts cache version missing');
-check(html.includes('<title>대입 상담 탐색 | 2028학년도 V15.0.0 공개용</title>'), 'public-only title missing');
+const appVersion = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
+check(/^\d+\.\d+\.\d+$/.test(appVersion) && !html.includes('__APP_VERSION__'), 'package version mismatch');
+check(html.includes(`<span class="header-version">2028학년도 V${appVersion}</span>`), 'header version missing');
+check(html.includes(`<title>수시 입결 검색기 | 2028학년도 V${appVersion}</title>`), 'versioned title missing');
 check(html.includes('id="workspace-tab-search"') && html.includes('id="workspace-tab-admissions"') && html.includes('id="workspace-tab-contracts"') && html.includes('id="workspace-tab-admission2028"'), 'top workspace tabs missing');
 check(html.includes('id="workspace-search"') && html.includes('id="workspace-admissions"') && html.includes('id="workspace-contracts"') && html.includes('id="workspace-admission2028"'), 'top workspace panels missing');
 check(html.includes('function switchWorkspace(workspace)'), 'top workspace switching logic missing');
 check(html.includes('data-src="modules/admission-2028/index.html"'), '2028 module relative path missing');
 check(
-  html.includes('data-version="15.0.0"')
+  html.includes(`data-version="${appVersion}"`) && html.includes('const frameId = moduleFrames[target]')
     && html.includes("if (!frame.getAttribute('src'))")
     && html.includes('frame.setAttribute(\'src\', `${frame.dataset.src}?v=${version}`)'),
   '2028 module versioned lazy-load state preservation missing',
@@ -58,9 +57,9 @@ check(!html.includes('id="resultInsight"') && !html.includes('id="counselBoard"'
 const admission2028Active = admission2028Data.records.filter(record => !record.legacyDisposition2028);
 const admission2028Verified = admission2028Active.filter(record => record.official);
 const admission2028Research = admission2028Active.filter(record => !record.official);
-check(admission2028Data.records.length === 22766, `2028 record count: ${admission2028Data.records.length}`);
-check(admission2028Active.length === 21735, `2028 active denominator: ${admission2028Active.length}`);
-check(admission2028Verified.length === 20169, `2028 verified count: ${admission2028Verified.length}`);
+check(admission2028Data.records.length === 22782, `2028 record count: ${admission2028Data.records.length}`);
+check(admission2028Active.length === 21751, `2028 active denominator: ${admission2028Active.length}`);
+check(admission2028Verified.length === 20185, `2028 verified count: ${admission2028Verified.length}`);
 check(admission2028Research.length === 1566, `2028 needs-research count: ${admission2028Research.length}`);
 check(admission2028Research.every(record => record.researchStatus === 'needs-research' && record.researchLabel === '추가조사 필요'), '2028 research status boundary changed');
 check(admission2028Data.records.length - admission2028Active.length === 1031, '2028 archived count changed');
@@ -242,7 +241,7 @@ const officeEntries = Object.entries(admissionsOfficeLinks.links);
 const officeDocs = officeEntries.filter(([, item]) => item.guide2028 || item.plan2028);
 const offices = officeEntries.filter(([, item]) => item.url);
 check(officeDocs.length === 218 && offices.length === 5, '2028 document and fallback coverage');
-check(new Set(officeDocs.map(([, item]) => (item.guide2028 || item.plan2028).url)).size === 199, '2028 distinct documents');
+check(new Set(officeDocs.map(([, item]) => (item.guide2028 || item.plan2028).url)).size === 198, '2028 distinct documents');
 const pendingPlans = new Set(['전라권|조선대', '충청권|경찰대', '충청권|공군사관', '충청권|국군간호사관', '경상권|해군사관']);
 check(offices.every(([key]) => pendingPlans.has(key)), 'unexpected office without a 2028 document');
 const portalPlans = new Map([
@@ -293,13 +292,16 @@ check(sha256(admissionsText) === manifest.admissions.sha256, 'admissions hash mi
 check(sha256(minimumText) === manifest.suneungMinimum.sha256, 'CSAT minimum hash mismatch');
 
 let generated = fs.readFileSync(path.join(root, 'src', 'index.template.html'), 'utf8').replace(/\r\n/g, '\n');
+generated = generated.replaceAll('__APP_VERSION__',appVersion);
 generated = generated.replace('__RAW_DATA__', admissionsText).replace('__SNT_DATA__', minimumText);
 generated = generated.replace('__CUTOFF_CURRENT__',JSON.stringify(JSON.parse(fs.readFileSync(path.join(root,'data/cutoff-current.json'),'utf8')).baseline));
 generated = generated.replace('__ADMISSIONS_OFFICE_LINKS__', admissionsOfficeLinksText);
 generated = generated.replace('__PROGRAM_TAGS__', programTagsText);
 generated = generated.replace('__CONTRACT_PROGRAM_DETAILS__', contractProgramDetailsText);
 check(!generated.includes('__RAW_DATA__') && !generated.includes('__SNT_DATA__') && !generated.includes('__ADMISSIONS_OFFICE_LINKS__') && !generated.includes('__PROGRAM_TAGS__') && !generated.includes('__CONTRACT_PROGRAM_DETAILS__'), 'build placeholder remains');
-for (const [token,file] of [['__SHARED_STYLES__','shared-ui.css'],['__WORKSPACE_STYLES__','workspace.css'],['__SHARED_UI__','shared-ui.js'],['__WORKSPACE_UI__','workspace-ui.js']]) generated=generated.replace(token,()=>fs.readFileSync(path.join(root,'src',file),'utf8').replace(/\r\n/g,'\n'));
+check(!html.includes('id="workspace-tab-applications"') && admission2028Html.includes('id="showApplications"'), '2027 competition must be integrated into 2028');
+check(admission2028Html.includes('id="quotaChange"') && admission2028Html.includes('id="ratioRange"'), 'combined filters missing');
+for (const [token,file] of [['__SHARED_STYLES__','shared-ui.css'],['__WORKSPACE_STYLES__','workspace.css'],['__SHARED_UI__','shared-ui.js'],['__APPLICATION_STYLES__','application.css'],['__WORKSPACE_UI__','workspace-ui.js']]) generated=generated.replace(token,()=>fs.readFileSync(path.join(root,'src',file),'utf8').replace(/\r\n/g,'\n'));
 check(generated === html, 'generated HTML differs from index.html');
 
 const sourceManifest = JSON.parse(fs.readFileSync(path.join(root, 'sources', 'source-manifest.json'), 'utf8'));
@@ -336,7 +338,7 @@ for (const file of listFiles(root)) {
 }
 
 const allowedRoot = new Set([
-  '.git', '.gitignore', 'README.md', 'data', 'docs', 'index.html',
+  '.git', '.gitignore', 'README.md', 'AGENTS.md', 'GEMINI.md', 'WORK_LOG.md', 'data', 'docs', 'index.html',
   'modules', 'package.json', 'requirements.txt', 'scripts', 'sources', 'src'
 ]);
 for (const entry of fs.readdirSync(root)) {
@@ -344,7 +346,7 @@ for (const entry of fs.readdirSync(root)) {
   check(allowedRoot.has(entry), `unexpected public path: ${entry}`);
 }
 for (const file of fs.readdirSync(path.join(root, 'scripts'))) {
-  check(['audit-source.py', 'build.mjs', 'extract-baseline.mjs', 'generate-program-tags.py', 'validate-public.mjs', 'link-application-2027.cjs', 'audit-cutoff-workbook.py', 'audit-cutoffs.cjs', 'import-cutoff-current.cjs', 'refresh-cutoff-current.cjs', 'verify-cutoff-metrics.cjs', 'check-all.mjs', 'verify-workspace.cjs', 'check-source-updates.mjs', 'check-source-updates.test.mjs'].includes(file), `unexpected script: ${file}`);
+  check(['audit-source.py', 'application-catalog.mjs', 'build.mjs', 'extract-baseline.mjs', 'generate-program-tags.py', 'validate-public.mjs', 'link-application-2027.cjs', 'audit-cutoff-workbook.py', 'audit-cutoffs.cjs', 'import-cutoff-current.cjs', 'refresh-cutoff-current.cjs', 'verify-cutoff-metrics.cjs', 'check-all.mjs', 'verify-workspace.cjs', 'check-source-updates.mjs', 'check-source-updates.test.mjs'].includes(file), `unexpected script: ${file}`);
 }
 
 const admission2028Allowed = new Set([
@@ -389,13 +391,13 @@ const courses=JSON.parse(fs.readFileSync(path.join(admission2028Root,'data','rec
 const courseHtml=fs.readFileSync(path.join(admission2028Root,'courses.html'),'utf8');
 check(html.includes('id="workspace-tab-courses"')&&html.includes('id="coursesFrame"'),'separate recommended-courses tab missing');
 check(courseHtml.includes("connect-src 'none'")&&!/localStorage|sessionStorage|indexedDB|sendBeacon|fetch\(|XMLHttpRequest|WebSocket/.test(courseHtml),'course document network/storage boundary failed');
-check(courses.rows.length===1293&&courses.rows.every(row=>courses.sources[row.sourceId]&&row.sourcePage>0)&&new Set(courses.rows.map(r=>r.university)).size===47&&courses.policies.length===48,'public recommended-course dataset coverage changed');
+check(courses.rows.length===1352&&courses.rows.every(row=>courses.sources[row.sourceId]&&row.sourcePage>0)&&new Set(courses.rows.map(r=>r.university)).size===55&&courses.policies.length===56,'public recommended-course dataset coverage changed');
 
 if (errors.length) {
   console.error(errors.map(error => `[FAIL] ${error}`).join('\n'));
   process.exit(1);
 }
-console.log('[PASS] V15.0.0 public label, top workspace tabs, core UI, and inline JavaScript');
+console.log(`[PASS] V${appVersion} public label, top workspace tabs, core UI, and inline JavaScript`);
 console.log('[PASS] student mock-exam data and loader remain excluded');
 console.log('[PASS] baseline counts, 223 university-campus directory entries, and SHA-256 fingerprints');
 console.log(`[PASS] all ${seoulDirectoryPairs.size} Seoul and all ${gyeonginDirectoryPairs.size} Gyeongin university-campus entries have configured rolling-admissions guideline links (structure only)`);
@@ -411,6 +413,6 @@ console.log('[PASS] 35 contract-program detail records and badge-to-detail navig
 console.log('[PASS] contract detail admissions results: 23 programs, 35 published rows, 18 unpublished rows');
 console.log('[PASS] synchronized contract grade-range controls and light-red match-card rules');
 console.log('[PASS] official-web enrichment: 12 programs, 17 source links, 4 unique official URLs');
-console.log('[PASS] integrated 2028 explorer: 21,735 active, 20,169 verified, 1,566 needs research');
+console.log('[PASS] integrated 2028 explorer: 21,751 active, 20,185 verified, 1,566 needs research');
 console.log('[PASS] 260813 and program-tag source audits plus public source-binary boundary');
 console.log('[PASS] recovery project file allowlist');

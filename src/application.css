@@ -1,0 +1,20 @@
+@media screen {
+  #resetWholeSession { border-top:1px solid var(--ui-line); color:var(--ui-accent); font-weight:700; }
+  .year-links { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:22px 0 4px; }
+  .year-links button { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:14px 18px; text-align:left; color:var(--ui-muted); border:1px solid #cddce6; background:#f0f6fa; border-radius:9px; line-height:1.6; font-size:13px; word-break:keep-all; }
+  .year-links button:hover { background:#e7f4f3; border-color:var(--ui-accent); }
+  .year-links strong { display:block; font-size:16px; color:var(--ui-ink); }
+  .year-links b { color:var(--ui-accent); font-size:19px; }
+  .root-detail-layout .related-links { display:grid; grid-template-columns:1fr 1fr; }
+  .root-detail-layout .related-links button { padding-inline:8px; }
+  .cmp-table .related-links { gap:4px; margin:5px 0 0; }
+  .cmp-table .related-links button { padding:4px 6px; font-size:12px; }
+}
+@media screen and (max-width:760px) {
+  .entrance-table tbody tr.entrance-result[data-expanded=true]>td { background:transparent; }
+  .entrance-table tbody tr.entrance-result[data-expanded=true] { border-color:var(--ui-accent); }
+  .year-links { gap:8px; margin-top:14px; }
+  .year-links button { padding:10px; font-size:12px; }
+  .year-links strong { font-size:14px; }
+  .year-links b { display:none; }
+}

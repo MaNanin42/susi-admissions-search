@@ -18,6 +18,18 @@ test('only explicit public source fields are collected and fragments deduplicate
   for (const url of ['https://u:p@a.example.org', 'https://a.example.org/?access_token=secret', 'https://127.0.0.1/', 'https://localhost/', 'file:///tmp/a']) assert.equal(publicUrl(url), null);
 });
 
+test('monitor includes active course and 2027 early admission sources without copying student input', () => {
+  const url = 'https://example.edu/plan.pdf';
+  const { sources } = collectSources({}, {}, {}, {
+    sources: { active: {url}, old: {archived:true, url:url+'?old'} },
+    unitSources: { college: { url:url+'#page=4', additional:[{url:url+'?extra'}] } },
+    policies: [{'대학명':'예시대', '공식 원문 URL':url, note:'private'}]
+  }, { sources: [{year:2027,season:'수시',university:'예시대',url}, {year:2027,season:'정시',url:url+'?other'}] });
+  assert.equal(sources.length, 2);
+  assert.deepEqual(sources.find(s=>s.url===url).refs.map(r=>r.group), ['course-source','course-unit','course-policy','applications-2027']);
+  assert.ok(!JSON.stringify(sources).includes('private'));
+});
+
 test('soft 200 blocks, dynamic shells and page-not-found are distinct from actual documents', () => {
   const inspect = text => inspectBody(Buffer.from(text), 'text/html; charset=utf-8', source.url);
   assert.equal(inspect('<html><title>Request Rejected</title>접근이 차단되었습니다.</html>').problem, 'blocked-soft-200');

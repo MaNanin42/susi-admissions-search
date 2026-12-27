@@ -13,9 +13,19 @@ __SHARED_STYLES__
 .unit-actions a{color:#096467;padding:5px 0;text-decoration:underline}
 .unit-actions button{border:1px solid #a7bfcb;background:#f6fbff;border-radius:5px;padding:6px 9px}
 
+#subjectHelp{font-size:13px;color:#435974;margin:10px 0 0}
+@media(min-width:651px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1.38fr) minmax(0,1.1fr) auto;gap:12px}}
+.filters>*{min-width:0}
+@media(max-width:760px){
+ .filters #resetCourseSearch{grid-column:1/-1}
+ .compare{border:0;background:none}
+ .compare .campus-name{display:inline-block;font-size:12px;margin-right:8px}
+ .compare .major-name{font-size:15px}
+}
 </style></head><body><main>
 <header class="page-heading"><div><h1>대학별 권장과목</h1></div><p id="courseCoverage"></p></header>
-<section class="search-panel" aria-label="권장과목 검색"><div class="filters"><div><label for="courseUniversity">대학 선택</label><select id="courseUniversity"><option value="">전체 대학 목록</option></select></div><div><label for="courseMajor">대학·학과·계열 검색</label><input id="courseMajor" type="search" maxlength="80" placeholder="예: 서울대학교 화학, 간호, 컴퓨터"></div><button class="secondary" id="resetCourseSearch" type="button">대학 목록</button></div></section>
+<section class="search-panel" aria-label="권장과목 검색"><div class="filters"><div><label for="courseUniversity">대학 선택</label><select id="courseUniversity"><option value="">전체 대학 목록</option></select></div><div><label for="courseMajor">대학·학과·계열 검색</label><input id="courseMajor" type="search" maxlength="80" placeholder="예: 서울대학교 화학, 간호, 컴퓨터"></div><div><label for="courseSubject">과목명 검색</label><input id="courseSubject" type="search" maxlength="80" placeholder="예: 화학, 미적분Ⅱ" aria-describedby="subjectHelp"></div><button class="secondary" id="resetCourseSearch" type="button">전체 초기화</button></div>
+<p id="subjectHelp" hidden>여러 과목은 쉼표로 구분하세요. 두 글자 이상 검색어는 공백으로 나눠도 모두 포함된 항목을 찾습니다. 핵심·권장과목과 반영 기준에 나온 표현을 검색하므로 선택 조건과 예외도 함께 확인하세요.</p></section>
 <details id="coursePolicyPanel" class="policy-panel" hidden><summary id="coursePolicySummary">대학별 반영 기준·공식 근거</summary><div id="coursePolicy"></div></details>
 <p id="courseNavigationStatus" role="status" aria-live="polite"></p>
 <section id="courseGuideResults" aria-live="polite" aria-label="권장과목 조회 결과"></section>

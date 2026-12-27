@@ -1,9 +1,9 @@
 {
-  "checks": 56,
+  "checks": 61,
   "passed": true,
-  "records": 22766,
-  "current2028Candidates": 21735,
-  "current2028Verified": 20169,
+  "records": 22782,
+  "current2028Candidates": 21751,
+  "current2028Verified": 20185,
   "needsResearch": 1566,
   "type": "integrated module data, build, privacy and candidate-group checks"
 }

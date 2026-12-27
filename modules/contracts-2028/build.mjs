@@ -12,7 +12,8 @@ const applications=JSON.parse(fs.readFileSync(path.join(root,'..','..','data','a
 data.records=applicationLinker.linkApplications(data.records,applications);
 data.application2027Scope=applications.scope;
 const linked=data.records.filter(r=>r.application2027||r.application2027Options?.length);
-const coverage='2027 자료 연결: '+new Set(linked.map(r=>r.uni)).size+'개 대학 · '+linked.length+'개 학과. 미연결은 -입니다.';
+const companyRows=data.records.flatMap(r=>r.companyResults2027||[]);
+const coverage='2027 수시 전형별 결과는 '+new Set(linked.map(r=>r.uni)).size+'개 대학 '+linked.length+'개 학과에 연결했습니다. 기업별 지원 결과는 '+new Set(companyRows.map(h=>h.university)).size+'개 대학 '+companyRows.length+'건입니다.';
 const shared=f=>fs.readFileSync(path.join(root,'../../src',f),'utf8').replace(/\r\n/g,'\n');
 const html=read('template.html').replace('__SHARED_STYLES__',shared('shared-ui.css')).replace('__SHARED_UI__',shared('shared-ui.js')).replace('__STYLES__',read('styles.css')).replace('__APPLICATION_COVERAGE__',coverage).replace('__DATA__',JSON.stringify(data).replace(/</g,'\\u003c')).replace('__UI__',read('ui.js'));
 if(process.argv.includes('--check')){if(read('index.html')!==html)throw Error('Contract module build differs');}

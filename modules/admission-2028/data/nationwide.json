@@ -2,10 +2,10 @@
   "meta": {
     "version": "NATIONWIDE-2026-09-25",
     "universities": 176,
-    "candidates": 22766,
+    "candidates": 22782,
     "sourceRecords": 16412,
-    "planOnly": 7992,
-    "verified2028": 20169,
+    "planOnly": 8008,
+    "verified2028": 20185,
     "sourceSHA256": "5bbec3a421c2a5422b46d7db53594068206bbd971b58153d8a6b23911111b336",
     "source": "local source CSV excluded; integrity retained in sourceSHA256",
     "years": [
@@ -173,7 +173,7 @@
       "https://www.hsmu.ac.kr/afile/fileDownload/NmMxMzZkM2NiNjE5OTJhMmFmMjljZTI2YmIxMTMwZTQ=",
       "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876413&q_fileId=f9a4d613-61f4-4a21-865c-5a3620dce3af",
       "https://www.kkot.ac.kr/download/BOARD_ATTACH?storageNo=23623",
-      "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+      "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
       "https://drive.google.com/file/d/1WdIDV7X-AFI8dcStbcgWANCkTO1VIVJM/view",
       "https://jesus.ac.kr/enter/filedown.php?menu=190&no=12387",
       "https://ipsi.dongguk.ac.kr/cmmn/fileDown.do?fileSeq=2501",
@@ -184,17 +184,17 @@
       "https://webbook.dnue.ac.kr/view/b2a9d8dd-5558-4eb8-813e-7f04c6e0a11e",
       "https://enter.bnue.ac.kr/board/detail/helper01/44432",
       "https://drive.google.com/open?id=1KzC1eKOuYJ9xDtEnaHPqOVppASZ1nqHL",
-      "https://drive.google.com/open?id=1yNEokQoQFY8aoT5FkzxdUA7sxOW3f8cx",
+      "https://www.cje.ac.kr/ipsi/web/board/fileDownload/84454.do",
       "https://drive.google.com/open?id=19SdsD6wLNxlGf8Of9V8G4rD9OLWD91-Q",
       "https://drive.google.com/open?id=1FO6VhD3xvM5CT2yGlBTEF4dSS3Ucp0jQ",
       "https://drive.google.com/open?id=1aIugKuqwtHYSRiWzx04VYke9BfX3qieX",
       "https://drive.google.com/open?id=1S5H4hLU0FNtX5S8lIJpEHEhDpRsJuQTe",
-      "https://drive.google.com/open?id=11590DGdgnCfNwbZ-4QEo3jCnbxRNsRYt",
+      "https://www.scu.ac.kr/api/file?filename=20260529_175108_598_c3a4cb6c.pdf&path=entrance-notice-files",
       "https://drive.google.com/open?id=15M3CSCcAN94ZzD4wLgVilOVwVG4iNLdA",
       "https://drive.google.com/open?id=1Vnken94VA9yXBy8yVsK7NKSFRfK7oAVR",
       "https://drive.google.com/open?id=1yAvk_7o6F6yHB0QcrFitCISuePA-aFRa",
-      "https://drive.google.com/open?id=12UJAwzGul7WnYsjMzYM3N4Bk-z4pEzns",
-      "https://drive.google.com/open?id=1KpkfcEjfyKMKEO1rTLNQsF4AgM3ZTqcj",
+      "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876518&q_fileId=972fbeac-cb33-4718-8ad7-d9b2138357c9",
+      "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253282&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000184&searchSyr=2028",
       "https://drive.google.com/open?id=16sXe7T3lph3xDpU5NMtrK3AKYey6mtLj",
       "https://drive.google.com/open?id=1y5OwVN8ALI3VEhpHvc2B3yR-Y4mTcWye",
       "https://drive.google.com/open?id=1ipxa8lQZakd4mqQVyQmR-5ztILt9aN-Q",
@@ -293,10 +293,10 @@
       "한국침례신학대학교",
       "한동대학교"
     ],
-    "current2028Candidates": 21735,
+    "current2028Candidates": 21751,
     "legacyArchivedCandidates": 1031,
-    "current2028Verified": 20169,
-    "current2028Percent": 92.79503105590062,
+    "current2028Verified": 20185,
+    "current2028Percent": 92.80033101926348,
     "originalCandidates": 22751,
     "originalConnectionPercent": 88.58072172651752,
     "verifiedCampuses": [
@@ -741,7 +741,7 @@
       "홍익대학교 세종",
       "화성의과학대학교 본교"
     ],
-    "newOfficialCombinations": 20169,
+    "newOfficialCombinations": 20185,
     "latestPartialReview": {
       "reviewed": "2026-12-01",
       "universities": [
@@ -789,6 +789,25 @@
         "국립한국교통대학교"
       ],
       "promotedRows": 1
+    },
+    "review20261226": {
+      "reviewed": "2026-12-26",
+      "newOfficialRows": 16,
+      "additionalResearchNotes": 67,
+      "updatedSourceRows": 26,
+      "restoredResearchLinks": 36,
+      "reviewedUniversities": [
+        "고려대학교",
+        "단국대학교",
+        "청주교육대학교",
+        "한림대학교",
+        "한서대학교",
+        "한세대학교",
+        "루터대학교",
+        "칼빈대학교",
+        "서울기독대학교",
+        "세한대학교"
+      ]
     }
   },
   "records": [
@@ -306029,7 +306048,22 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          5,
+          6
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 수시 모집단위는 간호학과입니다. 종전 간호대학 입결을 별도 현행 모집행에 합산하지 않습니다.",
+        "sourceUrl": "https://oku.korea.ac.kr/ajaxfile/FR_SVC/FileDown.do?GBN=X01&BOARD_SEQ=5&SITE_NO=2&BBS_SEQ=1791&FILE_SEQ=2",
+        "sourceSHA256": "57280290e01288001ef7101b9684a240022027a79d14288f7af97e8d75fb585a",
+        "sourceCheckedAt": "2026-12-26",
+        "relatedPlanIds": [
+          "PLAN-3a82f9782e88c0f1"
+        ]
+      }
     },
     {
       "id": "RES-013024",
@@ -306079,7 +306113,22 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          5,
+          6
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 수시 모집단위는 간호학과입니다. 종전 간호대학 입결을 별도 현행 모집행에 합산하지 않습니다.",
+        "sourceUrl": "https://oku.korea.ac.kr/ajaxfile/FR_SVC/FileDown.do?GBN=X01&BOARD_SEQ=5&SITE_NO=2&BBS_SEQ=1791&FILE_SEQ=2",
+        "sourceSHA256": "57280290e01288001ef7101b9684a240022027a79d14288f7af97e8d75fb585a",
+        "sourceCheckedAt": "2026-12-26",
+        "relatedPlanIds": [
+          "PLAN-0ee326dfcc713985"
+        ]
+      }
     },
     {
       "id": "RES-013165",
@@ -306129,7 +306178,22 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          5,
+          6
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 수시 모집단위는 간호학과입니다. 종전 간호대학 입결을 별도 현행 모집행에 합산하지 않습니다.",
+        "sourceUrl": "https://oku.korea.ac.kr/ajaxfile/FR_SVC/FileDown.do?GBN=X01&BOARD_SEQ=5&SITE_NO=2&BBS_SEQ=1791&FILE_SEQ=2",
+        "sourceSHA256": "57280290e01288001ef7101b9684a240022027a79d14288f7af97e8d75fb585a",
+        "sourceCheckedAt": "2026-12-26",
+        "relatedPlanIds": [
+          "PLAN-c744c9d10b4a4f0d"
+        ]
+      }
     },
     {
       "id": "PLAN-3a82f9782e88c0f1",
@@ -307164,7 +307228,22 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          5,
+          6
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 수시 모집단위는 경영학과입니다. 종전 경영대학 입결을 별도 현행 모집행에 합산하지 않습니다.",
+        "sourceUrl": "https://oku.korea.ac.kr/ajaxfile/FR_SVC/FileDown.do?GBN=X01&BOARD_SEQ=5&SITE_NO=2&BBS_SEQ=1791&FILE_SEQ=2",
+        "sourceSHA256": "57280290e01288001ef7101b9684a240022027a79d14288f7af97e8d75fb585a",
+        "sourceCheckedAt": "2026-12-26",
+        "relatedPlanIds": [
+          "PLAN-88b6ba9c5b633844"
+        ]
+      }
     },
     {
       "id": "RES-013027",
@@ -307214,7 +307293,22 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          5,
+          6
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 수시 모집단위는 경영학과입니다. 종전 경영대학 입결을 별도 현행 모집행에 합산하지 않습니다.",
+        "sourceUrl": "https://oku.korea.ac.kr/ajaxfile/FR_SVC/FileDown.do?GBN=X01&BOARD_SEQ=5&SITE_NO=2&BBS_SEQ=1791&FILE_SEQ=2",
+        "sourceSHA256": "57280290e01288001ef7101b9684a240022027a79d14288f7af97e8d75fb585a",
+        "sourceCheckedAt": "2026-12-26",
+        "relatedPlanIds": [
+          "PLAN-d4e5a98ead82d94c"
+        ]
+      }
     },
     {
       "id": "RES-013168",
@@ -307264,7 +307358,22 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          5,
+          6
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 수시 모집단위는 경영학과입니다. 종전 경영대학 입결을 별도 현행 모집행에 합산하지 않습니다.",
+        "sourceUrl": "https://oku.korea.ac.kr/ajaxfile/FR_SVC/FileDown.do?GBN=X01&BOARD_SEQ=5&SITE_NO=2&BBS_SEQ=1791&FILE_SEQ=2",
+        "sourceSHA256": "57280290e01288001ef7101b9684a240022027a79d14288f7af97e8d75fb585a",
+        "sourceCheckedAt": "2026-12-26",
+        "relatedPlanIds": [
+          "PLAN-fa317300c7a03c20"
+        ]
+      }
     },
     {
       "id": "PLAN-88b6ba9c5b633844",
@@ -315105,7 +315214,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          5,
+          6
+        ],
+        "status": "matching-unresolved",
+        "reason": "2028 정원 외 채용조건형 계약학과입니다. 계약학과 탐색에서 모집계획을 확인하세요. 과거 입결과 새 전형의 연결은 보류합니다.",
+        "sourceUrl": "https://oku.korea.ac.kr/ajaxfile/FR_SVC/FileDown.do?GBN=X01&BOARD_SEQ=5&SITE_NO=2&BBS_SEQ=1791&FILE_SEQ=2",
+        "sourceSHA256": "57280290e01288001ef7101b9684a240022027a79d14288f7af97e8d75fb585a",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-013183",
@@ -315155,7 +315276,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          5,
+          6
+        ],
+        "status": "matching-unresolved",
+        "reason": "2028 정원 외 채용조건형 계약학과입니다. 계약학과 탐색에서 모집계획을 확인하세요. 과거 입결과 새 전형의 연결은 보류합니다.",
+        "sourceUrl": "https://oku.korea.ac.kr/ajaxfile/FR_SVC/FileDown.do?GBN=X01&BOARD_SEQ=5&SITE_NO=2&BBS_SEQ=1791&FILE_SEQ=2",
+        "sourceSHA256": "57280290e01288001ef7101b9684a240022027a79d14288f7af97e8d75fb585a",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "PLAN-915087b3ab26d41c",
@@ -320292,7 +320425,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          5,
+          6
+        ],
+        "status": "matching-unresolved",
+        "reason": "2028 정원 외 채용조건형 계약학과입니다. 계약학과 탐색에서 모집계획을 확인하세요. 과거 입결과 새 전형의 연결은 보류합니다.",
+        "sourceUrl": "https://oku.korea.ac.kr/ajaxfile/FR_SVC/FileDown.do?GBN=X01&BOARD_SEQ=5&SITE_NO=2&BBS_SEQ=1791&FILE_SEQ=2",
+        "sourceSHA256": "57280290e01288001ef7101b9684a240022027a79d14288f7af97e8d75fb585a",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-013195",
@@ -320342,7 +320487,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          5,
+          6
+        ],
+        "status": "matching-unresolved",
+        "reason": "2028 정원 외 채용조건형 계약학과입니다. 계약학과 탐색에서 모집계획을 확인하세요. 과거 입결과 새 전형의 연결은 보류합니다.",
+        "sourceUrl": "https://oku.korea.ac.kr/ajaxfile/FR_SVC/FileDown.do?GBN=X01&BOARD_SEQ=5&SITE_NO=2&BBS_SEQ=1791&FILE_SEQ=2",
+        "sourceSHA256": "57280290e01288001ef7101b9684a240022027a79d14288f7af97e8d75fb585a",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-013115",
@@ -322976,7 +323133,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          3,
+          7
+        ],
+        "status": "current-track-not-listed",
+        "reason": "2028 크림슨인재전형의 변경 명칭은 일반전형-서류형입니다. 약학과는 해당 서류형의 별도 모집이 없어 면접형과 구분합니다.",
+        "sourceUrl": "https://oku.korea.ac.kr/ajaxfile/FR_SVC/FileDown.do?GBN=X01&BOARD_SEQ=8&SITE_NO=3&BBS_SEQ=1958&FILE_SEQ=1",
+        "sourceSHA256": "dfe30f1df3516cbd06f4a46457cc557fbc081df5347ac46c500c7dab8ebe846d",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "PLAN-ebc8ce6e06f8622f",
@@ -325343,7 +325512,22 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          5,
+          6
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028에는 의예과와 의학과가 6년제 의학과로 통합됩니다. 종전 의예과 입결을 별도 현행 모집행에 합산하지 않습니다.",
+        "sourceUrl": "https://oku.korea.ac.kr/ajaxfile/FR_SVC/FileDown.do?GBN=X01&BOARD_SEQ=5&SITE_NO=2&BBS_SEQ=1791&FILE_SEQ=2",
+        "sourceSHA256": "57280290e01288001ef7101b9684a240022027a79d14288f7af97e8d75fb585a",
+        "sourceCheckedAt": "2026-12-26",
+        "relatedPlanIds": [
+          "PLAN-dad84f09be4dd158"
+        ]
+      }
     },
     {
       "id": "RES-013063",
@@ -325393,7 +325577,22 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          5,
+          6
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028에는 의예과와 의학과가 6년제 의학과로 통합됩니다. 종전 의예과 입결을 별도 현행 모집행에 합산하지 않습니다.",
+        "sourceUrl": "https://oku.korea.ac.kr/ajaxfile/FR_SVC/FileDown.do?GBN=X01&BOARD_SEQ=5&SITE_NO=2&BBS_SEQ=1791&FILE_SEQ=2",
+        "sourceSHA256": "57280290e01288001ef7101b9684a240022027a79d14288f7af97e8d75fb585a",
+        "sourceCheckedAt": "2026-12-26",
+        "relatedPlanIds": [
+          "PLAN-dc84b64d280bcd83"
+        ]
+      }
     },
     {
       "id": "RES-013207",
@@ -325443,7 +325642,22 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          5,
+          6
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028에는 의예과와 의학과가 6년제 의학과로 통합됩니다. 종전 의예과 입결을 별도 현행 모집행에 합산하지 않습니다.",
+        "sourceUrl": "https://oku.korea.ac.kr/ajaxfile/FR_SVC/FileDown.do?GBN=X01&BOARD_SEQ=5&SITE_NO=2&BBS_SEQ=1791&FILE_SEQ=2",
+        "sourceSHA256": "57280290e01288001ef7101b9684a240022027a79d14288f7af97e8d75fb585a",
+        "sourceCheckedAt": "2026-12-26",
+        "relatedPlanIds": [
+          "PLAN-e1e685722174094b"
+        ]
+      }
     },
     {
       "id": "PLAN-dad84f09be4dd158",
@@ -330703,7 +330917,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          5,
+          6
+        ],
+        "status": "matching-unresolved",
+        "reason": "2028 정원 외 채용조건형 계약학과입니다. 계약학과 탐색에서 모집계획을 확인하세요. 과거 입결과 새 전형의 연결은 보류합니다.",
+        "sourceUrl": "https://oku.korea.ac.kr/ajaxfile/FR_SVC/FileDown.do?GBN=X01&BOARD_SEQ=5&SITE_NO=2&BBS_SEQ=1791&FILE_SEQ=2",
+        "sourceSHA256": "57280290e01288001ef7101b9684a240022027a79d14288f7af97e8d75fb585a",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-013216",
@@ -330753,7 +330979,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          5,
+          6
+        ],
+        "status": "matching-unresolved",
+        "reason": "2028 정원 외 채용조건형 계약학과입니다. 계약학과 탐색에서 모집계획을 확인하세요. 과거 입결과 새 전형의 연결은 보류합니다.",
+        "sourceUrl": "https://oku.korea.ac.kr/ajaxfile/FR_SVC/FileDown.do?GBN=X01&BOARD_SEQ=5&SITE_NO=2&BBS_SEQ=1791&FILE_SEQ=2",
+        "sourceSHA256": "57280290e01288001ef7101b9684a240022027a79d14288f7af97e8d75fb585a",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "PLAN-c00399ff07d2a138",
@@ -538717,7 +538955,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          8,
+          9
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "죽전 SW인재는 2028 SW융합계열광역 34명을 선발합니다. 과거 개별 학과 모집인원으로 배분하지 않습니다.",
+        "sourceUrl": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_ipca&file_seq=6715",
+        "sourceSHA256": "3c9ded160ad82b6110d15812015a9e2fb9a30d416e50a42232ac092d2be6e140",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "PLAN-5380305bd7103c14",
@@ -540946,7 +541196,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          8,
+          9
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "죽전 SW인재는 2028 SW융합계열광역 34명을 선발합니다. 과거 개별 학과 모집인원으로 배분하지 않습니다.",
+        "sourceUrl": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_ipca&file_seq=6715",
+        "sourceSHA256": "3c9ded160ad82b6110d15812015a9e2fb9a30d416e50a42232ac092d2be6e140",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "PLAN-32deb5228fdb17ae",
@@ -543818,7 +544080,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          8,
+          9
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "죽전 SW인재는 2028 SW융합계열광역 34명을 선발합니다. 과거 개별 학과 모집인원으로 배분하지 않습니다.",
+        "sourceUrl": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_ipca&file_seq=6715",
+        "sourceSHA256": "3c9ded160ad82b6110d15812015a9e2fb9a30d416e50a42232ac092d2be6e140",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "PLAN-b86a17982ee75c53",
@@ -554951,7 +555225,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          8,
+          9
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "죽전 SW인재는 2028 SW융합계열광역 34명을 선발합니다. 과거 개별 학과 모집인원으로 배분하지 않습니다.",
+        "sourceUrl": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_ipca&file_seq=6715",
+        "sourceSHA256": "3c9ded160ad82b6110d15812015a9e2fb9a30d416e50a42232ac092d2be6e140",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "PLAN-eb5a3a18e5977324",
@@ -555626,7 +555912,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          8,
+          9
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "죽전 SW인재는 2028 SW융합계열광역 34명을 선발합니다. 과거 개별 학과 모집인원으로 배분하지 않습니다.",
+        "sourceUrl": "https://ipsi.dankook.ac.kr/bbs/filedown.php?bbsid=juk_ipca&file_seq=6715",
+        "sourceSHA256": "3c9ded160ad82b6110d15812015a9e2fb9a30d416e50a42232ac092d2be6e140",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "PLAN-23a2640f9c40e5ab",
@@ -706813,7 +707111,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/open?id=12UJAwzGul7WnYsjMzYM3N4Bk-z4pEzns",
+      "campusSource": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876518&q_fileId=972fbeac-cb33-4718-8ad7-d9b2138357c9",
       "rawCampus": "본교",
       "sourceRegion": "경기",
       "major": "휴먼케어디자인학부",
@@ -706834,9 +707132,9 @@
       "sourceRow": "11",
       "collected": "2026-08-27",
       "official": {
-        "url": "https://drive.google.com/open?id=12UJAwzGul7WnYsjMzYM3N4Bk-z4pEzns",
+        "url": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876518&q_fileId=972fbeac-cb33-4718-8ad7-d9b2138357c9",
         "sourceFile": "ltu-2028-copy.pdf",
-        "date": "대학 작성 2028 시행계획 공개 사본 (2026-09-27 대조)",
+        "date": "2028학년도 전형계획 · 교육청 사본",
         "pages": "PDF 2 모집 / 3 자격 / 5~7 방법·최저·학폭",
         "reviewed": "2026-09-27",
         "audit": "official-batch96",
@@ -706849,7 +707147,8 @@
           "kind": "none"
         },
         "minimumText": "없음",
-        "sourceCopyIndex": "https://jinhak.esteacher.kr/2028admission-plan-download.html"
+        "sourceSHA256": "f24006551621b5d5cf477db2aa6a3e5e5f23e67617883f2bc7aa5c5d12f19b98",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "general",
       "interview": true,
@@ -706881,7 +707180,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/open?id=12UJAwzGul7WnYsjMzYM3N4Bk-z4pEzns",
+      "campusSource": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876518&q_fileId=972fbeac-cb33-4718-8ad7-d9b2138357c9",
       "rawCampus": "본교",
       "sourceRegion": "경기",
       "major": "휴먼케어디자인학부",
@@ -706902,9 +707201,9 @@
       "sourceRow": "11",
       "collected": "2026-08-27",
       "official": {
-        "url": "https://drive.google.com/open?id=12UJAwzGul7WnYsjMzYM3N4Bk-z4pEzns",
+        "url": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876518&q_fileId=972fbeac-cb33-4718-8ad7-d9b2138357c9",
         "sourceFile": "ltu-2028-copy.pdf",
-        "date": "대학 작성 2028 시행계획 공개 사본 (2026-09-27 대조)",
+        "date": "2028학년도 전형계획 · 교육청 사본",
         "pages": "PDF 2 모집 / 3 자격 / 5~7 방법·최저·학폭",
         "reviewed": "2026-09-27",
         "audit": "official-batch96",
@@ -706917,7 +707216,8 @@
           "kind": "none"
         },
         "minimumText": "없음",
-        "sourceCopyIndex": "https://jinhak.esteacher.kr/2028admission-plan-download.html"
+        "sourceSHA256": "f24006551621b5d5cf477db2aa6a3e5e5f23e67617883f2bc7aa5c5d12f19b98",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "general",
       "interview": true,
@@ -706949,7 +707249,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/open?id=12UJAwzGul7WnYsjMzYM3N4Bk-z4pEzns",
+      "campusSource": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876518&q_fileId=972fbeac-cb33-4718-8ad7-d9b2138357c9",
       "rawCampus": "본교",
       "sourceRegion": "경기",
       "major": "휴먼케어디자인학부",
@@ -706970,9 +707270,9 @@
       "sourceRow": "11",
       "collected": "2026-08-27",
       "official": {
-        "url": "https://drive.google.com/open?id=12UJAwzGul7WnYsjMzYM3N4Bk-z4pEzns",
+        "url": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876518&q_fileId=972fbeac-cb33-4718-8ad7-d9b2138357c9",
         "sourceFile": "ltu-2028-copy.pdf",
-        "date": "대학 작성 2028 시행계획 공개 사본 (2026-09-27 대조)",
+        "date": "2028학년도 전형계획 · 교육청 사본",
         "pages": "PDF 2 모집 / 3 자격 / 5~7 방법·최저·학폭",
         "reviewed": "2026-09-27",
         "audit": "official-batch96",
@@ -706985,7 +707285,8 @@
           "kind": "none"
         },
         "minimumText": "없음",
-        "sourceCopyIndex": "https://jinhak.esteacher.kr/2028admission-plan-download.html"
+        "sourceSHA256": "f24006551621b5d5cf477db2aa6a3e5e5f23e67617883f2bc7aa5c5d12f19b98",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "general",
       "interview": true,
@@ -828986,7 +829287,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/open?id=11590DGdgnCfNwbZ-4QEo3jCnbxRNsRYt",
+      "campusSource": "https://www.scu.ac.kr/api/file?filename=20260529_175108_598_c3a4cb6c.pdf&path=entrance-notice-files",
       "major": "글로벌휴먼경영",
       "field": "상경·사회계열",
       "details": [
@@ -829005,9 +829306,9 @@
       "sourceRow": null,
       "collected": null,
       "official": {
-        "url": "https://drive.google.com/open?id=11590DGdgnCfNwbZ-4QEo3jCnbxRNsRYt",
+        "url": "https://www.scu.ac.kr/api/file?filename=20260529_175108_598_c3a4cb6c.pdf&path=entrance-notice-files",
         "sourceFile": "scu-2028-copy.pdf",
-        "date": "대학 작성 2028 시행계획 공개 사본 (2026-09-27 대조)",
+        "date": "2028학년도 전형계획 · 대학 입학처 원문",
         "pages": "PDF 3 모집 / 5~6 방법·자격 / 9 학생부 / 14 학폭",
         "reviewed": "2026-09-27",
         "audit": "official-batch94",
@@ -829018,7 +829319,8 @@
         "interview": false,
         "minimum": null,
         "minimumText": "시행계획에 수능최저 명시 없음 · 최종 모집요강 확인 필요",
-        "sourceCopyIndex": "https://jinhak.esteacher.kr/2028admission-plan-download.html"
+        "sourceSHA256": "3d3fd8203db05dff965cb50f7536e237483e2bc1730feaaccb58e1035f94475a",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "general",
       "interview": false,
@@ -829089,7 +829391,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/open?id=11590DGdgnCfNwbZ-4QEo3jCnbxRNsRYt",
+      "campusSource": "https://www.scu.ac.kr/api/file?filename=20260529_175108_598_c3a4cb6c.pdf&path=entrance-notice-files",
       "major": "기독교신학",
       "field": "인문·사회계열",
       "details": [
@@ -829108,9 +829410,9 @@
       "sourceRow": null,
       "collected": null,
       "official": {
-        "url": "https://drive.google.com/open?id=11590DGdgnCfNwbZ-4QEo3jCnbxRNsRYt",
+        "url": "https://www.scu.ac.kr/api/file?filename=20260529_175108_598_c3a4cb6c.pdf&path=entrance-notice-files",
         "sourceFile": "scu-2028-copy.pdf",
-        "date": "대학 작성 2028 시행계획 공개 사본 (2026-09-27 대조)",
+        "date": "2028학년도 전형계획 · 대학 입학처 원문",
         "pages": "PDF 3 모집 / 5~6 방법·자격 / 9 학생부 / 14 학폭",
         "reviewed": "2026-09-27",
         "audit": "official-batch94",
@@ -829121,7 +829423,8 @@
         "interview": true,
         "minimum": null,
         "minimumText": "시행계획에 수능최저 명시 없음 · 최종 모집요강 확인 필요",
-        "sourceCopyIndex": "https://jinhak.esteacher.kr/2028admission-plan-download.html"
+        "sourceSHA256": "3d3fd8203db05dff965cb50f7536e237483e2bc1730feaaccb58e1035f94475a",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "general",
       "interview": true,
@@ -829188,7 +829491,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/open?id=11590DGdgnCfNwbZ-4QEo3jCnbxRNsRYt",
+      "campusSource": "https://www.scu.ac.kr/api/file?filename=20260529_175108_598_c3a4cb6c.pdf&path=entrance-notice-files",
       "rawCampus": "본교",
       "sourceRegion": "서울",
       "major": "사회복지",
@@ -829209,9 +829512,9 @@
       "sourceRow": "13",
       "collected": "2026-08-27",
       "official": {
-        "url": "https://drive.google.com/open?id=11590DGdgnCfNwbZ-4QEo3jCnbxRNsRYt",
+        "url": "https://www.scu.ac.kr/api/file?filename=20260529_175108_598_c3a4cb6c.pdf&path=entrance-notice-files",
         "sourceFile": "scu-2028-copy.pdf",
-        "date": "대학 작성 2028 시행계획 공개 사본 (2026-09-27 대조)",
+        "date": "2028학년도 전형계획 · 대학 입학처 원문",
         "pages": "PDF 3 모집 / 5~6 방법·자격 / 9 학생부 / 14 학폭",
         "reviewed": "2026-09-27",
         "audit": "official-batch94",
@@ -829222,7 +829525,8 @@
         "interview": false,
         "minimum": null,
         "minimumText": "시행계획에 수능최저 명시 없음 · 최종 모집요강 확인 필요",
-        "sourceCopyIndex": "https://jinhak.esteacher.kr/2028admission-plan-download.html"
+        "sourceSHA256": "3d3fd8203db05dff965cb50f7536e237483e2bc1730feaaccb58e1035f94475a",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "general",
       "interview": false,
@@ -829304,7 +829608,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/open?id=11590DGdgnCfNwbZ-4QEo3jCnbxRNsRYt",
+      "campusSource": "https://www.scu.ac.kr/api/file?filename=20260529_175108_598_c3a4cb6c.pdf&path=entrance-notice-files",
       "major": "상담심리(야)",
       "field": "인문·사회계열",
       "details": [
@@ -829323,9 +829627,9 @@
       "sourceRow": null,
       "collected": null,
       "official": {
-        "url": "https://drive.google.com/open?id=11590DGdgnCfNwbZ-4QEo3jCnbxRNsRYt",
+        "url": "https://www.scu.ac.kr/api/file?filename=20260529_175108_598_c3a4cb6c.pdf&path=entrance-notice-files",
         "sourceFile": "scu-2028-copy.pdf",
-        "date": "대학 작성 2028 시행계획 공개 사본 (2026-09-27 대조)",
+        "date": "2028학년도 전형계획 · 대학 입학처 원문",
         "pages": "PDF 3 모집 / 5~6 방법·자격 / 9 학생부 / 14 학폭",
         "reviewed": "2026-09-27",
         "audit": "official-batch94",
@@ -829336,7 +829640,8 @@
         "interview": true,
         "minimum": null,
         "minimumText": "시행계획에 수능최저 명시 없음 · 최종 모집요강 확인 필요",
-        "sourceCopyIndex": "https://jinhak.esteacher.kr/2028admission-plan-download.html"
+        "sourceSHA256": "3d3fd8203db05dff965cb50f7536e237483e2bc1730feaaccb58e1035f94475a",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "general",
       "interview": true,
@@ -930803,7 +931108,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+      "campusSource": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
       "major": "AI융합콘텐츠학부",
       "field": "자연·공학계열",
       "details": [
@@ -930823,9 +931128,9 @@
       "sourceRow": null,
       "collected": null,
       "official": {
-        "url": "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+        "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
         "sourceFile": "sehan-2028.pdf",
-        "date": "2028 시행계획, 2026-09-26 대학원문 대조",
+        "date": "2028학년도 전형계획 · 대입정보포털 대학 제출본",
         "pages": "PDF3/4 요약·5 캠퍼스별 모집표·6 자격/최저·8 방법·10 교과·11 면접/학폭/신체검사",
         "reviewed": "2026-09-26",
         "audit": "hundred-percent",
@@ -930837,7 +931142,9 @@
         "minimum": {
           "kind": "none"
         },
-        "minimumText": "없음"
+        "minimumText": "없음",
+        "sourceSHA256": "c0eeda4076748f3da70177af9f3d8cf6549063ad594c5ad62c1b07f4778da851",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "general",
       "interview": false,
@@ -930909,7 +931216,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+      "campusSource": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
       "rawCampus": "본교",
       "sourceRegion": "전남",
       "major": "간호학과",
@@ -930930,9 +931237,9 @@
       "sourceRow": "11",
       "collected": "2026-08-27",
       "official": {
-        "url": "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+        "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
         "sourceFile": "sehan-2028.pdf",
-        "date": "2028 시행계획, 2026-09-26 대학원문 대조",
+        "date": "2028학년도 전형계획 · 대입정보포털 대학 제출본",
         "pages": "PDF3/4 요약·5 캠퍼스별 모집표·6 자격/최저·8 방법·10 교과·11 면접/학폭/신체검사",
         "reviewed": "2026-09-26",
         "audit": "hundred-percent",
@@ -930944,7 +931251,9 @@
         "minimum": {
           "kind": "none"
         },
-        "minimumText": "없음"
+        "minimumText": "없음",
+        "sourceSHA256": "c0eeda4076748f3da70177af9f3d8cf6549063ad594c5ad62c1b07f4778da851",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "general",
       "interview": false,
@@ -930978,7 +931287,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+      "campusSource": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
       "major": "공공안전학부",
       "field": "인문·사회계열",
       "details": [
@@ -930997,9 +931306,9 @@
       "sourceRow": null,
       "collected": null,
       "official": {
-        "url": "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+        "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
         "sourceFile": "sehan-2028.pdf",
-        "date": "2028 시행계획, 2026-09-26 대학원문 대조",
+        "date": "2028학년도 전형계획 · 대입정보포털 대학 제출본",
         "pages": "PDF3/4 요약·5 캠퍼스별 모집표·6 자격/최저·8 방법·10 교과·11 면접/학폭/신체검사",
         "reviewed": "2026-09-26",
         "audit": "hundred-percent",
@@ -931011,7 +931320,9 @@
         "minimum": {
           "kind": "none"
         },
-        "minimumText": "없음"
+        "minimumText": "없음",
+        "sourceSHA256": "c0eeda4076748f3da70177af9f3d8cf6549063ad594c5ad62c1b07f4778da851",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "general",
       "interview": false,
@@ -931032,7 +931343,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+      "campusSource": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
       "rawCampus": "본교",
       "sourceRegion": "전남",
       "major": "글로벌복지한국어학과",
@@ -931053,9 +931364,9 @@
       "sourceRow": "12",
       "collected": "2026-08-27",
       "official": {
-        "url": "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+        "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
         "sourceFile": "sehan-2028.pdf",
-        "date": "2028 시행계획, 2026-09-26 대학원문 대조",
+        "date": "2028학년도 전형계획 · 대입정보포털 대학 제출본",
         "pages": "PDF3/4 요약·5 캠퍼스별 모집표·6 자격/최저·8 방법·10 교과·11 면접/학폭/신체검사",
         "reviewed": "2026-09-26",
         "audit": "hundred-percent",
@@ -931067,7 +931378,9 @@
         "minimum": {
           "kind": "none"
         },
-        "minimumText": "없음"
+        "minimumText": "없음",
+        "sourceSHA256": "c0eeda4076748f3da70177af9f3d8cf6549063ad594c5ad62c1b07f4778da851",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "general",
       "interview": false,
@@ -931101,7 +931414,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+      "campusSource": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
       "major": "글로벌스포츠복지학부",
       "field": "예체능계열",
       "details": [
@@ -931121,9 +931434,9 @@
       "sourceRow": null,
       "collected": null,
       "official": {
-        "url": "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+        "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
         "sourceFile": "sehan-2028.pdf",
-        "date": "2028 시행계획, 2026-09-26 대학원문 대조",
+        "date": "2028학년도 전형계획 · 대입정보포털 대학 제출본",
         "pages": "PDF3/4 요약·5 캠퍼스별 모집표·6 자격/최저·8 방법·10 교과·11 면접/학폭/신체검사",
         "reviewed": "2026-09-26",
         "audit": "hundred-percent",
@@ -931135,7 +931448,9 @@
         "minimum": {
           "kind": "none"
         },
-        "minimumText": "없음"
+        "minimumText": "없음",
+        "sourceSHA256": "c0eeda4076748f3da70177af9f3d8cf6549063ad594c5ad62c1b07f4778da851",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "general",
       "interview": false,
@@ -931156,7 +931471,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+      "campusSource": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
       "rawCampus": "본교",
       "sourceRegion": "전남",
       "major": "기술교육과",
@@ -931175,9 +931490,9 @@
       "sourceRow": "13",
       "collected": "2026-08-27",
       "official": {
-        "url": "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+        "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
         "sourceFile": "sehan-2028.pdf",
-        "date": "2028 시행계획, 2026-09-26 대학원문 대조",
+        "date": "2028학년도 전형계획 · 대입정보포털 대학 제출본",
         "pages": "PDF3/4 요약·5 캠퍼스별 모집표·6 자격/최저·8 방법·10 교과·11 면접/학폭/신체검사",
         "reviewed": "2026-09-26",
         "audit": "hundred-percent",
@@ -931189,7 +931504,9 @@
         "minimum": {
           "kind": "none"
         },
-        "minimumText": "없음"
+        "minimumText": "없음",
+        "sourceSHA256": "c0eeda4076748f3da70177af9f3d8cf6549063ad594c5ad62c1b07f4778da851",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "general",
       "interview": true,
@@ -931221,7 +931538,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+      "campusSource": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
       "rawCampus": "본교",
       "sourceRegion": "전남",
       "major": "물리치료학과",
@@ -931242,9 +931559,9 @@
       "sourceRow": "14",
       "collected": "2026-08-27",
       "official": {
-        "url": "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+        "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
         "sourceFile": "sehan-2028.pdf",
-        "date": "2028 시행계획, 2026-09-26 대학원문 대조",
+        "date": "2028학년도 전형계획 · 대입정보포털 대학 제출본",
         "pages": "PDF3/4 요약·5 캠퍼스별 모집표·6 자격/최저·8 방법·10 교과·11 면접/학폭/신체검사",
         "reviewed": "2026-09-26",
         "audit": "hundred-percent",
@@ -931256,7 +931573,9 @@
         "minimum": {
           "kind": "none"
         },
-        "minimumText": "없음"
+        "minimumText": "없음",
+        "sourceSHA256": "c0eeda4076748f3da70177af9f3d8cf6549063ad594c5ad62c1b07f4778da851",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "general",
       "interview": false,
@@ -931288,7 +931607,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+      "campusSource": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
       "rawCampus": "본교",
       "sourceRegion": "전남",
       "major": "사회문화복지학부",
@@ -931309,9 +931628,9 @@
       "sourceRow": "15",
       "collected": "2026-08-27",
       "official": {
-        "url": "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+        "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
         "sourceFile": "sehan-2028.pdf",
-        "date": "2028 시행계획, 2026-09-26 대학원문 대조",
+        "date": "2028학년도 전형계획 · 대입정보포털 대학 제출본",
         "pages": "PDF3/4 요약·5 캠퍼스별 모집표·6 자격/최저·8 방법·10 교과·11 면접/학폭/신체검사",
         "reviewed": "2026-09-26",
         "audit": "hundred-percent",
@@ -931323,7 +931642,9 @@
         "minimum": {
           "kind": "none"
         },
-        "minimumText": "없음"
+        "minimumText": "없음",
+        "sourceSHA256": "c0eeda4076748f3da70177af9f3d8cf6549063ad594c5ad62c1b07f4778da851",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "general",
       "interview": false,
@@ -931407,7 +931728,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+      "campusSource": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
       "rawCampus": "본교",
       "sourceRegion": "전남",
       "major": "유아교육과",
@@ -931428,9 +931749,9 @@
       "sourceRow": "17",
       "collected": "2026-08-27",
       "official": {
-        "url": "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+        "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
         "sourceFile": "sehan-2028.pdf",
-        "date": "2028 시행계획, 2026-09-26 대학원문 대조",
+        "date": "2028학년도 전형계획 · 대입정보포털 대학 제출본",
         "pages": "PDF3/4 요약·5 캠퍼스별 모집표·6 자격/최저·8 방법·10 교과·11 면접/학폭/신체검사",
         "reviewed": "2026-09-26",
         "audit": "hundred-percent",
@@ -931442,7 +931763,9 @@
         "minimum": {
           "kind": "none"
         },
-        "minimumText": "없음"
+        "minimumText": "없음",
+        "sourceSHA256": "c0eeda4076748f3da70177af9f3d8cf6549063ad594c5ad62c1b07f4778da851",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "general",
       "interview": true,
@@ -931474,7 +931797,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+      "campusSource": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
       "rawCampus": "본교",
       "sourceRegion": "전남",
       "major": "특수교육과",
@@ -931495,9 +931818,9 @@
       "sourceRow": "18",
       "collected": "2026-08-27",
       "official": {
-        "url": "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+        "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
         "sourceFile": "sehan-2028.pdf",
-        "date": "2028 시행계획, 2026-09-26 대학원문 대조",
+        "date": "2028학년도 전형계획 · 대입정보포털 대학 제출본",
         "pages": "PDF3/4 요약·5 캠퍼스별 모집표·6 자격/최저·8 방법·10 교과·11 면접/학폭/신체검사",
         "reviewed": "2026-09-26",
         "audit": "hundred-percent",
@@ -931509,7 +931832,9 @@
         "minimum": {
           "kind": "none"
         },
-        "minimumText": "없음"
+        "minimumText": "없음",
+        "sourceSHA256": "c0eeda4076748f3da70177af9f3d8cf6549063ad594c5ad62c1b07f4778da851",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "general",
       "interview": true,
@@ -931541,7 +931866,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+      "campusSource": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
       "rawCampus": "본교",
       "sourceRegion": "전남",
       "major": "항공서비스학과",
@@ -931560,9 +931885,9 @@
       "sourceRow": "19",
       "collected": "2026-08-27",
       "official": {
-        "url": "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+        "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
         "sourceFile": "sehan-2028.pdf",
-        "date": "2028 시행계획, 2026-09-26 대학원문 대조",
+        "date": "2028학년도 전형계획 · 대입정보포털 대학 제출본",
         "pages": "PDF3/4 요약·5 캠퍼스별 모집표·6 자격/최저·8 방법·10 교과·11 면접/학폭/신체검사",
         "reviewed": "2026-09-26",
         "audit": "hundred-percent",
@@ -931574,7 +931899,9 @@
         "minimum": {
           "kind": "none"
         },
-        "minimumText": "없음"
+        "minimumText": "없음",
+        "sourceSHA256": "c0eeda4076748f3da70177af9f3d8cf6549063ad594c5ad62c1b07f4778da851",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "general",
       "interview": true,
@@ -931606,7 +931933,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+      "campusSource": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
       "rawCampus": "본교",
       "sourceRegion": "전남",
       "major": "항공정비학과",
@@ -931625,9 +931952,9 @@
       "sourceRow": "21",
       "collected": "2026-08-27",
       "official": {
-        "url": "https://drive.google.com/file/d/1sgsD3mcmG0cOL2KC3v7S70MuUp_lBIpA/view",
+        "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000252231&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000092&searchSyr=2028",
         "sourceFile": "sehan-2028.pdf",
-        "date": "2028 시행계획, 2026-09-26 대학원문 대조",
+        "date": "2028학년도 전형계획 · 대입정보포털 대학 제출본",
         "pages": "PDF3/4 요약·5 캠퍼스별 모집표·6 자격/최저·8 방법·10 교과·11 면접/학폭/신체검사",
         "reviewed": "2026-09-26",
         "audit": "hundred-percent",
@@ -931639,7 +931966,9 @@
         "minimum": {
           "kind": "none"
         },
-        "minimumText": "없음"
+        "minimumText": "없음",
+        "sourceSHA256": "c0eeda4076748f3da70177af9f3d8cf6549063ad594c5ad62c1b07f4778da851",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "general",
       "interview": false,
@@ -1305373,7 +1305702,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/open?id=1yNEokQoQFY8aoT5FkzxdUA7sxOW3f8cx",
+      "campusSource": "https://www.cje.ac.kr/ipsi/web/board/fileDownload/84454.do",
       "rawCampus": "본교",
       "sourceRegion": "충북",
       "major": "초등교육과",
@@ -1305394,9 +1305723,9 @@
       "sourceRow": "11",
       "collected": "2026-08-27",
       "official": {
-        "url": "https://drive.google.com/open?id=1yNEokQoQFY8aoT5FkzxdUA7sxOW3f8cx",
-        "sourceFile": "cje-2028-copy.pdf",
-        "date": "대학 작성 2028 시행계획 공개 사본 (2026-09-27 대조)",
+        "url": "https://www.cje.ac.kr/ipsi/web/board/fileDownload/84454.do",
+        "sourceFile": "cje-2028.pdf",
+        "date": "2028학년도 전형계획 · 대학 입학처 원문",
         "pages": "PDF 2 모집 / 3 자격 / 4 방법·최저 / 5 학폭",
         "reviewed": "2026-09-27",
         "audit": "official-batch92",
@@ -1305414,7 +1305743,8 @@
           "near",
           "single"
         ],
-        "sourceCopyIndex": "https://jinhak.esteacher.kr/2028admission-plan-download.html"
+        "sourceSHA256": "2c9c4102a3c4bf07630146c108cabd84484198119ed4683f4db6f7cd55870c12",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "economic",
       "interview": true,
@@ -1305446,7 +1305776,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/open?id=1yNEokQoQFY8aoT5FkzxdUA7sxOW3f8cx",
+      "campusSource": "https://www.cje.ac.kr/ipsi/web/board/fileDownload/84454.do",
       "rawCampus": "본교",
       "sourceRegion": "충북",
       "major": "초등교육과",
@@ -1305467,9 +1305797,9 @@
       "sourceRow": "11",
       "collected": "2026-08-27",
       "official": {
-        "url": "https://drive.google.com/open?id=1yNEokQoQFY8aoT5FkzxdUA7sxOW3f8cx",
-        "sourceFile": "cje-2028-copy.pdf",
-        "date": "대학 작성 2028 시행계획 공개 사본 (2026-09-27 대조)",
+        "url": "https://www.cje.ac.kr/ipsi/web/board/fileDownload/84454.do",
+        "sourceFile": "cje-2028.pdf",
+        "date": "2028학년도 전형계획 · 대학 입학처 원문",
         "pages": "PDF 2 모집 / 3 자격 / 4 방법·최저 / 5 학폭",
         "reviewed": "2026-09-27",
         "audit": "official-batch92",
@@ -1305482,7 +1305812,8 @@
           "kind": "none"
         },
         "minimumText": "없음",
-        "sourceCopyIndex": "https://jinhak.esteacher.kr/2028admission-plan-download.html"
+        "sourceSHA256": "2c9c4102a3c4bf07630146c108cabd84484198119ed4683f4db6f7cd55870c12",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "general",
       "interview": false,
@@ -1305514,7 +1305845,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/open?id=1yNEokQoQFY8aoT5FkzxdUA7sxOW3f8cx",
+      "campusSource": "https://www.cje.ac.kr/ipsi/web/board/fileDownload/84454.do",
       "rawCampus": "본교",
       "sourceRegion": "충북",
       "major": "초등교육과",
@@ -1305535,9 +1305866,9 @@
       "sourceRow": "11",
       "collected": "2026-08-27",
       "official": {
-        "url": "https://drive.google.com/open?id=1yNEokQoQFY8aoT5FkzxdUA7sxOW3f8cx",
-        "sourceFile": "cje-2028-copy.pdf",
-        "date": "대학 작성 2028 시행계획 공개 사본 (2026-09-27 대조)",
+        "url": "https://www.cje.ac.kr/ipsi/web/board/fileDownload/84454.do",
+        "sourceFile": "cje-2028.pdf",
+        "date": "2028학년도 전형계획 · 대학 입학처 원문",
         "pages": "PDF 2 모집 / 3 자격 / 4 방법·최저 / 5 학폭",
         "reviewed": "2026-09-27",
         "audit": "official-batch92",
@@ -1305563,7 +1305894,8 @@
           ],
           "additionalRequirements": false
         },
-        "sourceCopyIndex": "https://jinhak.esteacher.kr/2028admission-plan-download.html"
+        "sourceSHA256": "2c9c4102a3c4bf07630146c108cabd84484198119ed4683f4db6f7cd55870c12",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "regional",
       "interview": true,
@@ -1305633,7 +1305965,23 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          2,
+          3,
+          4
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 배움나눔인재전형 42명은 초등교육과에 이미 반영했습니다. 과거 초등교육학과 표기 자료는 모집인원을 중복 연결하지 않습니다.",
+        "sourceUrl": "https://www.cje.ac.kr/ipsi/web/board/fileDownload/84454.do",
+        "sourceSHA256": "2c9c4102a3c4bf07630146c108cabd84484198119ed4683f4db6f7cd55870c12",
+        "sourceCheckedAt": "2026-12-26",
+        "relatedPlanIds": [
+          "RES-023020"
+        ]
+      }
     },
     {
       "id": "RES-023169",
@@ -1306318,8 +1306666,8 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           21
@@ -1306327,7 +1306675,9 @@
         "status": "historical-track-no-recruitment",
         "reason": "과거 교과우수전형을 현행 교과인재전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
         "year2028Track": "교과인재전형",
-        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님.",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1306381,15 +1306731,17 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           21
         ],
         "status": "no-recruitment",
         "reason": "2028 모집표 건축학과 교과인재전형 칸이 -임. 모집인원이 있는 전형으로 승격하지 않음.",
-        "year2028Track": "교과인재전형"
+        "year2028Track": "교과인재전형",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1306717,8 +1307069,8 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           21
@@ -1306726,7 +1307078,9 @@
         "status": "historical-track-no-recruitment",
         "reason": "과거 교과우수전형을 현행 교과인재전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
         "year2028Track": "교과인재전형",
-        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님.",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1306780,15 +1307134,17 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           21
         ],
         "status": "no-recruitment",
         "reason": "2028 모집표 경영학과 교과인재전형 칸이 -임. 모집인원이 있는 전형으로 승격하지 않음.",
-        "year2028Track": "교과인재전형"
+        "year2028Track": "교과인재전형",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1307060,8 +1307416,8 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           21
@@ -1307069,7 +1307425,9 @@
         "status": "historical-track-no-recruitment",
         "reason": "과거 창의면접전형을 현행 교과면접전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
         "year2028Track": "교과면접전형",
-        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님.",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1308365,8 +1308723,8 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           21
@@ -1308374,7 +1308732,9 @@
         "status": "historical-track-no-recruitment",
         "reason": "과거 창의면접전형을 현행 교과면접전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
         "year2028Track": "교과면접전형",
-        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님.",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1309086,8 +1309446,8 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           21
@@ -1309095,7 +1309455,9 @@
         "status": "historical-track-no-recruitment",
         "reason": "과거 창의면접전형을 현행 교과면접전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
         "year2028Track": "교과면접전형",
-        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님.",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1309205,8 +1309567,8 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           21
@@ -1309214,7 +1309576,9 @@
         "status": "historical-track-no-recruitment",
         "reason": "과거 교과우수전형을 현행 교과인재전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
         "year2028Track": "교과인재전형",
-        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님.",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1309268,15 +1309632,17 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           21
         ],
         "status": "no-recruitment",
         "reason": "2028 모집표 데이터사이언스학과 교과인재전형 칸이 -임. 모집인원이 있는 전형으로 승격하지 않음.",
-        "year2028Track": "교과인재전형"
+        "year2028Track": "교과인재전형",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1309548,8 +1309914,8 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           21
@@ -1309557,7 +1309923,9 @@
         "status": "historical-track-no-recruitment",
         "reason": "과거 창의면접전형을 현행 교과면접전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
         "year2028Track": "교과면접전형",
-        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님.",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1309741,8 +1310109,8 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           22
@@ -1309750,7 +1310118,9 @@
         "status": "historical-track-no-recruitment",
         "reason": "과거 교과우수전형을 현행 교과인재전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
         "year2028Track": "교과인재전형",
-        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님.",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1309806,15 +1310176,17 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           22
         ],
         "status": "no-recruitment",
         "reason": "2028 모집표 동물보건복지학과 교과인재전형 칸이 -임. 모집인원이 있는 전형으로 승격하지 않음.",
-        "year2028Track": "교과인재전형"
+        "year2028Track": "교과인재전형",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1309870,8 +1310242,8 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           22
@@ -1309879,7 +1310251,9 @@
         "status": "historical-track-no-recruitment",
         "reason": "과거 담임추천전형을 현행 미래인재전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
         "year2028Track": "미래인재전형",
-        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님.",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1311516,8 +1311890,8 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           21
@@ -1311525,7 +1311899,9 @@
         "status": "historical-track-no-recruitment",
         "reason": "과거 교과우수전형을 현행 교과인재전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
         "year2028Track": "교과인재전형",
-        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님.",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1311577,15 +1311953,17 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           21
         ],
         "status": "no-recruitment",
         "reason": "2028 모집표 문헌정보학과 교과인재전형 칸이 -임. 모집인원이 있는 전형으로 승격하지 않음.",
-        "year2028Track": "교과인재전형"
+        "year2028Track": "교과인재전형",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1312537,15 +1312915,17 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           22
         ],
         "status": "no-recruitment",
         "reason": "2028 모집표 방사선학과 일반전형 칸이 -임. 모집인원이 있는 전형으로 승격하지 않음.",
-        "year2028Track": "일반전형"
+        "year2028Track": "일반전형",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1312831,8 +1313211,8 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           21
@@ -1312840,7 +1313220,9 @@
         "status": "historical-track-no-recruitment",
         "reason": "과거 담임추천전형을 현행 미래인재전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
         "year2028Track": "미래인재전형",
-        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님.",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1313611,8 +1313993,8 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           5,
@@ -1313621,7 +1314003,9 @@
         ],
         "status": "pooled-quota-unresolved",
         "reason": "생활체육 특기자 합계 15명. PDF9 축구·태권도·유도·탁구(여)·사격 명시. 종목별 인원 없음. 15명 개별 복제 금지.",
-        "year2028Track": "특기자전형"
+        "year2028Track": "특기자전형",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1313675,8 +1314059,8 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           5,
@@ -1313685,7 +1314069,9 @@
         ],
         "status": "pooled-quota-unresolved",
         "reason": "생활체육 특기자 합계 15명. PDF9 축구·태권도·유도·탁구(여)·사격 명시. 종목별 인원 없음. 15명 개별 복제 금지.",
-        "year2028Track": "특기자전형"
+        "year2028Track": "특기자전형",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1313739,8 +1314125,8 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           5,
@@ -1313749,7 +1314135,9 @@
         ],
         "status": "pooled-quota-unresolved",
         "reason": "생활체육 특기자 합계 15명. PDF9 축구·태권도·유도·탁구(여)·사격 명시. 종목별 인원 없음. 15명 개별 복제 금지.",
-        "year2028Track": "특기자전형"
+        "year2028Track": "특기자전형",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1313803,8 +1314191,8 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           5,
@@ -1313813,7 +1314201,9 @@
         ],
         "status": "pooled-quota-unresolved",
         "reason": "생활체육 특기자 합계 15명. PDF9 축구·태권도·유도·탁구(여)·사격 명시. 종목별 인원 없음. 15명 개별 복제 금지.",
-        "year2028Track": "특기자전형"
+        "year2028Track": "특기자전형",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1313867,8 +1314257,8 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           5,
@@ -1313877,7 +1314267,9 @@
         ],
         "status": "pooled-quota-unresolved",
         "reason": "생활체육 특기자 합계 15명. PDF9 축구·태권도·유도·탁구(여)·사격 명시. 종목별 인원 없음. 15명 개별 복제 금지.",
-        "year2028Track": "특기자전형"
+        "year2028Track": "특기자전형",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1313932,8 +1314324,8 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           21
@@ -1313941,7 +1314333,9 @@
         "status": "historical-track-no-recruitment",
         "reason": "과거 교과우수전형을 현행 교과인재전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
         "year2028Track": "교과인재전형",
-        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님.",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1313996,15 +1314390,17 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           21
         ],
         "status": "no-recruitment",
         "reason": "2028 모집표 수학교육과 교과인재전형 칸이 -임. 모집인원이 있는 전형으로 승격하지 않음.",
-        "year2028Track": "교과인재전형"
+        "year2028Track": "교과인재전형",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1314280,8 +1314676,8 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           21
@@ -1314289,7 +1314685,9 @@
         "status": "historical-track-no-recruitment",
         "reason": "과거 창의면접전형을 현행 교과면접전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
         "year2028Track": "교과면접전형",
-        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님.",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1314470,15 +1314868,17 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           22
         ],
         "status": "no-recruitment",
         "reason": "2028 모집표 스포츠재활학과 예체능전형 칸이 -임. 모집인원이 있는 전형으로 승격하지 않음.",
-        "year2028Track": "예체능전형"
+        "year2028Track": "예체능전형",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1316042,8 +1316442,8 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           22
@@ -1316051,7 +1316451,9 @@
         "status": "historical-track-no-recruitment",
         "reason": "과거 창의면접전형을 현행 교과면접전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
         "year2028Track": "교과면접전형",
-        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님.",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1316608,8 +1317010,8 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           21
@@ -1316617,7 +1317019,9 @@
         "status": "historical-track-no-recruitment",
         "reason": "과거 교과우수전형을 현행 교과인재전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
         "year2028Track": "교과인재전형",
-        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님.",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1316671,15 +1317075,17 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           21
         ],
         "status": "no-recruitment",
         "reason": "2028 모집표 영어영문학과 교과인재전형 칸이 -임. 모집인원이 있는 전형으로 승격하지 않음.",
-        "year2028Track": "교과인재전형"
+        "year2028Track": "교과인재전형",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1317015,15 +1317421,17 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           21
         ],
         "status": "major-identity-unresolved",
         "reason": "신소재화학과 교과면접 4명은 RES-023197로 이미 연결됨. 응용화학과와 계승 관계 확인 없이 별도 4명 연결 시 중복 가능.",
-        "year2028Track": "교과면접전형"
+        "year2028Track": "교과면접전형",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1318159,8 +1318567,8 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           22
@@ -1318168,7 +1318576,9 @@
         "status": "historical-track-no-recruitment",
         "reason": "과거 교과우수전형을 현행 교과인재전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
         "year2028Track": "교과인재전형",
-        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님.",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1318222,15 +1318632,17 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           22
         ],
         "status": "no-recruitment",
         "reason": "2028 모집표 자유전공학부 교과인재전형 칸이 -임. 모집인원이 있는 전형으로 승격하지 않음.",
-        "year2028Track": "교과인재전형"
+        "year2028Track": "교과인재전형",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1321127,8 +1321539,8 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           22
@@ -1321136,7 +1321548,9 @@
         "status": "historical-track-no-recruitment",
         "reason": "과거 교과우수전형을 현행 교과인재전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
         "year2028Track": "교과인재전형",
-        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님.",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1321190,15 +1321604,17 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           22
         ],
         "status": "no-recruitment",
         "reason": "2028 모집표 항공기계공학과 교과인재전형 칸이 -임. 모집인원이 있는 전형으로 승격하지 않음.",
-        "year2028Track": "교과인재전형"
+        "year2028Track": "교과인재전형",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1321963,8 +1322379,8 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           21
@@ -1321972,7 +1322388,9 @@
         "status": "historical-track-no-recruitment",
         "reason": "과거 창의면접전형을 현행 교과면접전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
         "year2028Track": "교과면접전형",
-        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님.",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1322694,8 +1323112,8 @@
       "researchLabel": "추가조사 필요",
       "researchReview": {
         "reviewed": "2026-12-01",
-        "sourceUrl": "https://ipsi.cju.ac.kr/ipsi/downloadBbsFile.do?atchmnflNo=132966&bbsNo=84&nttNo=148629&&pageUnit=10&searchCtgry=%EC%88%98%EC%8B%9C&key=787&pageIndex=6",
-        "sourceFile": "cju-2028-official.pdf",
+        "sourceUrl": "https://use.go.kr/component/file/ND_fileDownload.do?q_fileSn=876938&q_fileId=5238e840-7efa-42f7-bcd6-c28f104e6c6b",
+        "sourceFile": "cju-2028-education-office.pdf",
         "sourceSHA256": "ccc10359ec32e8b02b2e675814ca232433f08ace136ad45728a181179186395b",
         "pages": [
           21
@@ -1322703,7 +1323121,9 @@
         "status": "historical-track-no-recruitment",
         "reason": "과거 창의면접전형을 현행 교과면접전형에 대응시키면 모집표는 ‘-’. 과거·현재 전형의 동일성에 대한 추가 근거가 필요하여 미확정 유지.",
         "year2028Track": "교과면접전형",
-        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님."
+        "trackMappingBasis": "현재 데이터 타 모집단위 historyTrackLabels에 같은 과거→2028 연결 존재. 이번 원문은 현재 전형명만 제시하므로 과거 명칭 변경의 새 독립 증거는 아님.",
+        "sourceCheckedAt": "2026-12-26",
+        "sourceNote": "대학 원문과 파일 해시가 일치하는 울산교육청 사본"
       }
     },
     {
@@ -1386696,7 +1387116,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/open?id=1KpkfcEjfyKMKEO1rTLNQsF4AgM3ZTqcj",
+      "campusSource": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253282&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000184&searchSyr=2028",
       "rawCampus": "본교",
       "sourceRegion": "경기",
       "major": "사회복지학과",
@@ -1386717,9 +1387137,9 @@
       "sourceRow": "11",
       "collected": "2026-08-27",
       "official": {
-        "url": "https://drive.google.com/open?id=1KpkfcEjfyKMKEO1rTLNQsF4AgM3ZTqcj",
+        "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253282&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000184&searchSyr=2028",
         "sourceFile": "calvin-2028-copy.pdf",
-        "date": "대학 작성 2028 시행계획 공개 사본 (2026-09-27 대조)",
+        "date": "2028학년도 전형계획 · 대입정보포털 대학 제출본",
         "pages": "PDF 3 모집 / 4~6 방법·최저·학폭 / 8 자격",
         "reviewed": "2026-09-27",
         "audit": "official-batch96",
@@ -1386732,7 +1387152,8 @@
           "kind": "none"
         },
         "minimumText": "없음",
-        "sourceCopyIndex": "https://jinhak.esteacher.kr/2028admission-plan-download.html"
+        "sourceSHA256": "955ba95847dff559aca74a81111e958ddfae4985f421b8f37d6b444946fc3a4e",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "general",
       "interview": true,
@@ -1386764,7 +1387185,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/open?id=1KpkfcEjfyKMKEO1rTLNQsF4AgM3ZTqcj",
+      "campusSource": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253282&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000184&searchSyr=2028",
       "rawCampus": "본교",
       "sourceRegion": "경기",
       "major": "스포츠지도학과",
@@ -1386785,9 +1387206,9 @@
       "sourceRow": "12",
       "collected": "2026-08-27",
       "official": {
-        "url": "https://drive.google.com/open?id=1KpkfcEjfyKMKEO1rTLNQsF4AgM3ZTqcj",
+        "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253282&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000184&searchSyr=2028",
         "sourceFile": "calvin-2028-copy.pdf",
-        "date": "대학 작성 2028 시행계획 공개 사본 (2026-09-27 대조)",
+        "date": "2028학년도 전형계획 · 대입정보포털 대학 제출본",
         "pages": "PDF 3 모집 / 4~6 방법·최저·학폭 / 8 자격",
         "reviewed": "2026-09-27",
         "audit": "official-batch96",
@@ -1386800,7 +1387221,8 @@
           "kind": "none"
         },
         "minimumText": "없음",
-        "sourceCopyIndex": "https://jinhak.esteacher.kr/2028admission-plan-download.html"
+        "sourceSHA256": "955ba95847dff559aca74a81111e958ddfae4985f421b8f37d6b444946fc3a4e",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "general",
       "interview": true,
@@ -1386832,7 +1387254,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/open?id=1KpkfcEjfyKMKEO1rTLNQsF4AgM3ZTqcj",
+      "campusSource": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253282&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000184&searchSyr=2028",
       "rawCampus": "본교",
       "sourceRegion": "경기",
       "major": "신학과",
@@ -1386853,9 +1387275,9 @@
       "sourceRow": "13",
       "collected": "2026-08-27",
       "official": {
-        "url": "https://drive.google.com/open?id=1KpkfcEjfyKMKEO1rTLNQsF4AgM3ZTqcj",
+        "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253282&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000184&searchSyr=2028",
         "sourceFile": "calvin-2028-copy.pdf",
-        "date": "대학 작성 2028 시행계획 공개 사본 (2026-09-27 대조)",
+        "date": "2028학년도 전형계획 · 대입정보포털 대학 제출본",
         "pages": "PDF 3 모집 / 4~6 방법·최저·학폭 / 8 자격",
         "reviewed": "2026-09-27",
         "audit": "official-batch96",
@@ -1386868,7 +1387290,8 @@
           "kind": "none"
         },
         "minimumText": "없음",
-        "sourceCopyIndex": "https://jinhak.esteacher.kr/2028admission-plan-download.html"
+        "sourceSHA256": "955ba95847dff559aca74a81111e958ddfae4985f421b8f37d6b444946fc3a4e",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "general",
       "interview": true,
@@ -1386900,7 +1387323,7 @@
       ],
       "locationStatus": "official-2028",
       "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
-      "campusSource": "https://drive.google.com/open?id=1KpkfcEjfyKMKEO1rTLNQsF4AgM3ZTqcj",
+      "campusSource": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253282&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000184&searchSyr=2028",
       "rawCampus": "본교",
       "sourceRegion": "경기",
       "major": "애완동물학과",
@@ -1386921,9 +1387344,9 @@
       "sourceRow": "14",
       "collected": "2026-08-27",
       "official": {
-        "url": "https://drive.google.com/open?id=1KpkfcEjfyKMKEO1rTLNQsF4AgM3ZTqcj",
+        "url": "https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000253282&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000184&searchSyr=2028",
         "sourceFile": "calvin-2028-copy.pdf",
-        "date": "대학 작성 2028 시행계획 공개 사본 (2026-09-27 대조)",
+        "date": "2028학년도 전형계획 · 대입정보포털 대학 제출본",
         "pages": "PDF 3 모집 / 4~6 방법·최저·학폭 / 8 자격",
         "reviewed": "2026-09-27",
         "audit": "official-batch96",
@@ -1386936,7 +1387359,8 @@
           "kind": "none"
         },
         "minimumText": "없음",
-        "sourceCopyIndex": "https://jinhak.esteacher.kr/2028admission-plan-download.html"
+        "sourceSHA256": "955ba95847dff559aca74a81111e958ddfae4985f421b8f37d6b444946fc3a4e",
+        "sourceCheckedAt": "2026-12-26"
       },
       "type": "general",
       "interview": true,
@@ -1462756,7 +1463180,20 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          7,
+          11,
+          12
+        ],
+        "status": "current-track-not-listed",
+        "reason": "2028 글로벌학부는 글로벌인재전형으로 29명 전원을 선발합니다. 이전 전형의 입결은 별도로 봅니다.",
+        "sourceUrl": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "PLAN-53e2d40a399c2fe1",
@@ -1462858,7 +1463295,20 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          7,
+          11,
+          12
+        ],
+        "status": "current-track-not-listed",
+        "reason": "2028 글로벌학부는 글로벌인재전형으로 29명 전원을 선발합니다. 이전 전형의 입결은 별도로 봅니다.",
+        "sourceUrl": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-001523",
@@ -1466339,7 +1466789,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          11
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028에는 소프트웨어·AI계열로 모집합니다. 과거 소프트웨어학부의 개별 입결과 광역 모집인원을 직접 연결하지 않습니다.",
+        "sourceUrl": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-001572",
@@ -1466389,7 +1466850,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          11
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028에는 소프트웨어·AI계열로 모집합니다. 과거 소프트웨어학부의 개별 입결과 광역 모집인원을 직접 연결하지 않습니다.",
+        "sourceUrl": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-001589",
@@ -1466439,7 +1466911,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          11
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028에는 소프트웨어·AI계열로 모집합니다. 과거 소프트웨어학부의 개별 입결과 광역 모집인원을 직접 연결하지 않습니다.",
+        "sourceUrl": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-001492",
@@ -1466489,7 +1466972,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          11
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028에는 소프트웨어·AI계열로 모집합니다. 과거 소프트웨어학부의 개별 입결과 광역 모집인원을 직접 연결하지 않습니다.",
+        "sourceUrl": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-001514",
@@ -1466539,7 +1467033,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          11
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028에는 소프트웨어·AI계열로 모집합니다. 과거 소프트웨어학부의 개별 입결과 광역 모집인원을 직접 연결하지 않습니다.",
+        "sourceUrl": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-001535",
@@ -1468151,7 +1468656,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          11
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028에는 소프트웨어·AI계열로 모집합니다. 과거 인공지능융합학부의 개별 입결과 광역 모집인원을 직접 연결하지 않습니다.",
+        "sourceUrl": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-001579",
@@ -1468201,7 +1468717,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          11
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028에는 소프트웨어·AI계열로 모집합니다. 과거 인공지능융합학부의 개별 입결과 광역 모집인원을 직접 연결하지 않습니다.",
+        "sourceUrl": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-001498",
@@ -1468251,7 +1468778,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          11
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028에는 소프트웨어·AI계열로 모집합니다. 과거 인공지능융합학부의 개별 입결과 광역 모집인원을 직접 연결하지 않습니다.",
+        "sourceUrl": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-001516",
@@ -1468301,7 +1468839,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          11
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028에는 소프트웨어·AI계열로 모집합니다. 과거 인공지능융합학부의 개별 입결과 광역 모집인원을 직접 연결하지 않습니다.",
+        "sourceUrl": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-001541",
@@ -1468987,7 +1469536,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          11
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 자연과학대학 자율전공과 기존 단과대학 단위 모집의 범위가 같은지 확인되지 않았습니다.",
+        "sourceUrl": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-001582",
@@ -1469035,7 +1469595,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          11
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 자연과학대학 자율전공과 기존 단과대학 단위 모집의 범위가 같은지 확인되지 않았습니다.",
+        "sourceUrl": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-001501",
@@ -1469083,7 +1469654,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          11
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 자연과학대학 자율전공과 기존 단과대학 단위 모집의 범위가 같은지 확인되지 않았습니다.",
+        "sourceUrl": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-001544",
@@ -1470270,7 +1470852,24 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          10,
+          11,
+          14
+        ],
+        "status": "current-track-not-listed",
+        "reason": "체육학과의 기존 교과우수자·학교생활우수자 모집은 2028 실기전형으로 개편되어 과거 등급과 분리합니다.",
+        "sourceUrl": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceCheckedAt": "2026-12-26",
+        "relatedPlanIds": [
+          "PLAN-00af109e7a9c8017",
+          "PLAN-acf13c869c01a362"
+        ]
+      }
     },
     {
       "id": "RES-001586",
@@ -1470320,7 +1470919,24 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          10,
+          11,
+          14
+        ],
+        "status": "current-track-not-listed",
+        "reason": "체육학과의 기존 교과우수자·학교생활우수자 모집은 2028 실기전형으로 개편되어 과거 등급과 분리합니다.",
+        "sourceUrl": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceCheckedAt": "2026-12-26",
+        "relatedPlanIds": [
+          "PLAN-00af109e7a9c8017",
+          "PLAN-acf13c869c01a362"
+        ]
+      }
     },
     {
       "id": "RES-001506",
@@ -1471216,7 +1471832,21 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          3,
+          4,
+          6,
+          8
+        ],
+        "status": "current-track-not-listed",
+        "reason": "2028에는 학생부교과전형으로 공고했습니다. 과거 교과2에 해당하는 별도 모집인원이 없어 직접 연결하지 않습니다.",
+        "sourceUrl": "https://helper.hanseo.ac.kr/_prog/_board/common/download.php?atch_no=1&code=notice&ntt_no=34312",
+        "sourceSHA256": "347a5e97df66e7de5a9e7d6c04fe300cac5dbccdb2e7776b786083d0e7b5e13e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-022061",
@@ -1472165,7 +1472795,21 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          3,
+          4,
+          6,
+          8
+        ],
+        "status": "current-track-not-listed",
+        "reason": "2028에는 학생부교과전형으로 공고했습니다. 과거 교과2에 해당하는 별도 모집인원이 없어 직접 연결하지 않습니다.",
+        "sourceUrl": "https://helper.hanseo.ac.kr/_prog/_board/common/download.php?atch_no=1&code=notice&ntt_no=34312",
+        "sourceSHA256": "347a5e97df66e7de5a9e7d6c04fe300cac5dbccdb2e7776b786083d0e7b5e13e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-022063",
@@ -1472542,7 +1473186,21 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          3,
+          4,
+          6,
+          8
+        ],
+        "status": "current-track-not-listed",
+        "reason": "2028에는 학생부교과전형으로 공고했습니다. 과거 교과2에 해당하는 별도 모집인원이 없어 직접 연결하지 않습니다.",
+        "sourceUrl": "https://helper.hanseo.ac.kr/_prog/_board/common/download.php?atch_no=1&code=notice&ntt_no=34312",
+        "sourceSHA256": "347a5e97df66e7de5a9e7d6c04fe300cac5dbccdb2e7776b786083d0e7b5e13e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-022064",
@@ -1473007,7 +1473665,21 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          3,
+          4,
+          6,
+          8
+        ],
+        "status": "current-track-not-listed",
+        "reason": "2028에는 학생부교과전형으로 공고했습니다. 과거 교과2에 해당하는 별도 모집인원이 없어 직접 연결하지 않습니다.",
+        "sourceUrl": "https://helper.hanseo.ac.kr/_prog/_board/common/download.php?atch_no=1&code=notice&ntt_no=34312",
+        "sourceSHA256": "347a5e97df66e7de5a9e7d6c04fe300cac5dbccdb2e7776b786083d0e7b5e13e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-022066",
@@ -1474245,7 +1474917,21 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          3,
+          4,
+          6,
+          8
+        ],
+        "status": "current-track-not-listed",
+        "reason": "2028에는 학생부교과전형으로 공고했습니다. 과거 교과2에 해당하는 별도 모집인원이 없어 직접 연결하지 않습니다.",
+        "sourceUrl": "https://helper.hanseo.ac.kr/_prog/_board/common/download.php?atch_no=1&code=notice&ntt_no=34312",
+        "sourceSHA256": "347a5e97df66e7de5a9e7d6c04fe300cac5dbccdb2e7776b786083d0e7b5e13e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-022072",
@@ -1474423,7 +1475109,21 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 전공자율학과의 전공 선택 범위와 종전 전공자율선택 모집단위의 동일성은 미확정입니다. 종전 교과 1·2 구분도 유지되지 않습니다.",
+        "sourceUrl": "https://helper.hanseo.ac.kr/_prog/_board/common/download.php?atch_no=1&code=notice&ntt_no=34312",
+        "sourceSHA256": "347a5e97df66e7de5a9e7d6c04fe300cac5dbccdb2e7776b786083d0e7b5e13e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-022098",
@@ -1474471,7 +1475171,21 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 전공자율학과의 전공 선택 범위와 종전 전공자율선택 모집단위의 동일성은 미확정입니다. 종전 교과 1·2 구분도 유지되지 않습니다.",
+        "sourceUrl": "https://helper.hanseo.ac.kr/_prog/_board/common/download.php?atch_no=1&code=notice&ntt_no=34312",
+        "sourceSHA256": "347a5e97df66e7de5a9e7d6c04fe300cac5dbccdb2e7776b786083d0e7b5e13e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-022075",
@@ -1474519,7 +1475233,21 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 전공자율학과의 전공 선택 범위와 종전 전공자율선택 모집단위의 동일성은 미확정입니다. 종전 교과 1·2 구분도 유지되지 않습니다.",
+        "sourceUrl": "https://helper.hanseo.ac.kr/_prog/_board/common/download.php?atch_no=1&code=notice&ntt_no=34312",
+        "sourceSHA256": "347a5e97df66e7de5a9e7d6c04fe300cac5dbccdb2e7776b786083d0e7b5e13e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-022099",
@@ -1474567,7 +1475295,21 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 전공자율학과의 전공 선택 범위와 종전 전공자율선택 모집단위의 동일성은 미확정입니다. 종전 교과 1·2 구분도 유지되지 않습니다.",
+        "sourceUrl": "https://helper.hanseo.ac.kr/_prog/_board/common/download.php?atch_no=1&code=notice&ntt_no=34312",
+        "sourceSHA256": "347a5e97df66e7de5a9e7d6c04fe300cac5dbccdb2e7776b786083d0e7b5e13e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "PLAN-3921d1105d1922ef",
@@ -1474751,7 +1475493,21 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          3,
+          4,
+          6,
+          8
+        ],
+        "status": "current-track-not-listed",
+        "reason": "2028에는 학생부교과전형으로 공고했습니다. 과거 교과2에 해당하는 별도 모집인원이 없어 직접 연결하지 않습니다.",
+        "sourceUrl": "https://helper.hanseo.ac.kr/_prog/_board/common/download.php?atch_no=1&code=notice&ntt_no=34312",
+        "sourceSHA256": "347a5e97df66e7de5a9e7d6c04fe300cac5dbccdb2e7776b786083d0e7b5e13e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-022077",
@@ -1475636,7 +1476392,21 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          3,
+          4,
+          6,
+          8
+        ],
+        "status": "current-track-not-listed",
+        "reason": "2028에는 학생부교과전형으로 공고했습니다. 과거 교과2에 해당하는 별도 모집인원이 없어 직접 연결하지 않습니다.",
+        "sourceUrl": "https://helper.hanseo.ac.kr/_prog/_board/common/download.php?atch_no=1&code=notice&ntt_no=34312",
+        "sourceSHA256": "347a5e97df66e7de5a9e7d6c04fe300cac5dbccdb2e7776b786083d0e7b5e13e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-022079",
@@ -1475957,7 +1476727,21 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          3,
+          4,
+          6,
+          8
+        ],
+        "status": "current-track-not-listed",
+        "reason": "2028에는 학생부교과전형으로 공고했습니다. 과거 교과2에 해당하는 별도 모집인원이 없어 직접 연결하지 않습니다.",
+        "sourceUrl": "https://helper.hanseo.ac.kr/_prog/_board/common/download.php?atch_no=1&code=notice&ntt_no=34312",
+        "sourceSHA256": "347a5e97df66e7de5a9e7d6c04fe300cac5dbccdb2e7776b786083d0e7b5e13e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-022080",
@@ -1476350,7 +1477134,21 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          3,
+          4,
+          6,
+          8
+        ],
+        "status": "current-track-not-listed",
+        "reason": "2028에는 학생부교과전형으로 공고했습니다. 과거 교과2에 해당하는 별도 모집인원이 없어 직접 연결하지 않습니다.",
+        "sourceUrl": "https://helper.hanseo.ac.kr/_prog/_board/common/download.php?atch_no=1&code=notice&ntt_no=34312",
+        "sourceSHA256": "347a5e97df66e7de5a9e7d6c04fe300cac5dbccdb2e7776b786083d0e7b5e13e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-022082",
@@ -1476472,7 +1477270,19 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          4,
+          8
+        ],
+        "status": "no-recruitment",
+        "reason": "2028 수시 항공산업공학과에 한서인재전형 인원이 따로 배정되지 않았습니다.",
+        "sourceUrl": "https://helper.hanseo.ac.kr/_prog/_board/common/download.php?atch_no=1&code=notice&ntt_no=34312",
+        "sourceSHA256": "347a5e97df66e7de5a9e7d6c04fe300cac5dbccdb2e7776b786083d0e7b5e13e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-022083",
@@ -1476739,7 +1477549,21 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          3,
+          4,
+          6,
+          8
+        ],
+        "status": "current-track-not-listed",
+        "reason": "2028에는 학생부교과전형으로 공고했습니다. 과거 교과2에 해당하는 별도 모집인원이 없어 직접 연결하지 않습니다.",
+        "sourceUrl": "https://helper.hanseo.ac.kr/_prog/_board/common/download.php?atch_no=1&code=notice&ntt_no=34312",
+        "sourceSHA256": "347a5e97df66e7de5a9e7d6c04fe300cac5dbccdb2e7776b786083d0e7b5e13e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-022085",
@@ -1477058,7 +1477882,21 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          3,
+          4,
+          6,
+          8
+        ],
+        "status": "current-track-not-listed",
+        "reason": "2028에는 학생부교과전형으로 공고했습니다. 과거 교과2에 해당하는 별도 모집인원이 없어 직접 연결하지 않습니다.",
+        "sourceUrl": "https://helper.hanseo.ac.kr/_prog/_board/common/download.php?atch_no=1&code=notice&ntt_no=34312",
+        "sourceSHA256": "347a5e97df66e7de5a9e7d6c04fe300cac5dbccdb2e7776b786083d0e7b5e13e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-022086",
@@ -1482011,7 +1482849,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          2
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 인문사회학부에서 통합 선발합니다. 교과우수자 43명은 학부 전체 인원이며 이전 학과별 모집과 구분합니다.",
+        "sourceUrl": "https://ipsi.hansei.ac.kr/cmm/file/downFile.do?prgrmFileId=lmw_xeSKHADjttuzJQN8Ug&prgrmFileSn=0",
+        "sourceSHA256": "910ef1c3a51a1e9ee211076172987a5bdaeb3ea4f52d47b4611ff357a1dd135e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-003909",
@@ -1482061,7 +1482910,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          2
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 인문사회학부에서 통합 선발합니다. 면접우수자 15명은 학부 전체 인원이며 이전 학과별 모집과 구분합니다.",
+        "sourceUrl": "https://ipsi.hansei.ac.kr/cmm/file/downFile.do?prgrmFileId=lmw_xeSKHADjttuzJQN8Ug&prgrmFileSn=0",
+        "sourceSHA256": "910ef1c3a51a1e9ee211076172987a5bdaeb3ea4f52d47b4611ff357a1dd135e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-003922",
@@ -1482112,7 +1482972,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          2
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 인문사회학부에서 통합 선발합니다. 교과우수자 43명은 학부 전체 인원이며 이전 학과별 모집과 구분합니다.",
+        "sourceUrl": "https://ipsi.hansei.ac.kr/cmm/file/downFile.do?prgrmFileId=lmw_xeSKHADjttuzJQN8Ug&prgrmFileSn=0",
+        "sourceSHA256": "910ef1c3a51a1e9ee211076172987a5bdaeb3ea4f52d47b4611ff357a1dd135e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-003910",
@@ -1482163,7 +1483034,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          2
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 인문사회학부에서 통합 선발합니다. 면접우수자 15명은 학부 전체 인원이며 이전 학과별 모집과 구분합니다.",
+        "sourceUrl": "https://ipsi.hansei.ac.kr/cmm/file/downFile.do?prgrmFileId=lmw_xeSKHADjttuzJQN8Ug&prgrmFileSn=0",
+        "sourceSHA256": "910ef1c3a51a1e9ee211076172987a5bdaeb3ea4f52d47b4611ff357a1dd135e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-003923",
@@ -1482214,7 +1483096,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          2
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 인문사회학부에서 통합 선발합니다. 교과우수자 43명은 학부 전체 인원이며 이전 학과별 모집과 구분합니다.",
+        "sourceUrl": "https://ipsi.hansei.ac.kr/cmm/file/downFile.do?prgrmFileId=lmw_xeSKHADjttuzJQN8Ug&prgrmFileSn=0",
+        "sourceSHA256": "910ef1c3a51a1e9ee211076172987a5bdaeb3ea4f52d47b4611ff357a1dd135e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-003911",
@@ -1482265,7 +1483158,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          2
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 인문사회학부에서 통합 선발합니다. 면접우수자 15명은 학부 전체 인원이며 이전 학과별 모집과 구분합니다.",
+        "sourceUrl": "https://ipsi.hansei.ac.kr/cmm/file/downFile.do?prgrmFileId=lmw_xeSKHADjttuzJQN8Ug&prgrmFileSn=0",
+        "sourceSHA256": "910ef1c3a51a1e9ee211076172987a5bdaeb3ea4f52d47b4611ff357a1dd135e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-003924",
@@ -1482442,7 +1483346,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          2
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 인문사회학부에서 통합 선발합니다. 교과우수자 43명은 학부 전체 인원이며 이전 학과별 모집과 구분합니다.",
+        "sourceUrl": "https://ipsi.hansei.ac.kr/cmm/file/downFile.do?prgrmFileId=lmw_xeSKHADjttuzJQN8Ug&prgrmFileSn=0",
+        "sourceSHA256": "910ef1c3a51a1e9ee211076172987a5bdaeb3ea4f52d47b4611ff357a1dd135e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-003912",
@@ -1482493,7 +1483408,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          2
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 인문사회학부에서 통합 선발합니다. 면접우수자 15명은 학부 전체 인원이며 이전 학과별 모집과 구분합니다.",
+        "sourceUrl": "https://ipsi.hansei.ac.kr/cmm/file/downFile.do?prgrmFileId=lmw_xeSKHADjttuzJQN8Ug&prgrmFileSn=0",
+        "sourceSHA256": "910ef1c3a51a1e9ee211076172987a5bdaeb3ea4f52d47b4611ff357a1dd135e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-003926",
@@ -1482543,7 +1483469,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          2
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 인문사회학부에서 통합 선발합니다. 교과우수자 43명은 학부 전체 인원이며 이전 학과별 모집과 구분합니다.",
+        "sourceUrl": "https://ipsi.hansei.ac.kr/cmm/file/downFile.do?prgrmFileId=lmw_xeSKHADjttuzJQN8Ug&prgrmFileSn=0",
+        "sourceSHA256": "910ef1c3a51a1e9ee211076172987a5bdaeb3ea4f52d47b4611ff357a1dd135e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-003913",
@@ -1482593,7 +1483530,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          2
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 인문사회학부에서 통합 선발합니다. 면접우수자 15명은 학부 전체 인원이며 이전 학과별 모집과 구분합니다.",
+        "sourceUrl": "https://ipsi.hansei.ac.kr/cmm/file/downFile.do?prgrmFileId=lmw_xeSKHADjttuzJQN8Ug&prgrmFileSn=0",
+        "sourceSHA256": "910ef1c3a51a1e9ee211076172987a5bdaeb3ea4f52d47b4611ff357a1dd135e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-003927",
@@ -1482900,7 +1483848,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          2
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 인문사회학부에서 통합 선발합니다. 면접우수자 15명은 학부 전체 인원이며 이전 학과별 모집과 구분합니다.",
+        "sourceUrl": "https://ipsi.hansei.ac.kr/cmm/file/downFile.do?prgrmFileId=lmw_xeSKHADjttuzJQN8Ug&prgrmFileSn=0",
+        "sourceSHA256": "910ef1c3a51a1e9ee211076172987a5bdaeb3ea4f52d47b4611ff357a1dd135e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-003929",
@@ -1483464,7 +1484423,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          2
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 인문사회학부에서 통합 선발합니다. 교과우수자 43명은 학부 전체 인원이며 이전 학과별 모집과 구분합니다.",
+        "sourceUrl": "https://ipsi.hansei.ac.kr/cmm/file/downFile.do?prgrmFileId=lmw_xeSKHADjttuzJQN8Ug&prgrmFileSn=0",
+        "sourceSHA256": "910ef1c3a51a1e9ee211076172987a5bdaeb3ea4f52d47b4611ff357a1dd135e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "RES-003918",
@@ -1483514,7 +1484484,18 @@
         }
       ],
       "researchStatus": "needs-research",
-      "researchLabel": "추가조사 필요"
+      "researchLabel": "추가조사 필요",
+      "researchReview": {
+        "reviewed": "2026-12-26",
+        "pages": [
+          2
+        ],
+        "status": "unit-scope-unresolved",
+        "reason": "2028 인문사회학부에서 통합 선발합니다. 면접우수자 15명은 학부 전체 인원이며 이전 학과별 모집과 구분합니다.",
+        "sourceUrl": "https://ipsi.hansei.ac.kr/cmm/file/downFile.do?prgrmFileId=lmw_xeSKHADjttuzJQN8Ug&prgrmFileSn=0",
+        "sourceSHA256": "910ef1c3a51a1e9ee211076172987a5bdaeb3ea4f52d47b4611ff357a1dd135e",
+        "sourceCheckedAt": "2026-12-26"
+      }
     },
     {
       "id": "PLAN-67d8afabd38a6e6b",
@@ -1559020,6 +1560001,901 @@
       },
       "type": "general",
       "interview": false,
+      "minimum": {
+        "kind": "none"
+      },
+      "count": null,
+      "history": [],
+      "planOnly": true
+    },
+    {
+      "id": "PLAN-79e24654ca7f1956",
+      "uni": "한림대학교",
+      "campus": "본교",
+      "rawCampus": "본교",
+      "region": "강원",
+      "sourceRegion": "강원",
+      "regionCandidates": [
+        "강원"
+      ],
+      "locationStatus": "official-2028",
+      "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
+      "campusSource": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+      "major": "의학과",
+      "field": "의치한약수계열",
+      "details": [
+        "의학"
+      ],
+      "track": "지역의사전형_강원광역권",
+      "category": "학생부종합",
+      "year": null,
+      "cut70": null,
+      "competition": null,
+      "competitionRaw": "",
+      "recruitment": null,
+      "metric": null,
+      "source": null,
+      "sourceFile": null,
+      "sourceRow": null,
+      "collected": null,
+      "official": {
+        "url": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceFile": "hallym-2028.pdf",
+        "date": "2028학년도 한림대학교 신입학 전형계획(안)",
+        "pages": "PDF 3~6쪽 자격·권역, 10~14쪽 수시 모집·방법·최저, 18~19쪽 평가, 25쪽 실기·학폭",
+        "reviewed": "2026-12-26",
+        "audit": "2028-plan-review-20261226",
+        "admissionsSeason": "수시",
+        "recruitment2028": 2,
+        "method": "1단계 서류 100%(5배수), 2단계 1단계 70% + 면접 30%",
+        "eligibility": "강원 중학교 전 과정 이수·졸업 및 강원 거주, 해당 권역(강원특별자치도 전체) 고교 전 과정 이수·졸업(예정) 및 해당 권역 거주. 거주 요건은 각 재학기간 전체에 적용. 의사면허 취득 후 해당 권역에서 10년 의무복무",
+        "type": "manual",
+        "interview": true,
+        "minimum": null,
+        "minimumText": "국어·수학·영어·과학탐구 중 3개 합 5등급 이내. 영어 반영 시 2등급 이내"
+      },
+      "type": "manual",
+      "interview": true,
+      "minimum": null,
+      "count": null,
+      "history": [],
+      "planOnly": true
+    },
+    {
+      "id": "PLAN-4e6c13ca469b7f6b",
+      "uni": "한림대학교",
+      "campus": "본교",
+      "rawCampus": "본교",
+      "region": "강원",
+      "sourceRegion": "강원",
+      "regionCandidates": [
+        "강원"
+      ],
+      "locationStatus": "official-2028",
+      "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
+      "campusSource": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+      "major": "의학과",
+      "field": "의치한약수계열",
+      "details": [
+        "의학"
+      ],
+      "track": "지역의사전형_춘천권",
+      "category": "학생부종합",
+      "year": null,
+      "cut70": null,
+      "competition": null,
+      "competitionRaw": "",
+      "recruitment": null,
+      "metric": null,
+      "source": null,
+      "sourceFile": null,
+      "sourceRow": null,
+      "collected": null,
+      "official": {
+        "url": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceFile": "hallym-2028.pdf",
+        "date": "2028학년도 한림대학교 신입학 전형계획(안)",
+        "pages": "PDF 3~6쪽 자격·권역, 10~14쪽 수시 모집·방법·최저, 18~19쪽 평가, 25쪽 실기·학폭",
+        "reviewed": "2026-12-26",
+        "audit": "2028-plan-review-20261226",
+        "admissionsSeason": "수시",
+        "recruitment2028": 1,
+        "method": "1단계 서류 100%(5배수), 2단계 1단계 70% + 면접 30%",
+        "eligibility": "강원 중학교 전 과정 이수·졸업 및 강원 거주, 해당 권역(춘천·홍천·철원·양구·화천) 고교 전 과정 이수·졸업(예정) 및 해당 권역 거주. 거주 요건은 각 재학기간 전체에 적용. 의사면허 취득 후 해당 권역에서 10년 의무복무",
+        "type": "manual",
+        "interview": true,
+        "minimum": null,
+        "minimumText": "국어·수학·영어·과학탐구 중 3개 합 5등급 이내. 영어 반영 시 2등급 이내"
+      },
+      "type": "manual",
+      "interview": true,
+      "minimum": null,
+      "count": null,
+      "history": [],
+      "planOnly": true
+    },
+    {
+      "id": "PLAN-7adb7bde23785453",
+      "uni": "한림대학교",
+      "campus": "본교",
+      "rawCampus": "본교",
+      "region": "강원",
+      "sourceRegion": "강원",
+      "regionCandidates": [
+        "강원"
+      ],
+      "locationStatus": "official-2028",
+      "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
+      "campusSource": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+      "major": "의학과",
+      "field": "의치한약수계열",
+      "details": [
+        "의학"
+      ],
+      "track": "지역의사전형_원주권",
+      "category": "학생부종합",
+      "year": null,
+      "cut70": null,
+      "competition": null,
+      "competitionRaw": "",
+      "recruitment": null,
+      "metric": null,
+      "source": null,
+      "sourceFile": null,
+      "sourceRow": null,
+      "collected": null,
+      "official": {
+        "url": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceFile": "hallym-2028.pdf",
+        "date": "2028학년도 한림대학교 신입학 전형계획(안)",
+        "pages": "PDF 3~6쪽 자격·권역, 10~14쪽 수시 모집·방법·최저, 18~19쪽 평가, 25쪽 실기·학폭",
+        "reviewed": "2026-12-26",
+        "audit": "2028-plan-review-20261226",
+        "admissionsSeason": "수시",
+        "recruitment2028": 1,
+        "method": "1단계 서류 100%(5배수), 2단계 1단계 70% + 면접 30%",
+        "eligibility": "강원 중학교 전 과정 이수·졸업 및 강원 거주, 해당 권역(원주·횡성) 고교 전 과정 이수·졸업(예정) 및 해당 권역 거주. 거주 요건은 각 재학기간 전체에 적용. 의사면허 취득 후 해당 권역에서 10년 의무복무",
+        "type": "manual",
+        "interview": true,
+        "minimum": null,
+        "minimumText": "국어·수학·영어·과학탐구 중 3개 합 5등급 이내. 영어 반영 시 2등급 이내"
+      },
+      "type": "manual",
+      "interview": true,
+      "minimum": null,
+      "count": null,
+      "history": [],
+      "planOnly": true
+    },
+    {
+      "id": "PLAN-5bb3ce3282b0767d",
+      "uni": "한림대학교",
+      "campus": "본교",
+      "rawCampus": "본교",
+      "region": "강원",
+      "sourceRegion": "강원",
+      "regionCandidates": [
+        "강원"
+      ],
+      "locationStatus": "official-2028",
+      "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
+      "campusSource": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+      "major": "의학과",
+      "field": "의치한약수계열",
+      "details": [
+        "의학"
+      ],
+      "track": "지역의사전형_영월권",
+      "category": "학생부종합",
+      "year": null,
+      "cut70": null,
+      "competition": null,
+      "competitionRaw": "",
+      "recruitment": null,
+      "metric": null,
+      "source": null,
+      "sourceFile": null,
+      "sourceRow": null,
+      "collected": null,
+      "official": {
+        "url": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceFile": "hallym-2028.pdf",
+        "date": "2028학년도 한림대학교 신입학 전형계획(안)",
+        "pages": "PDF 3~6쪽 자격·권역, 10~14쪽 수시 모집·방법·최저, 18~19쪽 평가, 25쪽 실기·학폭",
+        "reviewed": "2026-12-26",
+        "audit": "2028-plan-review-20261226",
+        "admissionsSeason": "수시",
+        "recruitment2028": 1,
+        "method": "1단계 서류 100%(5배수), 2단계 1단계 70% + 면접 30%",
+        "eligibility": "강원 중학교 전 과정 이수·졸업 및 강원 거주, 해당 권역(영월·평창·정선) 고교 전 과정 이수·졸업(예정) 및 해당 권역 거주. 거주 요건은 각 재학기간 전체에 적용. 의사면허 취득 후 해당 권역에서 10년 의무복무",
+        "type": "manual",
+        "interview": true,
+        "minimum": null,
+        "minimumText": "국어·수학·영어·과학탐구 중 3개 합 5등급 이내. 영어 반영 시 2등급 이내"
+      },
+      "type": "manual",
+      "interview": true,
+      "minimum": null,
+      "count": null,
+      "history": [],
+      "planOnly": true
+    },
+    {
+      "id": "PLAN-1506ed96a14d5e17",
+      "uni": "한림대학교",
+      "campus": "본교",
+      "rawCampus": "본교",
+      "region": "강원",
+      "sourceRegion": "강원",
+      "regionCandidates": [
+        "강원"
+      ],
+      "locationStatus": "official-2028",
+      "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
+      "campusSource": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+      "major": "의학과",
+      "field": "의치한약수계열",
+      "details": [
+        "의학"
+      ],
+      "track": "지역의사전형_강릉권",
+      "category": "학생부종합",
+      "year": null,
+      "cut70": null,
+      "competition": null,
+      "competitionRaw": "",
+      "recruitment": null,
+      "metric": null,
+      "source": null,
+      "sourceFile": null,
+      "sourceRow": null,
+      "collected": null,
+      "official": {
+        "url": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceFile": "hallym-2028.pdf",
+        "date": "2028학년도 한림대학교 신입학 전형계획(안)",
+        "pages": "PDF 3~6쪽 자격·권역, 10~14쪽 수시 모집·방법·최저, 18~19쪽 평가, 25쪽 실기·학폭",
+        "reviewed": "2026-12-26",
+        "audit": "2028-plan-review-20261226",
+        "admissionsSeason": "수시",
+        "recruitment2028": 1,
+        "method": "1단계 서류 100%(5배수), 2단계 1단계 70% + 면접 30%",
+        "eligibility": "강원 중학교 전 과정 이수·졸업 및 강원 거주, 해당 권역(강릉) 고교 전 과정 이수·졸업(예정) 및 해당 권역 거주. 거주 요건은 각 재학기간 전체에 적용. 의사면허 취득 후 해당 권역에서 10년 의무복무",
+        "type": "manual",
+        "interview": true,
+        "minimum": null,
+        "minimumText": "국어·수학·영어·과학탐구 중 3개 합 5등급 이내. 영어 반영 시 2등급 이내"
+      },
+      "type": "manual",
+      "interview": true,
+      "minimum": null,
+      "count": null,
+      "history": [],
+      "planOnly": true
+    },
+    {
+      "id": "PLAN-c116ac56b2bd6c94",
+      "uni": "한림대학교",
+      "campus": "본교",
+      "rawCampus": "본교",
+      "region": "강원",
+      "sourceRegion": "강원",
+      "regionCandidates": [
+        "강원"
+      ],
+      "locationStatus": "official-2028",
+      "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
+      "campusSource": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+      "major": "의학과",
+      "field": "의치한약수계열",
+      "details": [
+        "의학"
+      ],
+      "track": "지역의사전형_동해권",
+      "category": "학생부종합",
+      "year": null,
+      "cut70": null,
+      "competition": null,
+      "competitionRaw": "",
+      "recruitment": null,
+      "metric": null,
+      "source": null,
+      "sourceFile": null,
+      "sourceRow": null,
+      "collected": null,
+      "official": {
+        "url": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceFile": "hallym-2028.pdf",
+        "date": "2028학년도 한림대학교 신입학 전형계획(안)",
+        "pages": "PDF 3~6쪽 자격·권역, 10~14쪽 수시 모집·방법·최저, 18~19쪽 평가, 25쪽 실기·학폭",
+        "reviewed": "2026-12-26",
+        "audit": "2028-plan-review-20261226",
+        "admissionsSeason": "수시",
+        "recruitment2028": 1,
+        "method": "1단계 서류 100%(5배수), 2단계 1단계 70% + 면접 30%",
+        "eligibility": "강원 중학교 전 과정 이수·졸업 및 강원 거주, 해당 권역(동해·태백·삼척) 고교 전 과정 이수·졸업(예정) 및 해당 권역 거주. 거주 요건은 각 재학기간 전체에 적용. 의사면허 취득 후 해당 권역에서 10년 의무복무",
+        "type": "manual",
+        "interview": true,
+        "minimum": null,
+        "minimumText": "국어·수학·영어·과학탐구 중 3개 합 5등급 이내. 영어 반영 시 2등급 이내"
+      },
+      "type": "manual",
+      "interview": true,
+      "minimum": null,
+      "count": null,
+      "history": [],
+      "planOnly": true
+    },
+    {
+      "id": "PLAN-8ee8ba37fb0bff52",
+      "uni": "한림대학교",
+      "campus": "본교",
+      "rawCampus": "본교",
+      "region": "강원",
+      "sourceRegion": "강원",
+      "regionCandidates": [
+        "강원"
+      ],
+      "locationStatus": "official-2028",
+      "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
+      "campusSource": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+      "major": "의학과",
+      "field": "의치한약수계열",
+      "details": [
+        "의학"
+      ],
+      "track": "지역의사전형_속초권",
+      "category": "학생부종합",
+      "year": null,
+      "cut70": null,
+      "competition": null,
+      "competitionRaw": "",
+      "recruitment": null,
+      "metric": null,
+      "source": null,
+      "sourceFile": null,
+      "sourceRow": null,
+      "collected": null,
+      "official": {
+        "url": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceFile": "hallym-2028.pdf",
+        "date": "2028학년도 한림대학교 신입학 전형계획(안)",
+        "pages": "PDF 3~6쪽 자격·권역, 10~14쪽 수시 모집·방법·최저, 18~19쪽 평가, 25쪽 실기·학폭",
+        "reviewed": "2026-12-26",
+        "audit": "2028-plan-review-20261226",
+        "admissionsSeason": "수시",
+        "recruitment2028": 1,
+        "method": "1단계 서류 100%(5배수), 2단계 1단계 70% + 면접 30%",
+        "eligibility": "강원 중학교 전 과정 이수·졸업 및 강원 거주, 해당 권역(속초·인제·고성·양양) 고교 전 과정 이수·졸업(예정) 및 해당 권역 거주. 거주 요건은 각 재학기간 전체에 적용. 의사면허 취득 후 해당 권역에서 10년 의무복무",
+        "type": "manual",
+        "interview": true,
+        "minimum": null,
+        "minimumText": "국어·수학·영어·과학탐구 중 3개 합 5등급 이내. 영어 반영 시 2등급 이내"
+      },
+      "type": "manual",
+      "interview": true,
+      "minimum": null,
+      "count": null,
+      "history": [],
+      "planOnly": true
+    },
+    {
+      "id": "PLAN-943088fe309d9349",
+      "uni": "한림대학교",
+      "campus": "본교",
+      "rawCampus": "본교",
+      "region": "강원",
+      "sourceRegion": "강원",
+      "regionCandidates": [
+        "강원"
+      ],
+      "locationStatus": "official-2028",
+      "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
+      "campusSource": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+      "major": "의학과",
+      "field": "의치한약수계열",
+      "details": [
+        "의학"
+      ],
+      "track": "지역인재전형",
+      "category": "학생부종합",
+      "year": null,
+      "cut70": null,
+      "competition": null,
+      "competitionRaw": "",
+      "recruitment": null,
+      "metric": null,
+      "source": null,
+      "sourceFile": null,
+      "sourceRow": null,
+      "collected": null,
+      "official": {
+        "url": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceFile": "hallym-2028.pdf",
+        "date": "2028학년도 한림대학교 신입학 전형계획(안)",
+        "pages": "PDF 3~6쪽 자격·권역, 10~14쪽 수시 모집·방법·최저, 18~19쪽 평가, 25쪽 실기·학폭",
+        "reviewed": "2026-12-26",
+        "audit": "2028-plan-review-20261226",
+        "admissionsSeason": "수시",
+        "recruitment2028": 21,
+        "method": "1단계 서류 100%(5배수), 2단계 1단계 70% + 면접 30%",
+        "eligibility": "비수도권 중학교와 강원지역 고교 출신으로 재학 중 해당 학교 소재 지역 거주",
+        "type": "manual",
+        "interview": true,
+        "minimum": null,
+        "minimumText": "국어·수학·영어·과학탐구 중 3개 합 5등급 이내. 영어 반영 시 2등급 이내"
+      },
+      "type": "manual",
+      "interview": true,
+      "minimum": null,
+      "count": null,
+      "history": [],
+      "planOnly": true
+    },
+    {
+      "id": "PLAN-470d498e5d8c6935",
+      "uni": "한림대학교",
+      "campus": "본교",
+      "rawCampus": "본교",
+      "region": "강원",
+      "sourceRegion": "강원",
+      "regionCandidates": [
+        "강원"
+      ],
+      "locationStatus": "official-2028",
+      "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
+      "campusSource": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+      "major": "의학과",
+      "field": "의치한약수계열",
+      "details": [
+        "의학"
+      ],
+      "track": "지역인재_기초생활수급자및차상위",
+      "category": "학생부종합",
+      "year": null,
+      "cut70": null,
+      "competition": null,
+      "competitionRaw": "",
+      "recruitment": null,
+      "metric": null,
+      "source": null,
+      "sourceFile": null,
+      "sourceRow": null,
+      "collected": null,
+      "official": {
+        "url": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceFile": "hallym-2028.pdf",
+        "date": "2028학년도 한림대학교 신입학 전형계획(안)",
+        "pages": "PDF 3~6쪽 자격·권역, 10~14쪽 수시 모집·방법·최저, 18~19쪽 평가, 25쪽 실기·학폭",
+        "reviewed": "2026-12-26",
+        "audit": "2028-plan-review-20261226",
+        "admissionsSeason": "수시",
+        "recruitment2028": 2,
+        "method": "1단계 서류 100%(5배수), 2단계 1단계 70% + 면접 30%",
+        "eligibility": "비수도권 중학교와 강원지역 고교 출신으로 재학 중 해당 학교 소재 지역 거주 · 기초생활수급자 또는 차상위계층",
+        "type": "manual",
+        "interview": true,
+        "minimum": {
+          "kind": "none"
+        },
+        "minimumText": "없음"
+      },
+      "type": "manual",
+      "interview": true,
+      "minimum": {
+        "kind": "none"
+      },
+      "count": null,
+      "history": [],
+      "planOnly": true
+    },
+    {
+      "id": "PLAN-bc1b4eba0399fa25",
+      "uni": "한림대학교",
+      "campus": "본교",
+      "rawCampus": "본교",
+      "region": "강원",
+      "sourceRegion": "강원",
+      "regionCandidates": [
+        "강원"
+      ],
+      "locationStatus": "official-2028",
+      "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
+      "campusSource": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+      "major": "의학과",
+      "field": "의치한약수계열",
+      "details": [
+        "의학"
+      ],
+      "track": "농어촌학생전형",
+      "category": "학생부종합",
+      "year": null,
+      "cut70": null,
+      "competition": null,
+      "competitionRaw": "",
+      "recruitment": null,
+      "metric": null,
+      "source": null,
+      "sourceFile": null,
+      "sourceRow": null,
+      "collected": null,
+      "official": {
+        "url": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceFile": "hallym-2028.pdf",
+        "date": "2028학년도 한림대학교 신입학 전형계획(안)",
+        "pages": "PDF 3~6쪽 자격·권역, 10~14쪽 수시 모집·방법·최저, 18~19쪽 평가, 25쪽 실기·학폭",
+        "reviewed": "2026-12-26",
+        "audit": "2028-plan-review-20261226",
+        "admissionsSeason": "수시",
+        "recruitment2028": 2,
+        "method": "1단계 서류 100%(5배수), 2단계 1단계 70% + 면접 30%",
+        "eligibility": "농어촌 중·고 6년(본인·부모 거주) 또는 초·중·고 12년(본인 거주) 요건 충족. 특목고·검정고시·국외고 제외. 정원 외",
+        "type": "manual",
+        "interview": true,
+        "minimum": {
+          "kind": "none"
+        },
+        "minimumText": "없음"
+      },
+      "type": "manual",
+      "interview": true,
+      "minimum": {
+        "kind": "none"
+      },
+      "count": null,
+      "history": [],
+      "planOnly": true
+    },
+    {
+      "id": "PLAN-e6a8308dbad824bf",
+      "uni": "한림대학교",
+      "campus": "본교",
+      "rawCampus": "본교",
+      "region": "강원",
+      "sourceRegion": "강원",
+      "regionCandidates": [
+        "강원"
+      ],
+      "locationStatus": "official-2028",
+      "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
+      "campusSource": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+      "major": "간호학과",
+      "field": "보건·간호계열",
+      "details": [
+        "간호"
+      ],
+      "track": "지역인재전형",
+      "category": "학생부교과",
+      "year": null,
+      "cut70": null,
+      "competition": null,
+      "competitionRaw": "",
+      "recruitment": null,
+      "metric": null,
+      "source": null,
+      "sourceFile": null,
+      "sourceRow": null,
+      "collected": null,
+      "official": {
+        "url": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceFile": "hallym-2028.pdf",
+        "date": "2028학년도 한림대학교 신입학 전형계획(안)",
+        "pages": "PDF 3~6쪽 자격·권역, 10~14쪽 수시 모집·방법·최저, 18~19쪽 평가, 25쪽 실기·학폭",
+        "reviewed": "2026-12-26",
+        "audit": "2028-plan-review-20261226",
+        "admissionsSeason": "수시",
+        "recruitment2028": 19,
+        "method": "교과 90% + 출결 10%. 성취도 최대 60점, 이수학점 최대 40점 가산",
+        "eligibility": "비수도권 중학교와 강원지역 고교 출신으로 재학 중 해당 학교 소재 지역 거주",
+        "type": "manual",
+        "interview": false,
+        "minimum": null,
+        "minimumText": "국어·수학·영어·탐구(사회 또는 과학) 중 3개 합 12등급 이내",
+        "application2027Hold": "2027 간호학과 지역인재는 학생부종합, 2028은 학생부교과로 전형유형 변경"
+      },
+      "type": "manual",
+      "interview": false,
+      "minimum": null,
+      "count": null,
+      "history": [],
+      "planOnly": true
+    },
+    {
+      "id": "PLAN-a071aa7e8e26cf22",
+      "uni": "한림대학교",
+      "campus": "본교",
+      "rawCampus": "본교",
+      "region": "강원",
+      "sourceRegion": "강원",
+      "regionCandidates": [
+        "강원"
+      ],
+      "locationStatus": "official-2028",
+      "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
+      "campusSource": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+      "major": "간호학과",
+      "field": "보건·간호계열",
+      "details": [
+        "간호"
+      ],
+      "track": "지역인재_기초생활수급자및차상위",
+      "category": "학생부교과",
+      "year": null,
+      "cut70": null,
+      "competition": null,
+      "competitionRaw": "",
+      "recruitment": null,
+      "metric": null,
+      "source": null,
+      "sourceFile": null,
+      "sourceRow": null,
+      "collected": null,
+      "official": {
+        "url": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceFile": "hallym-2028.pdf",
+        "date": "2028학년도 한림대학교 신입학 전형계획(안)",
+        "pages": "PDF 3~6쪽 자격·권역, 10~14쪽 수시 모집·방법·최저, 18~19쪽 평가, 25쪽 실기·학폭",
+        "reviewed": "2026-12-26",
+        "audit": "2028-plan-review-20261226",
+        "admissionsSeason": "수시",
+        "recruitment2028": 3,
+        "method": "교과 90% + 출결 10%. 성취도 최대 60점, 이수학점 최대 40점 가산",
+        "eligibility": "비수도권 중학교와 강원지역 고교 출신으로 재학 중 해당 학교 소재 지역 거주 · 기초생활수급자 또는 차상위계층",
+        "type": "manual",
+        "interview": false,
+        "minimum": {
+          "kind": "none"
+        },
+        "minimumText": "없음"
+      },
+      "type": "manual",
+      "interview": false,
+      "minimum": {
+        "kind": "none"
+      },
+      "count": null,
+      "history": [],
+      "planOnly": true
+    },
+    {
+      "id": "PLAN-68ae4177ac785aef",
+      "uni": "한림대학교",
+      "campus": "본교",
+      "rawCampus": "본교",
+      "region": "강원",
+      "sourceRegion": "강원",
+      "regionCandidates": [
+        "강원"
+      ],
+      "locationStatus": "official-2028",
+      "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
+      "campusSource": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+      "major": "간호학과",
+      "field": "보건·간호계열",
+      "details": [
+        "간호"
+      ],
+      "track": "농어촌학생전형",
+      "category": "학생부교과",
+      "year": null,
+      "cut70": null,
+      "competition": null,
+      "competitionRaw": "",
+      "recruitment": null,
+      "metric": null,
+      "source": null,
+      "sourceFile": null,
+      "sourceRow": null,
+      "collected": null,
+      "official": {
+        "url": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceFile": "hallym-2028.pdf",
+        "date": "2028학년도 한림대학교 신입학 전형계획(안)",
+        "pages": "PDF 3~6쪽 자격·권역, 10~14쪽 수시 모집·방법·최저, 18~19쪽 평가, 25쪽 실기·학폭",
+        "reviewed": "2026-12-26",
+        "audit": "2028-plan-review-20261226",
+        "admissionsSeason": "수시",
+        "recruitment2028": 3,
+        "method": "교과 90% + 출결 10%. 성취도 최대 60점, 이수학점 최대 40점 가산",
+        "eligibility": "농어촌 중·고 6년(본인·부모 거주) 또는 초·중·고 12년(본인 거주) 요건 충족. 특목고·검정고시·국외고 제외. 정원 외",
+        "type": "manual",
+        "interview": false,
+        "minimum": {
+          "kind": "none"
+        },
+        "minimumText": "없음"
+      },
+      "type": "manual",
+      "interview": false,
+      "minimum": {
+        "kind": "none"
+      },
+      "count": null,
+      "history": [],
+      "planOnly": true
+    },
+    {
+      "id": "PLAN-00af109e7a9c8017",
+      "uni": "한림대학교",
+      "campus": "본교",
+      "rawCampus": "본교",
+      "region": "강원",
+      "sourceRegion": "강원",
+      "regionCandidates": [
+        "강원"
+      ],
+      "locationStatus": "official-2028",
+      "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
+      "campusSource": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+      "major": "체육학과",
+      "field": "예체능계열",
+      "details": [
+        "체육·스포츠"
+      ],
+      "track": "실기_일반전형",
+      "category": "실기/실적",
+      "year": null,
+      "cut70": null,
+      "competition": null,
+      "competitionRaw": "",
+      "recruitment": null,
+      "metric": null,
+      "source": null,
+      "sourceFile": null,
+      "sourceRow": null,
+      "collected": null,
+      "official": {
+        "url": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceFile": "hallym-2028.pdf",
+        "date": "2028학년도 한림대학교 신입학 전형계획(안)",
+        "pages": "PDF 3~6쪽 자격·권역, 10~14쪽 수시 모집·방법·최저, 18~19쪽 평가, 25쪽 실기·학폭",
+        "reviewed": "2026-12-26",
+        "audit": "2028-plan-review-20261226",
+        "admissionsSeason": "수시",
+        "recruitment2028": 10,
+        "method": "실기 60%(지그재그런·서전트점프·윗몸일으키기 각 200점) + 교과 36% + 출결 4%. 성취도·이수학점 최대 40점 가산",
+        "eligibility": "고교 졸업(예정) 또는 동등 학력. 검정고시·국외고 포함",
+        "type": "general",
+        "interview": false,
+        "minimum": {
+          "kind": "none"
+        },
+        "minimumText": "없음",
+        "application2027Hold": "직전 교과·종합 전형과 분리한 실기전형"
+      },
+      "type": "general",
+      "interview": false,
+      "minimum": {
+        "kind": "none"
+      },
+      "count": null,
+      "history": [],
+      "planOnly": true
+    },
+    {
+      "id": "PLAN-acf13c869c01a362",
+      "uni": "한림대학교",
+      "campus": "본교",
+      "rawCampus": "본교",
+      "region": "강원",
+      "sourceRegion": "강원",
+      "regionCandidates": [
+        "강원"
+      ],
+      "locationStatus": "official-2028",
+      "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
+      "campusSource": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+      "major": "체육학과",
+      "field": "예체능계열",
+      "details": [
+        "체육·스포츠"
+      ],
+      "track": "실기_지역인재전형",
+      "category": "실기/실적",
+      "year": null,
+      "cut70": null,
+      "competition": null,
+      "competitionRaw": "",
+      "recruitment": null,
+      "metric": null,
+      "source": null,
+      "sourceFile": null,
+      "sourceRow": null,
+      "collected": null,
+      "official": {
+        "url": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceFile": "hallym-2028.pdf",
+        "date": "2028학년도 한림대학교 신입학 전형계획(안)",
+        "pages": "PDF 3~6쪽 자격·권역, 10~14쪽 수시 모집·방법·최저, 18~19쪽 평가, 25쪽 실기·학폭",
+        "reviewed": "2026-12-26",
+        "audit": "2028-plan-review-20261226",
+        "admissionsSeason": "수시",
+        "recruitment2028": 5,
+        "method": "실기 60%(지그재그런·서전트점프·윗몸일으키기 각 200점) + 교과 36% + 출결 4%. 성취도·이수학점 최대 40점 가산",
+        "eligibility": "강원지역 고교 출신자. 검정고시·국외고 제외",
+        "type": "manual",
+        "interview": false,
+        "minimum": {
+          "kind": "none"
+        },
+        "minimumText": "없음",
+        "application2027Hold": "직전 교과·종합 전형과 분리한 실기전형"
+      },
+      "type": "manual",
+      "interview": false,
+      "minimum": {
+        "kind": "none"
+      },
+      "count": null,
+      "history": [],
+      "planOnly": true
+    },
+    {
+      "id": "PLAN-70d58f7a827226e6",
+      "uni": "한림대학교",
+      "campus": "본교",
+      "rawCampus": "본교",
+      "region": "강원",
+      "sourceRegion": "강원",
+      "regionCandidates": [
+        "강원"
+      ],
+      "locationStatus": "official-2028",
+      "campusNote": "2028 시행계획의 캠퍼스·모집단위 대조",
+      "campusSource": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+      "major": "체육학과",
+      "field": "예체능계열",
+      "details": [
+        "체육·스포츠"
+      ],
+      "track": "체육특기자전형",
+      "category": "실기/실적",
+      "year": null,
+      "cut70": null,
+      "competition": null,
+      "competitionRaw": "",
+      "recruitment": null,
+      "metric": null,
+      "source": null,
+      "sourceFile": null,
+      "sourceRow": null,
+      "collected": null,
+      "official": {
+        "url": "https://admission.hallym.ac.kr/bbs/admission/957/230346/download.do",
+        "sourceSHA256": "7977689503c78912b041041d1fc6053f457aeee4f843f47acd498922bd34fba0",
+        "sourceFile": "hallym-2028.pdf",
+        "date": "2028학년도 한림대학교 신입학 전형계획(안)",
+        "pages": "PDF 3~6쪽 자격·권역, 10~14쪽 수시 모집·방법·최저, 18~19쪽 평가, 25쪽 실기·학폭",
+        "reviewed": "2026-12-26",
+        "audit": "2028-plan-review-20261226",
+        "admissionsSeason": "수시",
+        "recruitment2028": 9,
+        "method": "경기실적 60% + 교과 18% + 출결 2% + 면접 20%. 성취도·이수학점 최대 20점 가산",
+        "eligibility": "메이저급 대회 또는 일반대회 3위 이상 입상. 씨름 4명, 배드민턴 2명, 테니스 3명(남 1명·여 2명). 학폭 4~9호 불합격",
+        "type": "manual",
+        "interview": true,
+        "minimum": {
+          "kind": "none"
+        },
+        "minimumText": "없음"
+      },
+      "type": "manual",
+      "interview": true,
       "minimum": {
         "kind": "none"
       },

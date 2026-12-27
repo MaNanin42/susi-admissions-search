@@ -16,7 +16,9 @@ function replaceOnce(source, token, value) {
 }
 
 const args = new Set(process.argv.slice(2));
-const template = normalize(fs.readFileSync(path.join(root, 'src', 'index.template.html'), 'utf8'));
+const version = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
+if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('Invalid application version');
+const template = normalize(fs.readFileSync(path.join(root, 'src', 'index.template.html'), 'utf8')).replaceAll('__APP_VERSION__',version);
 const admissions = normalize(fs.readFileSync(path.join(root, 'data', 'baseline', 'admissions.json'), 'utf8')).trim();
 const minimums = normalize(fs.readFileSync(path.join(root, 'data', 'baseline', 'suneung-minimum.json'), 'utf8')).trim();
 const admissionsOfficeLinks = normalize(fs.readFileSync(path.join(root, 'data', 'admissions-office-links.json'), 'utf8')).trim();
@@ -34,7 +36,7 @@ built = replaceOnce(built, '__ADMISSIONS_OFFICE_LINKS__', admissionsOfficeLinks)
 built = replaceOnce(built, '__PROGRAM_TAGS__', programTags);
 built = replaceOnce(built, '__CONTRACT_PROGRAM_DETAILS__', contractProgramDetails);
 
-for (const [token,file] of [['__SHARED_STYLES__','shared-ui.css'],['__WORKSPACE_STYLES__','workspace.css'],['__SHARED_UI__','shared-ui.js'],['__WORKSPACE_UI__','workspace-ui.js']]) built=replaceOnce(built,token,normalize(fs.readFileSync(path.join(root,'src',file),'utf8')));
+for (const [token,file] of [['__SHARED_STYLES__','shared-ui.css'],['__WORKSPACE_STYLES__','workspace.css'],['__SHARED_UI__','shared-ui.js'],['__APPLICATION_STYLES__','application.css'],['__WORKSPACE_UI__','workspace-ui.js']]) built=replaceOnce(built,token,normalize(fs.readFileSync(path.join(root,'src',file),'utf8')));
 
 const target = path.join(root, 'index.html');
 if (args.has('--write')) {

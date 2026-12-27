@@ -1,4 +1,4 @@
-function createExplorerLoader({url, recordCount, initialize, localData}) {
+function createExplorerLoader({url, recordCount, applicationCount, initialize, localData}) {
   const status = document.getElementById('explorerLoadStatus');
   const message = document.getElementById('explorerLoadMessage');
   const retry = document.getElementById('explorerLoadRetry');
@@ -29,8 +29,12 @@ function createExplorerLoader({url, recordCount, initialize, localData}) {
       await new Promise(resolve => setTimeout(resolve, 0));
       const records = unpack(packed);
       if (!Array.isArray(records) || records.length !== recordCount || records.some(row => !row || typeof row.id !== 'string')) throw new Error('자료 확인 실패');
+      const catalog = packed.applications;
+      if (!Array.isArray(catalog?.rows) || catalog.rows.length !== applicationCount ||
+          !Array.isArray(catalog.labels) || !Array.isArray(catalog.schools) ||
+          !Array.isArray(catalog.plans) || catalog.plans.length !== applicationCount) throw new Error('경쟁률 자료 확인 실패');
       started = true;
-      initialize(records);
+      initialize(records, catalog);
       app.hidden = false;
       app.inert = false;
       app.setAttribute('aria-busy', 'false');

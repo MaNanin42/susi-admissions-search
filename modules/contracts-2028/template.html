@@ -5,42 +5,75 @@ __SHARED_STYLES__
 __STYLES__
 </style></head><body><main>
 <div class="contract-top">
-<header class="page-head"><div><h1>계약학과 탐색 <small>2028</small></h1></div><div id="coverage" class="coverage"></div></header>
+<header class="page-head"><div><h1>계약학과 탐색 <small>2028학년도</small></h1></div><div id="coverage" class="coverage"></div></header>
 
 <nav class="contract-modes" aria-label="계약학과 메뉴">
-  <button type="button" id="showCatalog" aria-pressed="true" aria-controls="catalogPanel">학과 검색</button>
+  <button type="button" id="showCatalog" aria-pressed="true" aria-controls="catalogPanel"><svg viewBox="0 0 24 24" aria-hidden="true" class="symbol" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>학과 검색</button>
   <button type="button" id="showGuide" aria-pressed="false" aria-controls="studentGuide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg>학생용 A to Z</button>
 </nav>
 </div>
 <article id="studentGuide" aria-labelledby="guideTitle" hidden>
-  <header class="guide-intro">
-    <h2 id="guideTitle" tabindex="-1">합격하면 바로 취업이 되는 걸까?</h2>
-    <p>대학 합격과 회사 입사는 시점도 조건도 다를 수 있어요. 먼저 <strong>언제부터 일하는지</strong>, <strong>누가 등록금을 내는지</strong>, <strong>진로를 바꾸면 어떻게 되는지</strong> 살펴보세요.</p>
-  </header>
   <div class="guide-body">
-    <nav aria-label="학생 안내 목차" class="guide-nav">
-      <button type="button" data-topic="guideTypes">유형 고르기</button>
-      <button type="button" data-topic="guideLife">대학 생활</button>
-      <button type="button" data-topic="guideCosts">장학금과 취업</button>
-      <button type="button" data-topic="guideApply">지원과 면접</button>
-      <button type="button" data-topic="guideQuestions">자주 묻는 질문</button>
-      <button type="button" data-topic="guideCheck">지원 전 점검</button>
-    </nav>
+    <aside class="guide-index">
+      <h2 id="guideTitle" tabindex="-1">학생용 A to Z</h2>
+      <nav aria-label="학생 안내 목차" class="guide-nav">
+        <button type="button" data-topic="guideStart" aria-current="step"><span>01</span>계약학과란?</button>
+        <button type="button" data-topic="guideTypes"><span>02</span>세 가지 유형 비교</button>
+        <button type="button" data-topic="guideLife"><span>03</span>대학 생활과 직무</button>
+        <button type="button" data-topic="guideCosts"><span>04</span>장학금과 내 부담</button>
+        <button type="button" data-topic="guideNumbers"><span>05</span>모집인원과 입결</button>
+        <button type="button" data-topic="guideApply"><span>06</span>지원과 면접 준비</button>
+        <button type="button" data-topic="guideQuestions"><span>07</span>자주 묻는 질문</button>
+        <button type="button" data-topic="guideCheck"><span>08</span>지원 전 점검표</button>
+      </nav>
+      <label class="topic-select">읽을 주제<select id="topicSelect"><option value="guideStart">1. 계약학과란?</option><option value="guideTypes">2. 세 가지 유형 비교</option><option value="guideLife">3. 대학 생활과 직무</option><option value="guideCosts">4. 장학금과 내 부담</option><option value="guideNumbers">5. 모집인원과 입결</option><option value="guideApply">6. 지원과 면접 준비</option><option value="guideQuestions">7. 자주 묻는 질문</option><option value="guideCheck">8. 지원 전 점검표</option></select></label>
+    </aside>
     <div class="guide-reading">
-      <section id="guideTypes" tabindex="-1">
-        <h3>어떤 유형이 나와 맞을까?</h3>
-        <p>계약학과는 대학이 기업이나 기관과 약속을 맺고 필요한 인재를 키우는 학위 과정이에요. 고등학생이 지원을 준비할 수 있는 세 가지 유형을 모았어요.</p>
-        <dl class="guide-types">
-          <div><dt>조기취업형</dt><dd>졸업 전에 회사에서 일하며 공부해요. 지원할 기업과 직무, 출근할 지역을 함께 살펴보세요.</dd><dd><button type="button" data-kind="early">학과 보기</button></dd></div>
-          <div><dt>기업 채용조건형</dt><dd>대학에서 전공을 공부하고 협약 기업의 채용 절차를 거쳐요. 장학생 선발 시기와 탈락했을 때의 조건을 확인하세요.</dd><dd><button type="button" data-kind="employment">학과 보기</button></dd></div>
-          <div><dt>군 협약형</dt><dd>졸업 후 장교로 일하는 과정을 포함해요. 대학별로 신체검사, 임관 요건, 의무복무 기간을 확인하세요.</dd><dd><button type="button" data-kind="military">학과 보기</button></dd></div>
-        </dl>
+      <div class="guide-position"><span id="stepLabel"></span><progress id="stepProgress" aria-label="현재 읽는 단계" max="8" value="1"></progress></div>
+      <section id="guideStart" tabindex="-1">
+        <div class="guide-intro"><div>
+          <h3>계약학과에 합격하면 바로 취업할까?</h3>
+          <p><strong>학과마다 달라요.</strong> 입학할 때 일할 회사를 정하는 곳도 있고, 대학에 다니다가 회사의 시험이나 면접을 다시 보는 곳도 있어요.</p>
+        </div><svg viewBox="0 0 272 138" fill="none" aria-hidden="true" class="school-work">
+ <path d="M27 115h222" stroke="#84babc" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="211" cy="62" r="50" fill="#caeae6"/><path d="M56 34h11m-5-6v12m81 7h10m-5-5v10" stroke="#4ea9a2" stroke-width="3" stroke-linecap="round"/>
+ <g stroke="#1b5269" stroke-width="3" stroke-linejoin="round">
+  <path d="M37 107h65V68H37z" fill="#fff"/><path d="m29 67 40-22 40 22zM31 107h77v7H31z" fill="#78d1bf"/>
+  <path d="M48 76v24m14-24v24m15-24v24m14-24v24" stroke-width="5"/>
+  <path d="M169 114V34h42v80m0-58h24v58" fill="#fff"/><path d="M180 45h7v9h-7zm14 0h7v9h-7zm-14 17h7v9h-7zm14 0h7v9h-7zm-14 17h7v9h-7zm14 0h7v9h-7z" fill="#7ccbbb" stroke-width="1.6"/>
+  <path d="M218 66h10m-10 11h10m-10 11h10" stroke-linecap="round"/><path d="M184 114V98h13v16" fill="#396c80"/>
+ </g><circle cx="137" cy="82" r="21" fill="#087970"/><path d="M127 82h20m-8-8 8 8-8 8" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+        <h4>누가 누구와 계약하는 걸까?</h4>
+        <p>예를 들어 반도체 회사에 공정을 다룰 사람이 필요하다고 해 볼게요. 회사가 대학에 “이런 기술을 배울 수 있게 같이 가르쳐 주세요”라고 제안해요. 대학과 회사가 교육 내용과 비용 등을 약속하고 만든 학위 과정이 <strong>계약학과</strong>예요.</p>
+        <p>대학과 회사의 약속 외에 학생이 따로 서명하는 서류도 있어요. 장학금을 받기 위한 성적, 입사 시험, 졸업 후 일해야 하는 기간이 적혀 있을 수 있어요.</p>
+        <h4>같은 반도체 전공이라도 길이 달라요</h4>
+        <div class="route-pair">
+          <div><strong>일반학과의 예</strong><p>대학에서 여러 분야를 배워요. 졸업할 무렵 내가 원하는 회사들을 골라 입사 지원서를 내요.</p></div>
+          <div><strong>채용조건형 계약학과의 예</strong><p>정해진 회사와 연결된 수업을 들어요. 회사가 정한 기준을 통과하면 입사하고, 약속한 기간 동안 일해요.</p></div>
+        </div>
+        <h4>딱 세 가지부터 물어보세요</h4>
+        <ol class="first-questions"><li><b>첫 출근은 언제지?</b> 대학생 때부터인지, 졸업 후인지 봐요.</li><li><b>내가 낼 돈은 얼마지?</b> 몇 학년까지 얼마를 주는지 봐요.</li><li><b>마음이 바뀌면?</b> 진학할 수 있는지, 그만두면 돈을 돌려줘야 하는지 봐요.</li></ol>
+      </section>
+      <section id="guideTypes" tabindex="-1" hidden>
+        <h3>언제부터 어떤 일을 하고 싶나요?</h3>
+        <p>이 검색기는 고등학생이 진로를 살펴보기 쉽도록 일하는 시기와 방식에 따라 세 갈래로 묶었어요. 군 협약 과정도 함께 볼 수 있어요. 같은 유형 안에서도 대학별 조건은 달라요.</p>
+        <div class="guide-types">
+          <div class="early"><svg viewBox="0 0 24 24" aria-hidden="true" class="symbol" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 11q10 5 20 0M12 13v3"/></svg><strong>조기취업형</strong><p>대학을 다니면서 일하고 싶어요</p><dl><dt>첫 출근</dt><dd>재학 중 기업에서 일하며 수업을 들어요.</dd><dt>등록금</dt><dd>기업과 학교 등이 나눠 낼 수 있어요.</dd><dt>확인 질문</dt><dd>원서를 낼 때 회사를 고르나요? 퇴사해도 학교를 계속 다닐 수 있나요?</dd></dl><button type="button" data-kind="early">학과 보기</button></div>
+          <div class="employment"><svg viewBox="0 0 24 24" aria-hidden="true" class="symbol" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 21h18M5 21V3h10v18m0-12h5v12M8 7h.5m3 0h.5M8 11h.5m3 0h.5M9 21v-5h2v5"/></svg><strong>기업 채용조건형</strong><p>전공을 공부한 뒤 입사하고 싶어요</p><dl><dt>첫 출근</dt><dd>보통 졸업 무렵에 입사해요. 채용 시험을 따로 볼 수 있어요.</dd><dt>등록금</dt><dd>회사 심사에 합격해야 다음 학기 지원을 받는 곳도 있어요.</dd><dt>확인 질문</dt><dd>회사 선발에 떨어지면 다시 도전할 수 있나요? 졸업 후 몇 년 일해야 하나요?</dd></dl><button type="button" data-kind="employment">학과 보기</button></div>
+          <div class="military"><svg viewBox="0 0 24 24" aria-hidden="true" class="symbol" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 2q5 3.5 9 3v6q0 7-9 11-9-4-9-11V5q4 .5 9-3Z"/><path d="m12 7 1.4 2.8 3.1.4-2.2 2.2.5 3.1-2.8-1.4-2.8 1.4.5-3.1-2.2-2.2 3.1-.4Z" stroke-width="1.4"/></svg><strong>군 협약형</strong><p>졸업 후 장교가 되고 싶어요</p><dl><dt>첫 출근</dt><dd>신체검사 등 조건을 갖추고 임관해요. 임관은 장교로 임명된다는 뜻이에요.</dd><dt>등록금</dt><dd>입학할 때 지원 대상이 되거나, 별도 시험에 합격해야 해요.</dd><dt>확인 질문</dt><dd>체력과 성적 기준이 있나요? 지원금을 받으면 복무 기간이 얼마나 늘어나나요?</dd></dl><button type="button" data-kind="military">학과 보기</button></div>
+        </div>
+        <p class="guide-cite">학과 보기를 누르면 검색 조건이 해당 유형으로 바뀌어요. 담아 둔 후보와 점검표는 유지돼요.</p>
+        <details><summary>군 협약형에 합격하면 등록금을 전부 지원받나요?</summary>
+          <p>충남대 현행 안내에서 국토안보학전공은 군 가산복무 지원금 선발시험을 따로 치르고, 해양안보학전공은 입학생이 자동으로 지원 대상이 돼요. 해양안보학전공은 해군 장교로 기본 3년에 등록금 지원 기간 4년을 더해 총 7년을 복무한다고 안내해요.</p><p>건양대 군사학과의 2028 수시는 입학 수능최저가 없지만 지원금 선발에는 국어·수학·영어 중 한 과목이 5등급 이내여야 해요.</p>
+          <p class="guide-cite"><a data-source="student-cnuland">충남대 국토안보학 ↗</a><a data-source="student-cnunavy">충남대 해양안보학 ↗</a><a data-source="student-kyrev">건양대 시행계획 6쪽 ↗</a></p>
+        </details>
         <h4>지원 자격을 따로 확인해야 하는 전형도 있어요</h4>
         <p>재직자 재교육형은 협약 기업에 다니는 사람을 위한 과정이에요. 근무 기간과 재직 요건을 확인하세요. 등록 장애인 대상 전형은 지원할 수 있는 장애 유형과 제출 서류를 확인하세요. 두 전형은 학과 검색에서 제외했으니 관심이 있다면 대학 모집요강의 지원 자격부터 살펴보세요.</p>
         <p class="guide-note"><strong>일반학과에도 계약정원이 있어요.</strong> 같은 학과에서 기업과 약정한 인원만 따로 뽑는 경우예요. 학과명 옆의 전형명과 모집 시기를 같이 보세요.</p>
         <p class="guide-cite"><a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000270908" target="_blank" rel="noopener noreferrer">교육부 계약학과 설치·운영 규정 ↗</a></p>
       </section>
-      <section id="guideLife" tabindex="-1">
+      <section id="guideLife" tabindex="-1" hidden>
         <h3>몇 학년부터 출근할까?</h3>
         <p>조기취업형이라도 학교마다 시간표가 달라요. 아래는 두 대학이 현재 안내하는 학사과정이에요.</p>
         <div class="guide-timeline">
@@ -49,14 +82,31 @@ __STYLES__
         </div>
         <p>가천대는 2026년 3월 입학생부터 4년 과정으로 바뀌었어요. 2028학년도 지원자는 최종 학사일정에서 근무 시작일과 수업 시간을 다시 확인하세요.</p>
         <p class="guide-cite"><a data-source="koreatech-current-faq">한국기술교육대 학사 안내 ↗</a><a data-source="gachon-current-study">가천대 교육과정 ↗</a></p>
+        <h4>회사 이름보다 ‘직무’를 먼저 보세요</h4>
+        <p>직무는 회사 안에서 내가 맡는 일이에요. 예를 들어 같은 자동차 회사에서도 부품을 설계하는 사람과 만들어진 부품에 이상이 없는지 검사하는 사람은 하루에 하는 일이 달라요.</p>
         <h4>학과 이름을 실제 일로 바꿔 보기</h4>
-        <p>예를 들어 가천대가 소개하는 진출 분야는 다음과 같아요. 내가 실제로 맡을 일은 참여기업의 직무기술서에서 확인하세요.</p>
+        <p>관심 있는 일을 찾아 학과명을 눌러 보세요. 대학이 소개하는 진출 분야와 참여기업이 실제로 뽑는 직무는 다를 수 있어요.</p>
         <div id="guideCareers"></div>
+        <p class="guide-cite">학과명을 누르면 해당 학과로 검색 조건이 바뀌어요. 위쪽의 학생용 A to Z를 누르면 읽던 곳으로 돌아와요.</p>
         <p class="guide-note"><strong>내 일주일 그려보기</strong> 회사와 학교 위치를 지도에서 찾고, 퇴근 후 강의실까지 걸리는 시간을 계산해 보세요. 근무지가 멀다면 월세와 교통비도 예산에 넣어야 해요.</p>
       </section>
-      <section id="guideCosts" tabindex="-1">
+      <section id="guideCosts" tabindex="-1" hidden>
         <h3>장학금은 졸업할 때까지 나올까?</h3>
         <p>‘전액’이라는 말 옆에서 <strong>지급 학기, 성적 기준, 기업 심사</strong>를 찾으세요. 입학 때 받은 장학금이 다음 학년에도 이어지는지는 이 조건에 달려 있어요.</p>
+        <h4>한 학기에 내가 낼 돈을 계산해 볼까요?</h4>
+        <p>예를 들어 한 학기 등록금이 400만 원이고 절반을 지원받으면 200만 원이 남아요. 여기에 집세, 식비, 교통비도 더해야 해요. 아래 예시 숫자를 바꿔 보세요.</p>
+        <div class="cost-tool" role="group" aria-label="한 학기 비용 예시 계산">
+          <label>한 학기 등록금 (만 원)<input id="feeExample" type="number" min="0" max="9999" step="any" inputmode="decimal" value="400"></label>
+          <label>등록금 지원 비율 (%)<input id="aidExample" type="number" min="0" max="100" step="any" inputmode="decimal" value="50"></label>
+          <label>한 학기 생활비 합계 (만 원)<input id="livingExample" type="number" min="0" max="9999" step="any" inputmode="decimal" value="120"></label>
+          <output id="costAnswer" for="feeExample aidExample livingExample" aria-live="polite"></output>
+          <button id="resetCost" type="button">예시로 되돌리기</button><small>학교의 실제 등록금과는 다른 연습용 숫자예요. 입력은 저장하지 않아요.</small>
+        </div>
+        <h4>‘전 학기’와 ‘전액’은 달라요</h4>
+        <p><strong>전 학기</strong>는 매 학기 준다는 뜻이고, <strong>전액</strong>은 해당 비용을 모두 준다는 뜻이에요. 가천대 조기취업형의 2026년 3월 이후 입학생 안내를 볼까요?</p>
+        <ul><li>1학년은 희망사다리 장학금으로 등록금 전액을 지원해요. 2학기는 직전 학기 성적이 100점 만점에 70점 이상이어야 해요.</li><li>2학년은 학교가, 3~4학년은 기업이 등록금의 50%를 지원해요. 다른 지원이 없다면 나머지 절반은 직접 내요.</li></ul>
+        <p class="guide-cite"><a data-source="gachon-current-benefits">가천대 학년별 등록금과 의무근무 안내 ↗</a></p>
+        <h4>대학에 들어간 뒤 회사 심사를 보는 사례</h4>
         <div class="guide-examples">
           <h4>성균관대 지능형소프트웨어학과 <small>현행 안내</small></h4>
           <p>학사와 석사를 잇는 5년 과정이에요. 1~3학년은 전액 장학금을 받고, 4~5학년 등록금은 삼성전자 채용에 합격한 산학장학생에게 지원해요. 산학장학생은 기업이 채용 등을 조건으로 선발해 학비 등을 지원하는 학생이에요.</p>
@@ -68,38 +118,74 @@ __STYLES__
           <p>2학년을 마치고 기업 심사에 떨어지면 등록금 지원이 멈춰요. 3학년을 마친 뒤 한 번 더 응시해 합격하면 그다음 학기부터 다시 지원해요. 입사 후 4년 근무 조건이 있고, 약속을 지키지 않으면 지원 비용을 돌려줘야 할 수 있어요.</p>
           <a data-source="cau-2027-terms">2027 정시모집요강 2~3·26쪽 ↗</a>
         </div>
-        <p class="guide-note"><strong>내가 낼 돈 계산하기</strong> 학기 등록금이 400만 원이고 학교나 기업이 50%를 지원한다고 가정하면 내 몫은 200만 원이에요. 기숙사비·식비·교통비는 별도예요. 생활비까지 받는지, 장학금이 끊겨도 다닐 수 있는지 따져보세요.</p>
         <p class="guide-cite">위 사례의 지원 조건은 2028학년도 모집요강과 개별 약정서에서 다시 확인하세요.</p>
       </section>
-      <section id="guideApply" tabindex="-1">
+      <section id="guideNumbers" tabindex="-1" hidden>
+        <h3>학과 하나에 모집인원이 왜 여러 개일까?</h3>
+        <p><strong>학년도 → 학과 → 전형 → 기업</strong> 순서로 좁혀 보면 쉬워요. 모집단위는 대학이 학생을 뽑는 단위예요. 학과 하나일 수도 있고, 여러 학과를 묶은 학부일 수도 있어요.</p>
+        <div class="reading-case">
+          <h4>백석대 외식조리서비스학과로 읽어 보기</h4>
+          <dl>
+            <div><dt>2028 모집계획</dt><dd><b id="casePlan"></b>이 학과의 수시 계획이에요. 백석대 계약학과 네 곳을 모두 합친 90명 안에 들어 있어요.</dd></div>
+            <div><dt>2027 학과 합계</dt><dd><b id="caseTotal"></b>모집은 뽑을 자리 수, 지원은 원서를 낸 건수예요. 86명이 20자리에 지원했으니 86 ÷ 20 = 4.30, 한 자리당 4.3명이 지원한 셈이에요.</dd></div>
+            <div><dt>2027 CJ프레시웨이</dt><dd><b id="caseCompany"></b>위 학과 합계에 이미 들어 있는 한 기업의 결과예요. 2028학년도에도 같은 기업이 뽑는다는 뜻은 아니에요.</dd></div>
+          </dl>
+          <button type="button" data-example="c28-037" data-company="CJ프레시웨이">백석대와 기업별 결과 직접 보기 →</button>
+        </div>
+        <h4>검색표에서 만나는 말</h4>
+        <dl class="plain-words">
+          <div><dt>시행계획과 모집요강</dt><dd>시행계획은 미리 발표한 계획이에요. 지원할 때는 해당 학년도의 모집요강과 그 뒤에 나온 수정 공지를 함께 봐요.</dd></div>
+          <div><dt>전형과 대표 전형</dt><dd>전형은 학생을 뽑는 방법이에요. 한 학과가 여러 방법으로 뽑으면 목록의 평가방법은 그중 한 가지예요. 상세에서 내가 지원할 전형을 골라요.</dd></div>
+          <div><dt>교과와 종합</dt><dd>학생부교과전형은 주로 학교 성적을 보고, 학생부종합전형은 성적과 수업에서 한 활동 등을 함께 살펴봐요. 정확한 평가 항목은 전형마다 달라요.</dd></div>
+          <div><dt>수능최저</dt><dd>합격하려면 넘어야 하는 수능 성적 기준이에요. ‘없음’이어도 수능에 꼭 응시해야 하거나 장학금에 별도 점수 조건이 있을 수 있어요.</dd></div>
+          <div><dt>서류 100% (3배수)</dt><dd>예를 들어 10명을 뽑는다면 1단계에서 서류만 보고 30명 정도를 다음 단계로 보내요. 최종 합격은 다음 평가까지 끝나야 정해져요.</dd></div>
+          <div><dt>2026 70% 컷</dt><dd>최종 등록자를 성적순으로 놓았을 때 70% 지점의 성적이에요. 100명이라면 약 70번째예요. 합격 확률 70%라는 뜻은 아니에요. 과거 9등급제 값과 지금의 5등급제 내신을 그대로 비교하지 마세요.</dd></div>
+          <div><dt>0명 · ‘-’ · 배분 전</dt><dd>지원 0명은 원서를 낸 사람이 없었다는 기록이에요. ‘-’는 그 칸에 보여 줄 개별 수치가 없다는 뜻이에요. ‘배분 전’은 공동 계획만 있어 학과별 인원을 나눠 표시할 수 없을 때 써요.</dd></div>
+        </dl>
+      </section>
+      <section id="guideApply" tabindex="-1" hidden>
         <h3>고등학교에서 어떻게 준비할까?</h3>
+        <p>‘좋은 회사에 가고 싶다’에서 한 걸음 더 나아가 <strong>어떤 일을 왜 해 보고 싶은지</strong>부터 찾아봐요.</p>
         <ol class="guide-steps">
           <li><strong>수업에서 관심 직무와 연결되는 질문 찾기</strong>반도체 소재가 궁금하다면 화학 시간에 배운 결합과 물질의 성질을 바탕으로 소재에 따라 전기적 특성이 왜 달라지는지 조사해 보세요. 선택과목은 대학별 권장과목과 지원 요건을 구분해서 보세요.</li>
           <li><strong>지원할 전형을 정확히 고르기</strong>졸업예정자 지원 여부, 학교장 추천, 지역 제한, 수능최저와 면접을 대조하세요. 중앙대 산업보안학과(자연)의 2028 계약정원 7명은 <b>정시 나군</b>에서 선발할 계획이에요. <a data-source="cau-contract-2028">시행계획 33쪽 ↗</a></li>
           <li><strong>기업 공고와 대학 원서 함께 확인하기</strong>기업을 먼저 골라야 하는지, 별도 지원서나 면접이 있는지, 다른 기업과 중복 지원할 수 있는지 보세요. 회사 이름이 같아도 근무지와 직무가 다를 수 있어요.</li>
           <li><strong>면접에서 내 경험으로 답하기</strong>‘왜 이 직무인가요?’, ‘수업이나 탐구에서 예상과 다른 결과가 나왔을 때 어떻게 했나요?’, ‘일과 공부가 겹치면 어떻게 조정할 건가요?’를 연습해 보세요. 실제로 해 본 일과 앞으로 해 볼 일을 구분해서 말하세요.</li>
         </ol>
-        <h4>2028학년도 개설 추진 소식</h4>
-        <p>아래 두 협약은 대학이 발표한 추진 계획이에요. 이 검색기의 모집단위 수에 포함하지 않았어요.</p>
+        <h4>면접에서 말할 내용을 세 문장으로 정리해 봐요</h4>
+        <div class="guide-note"><b>내가 한 일</b>　수업에서 ___이 궁금해서 ___을 해 봤어요.<br><b>생각이 달라진 점</b>　예상과 달리 ___이 나와서 ___을 다시 확인했어요.<br><b>다음에 배울 것</b>　이 경험을 바탕으로 ___ 직무에 필요한 ___을 배우고 싶어요.</div>
+        <p>빈칸에는 실제로 해 본 일을 넣으세요. 아직 해 보지 않았다면 앞으로 배우고 싶은 내용이라고 말해도 좋아요.</p>
+        <h4>원서 쓰기 전, 어디에 물어볼까?</h4>
+        <ul><li><b>입학처</b>에는 “제가 지원할 캠퍼스와 전형에서 추천서나 별도 원서가 필요한가요?”</li><li><b>학과 사무실</b>에는 “회사 면접에서 떨어지거나 중간에 퇴사하면 학교는 계속 다닐 수 있나요?”</li><li><b>기업 담당자</b>에게는 “실제 근무지와 하는 일, 수업이 있는 날의 퇴근 시간은 어떻게 되나요?”</li></ul>
+        <h4>새로 추진 중인 계약학과</h4>
+        <p>아래 세 대학은 개설을 추진 중이에요. 발표한 규모는 목표 인원이며 검색 결과의 모집단위 수에는 포함하지 않았어요.</p>
         <ul class="guide-news">
-          <li><a href="https://www.pusan.ac.kr/news/CMS/Board/Board.do?board_seq=1510793&amp;mCode=MN001&amp;mode=view&amp;news_ho=958&amp;temp_data1=958" target="_blank" rel="noopener noreferrer">부산대와 한화그룹 ↗</a> 채용조건형 학부 과정 개설을 추진해요. 기존 LG전자 스마트가전공학과와 구분하세요.</li>
-          <li><a href="https://www.hannam.ac.kr/kor/community/community_01_2.html?isGongjiPostList=N&amp;pPostNo=202474" target="_blank" rel="noopener noreferrer">한남대와 대전방산사업협동조합 ↗</a> 국방 첨단 분야의 기업 채용 연계를 추진해요. 승인 일정에 따라 모집 시기가 달라질 수 있어요.</li>
+          <li data-keywords="한화에어로스페이스 한화오션 한화엔진"><a href="https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1510489&amp;mCode=MN114&amp;mgr_seq=16&amp;mode=view&amp;page=4" target="_blank" rel="noopener noreferrer">부산대와 한화그룹 ↗</a> 채용조건형 학부 과정 개설을 추진해요. 기존 LG전자 스마트가전공학과와 구분하세요.</li>
+          <li data-keywords="국방 방산"><a href="https://www.hannam.ac.kr/kor/community/community_01_2.html?pPageNo=3&amp;pPostNo=202474&amp;pRowCount=12" target="_blank" rel="noopener noreferrer">한남대와 대전방산사업협동조합 ↗</a> 국방 첨단 분야에서 2028학년도 신입생 20명 모집을 목표로 해요. 승인 일정에 따라 시기가 달라질 수 있어요.</li>
+          <li data-keywords="앰코"><a href="https://today.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&amp;boardID=146&amp;key=17712" target="_blank" rel="noopener noreferrer">전남대와 삼성전자·앰코코리아 ↗</a> 삼성전자 40명, 앰코코리아 10명 규모의 채용조건형 과정을 추진해요. 기존 여수캠퍼스 조기취업형 4개 학과와 구분하세요.</li>
         </ul>
       </section>
-      <section id="guideQuestions" tabindex="-1">
+      <section id="guideQuestions" tabindex="-1" hidden>
         <h3>자주 묻는 질문</h3>
+        <p>궁금한 문장을 눌러 보세요. 같은 유형이라도 학교와 회사가 정한 조건은 달라요.</p>
+        <details><summary>조기취업형은 입학하자마자 월급이 나오나요?</summary><p>채용 약속을 한 날과 일하기 시작하는 날은 달라요. 한국기술교육대의 예처럼 1학년은 학교에서 공부하고 2학년부터 일하는 경우가 있어요. 근로계약서에서 근무 시작일과 급여 지급일을 확인하세요.</p></details>
+        <details><summary>회사 대신 대학만 골라서 지원해도 되나요?</summary><p>입시 때 기업까지 정하는 곳이 있어요. 모집요강의 ‘지원 방법’과 참여기업 공고를 같이 보세요. 선택할 회사 수와 회사별 제출 서류, 면접 날짜를 표시해 두세요.</p></details>
+        <details><summary>수능최저가 없으면 수능을 안 봐도 되나요?</summary><p>원광대 군사학과는 2028학년도 수시 계획상 입학 수능최저가 없어도 수능을 봐야 해요. ‘응시 필수’와 ‘몇 등급 이내’는 다른 조건이에요.</p><button type="button" data-example="c28-071">원광대 군사학과 상세 보기 →</button></details>
         <details><summary>일반학과와 계약학과 중 어디가 더 맞을까요?</summary><p>희망 직무가 뚜렷하고 약속한 지역에서 일할 수 있다면 기업 실습과 지원 조건을 눈여겨보세요. 여러 직무를 경험한 뒤 회사를 고르고 싶다면 같은 전공의 일반학과와 비교해 보세요. 두 곳의 수업 목록과 졸업 후 선택지를 나란히 적어보면 차이가 보여요.</p></details>
         <details><summary>회사에서 받는 돈은 모두 월급인가요?</summary><p>등록금을 지원하는 장학금, 생활비를 돕는 장려금, 일한 대가로 받는 임금은 달라요. 회사에 언제부터 고용되는지, 월급이 얼마인지, 수업이 있는 날의 근무시간은 어떻게 정하는지 근로계약서에서 확인하세요.</p></details>
         <details><summary>회사를 그만두면 대학도 그만둬야 하나요?</summary><p>재직이 학적 유지 조건인 과정은 본인 사유로 퇴사하면 제적될 수 있어요. 폐업이나 구조조정처럼 본인 뜻과 무관한 퇴직에는 다른 기준이 적용될 수 있어요. 퇴사 전에 학과에 학적 유지, 재취업 기한, 등록금 부담을 확인하세요.</p></details>
         <details><summary>휴학이나 전과, 복수전공은 가능한가요?</summary><p>학칙과 계약 조건을 함께 봐야 해요. 휴학에 승인이 필요하거나 전과하면 장학금을 반환해야 하는 경우가 있어요. 군 입대는 학교의 휴학 허가와 회사의 휴직 인정을 각각 확인하세요. <a data-source="koreatech-current-faq">군휴학 사례 ↗</a></p></details>
-        <details><summary>장학금을 두 곳에서 받으면 의무도 두 개인가요?</summary><p>국가장학금과 기업 지원금은 지급 기관이 달라요. 각각의 의무근무 기간과 인정되는 회사, 같은 기간을 동시에 인정해 주는지 따로 물어보세요. 근무기간을 임의로 합치거나 하나로 계산하지 마세요. <a data-source="gachon-current-benefits">가천대 지원 조건 ↗</a></p></details>
+        <details><summary>장학금을 두 곳에서 받으면 의무도 두 개인가요?</summary><p>가천대 조기취업형은 희망사다리 장학금과 3~4학년 기업부담금에 각각 의무근무 조건이 있어요. 어떤 회사에서 일해야 하는지, 같은 기간을 동시에 인정해 주는지 따로 물어보세요. 근무기간을 임의로 합치거나 하나로 계산하지 마세요. <a data-source="gachon-current-benefits">가천대 지원 조건 ↗</a></p></details>
         <details><summary>졸업하고 바로 대학원에 가거나 이직해도 되나요?</summary><p>대학원 진학을 지원하는 과정도 있고, 졸업 직후 입사해야 하는 과정도 있어요. 진학이나 이직이 의무근무를 미루거나 중단하는 사유에 해당하는지, 사전 승인이 필요한지 약정서에서 찾으세요.</p></details>
         <details><summary>작년 70% 컷이 내 합격 기준인가요?</summary><p>과거 등록자 성적의 한 지점이에요. 모집인원과 평가방법이 바뀌면 결과도 달라져요. 2026학년도 9등급제 입결과 내 5등급제 내신을 숫자 그대로 비교하지 마세요. 대학 환산점수도 등급과 단위가 달라요.</p></details>
+        <details><summary>‘의무근무’, ‘반환’, ‘제적’이 무슨 뜻인가요?</summary><p><b>의무근무</b>는 지원을 받는 대신 정해진 곳에서 일정 기간 일하기로 한 약속이에요. 약속을 못 지켜 지원받은 돈을 돌려주는 게 <b>반환</b>이에요. <b>제적</b>은 학교에서 학생 신분을 잃는 거예요. 이 세 가지가 늘 같이 일어나는 건 아니에요. 그만두는 이유와 약정에 따라 달라져요.</p></details>
         <details><summary>기업과 맺는 서류에서 무엇을 봐야 하나요?</summary><p>채용약정서에서 채용을 위한 조건과 취소 사유를, 장학 약정서에서 지원 기간과 반환 범위를, 근로계약서에서 임금·근무시간·근무지·계약기간을 확인하세요. 학교 안내와 다른 부분은 서명 전에 문서로 답을 받아두세요.</p></details>
       </section>
-      <section id="guideCheck" tabindex="-1">
+      <section id="guideCheck" tabindex="-1" hidden>
         <h3>지원 전에 답할 수 있는 질문 <span id="checkCount" role="status"></span></h3>
-        <p>관심 학과 하나를 정하고, 모집요강이나 약정서에서 답을 찾은 항목만 표시하세요. 새로고침하면 표시가 사라져요.</p>
+        <p>관심 학과 하나를 정하고, 모집요강이나 약정서에서 답을 찾은 항목만 표시하세요. 빈칸은 입학처나 학과에 물어볼 질문으로 남겨 두세요. 합격 가능성을 매기는 점수는 아니에요.</p>
+        <progress id="checkProgress" value="0" max="8" aria-label="확인한 질문 수"></progress>
+        <p class="guide-cite">학과 검색에 다녀와도 체크는 남아요. 새로고침하거나 새 상담을 시작하면 지워져요.</p>
         <div id="guideList">
           <label><input type="checkbox">내가 지원하는 모집 시기와 전형명, 지원 자격은 무엇인가?</label>
           <label><input type="checkbox">언제 어떤 기업을 선택하고, 어느 지역에서 어떤 일을 하는가?</label>
@@ -110,28 +196,38 @@ __STYLES__
           <label><input type="checkbox">졸업 후 어디에서 몇 년을 일하고, 진학이나 휴직은 가능한가?</label>
           <label><input type="checkbox">자퇴나 퇴사 때 학적은 어떻게 되고, 누구에게 얼마를 반환하는가?</label>
         </div>
-        <div class="guide-end"><button type="button" id="clearChecks">점검표 비우기</button><button type="button" data-back-catalog class="primary">학과 검색으로 돌아가기</button></div>
+        <div class="guide-end"><button type="button" id="clearChecks">점검표 비우기</button></div>
       </section>
+      <div class="guide-pager"><button type="button" id="prevTopic"></button><button type="button" id="nextTopic" class="primary"></button></div>
     </div>
   </div>
 </article>
-<div class="layout" id="catalogPanel"><aside class="filter-panel" aria-label="계약학과 검색 조건"><form id="filters" autocomplete="off">
-<div class="basic-filters"><div><label for="query">대학·학과·전형·직무 검색</label><input id="query" type="search" placeholder="예: 자동차, 반도체, 뷰티" maxlength="80"></div>
+<div class="layout" id="catalogPanel" data-view="cards"><aside class="filter-panel" aria-label="계약학과 검색 조건"><form id="filters" autocomplete="off">
+<div class="type-choices" role="group" aria-label="계약학과 유형별로 보기">
+<button type="button" data-filter-kind="" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" class="symbol" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>전체 유형 <b></b></span><small>모든 학과 둘러보기</small></button>
+<button type="button" data-filter-kind="early" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="symbol" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 11q10 5 20 0M12 13v3"/></svg><span>조기취업형 <b></b></span><small>대학을 다니며 일해요</small></button>
+<button type="button" data-filter-kind="employment" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="symbol" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 21h18M5 21V3h10v18m0-12h5v12M8 7h.5m3 0h.5M8 11h.5m3 0h.5M9 21v-5h2v5"/></svg><span>기업 채용조건형 <b></b></span><small>채용 조건을 갖춰 입사해요</small></button>
+<button type="button" data-filter-kind="military" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="symbol" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 2q5 3.5 9 3v6q0 7-9 11-9-4-9-11V5q4 .5 9-3Z"/><path d="m12 7 1.4 2.8 3.1.4-2.2 2.2.5 3.1-2.8-1.4-2.8 1.4.5-3.1-2.2-2.2 3.1-.4Z" stroke-width="1.4"/></svg><span>군 협약형 <b></b></span><small>장교로 일할 준비를 해요</small></button>
+<button type="button" data-filter-kind="reference" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true" class="symbol" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>2027 참고자료 <b></b></span><small>올해 모집은 미확인</small></button>
+</div>
+<div class="basic-filters"><div><label for="query">대학·학과·전형·기업·직무 검색</label><input id="query" type="search" placeholder="예: 반도체, 삼성전자, 호텔" maxlength="80"></div>
 <div><label for="field">희망 분야</label><select id="field"><option value="">분야 제한 없음</option></select></div>
 <div><label for="region">대학 소재지</label><select id="region"><option value="">전국</option></select></div>
-<div><label for="kind">계약학과 유형</label><select id="kind"><option value="">전체 유형</option></select></div>
-<div class="filter-actions"><button type="button" id="contractSearch" class="primary">검색</button><button id="reset" type="button" aria-label="검색 조건 초기화">초기화</button></div></div><div class="filter-extras"><details id="moreFilters"><summary>상세 조건</summary><div class="extra-filters"><div class="filter-group" data-component="contract-eligibility"><label class="check"><input id="references" type="checkbox">2027학년도 참고 자료 포함</label><small>2028학년도 모집과 지원 자격이 확인되지 않은 이전 자료입니다.</small></div><div class="filter-group" data-component="contract-work"><label for="work">재학 중 일과 학업 병행</label><select id="work"><option value="">아직 정하지 않음</option><option value="yes">병행할 의향 있음</option><option value="no">병행을 원하지 않음</option></select></div><div class="filter-group" data-component="contract-evaluation"><label for="evaluation">우선 살펴볼 평가방식</label><select id="evaluation"><option value="">전체</option><option value="interview">최종 면접 비중 50% 이상</option><option value="sincerity">성실성을 명시한 면접</option></select></div><div class="filter-group" data-component="contract-extra-options"><label class="check"><input id="noMinimum" type="checkbox">수능최저 없음 확인</label><label class="check"><input id="dorm" type="checkbox">기숙사·주거 확인 필요</label></div><details id="schoolFilters" data-component="contract-school-filters"><summary>성적·출신 고교 정보</summary><div class="school-filter-grid"><div class="filter-group" data-component="contract-grade5"><label for="grade5">5등급제 내신 평균 (상담지 참고)</label><input id="grade5" type="number" min="1" max="5" step="0.01" placeholder="1.00~5.00"></div><div class="filter-group" data-component="contract-school"><label for="school">학생 고교 유형 (상담지 참고)</label><select id="school"><option value="">미입력</option><option>일반고</option><option>자사고·자율고</option><option>과학고·영재학교</option><option>특성화고·마이스터고</option><option>기타</option></select></div><div class="filter-group" data-component="contract-resultSchool"><label for="resultSchool">과거 입결의 출신 고교 유형</label><select id="resultSchool"><option value="">전체 · 미공개 포함</option><option value="general">일반고로 확인된 입결</option><option value="autonomous">자사고·자율고로 확인된 입결</option><option value="science">과학고·영재학교로 확인된 입결</option><option value="unknown">고교 유형 미공개·미확인</option></select></div></div></details></div></details><details class="review-notices"><summary>모집인원·입결 안내</summary>
-<p>수시 인원은 수록 전형 기준입니다. 수능최저 없음 조건을 선택하면 일치하는 전형만 합산합니다. 전남대 4개 학과 공동 90명은 학과별 배분이 확인되지 않아 각각 ‘-’로 표시합니다.</p>
-<p>__APPLICATION_COVERAGE__ 기업별 지원 결과는 상세에서 확인하세요. 2027학년도와 2028학년도의 전형명과 지원 자격이 다를 수 있습니다.</p>
+<div hidden><label for="kind">계약학과 유형</label><select id="kind"><option value="">전체 유형</option></select></div>
+<div class="filter-actions"><button type="button" id="contractSearch" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true" class="symbol" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>검색</button><button id="reset" type="button" aria-label="검색 조건 초기화">초기화</button></div></div><div class="filter-extras"><details id="moreFilters"><summary>상세 조건</summary><div class="extra-filters"><div class="filter-group" data-component="contract-eligibility"><label class="check"><input id="references" type="checkbox">2027학년도 참고 자료 포함</label><small>2028학년도 모집과 지원 자격이 확인되지 않은 이전 자료입니다.</small></div><div class="filter-group" data-component="contract-work"><label for="work">재학 중 일과 학업 병행</label><select id="work"><option value="">아직 정하지 않음</option><option value="yes">병행할 의향 있음</option><option value="no">병행을 원하지 않음</option></select></div><div class="filter-group" data-component="contract-evaluation"><label for="evaluation">우선 살펴볼 평가방식</label><select id="evaluation"><option value="">전체</option><option value="interview">최종 면접 비중 50% 이상</option><option value="sincerity">성실성을 명시한 면접</option></select></div><div class="filter-group" data-component="contract-extra-options"><label class="check"><input id="noMinimum" type="checkbox">수능최저 없음 확인</label><label class="check"><input id="dorm" type="checkbox">기숙사·주거 확인 필요</label></div><details id="schoolFilters" data-component="contract-school-filters"><summary>성적·출신 고교 정보</summary><div class="school-filter-grid"><div class="filter-group" data-component="contract-grade5"><label for="grade5">5등급제 내신 평균 (상담지 참고)</label><input id="grade5" type="number" min="1" max="5" step="0.01" placeholder="1.00~5.00"></div><div class="filter-group" data-component="contract-school"><label for="school">학생 고교 유형 (상담지 참고)</label><select id="school"><option value="">미입력</option><option>일반고</option><option>자사고·자율고</option><option>과학고·영재학교</option><option>특성화고·마이스터고</option><option>기타</option></select></div><div class="filter-group" data-component="contract-resultSchool"><label for="resultSchool">과거 입결의 출신 고교 유형</label><select id="resultSchool"><option value="">전체 · 미공개 포함</option><option value="general">일반고로 확인된 입결</option><option value="autonomous">자사고·자율고로 확인된 입결</option><option value="science">과학고·영재학교로 확인된 입결</option><option value="unknown">고교 유형 미공개·미확인</option></select></div></div></details></div></details><details class="review-notices"><summary>모집인원·입결 안내</summary>
+<button type="button" class="guide-shortcut" data-learn="guideNumbers">경쟁률과 70% 컷 읽는 법 →</button>
+<p>수시 인원은 수록 전형 기준입니다. 수능최저 없음 조건을 선택하면 일치하는 전형만 합산합니다. 전남대 4개 학과 공동 90명은 학과별 인원을 ‘-’로 표시합니다. 서경대 뷰티 2개 학과의 253명은 수시·정시 다군 공동 계획이며 산업체 계약에 따라 모집 여부가 달라집니다.</p>
+<p>__APPLICATION_COVERAGE__ 기업명을 검색하면 2027 수시 지원 결과에 나온 기업도 찾을 수 있습니다. 해당 기업은 2028 협약기업과 다를 수 있습니다. 2027학년도와 2028학년도의 전형명과 지원 자격이 다를 수 있습니다.</p>
 <div id="reviewNotes"></div></details></div><p id="filterNotice" role="status" hidden></p><p id="error" class="error" role="alert"></p>
 </form></aside><section aria-label="계약학과 검색 결과">
-<div class="results-bar"><div class="result-heading"><h2>검색 결과</h2><p id="count" role="status" aria-live="polite"></p></div><p id="applied" class="meta" hidden></p>
+<div class="results-bar" tabindex="-1"><div class="result-heading"><h2>검색 결과</h2><p id="count" role="status" aria-live="polite"></p><button type="button" class="help-numbers" data-learn="guideNumbers" aria-label="모집인원과 경쟁률, 70% 컷 읽는 법" title="숫자 읽는 법">?</button></div><p id="applied" class="meta" hidden></p>
+<div class="view-switch" role="group" aria-label="학과 표시 방식"><button type="button" id="showCards" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" class="symbol" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>카드</button><button type="button" id="showRows" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="symbol" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M10 9v11"/></svg>목록</button></div>
 <div id="compactSort" hidden>
   <label for="sortColumn">정렬</label><select id="sortColumn" aria-label="결과 정렬 기준"></select>
   <button id="sortDirection" type="button" aria-label="정렬 방향 바꾸기">↑</button>
 </div>
 <div class="toolbar"><strong id="pickedCount" tabindex="-1" role="status" aria-live="polite">담은 후보 0개</strong><button id="compare" disabled>후보 비교</button><button id="print" disabled>상담지 인쇄</button><button id="clear" disabled>후보 비우기</button><button id="newConsultation" type="button">새 상담 시작</button></div>
-</div><div id="comparison" tabindex="-1" hidden></div><div class="directory"><div id="results"></div><article id="detail" class="detail" hidden tabindex="-1"></article></div>
+</div><div id="comparison" tabindex="-1" hidden></div><aside id="proposalHint" aria-label="계약학과 개설 추진 소식" hidden></aside><div class="directory"><div id="results"></div><article id="detail" class="detail" hidden tabindex="-1"></article></div>
 
 </section></div></main><section id="printArea" aria-label="인쇄용 계약학과 비교"></section><script>'use strict';
 __SHARED_UI__

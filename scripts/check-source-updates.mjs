@@ -24,7 +24,7 @@ export function publicUrl(value) {
   } catch { return null; }
 }
 
-export function collectSources(office, nationwide, contracts) {
+export function collectSources(office, nationwide, contracts, courses = {}, applications = {}) {
   const found = new Map();
   let rejected = 0;
   const add = (value, group, ref) => {
@@ -54,6 +54,18 @@ export function collectSources(office, nationwide, contracts) {
   for (const [id, source] of Object.entries(contracts.sources || {})) {
     add(source.url, 'contracts', id);
     add(source.noticeUrl, 'contracts-notice', id);
+  }
+  for (const [id, source] of Object.entries(courses.sources || {})) {
+    if (source.archived) continue;
+    for (const key of ['url', 'pageUrl', 'planUrl']) add(source[key], 'course-source', id);
+  }
+  for (const [id, source] of Object.entries(courses.unitSources || {})) {
+    add(source.url, 'course-unit', id);
+    for (const other of source.additional || []) add(other.url, 'course-unit', id);
+  }
+  for (const policy of courses.policies || []) add(policy['공식 원문 URL'], 'course-policy', policy['대학명']);
+  for (const source of Object.values(applications.sources || {})) {
+    if (Number(source.year) === 2027 && source.season === '수시') add(source.url, 'applications-2027', source.university);
   }
   return { sources: [...found.values()].sort((a, b) => a.url.localeCompare(b.url)), rejected };
 }
@@ -357,8 +369,9 @@ async function main() {
     console.log(`Manual official-source monitor (Node 20+). No admissions data updates.\nnode scripts/check-source-updates.mjs [--list] [--match DOMAIN] [--limit N]\n  --out ABSOLUTE_JSON_PATH   Snapshot outside the repository\n  --previous ABSOLUTE_JSON   Previous monitor snapshot (default: scratch latest.json)\n  --retry-failed ABSOLUTE_JSON  Retry only unreachable URLs from that snapshot; partial output\n  --import-audit ABSOLUTE_JSON  Convert r3 audit + complete pages; no network\n  --concurrency 4  --timeout-ms 25000  --max-mb 50\nWindows network/TLS failures retry via system curl with normal certificate verification.\nDefault output directory: ${DEFAULT_DIR}\nHTML bytes can change for unrelated reasons. Candidate years are not document verification.`);
     return;
   }
-  const [office, nationwide, contracts] = await Promise.all(['data/admissions-office-links.json', 'modules/admission-2028/data/nationwide.json', 'modules/contracts-2028/data.json'].map(f => readJson(path.join(PROJECT, f))));
-  const { sources: allSources, rejected } = collectSources(office, nationwide, contracts);
+  const inputs = ['data/admissions-office-links.json', 'modules/admission-2028/data/nationwide.json',
+    'modules/contracts-2028/data.json', 'modules/admission-2028/data/recommended-courses.json', 'data/application-2027.json'];
+  const { sources: allSources, rejected } = collectSources(...await Promise.all(inputs.map(f => readJson(path.join(PROJECT, f)))));
   let sources = allSources.filter(x => !flags['--match'] || x.url.includes(flags['--match']));
   if (flags['--retry-failed'] && (flags['--previous'] || flags['--import-audit'])) throw new Error('Retry selects its own previous snapshot.');
   for (const key of ['--out', '--previous', '--retry-failed', '--import-audit']) if (flags[key] && !path.isAbsolute(flags[key])) throw new Error(`${key} requires an absolute path.`);
