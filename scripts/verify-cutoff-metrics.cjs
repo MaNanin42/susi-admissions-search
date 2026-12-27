@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
-const db=JSON.parse(read('data/cutoff-current.json')),raw=JSON.parse(read('modules/admission-2028/data/nationwide.json')).records;
+const db=JSON.parse(read('data/cutoff-current.json')),raw=require('../modules/admission-2028/scripts/nationwide.cjs').readNationwide().records;
 const {unpack}=require('../modules/admission-2028/scripts/data-codec.cjs');
 const html=read('modules/admission-2028/index.html');
 const built=unpack(JSON.parse(read('modules/admission-2028/explorer-data.json')));

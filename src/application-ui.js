@@ -1,12 +1,12 @@
 // The 2027 view is indexed by published rows. Only an audited one-to-one match
 // can supply a plan ID for quota comparisons or a 2028 counselling candidate.
-const comparablePlans = new Set(APPLICATIONS.plans.filter(Boolean));
+let applicationData, sourceRequest = 0;
 const applicationFields = ['ratioSchool','ratioMajor','ratioTrack'];
 let applicationView = false, applicationRows, applicationTimer;
 
 function applicationResults() {
  if (applicationRows) return applicationRows;
- const {labels, schools, rows, plans} = APPLICATIONS;
+ const {labels, schools, rows, plans} = applicationData;
  const byId = resultRecordIndex();
  const collator = new Intl.Collator('ko', {numeric:true});
  applicationRows = rows.map(([source,campus,major,track,seats,demand,ratio,precision,unit],i)=>{
@@ -82,7 +82,36 @@ function resetApplicationSearch(){
  quickSearch();
  $('quickQuery').focus();
 }
+function cancelSourceRequest() {
+ sourceRequest++;
+ $('applicationLoadStatus').hidden=true;
+ $('showApplications').removeAttribute('aria-busy');
+}
+function requestSource(view, apply) {
+ cancelSourceRequest();
+ if (view!=='applications'||applicationData) { apply(); return; }
+ const turn=sourceRequest, status=$('applicationLoadStatus');
+ status.textContent='2027 경쟁률을 불러오는 중…';
+ status.hidden=false;
+ $('showApplications').setAttribute('aria-busy','true');
+ loadApplications().then(data=>{
+  if(turn!==sourceRequest)return;
+  applicationData=data;
+  cancelSourceRequest();
+  apply();
+ },()=>{
+  if(turn!==sourceRequest)return;
+  cancelSourceRequest();
+  status.textContent='2027 경쟁률을 열지 못했습니다. ';
+  const retry=node('button','다시 시도');
+  retry.type='button';
+  retry.addEventListener('click',()=>requestSource(view,apply));
+  status.append(retry);
+  status.hidden=false;
+ });
+}
 function setSourceView(view) {
+ cancelSourceRequest();
  clearTimeout(applicationTimer);
  applicationView=view==='applications';
  $('explorerApp').classList.toggle('applications-view',applicationView);
@@ -99,7 +128,7 @@ function setSourceView(view) {
 function setupYearSearch() {
  for(const [id,view] of [['showApplications','applications'],['showPlans','plans']]){
   $(id).addEventListener('click',()=>{
-   if (applicationView===(view==='applications')) return;
+   if (applicationView===(view==='applications')) { cancelSourceRequest(); return; }
    if (applicationView && !$('quickQuery').value.trim()) {
     const terms=applicationFields.map(id=>$(id).value.trim()).filter(Boolean);
     if(terms.length){
@@ -108,8 +137,7 @@ function setupYearSearch() {
      planRequest=null;
     }
    }
-   setSourceView(view);
-   quickSearch();
+   requestSource(view,()=>{setSourceView(view);quickSearch()});
   });
  }
  $('applicationOptions').addEventListener('click',()=>{

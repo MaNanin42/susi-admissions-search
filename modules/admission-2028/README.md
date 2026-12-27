@@ -6,7 +6,7 @@
 
 - 전체 22,782건 중 보관 1,031건을 제외한 21,751건이 현행 자료입니다. 공식 확인은 20,185건(92.80%), 추가조사 필요는 1,566건입니다. 과거 입결 원본은 16,412행입니다.
 - 기본 검색은 2028 확인 자료만 표시합니다. 별도 계약학과와 명시적 정시 항목은 제외합니다. 전체 모집정보는 30건씩 이어서 표시하고 조건별 후보는 일반·특별 각각 최대 10건입니다.
-- 2027 수시 원본 28,362행의 사전·행·비교 가능한 계획 ID는 `explorer-data.json`의 `applications`에 담습니다. 루트와 모듈에서 같은 자료를 중복 로드하지 않습니다. 로컬 전용 `offline.html`도 같은 통합 자료를 포함합니다.
+- 2027 수시 원본 28,362행의 사전·행·비교 가능한 계획 ID는 `application-data.json`에 담습니다. 이 파일은 2027 경쟁률 전체 또는 해당 연도 바로가기를 처음 열 때 불러오며, 실패하면 기존 2028 화면에서 다시 시도할 수 있습니다. `explorer-data.json`의 `comparable`은 2028 모집인원 증감 계산에 필요한 행 위치 목록입니다. 루트와 모듈에서 같은 자료를 중복 로드하지 않습니다. 로컬 전용 `offline.html`도 같은 통합 자료를 포함합니다.
 - `scripts/application-catalog.mjs`(저장소 루트)는 기존 지원 현황 연결을 검토하여 일대일 증감 비교 대상을 선별합니다. 122개 대학 10,701건 중 증원 1,885건, 유지 7,267건, 감원 1,549건입니다. 비교 보류는 17,661건입니다. 증감 집계는 전형·모집단위 조합 수입니다.
 - 2027 수시 결과 연결은 전체 데이터 기준 18,559건입니다. 원광대·경운대의 이전 확인값은 표시를 구분합니다. 3개년 비교는 2026 등급 70% 컷, 2027 최종 경쟁률, 2028 공식 인원이 모두 있어야 하며 환산점수와 별도 산식은 제외합니다.
 - `courses.html`은 권장과목과 미지정 안내 등 1,352건 및 56개 정책을 제공합니다. 과목명 복수 검색은 모든 검색어가 들어간 항목을 찾습니다.
@@ -16,7 +16,8 @@
 ```text
 index.html                 # 정적 실행 파일
 src/index.template.html    # 데이터·UI 삽입 전 템플릿
-data/nationwide.json       # 현재 2028 탐색 데이터
+data/nationwide/           # 권역별 JSON 8개와 manifest.json
+scripts/nationwide.cjs     # 순서 복원·검증·분할
 data/verification.json     # 통합 검증 결과
 scripts/real-ui.js         # 후보·지원자격·필터 로직
 scripts/grade-ui.js        # 과목별 내신 입력 로직
@@ -25,11 +26,14 @@ scripts/verify.cjs         # 통합 회귀 검사
 ```
 
 ```powershell
+node modules/admission-2028/scripts/nationwide.cjs check
 node modules/admission-2028/scripts/build.mjs --check
 node modules/admission-2028/scripts/verify.cjs
 ```
 
-학생 입력은 서버·외부 API·텔레메트리·브라우저 영구 저장소로 전송하거나 저장하지 않습니다. `data/nationwide.json`에는 공개 입시자료만 포함하며, 로컬 원본 CSV의 절대경로는 제거하고 SHA-256만 보존합니다.
+전국 자료 갱신 시 저장소 루트에서 `node modules/admission-2028/scripts/nationwide.cjs merge tmp/nationwide.json`으로 기존 자료를 새 파일에 복원할 수 있습니다. 먼저 Git에서 제외한 `tmp` 폴더가 있는지 확인합니다. 원본의 행·메타데이터를 함께 갱신한 뒤 같은 명령의 `merge` 대신 `split`을 사용해 분할하고 `node scripts/check-all.mjs --build`를 실행합니다. 소속 지역이 미확정인 행은 `unassigned.json`에서 원래의 후보 지역을 유지합니다.
+
+학생 입력은 서버·외부 API·텔레메트리·브라우저 영구 저장소로 전송하거나 저장하지 않습니다. `data/nationwide/`에는 공개 입시자료만 포함하며, 로컬 원본 CSV의 절대경로는 제거하고 SHA-256만 보존합니다.
 
 ## 상담 기능 개선 (2026-10-03 배포 대상)
 

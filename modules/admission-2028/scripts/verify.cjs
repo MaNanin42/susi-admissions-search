@@ -5,7 +5,7 @@ const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8').replace(/\r\n/g, '\n');
-const data = JSON.parse(fs.readFileSync(path.join(root, 'data', 'nationwide.json'), 'utf8'));
+const data = require('./nationwide.cjs').readNationwide();
 const {linkBaseline}=require('./link-baseline.cjs');
 const baseline=JSON.parse(fs.readFileSync(path.join(root,'..','..','data','baseline','admissions.json'),'utf8'));
 const baselineLinks=linkBaseline(data.records,baseline);
@@ -309,13 +309,15 @@ test('three-year comparison requires ordinary 2026 grade, final 2027 ratio and o
 
 test('combined search keeps all applications, applies numeric filters and leaves missing values last',()=>{
  const {context:c}=candidateContext();
- c.APPLICATIONS=JSON.parse(fs.readFileSync(path.join(root,'explorer-data.json'),'utf8')).applications;
+ c.APPLICATIONS=JSON.parse(fs.readFileSync(path.join(root,'application-data.json'),'utf8'));
+ c.comparablePlans=new Set(c.APPLICATIONS.plans.filter(Boolean));
  c.window={};c.window.parent=c.window;
  vm.runInContext(fs.readFileSync(path.join(root,'../../src/shared-ui.js'),'utf8'),c);
  c.AdmissionsUI=c.window.AdmissionsUI;
  const inputs={ratioSchool:{value:''},ratioMajor:{value:''},ratioTrack:{value:''}};
  c.$=id=>inputs[id];
  vm.runInContext(applicationUi,c);
+ vm.runInContext('applicationData=APPLICATIONS;',c);
  const rows=c.applicationMatches({programQuery:''});
  assert.equal(rows.length,28362);
  assert.equal(rows.filter(d=>c.matchesLimits(d,'zero','')).length,227);

@@ -13,7 +13,7 @@ const current=manifest.flatMap(f=>read(path.join(audit,'current-cutoff',f.file))
 const index=new Map();for(const r of current){const k=key(r.university,r.department,r.admission_type,r.highschool_type,r.year);if(!index.has(k))index.set(k,[]);index.get(k).push(r)}
 const fields=['grade_50_cut','grade_70_cut','perfect_score','convert_50_cut','convert_70_cut','recruitment_count','competition_rate'];
 function lookup(k){const found=index.get(k)||[];if(!found.length)return {status:'unmatched'};if(new Set(found.map(r=>JSON.stringify(fields.map(f=>r[f])))).size!==1)return {status:'ambiguous',sourceIds:found.map(r=>r.id)};const r=found[0];return {status:'matched',sourceIds:found.map(r=>r.id),year:Number(r.year),university:r.university,major:r.department,category:r.highschool_type,track:r.admission_type,grade50:n(r.grade_50_cut),grade70:n(r.grade_70_cut),perfectScore:n(r.perfect_score),point50:n(r.convert_50_cut),point70:n(r.convert_70_cut),quota:n(r.recruitment_count),ratio:n(r.competition_rate),source:'https://cutoff.co.kr/susi.php',reviewed:'2026-10-09',raw:Object.fromEntries(fields.map(f=>[f,r[f]]))}}
-const data=read(path.join(root,'modules/admission-2028/data/nationwide.json'));
+const data=require('../modules/admission-2028/scripts/nationwide.cjs').readNationwide();
 const baseline=read(path.join(root,'data/baseline/admissions.json'));
 const contracts=read(path.join(root,'modules/contracts-2028/data.json'));
 const sourceCache=new Map();

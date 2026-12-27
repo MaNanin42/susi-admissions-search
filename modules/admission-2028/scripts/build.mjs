@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import codec from './data-codec.cjs';
+import nationwide from './nationwide.cjs';
 import baselineLinker from './link-baseline.cjs';
 import catalog from '../../contracts-2028/student-catalog.cjs';
 import { applicationCatalog } from '../../../scripts/application-catalog.mjs';
@@ -10,11 +11,10 @@ import applicationLinker from '../../../scripts/link-application-2027.cjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const templatePath = path.join(root, 'src', 'index.template.html');
-const dataPath = path.join(root, 'data', 'nationwide.json');
 const outputPath = path.join(root, 'index.html');
 
 const template = fs.readFileSync(templatePath, 'utf8').replace(/\r\n/g, '\n');
-const dataset = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+const dataset = nationwide.readNationwide();
 const baseline = JSON.parse(fs.readFileSync(path.join(root, '..', '..', 'data', 'baseline', 'admissions.json'), 'utf8'));
 const baselineLinks = baselineLinker.linkBaseline(dataset.records, baseline);
 dataset.records = dataset.records.map(record => baselineLinks.links[record.id] ? {...record, baseline2026: baselineLinks.links[record.id]} : record);
@@ -49,9 +49,15 @@ const courseUi=fs.readFileSync(path.join(root,'scripts','course-ui.js'),'utf8').
 // undefined properties, nulls and numeric values before transport encoding.
 const applicationUi=fs.readFileSync(path.join(sharedRoot,'application-ui.js'),'utf8').replace(/\r\n/g,'\n');
 const packed=codec.pack(JSON.parse(JSON.stringify(dataset.records)));
-packed.applications=JSON.parse(applicationCatalog(applicationData,dataset.records));
-const dataText=JSON.stringify(packed);
-const dataVersion=createHash('sha256').update(dataText).digest('hex').slice(0,16);
+const applications=JSON.parse(applicationCatalog(applicationData,dataset.records));
+// Keep only the row positions needed for quota differences in the default view.
+const comparable=new Set(applications.plans.filter(Boolean));
+packed.comparable=dataset.records.flatMap((d,i)=>comparable.has(d.id)?[i]:[]);
+if(packed.comparable.length!==comparable.size)throw Error('Comparable plan index mismatch');
+const versionOf=text=>createHash('sha256').update(text).digest('hex').slice(0,16);
+const dataText=JSON.stringify(packed),dataVersion=versionOf(dataText);
+const applicationText=JSON.stringify({dataVersion,...applications});
+const applicationVersion=versionOf(applicationText);
 const dataLoader=fs.readFileSync(path.join(root,'scripts','data-loader.js'),'utf8').replace(/\r\n/g,'\n');
 const payload = [
   `const HIGHSCHOOL_CONTEXT=${JSON.stringify(highschoolContext).replace(/</g,'\\u003c')};`,
@@ -66,19 +72,21 @@ const generated = withShared(template)
   .replace('__DATA_CODEC__', ()=>codec.unpack.toString())
   .replace('__DATA_LOADER__', ()=>dataLoader)
   .replace('__DATA_URL__', 'explorer-data.json?v='+dataVersion)
+  .replace('__DATA_VERSION__',dataVersion)
+  .replace('__APPLICATION_URL__','application-data.json?v='+applicationVersion)
   .replace('__DATA_COUNT__', String(dataset.records.length))
   .replace('__APPLICATION_COUNT__', String(applicationData.records.length))
   .replace('__APPLICATION_UI__', ()=>applicationUi)
   .replace('__GRADE_UI__', gradeUi)
   .replace('__REAL_UI__', realUi);
 
-for (const placeholder of ['__REAL_DATA__', '__APPLICATION_COUNT__', '__APPLICATION_UI__', '__GRADE_UI__', '__REAL_UI__', '__DATA_CODEC__', '__DATA_LOADER__', '__DATA_URL__', '__DATA_COUNT__']) {
+for (const placeholder of ['__REAL_DATA__', '__APPLICATION_URL__', '__DATA_VERSION__', '__APPLICATION_COUNT__', '__APPLICATION_UI__', '__GRADE_UI__', '__REAL_UI__', '__DATA_CODEC__', '__DATA_LOADER__', '__DATA_URL__', '__DATA_COUNT__']) {
   if (generated.includes(placeholder)) throw new Error(`build placeholder remains: ${placeholder}`);
 }
 
 const courseTemplate=fs.readFileSync(path.join(root,'src','courses.template.html'),'utf8').replace(/\r\n/g,'\n');
 const courseGenerated=withShared(courseTemplate).replace('__COURSE_DATA__',JSON.stringify(courses).replace(/</g,'\\u003c')).replace('__COURSE_UI__',courseUi);
-for(const [destination,content] of [[outputPath,generated],[path.join(root,'courses.html'),courseGenerated],[path.join(root,'explorer-data.json'),dataText]]){
+for(const [destination,content] of [[outputPath,generated],[path.join(root,'courses.html'),courseGenerated],[path.join(root,'explorer-data.json'),dataText],[path.join(root,'application-data.json'),applicationText]]){
  if(process.argv.includes('--check')){
   if(fs.readFileSync(destination,'utf8').replace(/\r\n/g,'\n')!==content)throw new Error('Generated HTML differs: '+destination);
   console.log('[PASS] build reproduces '+path.relative(root,destination));
@@ -88,7 +96,8 @@ for(const [destination,content] of [[outputPath,generated],[path.join(root,'cour
 // Local Chromium cannot fetch a sibling JSON file from a sandboxed file: frame.
 // Build a self-contained copy from the same serialized records, outside the web path.
 const localPath=path.join(root,'offline.html');
-const localHtml=generated.replace('<body>',()=>'<body><script type="application/json" id="localExplorerData">'+dataText.replace(/</g,'\\u003c')+'</script>');
+const embed=(id,text)=>'<script type="application/json" id="'+id+'">'+text.replace(/</g,'\\u003c')+'</script>';
+const localHtml=generated.replace('<body>',()=>'<body>'+embed('localExplorerData',dataText)+embed('localApplicationData',applicationText));
 if(localHtml===generated)throw new Error('Offline explorer insertion failed');
 if(process.argv.includes('--check')){
  if(fs.existsSync(localPath)&&fs.readFileSync(localPath,'utf8').replace(/\r\n/g,'\n')!==localHtml)throw new Error('Offline explorer differs from web build');

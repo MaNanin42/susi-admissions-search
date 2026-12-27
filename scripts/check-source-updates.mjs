@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Manual public-source monitoring. Never persists response bodies or updates admissions data.
 import fs from 'node:fs/promises';
+import nationwide from '../modules/admission-2028/scripts/nationwide.cjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -369,9 +370,10 @@ async function main() {
     console.log(`Manual official-source monitor (Node 20+). No admissions data updates.\nnode scripts/check-source-updates.mjs [--list] [--match DOMAIN] [--limit N]\n  --out ABSOLUTE_JSON_PATH   Snapshot outside the repository\n  --previous ABSOLUTE_JSON   Previous monitor snapshot (default: scratch latest.json)\n  --retry-failed ABSOLUTE_JSON  Retry only unreachable URLs from that snapshot; partial output\n  --import-audit ABSOLUTE_JSON  Convert r3 audit + complete pages; no network\n  --concurrency 4  --timeout-ms 25000  --max-mb 50\nWindows network/TLS failures retry via system curl with normal certificate verification.\nDefault output directory: ${DEFAULT_DIR}\nHTML bytes can change for unrelated reasons. Candidate years are not document verification.`);
     return;
   }
-  const inputs = ['data/admissions-office-links.json', 'modules/admission-2028/data/nationwide.json',
-    'modules/contracts-2028/data.json', 'modules/admission-2028/data/recommended-courses.json', 'data/application-2027.json'];
-  const { sources: allSources, rejected } = collectSources(...await Promise.all(inputs.map(f => readJson(path.join(PROJECT, f)))));
+  const inputs = ['data/admissions-office-links.json','modules/contracts-2028/data.json',
+    'modules/admission-2028/data/recommended-courses.json','data/application-2027.json'];
+  const [offices,contracts,courses,applications] = await Promise.all(inputs.map(f => readJson(path.join(PROJECT,f))));
+  const { sources: allSources, rejected } = collectSources(offices,nationwide.readNationwide(),contracts,courses,applications);
   let sources = allSources.filter(x => !flags['--match'] || x.url.includes(flags['--match']));
   if (flags['--retry-failed'] && (flags['--previous'] || flags['--import-audit'])) throw new Error('Retry selects its own previous snapshot.');
   for (const key of ['--out', '--previous', '--retry-failed', '--import-audit']) if (flags[key] && !path.isAbsolute(flags[key])) throw new Error(`${key} requires an absolute path.`);

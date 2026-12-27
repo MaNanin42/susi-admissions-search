@@ -18,7 +18,7 @@ const rows = manifest.flatMap(f => {
 if (manifest.some(f => !f.region || !f.university) || rows.length < 50000) throw Error('Incomplete public snapshot');
 const payload = read(path.join(root, 'data/cutoff-current.json'));
 if (manifest.length < payload.summary.campuses || new Set(manifest.map(f => [f.region,f.university].join('|'))).size !== manifest.length) throw Error('Missing or duplicate campus in snapshot');
-const national = read(path.join(root, 'modules/admission-2028/data/nationwide.json')).records;
+const national = require('../modules/admission-2028/scripts/nationwide.cjs').readNationwide().records;
 const baseline = read(path.join(root, 'data/baseline/admissions.json'));
 const norm = s => String(s || '').normalize('NFKC').replace(/[\s·ㆍ・]/g, '').toLowerCase();
 const track = s => norm(s).replace(/^(?:학생부)?(?:교과|종합)\((.*)\)$/, '$1').replace(/전형$/, '').replace(/^do-dream$/, 'dodream');

@@ -5,7 +5,8 @@ const sourceRoot=process.argv[2],output=process.argv[3];
 if(!sourceRoot||!output)throw Error('Usage: node scripts/audit-cutoffs.cjs <public cutoff folder> <audit output folder>');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
-const data=read('modules/admission-2028/data/nationwide.json'),baseline=read('data/baseline/admissions.json'),contracts=read('modules/contracts-2028/data.json');
+const nationwide=require('../modules/admission-2028/scripts/nationwide.cjs');
+const data=nationwide.readNationwide(),baseline=read('data/baseline/admissions.json'),contracts=read('modules/contracts-2028/data.json');
 const files=new Map(),rows=[];
 const number=s=>/^\d+(?:\.\d+)?$/.test(String(s).trim())?Number(s):null;
 function sourceCheck(r){
@@ -38,7 +39,7 @@ for(const r of contracts.records){
  for(const [i,h] of r.history.entries())rows.push({dataset:'contracts',id:r.id,historyIndex:i,uni:r.uni,major:r.major,...h,status:h.sourceType==='official'?'previous-official-evidence-not-rechecked':'secondary-source-unverified',officialResultStatus:'unverified'});
 }
 const counts={};for(const r of rows){const k=r.dataset+':'+r.status;counts[k]=(counts[k]||0)+1;}
-const report={scope:'Source transcription checks and row inventory; not a certification of official result accuracy',inputs:Object.fromEntries(['modules/admission-2028/data/nationwide.json','data/baseline/admissions.json','modules/contracts-2028/data.json'].map(p=>[p,hash(path.join(root,p))])),denominators:{nationwide:data.records.length,active:data.records.filter(r=>!r.legacyDisposition2028).length,baseline:baseline.length,contracts:contracts.records.length,auditEntries:rows.length,sourceFiles:files.size},counts,rows};
+const report={scope:'Source transcription checks and row inventory; not a certification of official result accuracy',inputs:Object.fromEntries([...nationwide.files.map(f=>'modules/admission-2028/data/nationwide/'+f),'data/baseline/admissions.json','modules/contracts-2028/data.json'].map(p=>[p,hash(path.join(root,p))])),denominators:{nationwide:data.records.length,active:data.records.filter(r=>!r.legacyDisposition2028).length,baseline:baseline.length,contracts:contracts.records.length,auditEntries:rows.length,sourceFiles:files.size},counts,rows};
 fs.mkdirSync(output,{recursive:true});fs.writeFileSync(path.join(output,'row-audit.json'),JSON.stringify(report,null,2)+'\n');
 fs.writeFileSync(path.join(output,'source-inventory.json'),JSON.stringify([...files].map(([file,v])=>({file,sha256:v.sha256})),null,2)+'\n');
 console.log(JSON.stringify({denominators:report.denominators,counts},null,2));

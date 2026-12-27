@@ -484,6 +484,7 @@ button:disabled { cursor: default; }
  #explorerApp.applications-view #step0 {display:none}
  #explorerApp #compareBar {display:flex;gap:10px;align-items:center;justify-content:space-between;padding-top:12px}
  #explorerApp #resultPager[hidden],#explorerApp .compact-sort[hidden] {display:none!important}
+ #explorerApp #applicationLoadStatus {font-size:14px;color:#155f61;word-break:keep-all}
  #explorerApp #applicationNotice {font-size:13px;color:#445f77;line-height:1.45;word-break:keep-all}
  #explorerApp .compare-limits {display:flex;align-items:center;gap:8px}
  #explorerApp .compare-limits label {min-width:0;margin:0}
@@ -579,6 +580,7 @@ button:disabled { cursor: default; }
  <button type="button" data-scope="linked" aria-pressed="false" aria-controls="results" title="2027 수시 최종 경쟁률이 있는 모집단위·전형">2027 경쟁률 연결 <strong>0</strong></button>
  <button type="button" data-scope="complete" aria-pressed="false" aria-controls="results" aria-describedby="evidenceDefinition" title="2026 등급 70% 컷 · 2027 수시 최종 경쟁률 · 2028 모집계획 인원">3개년 비교 가능 <strong>0</strong></button>
 </div>
+<span id="applicationLoadStatus" role="status" aria-live="polite" hidden></span>
 <span id="applicationNotice" hidden>2027 수시 최종 지원 현황 · 2028 계획 미연결 자료 포함</span>
 <div class="compare-limits">
  <label><span class="sr-only">2027 경쟁률 구간</span><select id="ratioRange">
@@ -651,9 +653,14 @@ button:disabled { cursor: default; }
 })();
 
 function unpack(payload) {
-  if (!payload || payload.version !== 1 || !Array.isArray(payload.strings) || !Array.isArray(payload.shapes)) throw new Error('지원하지 않는 데이터 형식');
+  if (!payload || payload.version !== 2 || !Array.isArray(payload.strings) || !Array.isArray(payload.shapes)) throw new Error('지원하지 않는 데이터 형식');
   const {strings, shapes} = payload;
   function decode(item) {
+    if (typeof item === 'number' && item < 0) {
+      const i = -item - 1;
+      if (!Number.isSafeInteger(i) || typeof strings[i] !== 'string') throw new Error('잘못된 문자열 참조');
+      return strings[i];
+    }
     if (!Array.isArray(item)) {
       if (item && typeof item === 'object') throw new Error('잘못된 데이터 값');
       return item;
@@ -661,15 +668,56 @@ function unpack(payload) {
     const tag = item[0];
     if (tag === -1) return item.slice(1).map(decode);
     if (tag === -2) {
-      if (item.length !== 2 || !Number.isInteger(item[1]) || typeof strings[item[1]] !== 'string') throw new Error('잘못된 문자열 참조');
-      return strings[item[1]];
+      if (item.length !== 2 || typeof item[1] !== 'number' || !(item[1]<0)) throw new Error('잘못된 음수 값');
+      return item[1];
     }
     if (!Number.isInteger(tag) || tag < 0 || !Array.isArray(shapes[tag]) || shapes[tag].length !== item.length - 1) throw new Error('잘못된 객체 참조');
     return Object.fromEntries(shapes[tag].map((key, i) => [key, decode(item[i + 1])]));
   }
   return decode(payload.data);
 }
-function createExplorerLoader({url, recordCount, applicationCount, initialize, localData}) {
+// File previews embed both documents. On the web, only the active view needs its full data.
+async function readExplorerData(url, local){
+  if(window.location.protocol==='file:'){
+    if(!local)throw new Error('로컬 자료 누락');
+    return JSON.parse(local.textContent);
+  }
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 60000);
+  try {
+    const response = await fetch(url, {method: 'GET', credentials: 'omit', signal: controller.signal});
+    if(!response.ok)throw new Error('자료 응답 오류');
+    return await response.json();
+  } finally { clearTimeout(timeout); }
+}
+
+function applicationLoader(url,local,version,count,comparable){
+  let pending;
+  async function load(){
+    const data=await readExplorerData(url,local);
+    if(data?.dataVersion!==version || !Array.isArray(data.rows) || data.rows.length!==count ||
+       !Array.isArray(data.labels) || data.labels.some(label=>typeof label!=='string') ||
+       !Array.isArray(data.schools) || data.schools.some(s=>!Array.isArray(s)||s.length!==3||
+         !s[0]||!s[1]||s.some(value=>typeof value!=='string')) ||
+       !Array.isArray(data.plans) || data.plans.length!==count)throw new Error('경쟁률 자료 확인 실패');
+    const remaining=new Set(comparable);
+    for(const id of data.plans){
+      if(id!==null&&!remaining.delete(id))throw new Error('경쟁률 연결 불일치');
+    }
+    if(remaining.size)throw new Error('경쟁률 연결 누락');
+    for(const row of data.rows){
+      if(!Array.isArray(row)||row.length!==9||!Number.isInteger(row[0])||!Array.isArray(data.schools[row[0]])||
+         [1,2,3,8].some(i=>!Number.isInteger(row[i])||row[i]<0||row[i]>=data.labels.length)||
+         !Number.isInteger(row[4])||row[4]<=0||!Number.isInteger(row[5])||row[5]<0||
+         !Number.isFinite(row[6])||row[6]<0||![1,2].includes(row[7]))throw new Error('경쟁률 행 오류');
+    }
+    return data;
+  }
+  // Coalesce concurrent switches. Only a failed request may be retried.
+  return ()=>pending??=(load().catch(error=>{pending=null;throw error}));
+}
+
+function createExplorerLoader({url,applicationUrl,dataVersion,recordCount,applicationCount,initialize,localData,localApplications}) {
   const status = document.getElementById('explorerLoadStatus');
   const message = document.getElementById('explorerLoadMessage');
   const retry = document.getElementById('explorerLoadRetry');
@@ -685,27 +733,18 @@ function createExplorerLoader({url, recordCount, applicationCount, initialize, l
     status.hidden = false;
     status.setAttribute('aria-busy', 'true');
     message.textContent = '2028 탐색 자료를 불러오는 중…';
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 60000);
     try {
-      let packed;
-      if (localData && window.location.protocol === 'file:') {
-        packed = JSON.parse(localData.textContent);
-      } else {
-        const response = await fetch(url, {method: 'GET', credentials: 'omit', signal: controller.signal});
-        if (!response.ok) throw new Error('자료 응답 오류');
-        packed = await response.json();
-      }
+      const packed=await readExplorerData(url,localData);
       message.textContent = '검색 준비 중…';
       await new Promise(resolve => setTimeout(resolve, 0));
       const records = unpack(packed);
       if (!Array.isArray(records) || records.length !== recordCount || records.some(row => !row || typeof row.id !== 'string')) throw new Error('자료 확인 실패');
-      const catalog = packed.applications;
-      if (!Array.isArray(catalog?.rows) || catalog.rows.length !== applicationCount ||
-          !Array.isArray(catalog.labels) || !Array.isArray(catalog.schools) ||
-          !Array.isArray(catalog.plans) || catalog.plans.length !== applicationCount) throw new Error('경쟁률 자료 확인 실패');
+      if (!Array.isArray(packed.comparable)||!packed.comparable.every((id,i,list)=>
+          Number.isInteger(id)&&id>=0&&id<records.length&&(!i||id>list[i-1])))throw new Error('비교 자료 확인 실패');
+      const comparable=new Set(packed.comparable.map(i=>records[i].id));
+      if(comparable.size!==packed.comparable.length)throw new Error('중복된 비교 자료');
       started = true;
-      initialize(records, catalog);
+      initialize(records, comparable, applicationLoader(applicationUrl,localApplications,dataVersion,applicationCount,comparable));
       app.hidden = false;
       app.inert = false;
       app.setAttribute('aria-busy', 'false');
@@ -718,7 +757,6 @@ function createExplorerLoader({url, recordCount, applicationCount, initialize, l
       retry.textContent = started ? '새로고침' : '다시 시도';
       retry.hidden = false;
     } finally {
-      clearTimeout(timeout);
       loading = false;
       status.setAttribute('aria-busy', 'false');
     }
@@ -727,7 +765,7 @@ function createExplorerLoader({url, recordCount, applicationCount, initialize, l
   return {load};
 }
 
-function initializeExplorer(DATA, APPLICATIONS){
+function initializeExplorer(DATA, comparablePlans, loadApplications){
 'use strict';
 document.getElementById('openStandalone').hidden=window.self===window.top;
 const $=id=>document.getElementById(id);
@@ -770,13 +808,13 @@ function validateInputs(){if(!$('grade9').checkValidity()){$('error').textConten
 function node(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
 // The 2027 view is indexed by published rows. Only an audited one-to-one match
 // can supply a plan ID for quota comparisons or a 2028 counselling candidate.
-const comparablePlans = new Set(APPLICATIONS.plans.filter(Boolean));
+let applicationData, sourceRequest = 0;
 const applicationFields = ['ratioSchool','ratioMajor','ratioTrack'];
 let applicationView = false, applicationRows, applicationTimer;
 
 function applicationResults() {
  if (applicationRows) return applicationRows;
- const {labels, schools, rows, plans} = APPLICATIONS;
+ const {labels, schools, rows, plans} = applicationData;
  const byId = resultRecordIndex();
  const collator = new Intl.Collator('ko', {numeric:true});
  applicationRows = rows.map(([source,campus,major,track,seats,demand,ratio,precision,unit],i)=>{
@@ -852,7 +890,36 @@ function resetApplicationSearch(){
  quickSearch();
  $('quickQuery').focus();
 }
+function cancelSourceRequest() {
+ sourceRequest++;
+ $('applicationLoadStatus').hidden=true;
+ $('showApplications').removeAttribute('aria-busy');
+}
+function requestSource(view, apply) {
+ cancelSourceRequest();
+ if (view!=='applications'||applicationData) { apply(); return; }
+ const turn=sourceRequest, status=$('applicationLoadStatus');
+ status.textContent='2027 경쟁률을 불러오는 중…';
+ status.hidden=false;
+ $('showApplications').setAttribute('aria-busy','true');
+ loadApplications().then(data=>{
+  if(turn!==sourceRequest)return;
+  applicationData=data;
+  cancelSourceRequest();
+  apply();
+ },()=>{
+  if(turn!==sourceRequest)return;
+  cancelSourceRequest();
+  status.textContent='2027 경쟁률을 열지 못했습니다. ';
+  const retry=node('button','다시 시도');
+  retry.type='button';
+  retry.addEventListener('click',()=>requestSource(view,apply));
+  status.append(retry);
+  status.hidden=false;
+ });
+}
 function setSourceView(view) {
+ cancelSourceRequest();
  clearTimeout(applicationTimer);
  applicationView=view==='applications';
  $('explorerApp').classList.toggle('applications-view',applicationView);
@@ -869,7 +936,7 @@ function setSourceView(view) {
 function setupYearSearch() {
  for(const [id,view] of [['showApplications','applications'],['showPlans','plans']]){
   $(id).addEventListener('click',()=>{
-   if (applicationView===(view==='applications')) return;
+   if (applicationView===(view==='applications')) { cancelSourceRequest(); return; }
    if (applicationView && !$('quickQuery').value.trim()) {
     const terms=applicationFields.map(id=>$(id).value.trim()).filter(Boolean);
     if(terms.length){
@@ -878,8 +945,7 @@ function setupYearSearch() {
      planRequest=null;
     }
    }
-   setSourceView(view);
-   quickSearch();
+   requestSource(view,()=>{setSourceView(view);quickSearch()});
   });
  }
  $('applicationOptions').addEventListener('click',()=>{
@@ -1551,7 +1617,7 @@ function clearAll(newCounsel=false,focusQuery=true){
  resetYearFilters();
  setSourceView(newCounsel?'plans':applicationView?'applications':'plans');
  planRequest=null;evidenceScope='all';resultSort={key:null,direction:1};$('profile').reset();resetCandidateSelection(newCounsel);invalidateCandidateCache();currentProfile=null;currentCandidateIds.clear();renderPicked();$('appliedFilters').textContent='';$('printSheet').replaceChildren();syncDataMode();$('gradeRows').replaceChildren();gradeRowId=0;addGradeRow();$('children').setCustomValidity('');$('familyMore').hidden=true;syncRegional();$('results').replaceChildren();$('summary').textContent='';$('error').textContent='';document.querySelectorAll('details[open]').forEach(d=>d.open=false);syncSelections();searchCourses();syncQuickControls();render();if(focusQuery)show(0)}
-$('next').addEventListener('click',()=>{if(valid())show(1)});$('back').addEventListener('click',()=>show(0));$('edit').addEventListener('click',()=>show(0));function openResults(){if(applicationView){render();return}if(!valid()){show(0);return}if($('family').checked&&(!$('children').value||!$('children').checkValidity())){show(1);$('children').setCustomValidity('본인을 포함한 자녀 수를 1 이상의 정수로 입력해주세요.');$('children').reportValidity();return}render()}$('recommend').addEventListener('click',openResults);document.querySelectorAll('[data-step]').forEach(button=>button.addEventListener('click',()=>{const step=Number(button.dataset.step);if(step===0)show(0);else if(step===1){if(valid())show(1)}else openResults()}));$('children').addEventListener('input',()=>$('children').setCustomValidity(''));const eligibilityIds=['family','single','basic','near','regional'];
+$('next').addEventListener('click',()=>{if(valid())show(1)});$('back').addEventListener('click',()=>show(0));$('edit').addEventListener('click',()=>show(0));function openResults(){cancelSourceRequest();if(applicationView){render();return}if(!valid()){show(0);return}if($('family').checked&&(!$('children').value||!$('children').checkValidity())){show(1);$('children').setCustomValidity('본인을 포함한 자녀 수를 1 이상의 정수로 입력해주세요.');$('children').reportValidity();return}render()}$('recommend').addEventListener('click',openResults);document.querySelectorAll('[data-step]').forEach(button=>button.addEventListener('click',()=>{const step=Number(button.dataset.step);if(step===0)show(0);else if(step===1){if(valid())show(1)}else openResults()}));$('children').addEventListener('input',()=>$('children').setCustomValidity(''));const eligibilityIds=['family','single','basic','near','regional'];
 function syncRegional(){const enabled=$('regional').checked;$('regionalMore').hidden=!enabled;if(!enabled){$('schoolProvinces').querySelectorAll('input').forEach(x=>x.checked=false);$('regionalSchoolType').value='';$('regionalComplete').checked=false}}
 function clearFamilyCount(){$('familyMore').hidden=!$('family').checked;$('children').value='';$('children').setCustomValidity('')}
 $('eligibilityNone').addEventListener('change',()=>{if($('eligibilityNone').checked){eligibilityIds.forEach(id=>$(id).checked=false);clearFamilyCount();syncRegional()}});
@@ -1565,6 +1631,9 @@ function quickSearch(){
  openResults();
 }
 function findPlan(scope){
+ requestSource(scope.view,()=>applyPlan(scope));
+}
+function applyPlan(scope){
  resetYearFilters();
  setSourceView(scope.view);
  // A new program search resets search restrictions, keeping the student's profile in this frame.
@@ -1590,6 +1659,8 @@ for(const button of $('evidenceFilters').querySelectorAll('button')){
 }
 $('quickField').addEventListener('change',()=>{$('interests').querySelectorAll('input').forEach(i=>i.checked=i.value===$('quickField').value);syncSelections();quickSearch()});
 $('quickRegion').addEventListener('change',()=>{$('regions').querySelectorAll('input').forEach(i=>i.checked=i.value===($('quickRegion').value||'전국'));$('regionMode').value='only';syncSelections();quickSearch()});
+// A delayed year shortcut must not replace a search started while the request was in flight.
+$('profile').addEventListener('input',cancelSourceRequest);
 $('quickQuery').addEventListener('input',()=>{planRequest=null;$('programQuery').value=$('quickQuery').value});$('quickSearch').addEventListener('click',quickSearch);$('applyFilters').addEventListener('click',()=>{quickSearch();if(!$('error').textContent&&(!$('family').checked||($('children').value&&$('children').checkValidity())))$('step2').scrollIntoView({block:'start'})});$('resetFilters').addEventListener('click',()=>{if(applicationView)resetApplicationSearch();else clearAll(false)});$('quickQuery').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();quickSearch()}});
 ['interests','regions','programQuery'].forEach(id=>$(id).addEventListener('change',syncQuickControls));
 $('restart').addEventListener('click',()=>clearAll(true));$('profile').addEventListener('submit',e=>e.preventDefault());window.addEventListener('pageshow',e=>{if(e.persisted)clearAll(false,false)});clearAll(false,false);
@@ -1599,6 +1670,8 @@ const localData=document.getElementById('localExplorerData');
 if(window.location.protocol==='file:'&&!localData){
  window.location.replace('offline.html'+window.location.search+window.location.hash);
 }else{
- createExplorerLoader({url:'explorer-data.json?v=2deece31556b444a',recordCount:22782,applicationCount:28362,initialize:initializeExplorer,localData}).load();
+ createExplorerLoader({url:'explorer-data.json?v=45c9781ef64e046d',applicationUrl:'application-data.json?v=e11cce3e4740042d',dataVersion:'45c9781ef64e046d',
+   recordCount:22782,applicationCount:28362,initialize:initializeExplorer,
+   localData,localApplications:document.getElementById('localApplicationData')}).load();
 }
 </script></body></html>

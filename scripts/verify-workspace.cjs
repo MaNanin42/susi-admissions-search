@@ -310,7 +310,7 @@ test('root accepts candidate counts only from the matching known module frame', 
 
 test('all final 2027 rows survive compact offline indexing with original campus, precision and source status', () => {
   const source = JSON.parse(read('data/application-2027.json'));
-  const catalog = JSON.parse(read('modules/admission-2028/explorer-data.json')).applications;
+  const catalog = JSON.parse(read('modules/admission-2028/application-data.json'));
   assert.equal(catalog.plans.length,source.records.length);
   const mapped=catalog.plans.filter(Boolean);
   assert.ok(mapped.length>0);

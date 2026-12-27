@@ -1,7 +1,7 @@
 {
   "name": "susi-admissions-search",
   "private": true,
-  "version": "15.2.0",
+  "version": "15.2.1",
   "scripts": {
     "build:check": "node scripts/build.mjs --check",
     "build:2028": "node modules/admission-2028/scripts/build.mjs",
@@ -12,6 +12,8 @@
     "verify:contracts": "node modules/contracts-2028/verify.cjs",
     "build:contracts:check": "node modules/contracts-2028/build.mjs --check",
     "verify:workspace": "node scripts/verify-workspace.cjs",
+    "check:sizes": "node scripts/check-file-sizes.mjs",
+    "check:staged": "node scripts/check-file-sizes.mjs --staged",
     "check": "node scripts/check-all.mjs",
     "build:all": "node scripts/check-all.mjs --build"
   }

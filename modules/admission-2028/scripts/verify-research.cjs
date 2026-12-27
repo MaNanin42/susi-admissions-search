@@ -8,7 +8,7 @@ assert(start>=0&&end>start,'research classification functions exist');
 const context=vm.createContext({});
 vm.runInContext(ui.slice(start,end),context);
 const classify=context.researchState,match=context.researchStateMatch;
-const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/nationwide.json'),'utf8')).records;
+const data=require('./nationwide.cjs').readNationwide().records;
 const active=data.filter(r=>!r.official&&!r.legacyDisposition2028);
 const byId=new Map(data.map(r=>[r.id,r]));
 for(const [id,expected] of [['RES-023262','no-recruitment'],['RES-023226','track-mismatch'],['RES-023220','quota-unpublished'],['RES-023201','identity-unresolved'],['RES-003661','quota-unpublished'],['RES-016767','no-recruitment'],['RES-016588','identity-unresolved']]){

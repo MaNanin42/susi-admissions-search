@@ -8,8 +8,9 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8').replace(/\r\n/g, '\n');
 const admission2028Root = path.join(root, 'modules', 'admission-2028');
 const admission2028Html = fs.readFileSync(path.join(admission2028Root, 'index.html'), 'utf8').replace(/\r\n/g, '\n');
-const admission2028DataText = fs.readFileSync(path.join(admission2028Root, 'data', 'nationwide.json'), 'utf8');
-const admission2028Data = JSON.parse(admission2028DataText);
+import nationwide from '../modules/admission-2028/scripts/nationwide.cjs';
+const admission2028Data = nationwide.readNationwide();
+const admission2028DataText = JSON.stringify(admission2028Data);
 const errors = [];
 const check = (condition, message) => { if (!condition) errors.push(message); };
 const sha256 = value => crypto.createHash('sha256').update(value).digest('hex');
@@ -346,12 +347,15 @@ for (const entry of fs.readdirSync(root)) {
   check(allowedRoot.has(entry), `unexpected public path: ${entry}`);
 }
 for (const file of fs.readdirSync(path.join(root, 'scripts'))) {
-  check(['audit-source.py', 'application-catalog.mjs', 'build.mjs', 'extract-baseline.mjs', 'generate-program-tags.py', 'validate-public.mjs', 'link-application-2027.cjs', 'audit-cutoff-workbook.py', 'audit-cutoffs.cjs', 'import-cutoff-current.cjs', 'refresh-cutoff-current.cjs', 'verify-cutoff-metrics.cjs', 'check-all.mjs', 'verify-workspace.cjs', 'check-source-updates.mjs', 'check-source-updates.test.mjs'].includes(file), `unexpected script: ${file}`);
+  check(['audit-source.py', 'check-file-sizes.mjs', 'check-file-sizes.test.mjs', 'application-catalog.mjs', 'build.mjs', 'extract-baseline.mjs', 'generate-program-tags.py', 'validate-public.mjs', 'link-application-2027.cjs', 'audit-cutoff-workbook.py', 'audit-cutoffs.cjs', 'import-cutoff-current.cjs', 'refresh-cutoff-current.cjs', 'verify-cutoff-metrics.cjs', 'check-all.mjs', 'verify-workspace.cjs', 'check-source-updates.mjs', 'check-source-updates.test.mjs'].includes(file), `unexpected script: ${file}`);
 }
 
 const admission2028Allowed = new Set([
   'README.md',
-  'data/nationwide.json',
+  ...nationwide.files.map(file=>'data/nationwide/'+file),
+  'scripts/nationwide.cjs',
+  'scripts/verify-nationwide.cjs',
+  'application-data.json',
   'data/recommended-courses.json',
   'data/highschool-context.json',
   'scripts/course-ui.js',
